@@ -1,0 +1,16 @@
+const {chromium}=require('/opt/node-tools/node_modules/playwright-core');
+const SH='/mnt/project-files/super-solver/screens/';
+(async()=>{const b=await chromium.launch({executablePath:'/opt/pw-browsers/chromium-1243/chrome-linux64/chrome'});
+const ctx=await b.newContext({viewport:{width:852,height:393},deviceScaleFactor:3,hasTouch:true,isMobile:true});
+const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
+const cdp=await ctx.newCDPSession(p);
+const touch=async(type,x,y)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:type==='touchEnd'?[]:[{x,y}]});
+const tap=async(loc,ms=60)=>{const bb=await loc.boundingBox({timeout:4000});await touch('touchStart',bb.x+bb.width/2,bb.y+bb.height/2);await p.waitForTimeout(ms);await touch('touchEnd');await p.waitForTimeout(500);};
+await p.goto('http://localhost:8765/?nosw');await p.waitForTimeout(1200);
+console.log('stage',JSON.stringify(await p.locator('#stage').boundingBox()));
+await tap(p.getByText('Tap to Play'));await p.screenshot({path:SH+'app-iphone-home.png'});
+await tap(p.getByText('Farm Animals').first());await p.waitForTimeout(500);
+await tap(p.getByRole('button',{name:/Play Easy/}).first());await p.waitForTimeout(1000);await p.screenshot({path:SH+'app-iphone-puzzle.png'});
+const pc=await p.locator('button[aria-label="Puzzle piece"]').first().boundingBox();console.log('piece on screen px',Math.round(pc.width),Math.round(pc.height));
+await p.setViewportSize({width:393,height:852});await p.waitForTimeout(600);await p.screenshot({path:SH+'app-iphone-portrait.png'});
+console.log('errs',errs);await b.close();})().catch(e=>{console.error(String(e).slice(0,500));process.exit(1)});
