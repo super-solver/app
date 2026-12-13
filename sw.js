@@ -1,7 +1,7 @@
 // Super Solver service worker: keeps the whole app on the iPad so it works offline.
 // A new version installs in the background and waits until a grown-up taps "update ready" in settings.
 // Written by tools/stamp.py.
-const VERSION = '691e3b9d71';
+const VERSION = '36886d8fac';
 const CACHE = 'supersolver-' + VERSION;
 const FILES = [
  "art/beagle.jpg",
