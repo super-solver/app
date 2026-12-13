@@ -30,10 +30,10 @@ await p.screenshot({path:'/tmp/s4/after-close.png'});
 // kid screen in Rounded
 await p.screenshot({path:SH+'app-pack-farm-rounded.png'});
 // old pin fails, new pin works
-await gear();await pin('1234');console.log('old pin rejected',await p.getByText('Try again').count()>0);await pin('2468');console.log('new pin ok',await p.getByText('Appearance').count()>0);
+await gear();await pin('1234');console.log('old pin rejected',await p.getByText('Try Again').count()>0);await pin('2468');console.log('new pin ok',await p.getByText('Appearance').count()>0);
 // restore from the backup (PIN 1234 era, font geo? backup saved after Rounded)
-if(path){await tap(p.getByText('Backup',{exact:true}).first());await p.locator('input[type=file]').setInputFiles(path);await p.waitForTimeout(400);
+if(path){p.on('dialog',d=>{console.log('dialog:',d.message().slice(0,80));d.accept();});await tap(p.getByText('Backup',{exact:true}).first());await p.locator('input[type=file]').setInputFiles(path);await p.waitForTimeout(400);
  await p.screenshot({path:'/tmp/s4/restore-confirm.png'});
- const yes=p.getByRole('button',{name:/^Restore|Yes/}).last();await tap(yes);await p.waitForTimeout(1500);
+ await p.waitForTimeout(1500);
  console.log('after restore saved',await p.evaluate(()=>{const s=JSON.parse(localStorage.getItem('supersolver.app'));return [s.font,s.pinCode,JSON.stringify(s.prog)]}));}
 console.log('errs',errs);await b.close();})().catch(e=>{console.error(String(e).slice(0,700));process.exit(1)});

@@ -21,11 +21,13 @@ fit();
 (function () {
   const ua = navigator.userAgent;
   const ipad = /iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
-  const name = ipad ? 'iPad' : /iPhone|iPod/.test(ua) ? 'iPhone' : /Android/.test(ua) && /Mobile/.test(ua) ? 'Phone' : 'Screen';
-  const t = document.getElementById('turn-title'); if (t) t.textContent = 'Turn Your ' + name + ' Sideways';
-  if (name !== 'iPad') { const b = document.getElementById('turn-body'), d = document.getElementById('turn-dot');
-    if (b) { b.setAttribute('x', '40'); b.setAttribute('width', '40'); b.setAttribute('y', '10'); b.setAttribute('height', '100'); b.setAttribute('rx', '12'); }
-    if (d) d.style.display = 'none'; }
+  const name = ipad ? 'iPad' : /iPhone|iPod/.test(ua) ? 'iPhone' : 'Phone';
+  const t = document.getElementById('rot-title'); if (t) t.textContent = 'Turn Your ' + name + ' Sideways';
+  if (ipad) { // a wider, shorter tablet; no phone camera bar
+    const b = document.getElementById('rot-body'), c = document.getElementById('rot-cam');
+    if (b) { b.setAttribute('x', '22'); b.setAttribute('y', '14'); b.setAttribute('width', '52'); b.setAttribute('height', '68'); b.setAttribute('rx', '7'); }
+    if (c) c.style.display = 'none';
+  }
 })();
 
 // Piece outlines for every puzzle, then the screens.

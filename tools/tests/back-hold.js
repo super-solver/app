@@ -1,0 +1,25 @@
+// Thumbnail tap opens the puzzle; hold Back 3 s (with finger jitter) resets it and stays; a short tap leaves.
+const {chromium}=require('/opt/node-tools/node_modules/playwright-core');
+(async()=>{const b=await chromium.launch({executablePath:'/opt/pw-browsers/chromium-1243/chrome-linux64/chrome'});
+const ctx=await b.newContext({viewport:{width:1133,height:744},deviceScaleFactor:1,hasTouch:true});
+const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
+const cdp=await ctx.newCDPSession(p);
+const touch=async(type,x,y)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:type==='touchEnd'?[]:[{x,y}]});
+const tap=async(loc,ms=60)=>{const bb=await loc.boundingBox();await touch('touchStart',bb.x+bb.width/2,bb.y+bb.height/2);await p.waitForTimeout(ms);await touch('touchEnd');await p.waitForTimeout(600);};
+const drag=async(sx,sy,tx,ty)=>{await touch('touchStart',sx,sy);await p.waitForTimeout(300);for(let k=1;k<=15;k++){await touch('touchMove',sx+(tx-sx)*k/15,sy+(ty-sy)*k/15);await p.waitForTimeout(20);}await touch('touchEnd');await p.waitForTimeout(600);};
+await p.goto('http://localhost:8765/?nosw');await p.waitForTimeout(1200);
+await tap(p.getByText('Tap to Play'));await tap(p.getByText('Farm Animals').first());await p.waitForTimeout(600);
+await tap(p.locator('[role=img][aria-label$="puzzle"]').first());await p.waitForTimeout(1000);
+const pieces=p.locator('button[aria-label="Puzzle piece"]');const left=async()=>p.locator('text=/left/').first().innerText().catch(()=>'?');
+console.log('thumbnail tap ->',await p.locator('h1').first().innerText(),await left());
+const board=await p.locator('div[style*="width: 760px; height: 570px"]').first().boundingBox();
+const place=async()=>{const pc=pieces.nth(0);const bb=await pc.boundingBox();const bp=await pc.locator('span').first().evaluate(e=>[e.style.backgroundPosition,e.style.width,e.style.height]);
+ const [px,py]=bp[0].split(' ').map(v=>-parseFloat(v));const w=parseFloat(bp[1]),h=parseFloat(bp[2]);const sc=board.width/760;
+ await drag(bb.x+bb.width/2,bb.y+bb.height/2,board.x+(px+w/2)*sc,board.y+(py+h/2)*sc);};
+await place();await place();console.log('placed 2 ->',await left());
+const back=p.getByRole('button',{name:'Back',exact:true});const bb=await back.boundingBox();const cx=bb.x+bb.width/2,cy=bb.y+bb.height/2;
+await touch('touchStart',cx,cy);for(let i=0;i<33;i++){await touch('touchMove',cx+(i%3)*3,cy+(i%2)*4);await p.waitForTimeout(100);}await touch('touchEnd');await p.waitForTimeout(700);
+console.log('after 3.3 s hold ->',await p.locator('h1').first().innerText(),await left());
+await place();console.log('placed 1 ->',await left());
+await tap(back);console.log('short tap ->',await p.evaluate(()=>document.body.innerText.slice(0,40)),await p.evaluate(()=>document.body.innerText.match(/In progress|Solved/g)));
+console.log('errs',errs);await b.close();})().catch(e=>{console.error(String(e).slice(0,600));process.exit(1)});
