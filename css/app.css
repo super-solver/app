@@ -1,10 +1,10 @@
 @font-face{font-family:Jost;font-style:normal;font-weight:500;font-display:swap;src:url(../fonts/jost-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:Jost;font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/jost-latin-600-normal.woff2) format('woff2')}
 @font-face{font-family:Jost;font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/jost-latin-700-normal.woff2) format('woff2')}
-html,body{margin:0;height:100%;overflow:hidden;background:#EEE7DC;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}
+html,body{margin:0;height:100%;overflow:hidden;background:#EDEAE5;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}
 /* The page color follows the app's own theme (set from Main.js), never the phone's. A layer taller than the screen, so no strip of another color shows at the edges (Peck & Say). */
 html[data-theme=dark],html[data-theme=dark] body{background:#1F2A42}
-#bg{position:absolute;left:-50px;right:-50px;top:-100px;height:calc(100lvh + 300px);z-index:-1;background:#EEE7DC;pointer-events:none}
+#bg{position:absolute;left:-50px;right:-50px;top:-100px;height:calc(100lvh + 300px);z-index:-1;background:#EDEAE5;pointer-events:none}
 html[data-theme=dark] #bg{background:#1F2A42}
 #stage{position:fixed;left:50%;width:1133px;height:744px;transform-origin:50% 50%}
 @font-face{font-family:'Nunito';font-weight:500;font-display:swap;src:url(../fonts/nunito-latin-500-normal.woff2) format('woff2')}
@@ -17,17 +17,33 @@ html[data-theme=dark] #bg{background:#1F2A42}
 /* Rounded lettering is Nunito extra bold (Peck & Say). Settings and the PIN pad keep their own lettering. */
 [data-font="round"] :is(span,button,h1,h2,p):not(.ss-set *){font-weight:800 !important}
 
-/* Held upright: ask for landscape. Copied from Peck & Say (css/app.css), shown on iPad too; js/app.js says iPad or iPhone. */
+/* Rotate prompt (shared screen, copied from Peck & Say css/app.css): any touch device held upright. iOS web apps can't lock orientation.
+   Words and drawing follow the device: iPhone, iPad, or any other device. Neutral core colors. */
 #rotate{display:none}
-@media (orientation: portrait){
-  #rotate{display:flex;position:fixed;inset:0;z-index:1000;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:32px;box-sizing:border-box;background:#EEE7DC;color:#2F2A26;font-family:Futura,'Futura PT','Nunito',system-ui,sans-serif;text-align:center}
+#rotate .rot-dev svg{display:none}
+html.dev-iphone #rotate .rot-iphone,html.dev-ipad #rotate .rot-ipad,html.dev-other #rotate .rot-other{display:block}
+#rotate .rot-body{fill:#FFFFFF;stroke:#2B2B2B;stroke-width:4}
+#rotate .rot-mark{fill:#2B2B2B}
+@media (orientation: portrait) and (pointer: coarse){
+  #rotate{display:flex;position:fixed;inset:0;z-index:1000;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:32px;box-sizing:border-box;background:#ECECEB;color:#2B2B2B;font-family:Futura,'Futura PT','Jost',system-ui,sans-serif;text-align:center}
   #rotate .rot-arrow{margin-top:-26px}
-  #rotate h1{margin:8px 0 0;font-size:26px;font-weight:700}
-  #rotate p{margin:0;font-size:17px;color:#5F574F}
-  #rotate .rot-phone{animation:pk-rot 2.4s ease-in-out infinite}
-  html[data-theme=dark] #rotate{background:#1F2A42;color:#EEF1F6}
-  html[data-theme=dark] #rotate p{color:#B4BDD0}
-  html[data-theme=dark] #rotate .rot-phone rect:first-child{fill:#34425F;stroke:#EEF1F6}
-  html[data-theme=dark] #rotate .rot-phone rect:nth-child(2),html[data-theme=dark] #rotate .rot-phone circle{fill:#EEF1F6}
+  #rotate h1{margin:8px 0 0;font-size:23px;font-weight:700;white-space:nowrap}
+  #rotate p{margin:0;font-size:17px;color:#616161}
+  #rotate .rot-dev{animation:pk-rot 2.4s ease-in-out infinite}
+  html[data-theme=dark] #rotate{background:#1D1E21;color:#EDEDEF}
+  html[data-theme=dark] #rotate p{color:#B3B5BA}
+  html[data-theme=dark] #rotate .rot-body{fill:#313338;stroke:#EDEDEF}
+  html[data-theme=dark] #rotate .rot-mark{fill:#EDEDEF}
+  html[data-theme=dark] #rotate .rot-arrow path{stroke:#7FC495}
+}
+@media (orientation: portrait) and (pointer: coarse) and (min-width: 700px){
+  #rotate{zoom:1.5}
 }
 @keyframes pk-rot{0%,20%{transform:rotate(0)}50%,80%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
+
+/* From Peck & Say css/app.css: theme change crossfades every color together (page background included); iPadOS 18+ uses a View Transition */
+html.pk-tfade,html.pk-tfade body,html.pk-tfade *,html.pk-tfade *::before,html.pk-tfade *::after{transition:background-color .3s ease,color .3s ease,border-color .3s ease,fill .3s ease,stroke .3s ease,box-shadow .3s ease,outline-color .3s ease !important}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.32s;animation-timing-function:ease}
+/* From Peck & Say css/app.css: every button gives a small press */
+button{transition:transform .12s ease}
+button:active{transform:scale(.97)}

@@ -8,7 +8,9 @@ A changed sw.js is what tells installed iPads that an update is ready.
 import datetime, hashlib, os, subprocess, sys
 
 ver = sys.argv[1] if len(sys.argv) > 1 else '0.1.0'
-day = datetime.date.today().strftime('%d-%b-%Y')
+from zoneinfo import ZoneInfo
+# Release date in Pacific time, DD-MMM-YYYY (Peck & Say eb8eefb)
+day = datetime.datetime.now(ZoneInfo('America/Los_Angeles')).strftime('%d-%b-%Y')
 
 SKIP = {'sw.js', 'README.md', 'LICENSE'}
 files = []

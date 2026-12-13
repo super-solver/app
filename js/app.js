@@ -17,19 +17,6 @@ function fit() {
 window.addEventListener('resize', fit);
 fit();
 
-// The turn-sideways prompt names the device in hand. iPadOS reports itself as a Mac, so a touch screen tells them apart.
-(function () {
-  const ua = navigator.userAgent;
-  const ipad = /iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
-  const name = ipad ? 'iPad' : /iPhone|iPod/.test(ua) ? 'iPhone' : 'Device'; // Ross 13-Dec: non-Apple devices get the generic word
-  const t = document.getElementById('rot-title'); if (t) t.textContent = 'Turn Your ' + name + ' Sideways';
-  if (ipad) { // a wider, shorter tablet; no phone camera bar
-    const b = document.getElementById('rot-body'), c = document.getElementById('rot-cam');
-    if (b) { b.setAttribute('x', '22'); b.setAttribute('y', '14'); b.setAttribute('width', '52'); b.setAttribute('height', '68'); b.setAttribute('rx', '7'); }
-    if (c) c.style.display = 'none';
-  }
-})();
-
 // Piece outlines for every puzzle, then the screens.
 fetch('data/shapes.json').then((r) => r.json()).then((s) => {
   setShapes(s);

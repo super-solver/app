@@ -19,10 +19,18 @@ Ross's direction, 13-Dec-2026. Both apps follow the same layering.
 - Peck & Say is the reference for the core. Copy its tokens; do not invent new ones.
 - Status/feedback colours (solved green, error red) are part of the core, not of a theme.
 
-## Where it lives now (Super Solver 0.1.8)
+## Where it lives now (Super Solver 0.1.10)
 
 - `TV.light` / `TV.dark` in `js/Main.js` = core + Super Solver shade shift (kid screens).
 - `PST` in `js/Main.js` = Peck & Say settings tokens (grown-up screens), copied exactly.
 - Pack tile colours (`farm`, `pets`, `sea`, `dogs`, `mine` and their `e` edges) are neutral in dark
   (`#34425F` / `#4A5A7A`, Peck & Say's dark card and line). In light they are still pastel tints;
   they move to the pack-theme layer when it is built.
+
+## Synced with Peck & Say
+
+- 0.1.10: light theme moved from oat to neutral, same values as Peck & Say ff88595 (bg #EDEAE5,
+  page/sheet #F8F6F3, soft #EEEBE6, tab-off #E3DED6, line #D9D4CC, ink #2D2A27, muted #615C56 / #67625C,
+  faint #8B867F, track #F3F1ED, shadows rgba(40,30,20,x)). Dark theme unchanged.
+- Rotate prompt, PIN, Settings, update button, footer: copied from Peck & Say. Its
+  docs/SHARED-SCREENS.md lists every change to these screens; check it before each release.
