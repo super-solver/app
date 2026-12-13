@@ -59,11 +59,35 @@ def variant(name, dark, home=None):
     return v
 
 
+def mix(a, b, t):
+    a = [int(a[i:i + 2], 16) for i in (1, 3, 5)]; b = [int(b[i:i + 2], 16) for i in (1, 3, 5)]
+    return '#%02X%02X%02X' % tuple(round(a[i] * t + b[i] * (1 - t)) for i in range(3))
+
+
+def family(v, dark):
+    # Ross 12-13 (comments on dark Sea): top-bar buttons must look like one family inside each skin.
+    # The gear is the skin's own toggle tone (no flat grey). In dark, Back and Music are the skin's
+    # Play and pill colours mixed into its card (no muddy browns or olives), the rest sit on the card.
+    # Dark (Ross rejected the tinted set): every button sits on the skin's card; only Back keeps a
+    # thin ring in the skin's Play colour (--hRing, css/app.css). Light keeps the board colours.
+    v['hGear'] = v['toggle']
+    v['hRing'] = 'transparent'
+    if dark:
+        v['hBack'] = v['hMusic'] = v['hDark'] = v['hHelp'] = v['hGear'] = v['card']
+        v['hRing'] = v['go']
+    # Ross 12-13: trays were too see-through (globally): at least 94% opaque.
+    m = re.match(r'rgba\((\d+),\s*(\d+),\s*(\d+),\s*([\d.]+)\)', v['tray'])
+    if m and float(m.group(4)) < 0.94:
+        v['tray'] = 'rgba(%s,%s,%s,0.94)' % m.groups()[:3]
+
+
 def main():
     skins = {}
     for k, b in BOARDS.items():
         skins[k] = {'light': variant(b[0], False, b[2] if len(b) > 2 else None),
                     'dark': variant(b[1], True, b[3] if len(b) > 3 else None)}
+        family(skins[k]['light'], False)
+        family(skins[k]['dark'], True)
     js = ('// Written by tools/skins_from_canvas.py from the design canvas "Playful themes" boards (approved 12-13).\n'
           '// Skin layer: colours and drawn scenery only; never sizes, spacing, type or motion.\n'
           'export const SKINS = ' + json.dumps(skins, indent=1, ensure_ascii=False) + ';\n')

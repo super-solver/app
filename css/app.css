@@ -41,7 +41,7 @@ button:active{transform:scale(.97)}
 .sk .kid [role=radio][aria-checked=true]{background:var(--pill) !important;color:#FFFFFF !important;box-shadow:0 3px 0 rgba(0,0,0,0.22) !important}
 .sk .kid [role=radio][aria-checked=true] svg *{stroke:#FFFFFF}
 .sk .hdr > button{box-shadow:0 4px 0 rgba(0,0,0,0.16) !important}
-.sk .hdr > button[aria-label=Back]{background:var(--hBack) !important}
+.sk .hdr > button[aria-label=Back]{background:var(--hBack) !important;box-shadow:inset 0 0 0 3px var(--hRing),0 4px 0 rgba(0,0,0,0.16) !important}
 .sk .hdr > button[aria-label=Music]{background:var(--hMusic) !important}
 .sk .hdr > button[aria-label="Dark theme"]{background:var(--hDark) !important}
 .sk .hdr > button[aria-label="Piece outlines"],.sk .hdr > button[aria-label="Guide picture"]{background:var(--hHelp) !important}
