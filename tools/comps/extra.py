@@ -25,15 +25,16 @@ pics=page('Super Solver, puzzle pictures',f'<div style="width:1133px;height:744p
 open(f'{D}/project/Pictures.dc.html','w').write(pics)
 # Status sheet: the Trial Time canvas note treatment (Ross 12-13): a 960-wide dark sheet with an amber
 # left edge, hung off the left edge of the boards (x -1040, y 0), labelled as a note, not part of the app.
-SEC=[('BASE: GRAYKIT 0.1.1',['From 0.1.11 the app is built on Graykit Layered Theme 0.1.1 (copied into graykit/). Kid screens: Graykit base colors and corner steps. Grown-up screens (PIN, Settings, backup, rotate prompt, footer) match Peck & Say 0.2.72.','One deviation: in dark, the round icon buttons keep #3A4867, because Graykit tab #25314A made the Back button nearly invisible.']),
+SEC=[('BASE: GRAYKIT 0.1.1',['From 0.1.11 the app is built on Graykit Layered Theme 0.1.1 (copied into graykit/). Plain look: Graykit base colors and corner steps. Grown-up screens (PIN, Settings, backup, rotate prompt, footer) match Peck & Say 0.2.72.','One deviation: in dark, the round icon buttons keep #3A4867, because Graykit tab #25314A made the Back button nearly invisible.']),
+ ('SKINS (0.1.12+)',['Kid screens wear a Skin by default: Crayon on Start and Home, each pack its own skin on its ribbon, puzzle and solved screens, light and dark (from the Playful themes page, with Ross\'s 12-13 review: hollow progress dots, dark top-bar buttons on the skin card, trays 94% solid, tray arrows in their own bands). My Puzzles and packs without a skin wear Crayon.','Settings > Appearance > Look: Playful or Plain (Plain = the Graykit base look, nothing drawn behind the screens). Grown-up screens always stay plain.','Scenery is simple drawn shapes, mirrored past the screen edges in the app (side bars on iPhone). Boards show the 1133 x 744 part only.']),
  ('ON THIS CANVAS',['Every board marked "live" is a snapshot of the real app at 1133 × 744 (iPad mini), taken from the live code, not redrawn.',
   'Boards 3 to 3d: the four pack ribbons. Board 10: all 24 built-in puzzle pictures (the same files the app ships).']),
  ('NOT SHOWN: MOTION',['Fades, piece pickup and snapping, confetti fall, the Superstar rays and sparkles, the theme crossfade and the drag float all move in the app. Boards show one still moment.']),
  ('APPROXIMATED: BLUR',["The PIN scrim blurs the screen behind it. Canvas boards can't blur what is under them, so the board blurs the home screen itself. In the app the dim and blur also cover the iPhone side bars."]),
- ('NOT SHOWN: DEVICE EDGES',['Side bars on iPhone, the status bar and the rotate prompt depend on the device. See screens/graykit/ (v0111-Rotate*, before/after sheets).']),
+ ('NOT SHOWN: DEVICE EDGES',['Side bars on iPhone, the iPad status bar strip (takes the skin colour from 0.1.13) and the rotate prompt depend on the device. See screens/graykit/ (v0111-Rotate*, before/after sheets).']),
  ('NOT SHOWN: BACKUP STEPS',['The Backup Ready, Restore This Backup? and progress screens appear only during a save or restore. See screens/graykit/v0111-backup-*.png.']),
  ('NOT SHOWN: SOUND',['Music, the place and solve sounds, and the Wow clip.']),
- ('NOT BUILT YET',['My Puzzles (board 6 is a mockup).','Sliders gameplay (board 13 shows the live Coming soon card).','The old Prototype board (0) is from before the app.'])]
+ ('NOT BUILT YET',['My Puzzles (board 6 is a mockup; it will wear Crayon).','Sliders gameplay (board 13 shows the live Coming soon card).','The old Prototype board (0) is from before the app.'])]
 secs=''.join(f'<div style="display:flex;flex-direction:column;gap:10px"><div class="lbl">{h}</div><ul>'+''.join(f'<li>{t}</li>' for t in items)+'</ul></div>' for h,items in SEC)
 faces=''.join(f"@font-face{{font-family:'Jost';font-weight:{w};src:url({B[f'jost-{w}.woff2']}) format('woff2')}}\n" for w in (500,600,700))
 status=f"""<!doctype html>
