@@ -2,12 +2,15 @@
 @font-face{font-family:Jost;font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/jost-latin-600-normal.woff2) format('woff2')}
 @font-face{font-family:Jost;font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/jost-latin-700-normal.woff2) format('woff2')}
 html,body{margin:0;height:100%;overflow:hidden;background:#EEE7DC;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}
-@media (prefers-color-scheme:dark){html,body{background:#222D45}}
+/* The page color follows the app's own theme (set from Main.js), never the phone's. A layer taller than the screen, so no strip of another color shows at the edges (Peck & Say). */
+html[data-theme=dark],html[data-theme=dark] body{background:#1F2A42}
+#bg{position:absolute;left:-50px;right:-50px;top:-100px;height:calc(100lvh + 300px);z-index:-1;background:#EEE7DC;pointer-events:none}
+html[data-theme=dark] #bg{background:#1F2A42}
 #stage{position:fixed;left:50%;width:1133px;height:744px;transform-origin:50% 50%}
-/* Portrait: ask to turn the iPad (same idea as Peck & Say). */
+/* Phones held upright: ask for landscape. iPad is never covered (wider than 600px either way), same as Peck & Say. */
 #turn{display:none;position:fixed;inset:0;z-index:100;align-items:center;justify-content:center;background:#EEE7DC;font-family:Futura,'Futura PT',Jost,'Century Gothic',sans-serif;color:#2F2A26}
-@media (orientation:portrait){#turn{display:flex}#stage{visibility:hidden}}
-@media (prefers-color-scheme:dark){#turn{background:#222D45;color:#EEF1F6}#turn .turn-card{background:#2A3753}}
+@media (orientation:portrait) and (max-width:600px){#turn{display:flex}#stage{visibility:hidden}}
+html[data-theme=dark] #turn{background:#1F2A42;color:#EEF1F6}html[data-theme=dark] #turn .turn-card{background:#2A3753}
 .turn-card{display:flex;flex-direction:column;align-items:center;gap:10px;padding:36px 44px 40px;border-radius:28px;background:#F8F4EE;box-shadow:0 1px 0 rgba(60,40,20,.06),0 8px 20px rgba(60,40,20,.07);text-align:center}
 .turn-ipad{animation:turn-it 2.4s cubic-bezier(.6,0,.3,1) infinite}
 @keyframes turn-it{0%,20%{transform:rotate(0)}50%,80%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
