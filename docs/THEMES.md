@@ -7,12 +7,17 @@ copied into `graykit/` (never linked to main). Peck & Say uses the same base.
 |---|---|---|
 | Graykit base | Neutral colors (light + dark), radius steps, fonts, type, motion | `graykit/graykit.css` (loaded first), base values in `TV` / `PST` in `js/Main.js` |
 | Accent | Content colors and the app's touch: pack tile colors, piece tray, confetti, medal gold, lifted-piece shadow | `TV` keys tray, farm/pets/sea/dogs/mine (+e edges), csh, grid, veil, boardBg |
-| Skin (later) | Real materials and illustration: Crayon (playful base, light + chalkboard dark) and the four pack themes | not built yet; `js/theme.js` `SUPER_SOLVER` / `PACKS` |
+| Skin (default) | Crayon (Start + Home, light + chalkboard dark) and the four pack skins (ribbon, puzzle, solved; light + night dark): colors, Play/Next button + toy edge, selected pill, top-bar button colors, rainbow title (Crayon), drawn scenery | `js/skins.js` (written by `tools/skins_from_canvas.py` from the canvas "Playful themes" boards), `js/theme.js`, `.sk` rules in `css/app.css` |
 
 Accent and Skin never change sizes, spacing, type or motion. Grown-up screens (PIN, rotate prompt,
 Settings, update button, footer) always stay plain base and follow Peck & Say's docs/SHARED-SCREENS.md.
 
 ## Rules
+
+- Skins are the default. Settings > Appearance > Look: Playful (skins) or Plain (Graykit base + Accent only, nothing drawn behind the screens).
+- A pack without its own skin (My Puzzles, later packs) wears Crayon.
+- Skins keep the Lettering choice from Settings (a Skin never changes type).
+- The scenery is simple drawn shapes from the canvas boards (placeholders until real backgrounds, e.g. from Draw Things).
 
 - Base colors come from `graykit/tokens.json`. `node tools/tests/graykit-tokens.js` checks every base value in `TV` and `PST`.
 - Kid screens use `faint-mark` for marks (off slashes, unearned stars); grown-up screens use `faint` for text.
@@ -27,6 +32,8 @@ Copy the new tagged version's graykit.css, tokens.json, CHANGELOG.md, README.md,
 run `node tools/tests/graykit-tokens.js`, then adjust `TV` / `PST` to any new base values.
 
 ## History
+
+- 0.1.12: Skins built (Crayon + Farm/Pets/Sea/Dogs, light and dark), Look switch in Settings, top-bar sun/moon disabled while a Skin is on (light/dark is chosen in Settings). PIN sheet pinned to base colors.
 
 - 0.1.11: moved onto Graykit 0.1.1. Kid: muted #615C56, faint-mark marks, softer light shadows, no dark shadows,
   dark track = tab #25314A (icon buttons stay soft #3A4867: tab was too faint on the dark bg), chip = go-soft/go-text, solved green = go-text, radii snapped

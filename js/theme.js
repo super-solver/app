@@ -1,21 +1,22 @@
-// Colors come in three layers. Each layer only lists the colors it changes.
-//  1. Base: the Peck & Say look, light and dark (TV in Main.js, from the design Prototype).
-//  2. Super Solver: the app's own kid-friendly look, light and dark. Empty for now, so the base shows.
-//  3. Pack: an optional look for one pack (farm, sea...). One version only, used in light and dark.
-//     A pack without its own look uses layers 1 and 2.
-// Settings and the grown-up screens always use layer 1, to match Peck & Say.
+// Colors come in layers (docs/THEMES.md).
+//  1. Graykit base, light and dark (TV in Main.js). Grown-up screens always use it.
+//  2. Accent: Super Solver's own touches on the base (pack tiles, tray, confetti...), also in TV.
+//     "Plain" in Settings > Appearance shows layers 1 + 2 only.
+//  3. Skin (default): Crayon on Home and Start, each pack's own skin on its ribbon, puzzle and solved
+//     screens, light and dark (js/skins.js, from the approved canvas boards). A pack without a skin
+//     (My Puzzles, later packs) wears Crayon.
+// A Skin only changes colors and the drawn scenery behind the screen: never sizes, spacing, type or motion.
+import { SKINS } from './skins.js';
 
-export const SUPER_SOLVER = { light: {}, dark: {} };
+// Plain (layer 2) values for the keys a Skin adds, so templates can always read them.
+const PLAIN = { go: '#3D6B4C', goEdge: '#2C5038', goSh: 'none', badge: '#3D6B4C', pill: '', deco: '', rainbow: null, skin: '' };
 
-// Example, when a pack gets its own look:
-//   farm: { scheme: 'light', bg: '#E9F3D8', page: '#FBF7EC', tray: '#E2EBCF' }
-export const PACKS = {};
+export function skinId(pack) { return pack && SKINS[pack] ? pack : 'crayon'; }
 
-// A pack look builds on the base of its own scheme (light unless it says 'dark'),
-// so dark mode never leaves dark cards under a light pack look.
-export function themeFor(TV, dark, pack) {
-  const p = pack && PACKS[pack];
-  const k = p ? (p.scheme === 'dark' ? 'dark' : 'light') : (dark ? 'dark' : 'light');
-  return Object.assign({}, TV[k], SUPER_SOLVER[k], p || {});
+export function themeFor(TV, dark, pack, plain) {
+  const k = dark ? 'dark' : 'light';
+  if (plain) return Object.assign({}, TV[k], PLAIN);
+  const id = skinId(pack), s = SKINS[id][k];
+  return Object.assign({}, TV[k], s, { goSh: '0 6px 0 ' + s.goEdge, skin: id });
 }
 export function baseTheme(TV, dark) { return dark ? TV.dark : TV.light; }
