@@ -5,7 +5,7 @@ A jigsaw puzzle home-screen web app for kids (iPad, landscape). No build step: s
 ## Layout
 - `index.html` → `js/app.js` → `js/Main.js` (screens), `js/dc.js` (helpers), `js/theme.js` (theme layers)
 - `data/shapes.json` piece shapes, `art/*.jpg` puzzle boards, `css/` styles, `fonts/`, `icons/`, `sw.js` offline cache
-- `tools/` build scripts: `jigsaw.py` (cut pieces), `port_proto.py` (one-time port of the design prototype; since step 5, edit js/Main.js directly), `stamp.py` (version + sw.js), `icons.js`
+- `tools/` build scripts: `shapes.py` (writes data/shapes.json, all levels), `jigsaw_geom.py` (piece geometry + LEVELS), `jigsaw.py` (cut piece PNGs), `port_proto.py` (one-time port of the design prototype; since step 5, edit js/Main.js directly), `stamp.py` (version + sw.js), `icons.js`
 
 ## Release
 `python3 -I tools/stamp.py <version>` then commit and push to `main`.

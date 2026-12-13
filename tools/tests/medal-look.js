@@ -1,7 +1,7 @@
 // Solve the last Superstar piece and screenshot the medal at iPad and iPhone sizes. Usage: node medal-look.js TAG
 const {chromium}=require('/opt/node-tools/node_modules/playwright-core');const fs=require('fs');
 const SH='/mnt/project-files/super-solver/screens/';const TAG=process.argv[2]||'after';
-const ids=JSON.parse(fs.readFileSync(__dirname+'/../../data/shapes.json'))['farm:1'].hard.map(p=>p.id);
+const ids=JSON.parse(fs.readFileSync(__dirname+'/../../data/shapes.json'))['farm:1'].star.map(p=>p.id);
 (async()=>{const b=await chromium.launch({executablePath:'/opt/pw-browsers/chromium-1243/chrome-linux64/chrome'});
 for(const [dev,vw,vh] of [['ipad',1133,744],['iphone',852,393]]){
 const ctx=await b.newContext({viewport:{width:vw,height:vh},deviceScaleFactor:2,hasTouch:true});
@@ -12,7 +12,7 @@ const tap=async(l)=>{const bb=await l.boundingBox();await tapXY(bb.x+bb.width/2,
 const drag=async(sx,sy,tx,ty)=>{await touch('touchStart',sx,sy);await p.waitForTimeout(300);for(let k=1;k<=15;k++){await touch('touchMove',sx+(tx-sx)*k/15,sy+(ty-sy)*k/15);await p.waitForTimeout(20);}await touch('touchEnd');await p.waitForTimeout(600);};
 await p.goto('http://localhost:8765/?nosw');
 const pl={};ids.slice(0,-1).forEach(i=>pl[i]=1);
-await p.evaluate(pl=>localStorage.setItem('supersolver.app',JSON.stringify({prog:{'farm:1':{easy:true,med:true,hard:true}},sel:{'farm:1':'star'},placed:{'farm:1|star':pl},pickup:'Standard'})),pl);
+await p.evaluate(pl=>localStorage.setItem('supersolver.app',JSON.stringify({lv:2,prog:{'farm:1':{easy:true,med:true,hard:true}},sel:{'farm:1':'star'},placed:{'farm:1|star':pl},pickup:'Standard'})),pl);
 await p.reload();await p.waitForTimeout(1200);
 await tap(p.getByText('Tap to Play'));await tap(p.getByText('Farm Animals').first());await p.waitForTimeout(700);
 await tap(p.getByRole('button',{name:/Play/}).nth(1));await p.waitForTimeout(1200);

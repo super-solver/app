@@ -6,7 +6,7 @@ const go=async(vw,vh,state,fn)=>{const ctx=await b.newContext({viewport:{width:v
  const cdp=await ctx.newCDPSession(p);const touch=async(t,x,y)=>cdp.send('Input.dispatchTouchEvent',{type:t,touchPoints:t==='touchEnd'?[]:[{x,y}]});
  const tap=async(l)=>{const bb=await l.boundingBox();await touch('touchStart',bb.x+bb.width/2,bb.y+bb.height/2);await p.waitForTimeout(60);await touch('touchEnd');await p.waitForTimeout(600);};
  const drag=async(sx,sy,tx,ty)=>{await touch('touchStart',sx,sy);await p.waitForTimeout(300);for(let k=1;k<=12;k++){await touch('touchMove',sx+(tx-sx)*k/12,sy+(ty-sy)*k/12);await p.waitForTimeout(20);}await touch('touchEnd');await p.waitForTimeout(500);};
- await p.goto('http://localhost:8765/?nosw');await p.evaluate(s=>localStorage.setItem('supersolver.app',JSON.stringify(s)),state);await p.reload();await p.waitForTimeout(1200);
+ await p.goto('http://localhost:8765/?nosw');await p.evaluate(s=>localStorage.setItem('supersolver.app',JSON.stringify(Object.assign({lv:2},s))),state);await p.reload();await p.waitForTimeout(1200);
  await tap(p.getByText('Tap to Play'));await tap(p.getByText('Farm Animals').first());
  const place=async()=>{const pc=p.locator('button[aria-label="Puzzle piece"]').first();const board=await p.locator('div[style*="width: 760px; height: 570px"]').first().boundingBox();const bb=await pc.boundingBox();
   const bp=await pc.locator('span').first().evaluate(e=>[e.style.backgroundPosition,e.style.width,e.style.height]);const [px,py]=bp[0].split(' ').map(v=>-parseFloat(v));const sc=board.width/760;

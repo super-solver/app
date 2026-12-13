@@ -23,7 +23,7 @@ const run=async(name,state,steps)=>{const ctx=await b.newContext({viewport:{widt
  const place=async()=>{const pc=p.locator('button[aria-label="Puzzle piece"]').first();const board=await p.locator('div[style*="width: 760px; height: 570px"]').first().boundingBox();const bb=await pc.boundingBox();
   const bp=await pc.locator('span').first().evaluate(e=>[e.style.backgroundPosition,e.style.width,e.style.height]);const [px,py]=bp[0].split(' ').map(v=>-parseFloat(v));const sc=board.width/760;
   await drag(bb.x+bb.width/2,bb.y+bb.height/2,board.x+(px+parseFloat(bp[1])/2)*sc,board.y+(py+parseFloat(bp[2])/2)*sc);};
- await p.goto('http://localhost:8765/?nosw');await p.evaluate(s=>localStorage.setItem('supersolver.app',JSON.stringify(s)),state);await p.reload();await p.waitForTimeout(1500);
+ await p.goto('http://localhost:8765/?nosw');await p.evaluate(s=>localStorage.setItem('supersolver.app',JSON.stringify(Object.assign({lv:2},s))),state);await p.reload();await p.waitForTimeout(1500);
  await steps(p,tap,place);await p.waitForTimeout(1200);
  await p.evaluate(()=>{document.querySelectorAll('.cfall,.pk-fade,.pk-rise,.pop,.cellin,.min,.mtitle,.msub,.mflash,.mrays').forEach(e=>{e.style.animation='none';});});await p.waitForTimeout(100);
  const r=await p.evaluate(SER);r.png=OUT+'/../shots/'+name+'.png';fs.mkdirSync(OUT+'/../shots',{recursive:true});await p.screenshot({path:r.png});shots[name]=r;console.log(name,r.imgs.join(','));await ctx.close();};
@@ -47,7 +47,7 @@ await run('Puzzle',base,toPuzzle);
 await run('PuzzleDark',dark,toPuzzle);
 const almost={};SHAPES['farm:1'].easy.slice(0,-1).forEach(x=>almost[x.id]=1);
 await run('Finish',{prog:{'farm:0':{easy:true},'farm:2':{easy:true}},placed:{'farm:1|easy':almost},pickup:'Standard'},async(p,tap,place)=>{await toPuzzle(p,tap);await place();await p.waitForTimeout(3200);});
-const st={};SHAPES['farm:1'].hard.slice(0,-1).forEach(x=>st[x.id]=1);
+const st={};SHAPES['farm:1'].star.slice(0,-1).forEach(x=>st[x.id]=1);
 await run('Superstar',{prog:{'farm:1':{easy:true,med:true,hard:true}},sel:{'farm:1':'star'},placed:{'farm:1|star':st},pickup:'Standard'},async(p,tap,place)=>{await toPack(p,tap);await tap(p.getByRole('button',{name:/Play/}).nth(1));await p.waitForTimeout(1000);
  const pc=p.locator('button[aria-label="Puzzle piece"]').first();const rot=async()=>pc.evaluate(e=>{for(let n=e;n;n=n.firstElementChild){const t=n.style.transform;if(t&&t.includes('rotate'))return parseFloat(t.split('rotate(')[1]);}return 0;});
  await tap(pc);for(let i=0;i<4&&((await rot())%360+360)%360!==0;i++)await tap(p.locator('[aria-label="Turn clockwise"]'));await place();await p.waitForTimeout(3500);});

@@ -6,7 +6,7 @@ const ALL={prog:{'farm:0':{easy:true,med:true},'farm:1':{easy:true},'farm:2':{ea
 for(const mode of ['light','dark']) for(const plain of [false,true]){
  const tag=(plain?'plain-':'')+mode;
  const ctx=await b.newContext({viewport:{width:1133,height:744},deviceScaleFactor:1});const p=await ctx.newPage();p.on('pageerror',e=>errs.push(tag+': '+e.message));
- await p.goto('http://localhost:8765/?nosw&dev');await p.evaluate(s=>localStorage.setItem('supersolver.app',JSON.stringify(s)),Object.assign({mode,plain},ALL));await p.reload();await p.waitForTimeout(900);
+ await p.goto('http://localhost:8765/?nosw&dev');await p.evaluate(s=>localStorage.setItem('supersolver.app',JSON.stringify(Object.assign({lv:2},s))),Object.assign({mode,plain},ALL));await p.reload();await p.waitForTimeout(900);
  await p.screenshot({path:`${SH}${tag}-start.png`});
  await p.getByText('Tap to Play').click();await p.waitForTimeout(700);await p.screenshot({path:`${SH}${tag}-home.png`});
  const dis=await p.getByRole('switch',{name:'Dark theme'}).isDisabled();console.log(tag,'theme button disabled',dis);

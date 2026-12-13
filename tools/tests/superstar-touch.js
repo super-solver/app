@@ -1,4 +1,5 @@
 const {chromium}=require('/opt/node-tools/node_modules/playwright-core');
+// 0.1.15: turning moved from Superstar to the hidden SuperNova level (8x6), so this test opens SuperNova through the saved pick.
 const SH='/mnt/project-files/super-solver/screens/';
 (async()=>{const b=await chromium.launch({executablePath:'/opt/pw-browsers/chromium-1243/chrome-linux64/chrome'});
 const ctx=await b.newContext({viewport:{width:1133,height:744},deviceScaleFactor:2,hasTouch:true});
@@ -9,7 +10,7 @@ const drag=async(sx,sy,tx,ty,hold=300)=>{await touch('touchStart',sx,sy);await p
 const tapXY=async(x,y,ms=60)=>{await touch('touchStart',x,y);await p.waitForTimeout(ms);await touch('touchEnd');await p.waitForTimeout(500);};
 const tap=async(loc,ms)=>{const bb=await loc.boundingBox();await tapXY(bb.x+bb.width/2,bb.y+bb.height/2,ms);};
 await p.goto('http://localhost:8765/?nosw');
-await p.evaluate(()=>localStorage.setItem('supersolver.app',JSON.stringify({prog:{'farm:1':{easy:true,med:true,hard:true}},sel:{'farm:1':'star'}})));
+await p.evaluate(()=>localStorage.setItem('supersolver.app',JSON.stringify({lv:2,prog:{'farm:1':{easy:true,med:true,hard:true}},sel:{'farm:1':'nova'}})));
 await p.reload();await p.waitForTimeout(1200);
 await tap(p.getByText('Tap to Play'));await tap(p.getByText('Farm Animals').first());await p.waitForTimeout(800);
 const play=p.getByRole('button',{name:/Play/}).nth(1);console.log('btn',await play.innerText());await tap(play);await p.waitForTimeout(1200);
