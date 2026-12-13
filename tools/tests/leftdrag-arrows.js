@@ -1,0 +1,15 @@
+const {chromium}=require('/opt/node-tools/node_modules/playwright-core');
+(async()=>{const b=await chromium.launch({executablePath:'/opt/pw-browsers/chromium-1243/chrome-linux64/chrome'});
+const ctx=await b.newContext({viewport:{width:1133,height:744},deviceScaleFactor:2,hasTouch:true});const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
+const cdp=await ctx.newCDPSession(p);const touch=async(type,x,y)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:type==='touchEnd'?[]:[{x,y}]});
+const tap=async(l,ms=60)=>{const bb=await l.boundingBox();await touch('touchStart',bb.x+bb.width/2,bb.y+bb.height/2);await p.waitForTimeout(ms);await touch('touchEnd');await p.waitForTimeout(700);};
+const swipe=async(sx,sy,tx,ty)=>{await touch('touchStart',sx,sy);await p.waitForTimeout(16);for(let k=1;k<=20;k++){await touch('touchMove',sx+(tx-sx)*k/20,sy+(ty-sy)*k/20);await p.waitForTimeout(16);}await touch('touchEnd');await p.waitForTimeout(700);};
+const tray=p.locator('.noscroll').first();const ar=async()=>p.evaluate(()=>[...document.querySelectorAll('[data-arrow]')].map(b=>b.dataset.arrow+':'+b.style.opacity).join(' '));
+await p.goto('http://localhost:8765/?nosw');await p.waitForTimeout(1000);
+await tap(p.getByText('Tap to Play'));await tap(p.getByText('Farm Animals').first());await tap(p.getByRole('button',{name:/Play Medium|Play Easy/}).first());await p.waitForTimeout(900);
+console.log('arrows at top',await ar());
+const pc=await p.locator('button[aria-label="Puzzle piece"]').nth(1).boundingBox();await swipe(pc.x+pc.width/2,pc.y+pc.height/2,pc.x+pc.width/2,pc.y-150);console.log('default mode up-swipe scrollTop',await tray.evaluate(e=>e.scrollTop),await p.locator('text=/left/').first().innerText());
+await tap(p.locator('[data-arrow=down]'));console.log('after down tap scrollTop',await tray.evaluate(e=>e.scrollTop),await ar());
+await p.screenshot({path:'/mnt/project-files/super-solver/screens/fix-leftdrag-arrows.png'});
+await tap(p.locator('[data-arrow=up]'));console.log('after up tap',await tray.evaluate(e=>e.scrollTop),await ar());
+console.log('errs',errs);await b.close();})().catch(e=>{console.error(String(e).slice(0,400));process.exit(1)});
