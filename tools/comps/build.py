@@ -2,9 +2,15 @@
 import json,sys,re,html
 D=sys.argv[1];B=json.load(open(sys.argv[2]));snap=json.load(open(D+'/snap.json'))
 css=open('/home/user/app/css/screens.css').read()
+# Graykit 0.1.1 tokens (radius steps, base colors) as plain :root vars; fonts come from blobs below.
+_gk=re.sub(r'@font-face\{[^}]*\}\n?','',open('/home/user/app/graykit/graykit.css').read())
+_blk=lambda sel:re.search(re.escape(sel)+r'\s*\{([^}]*)\}',_gk).group(1)
+GK_LIGHT=':root{'+_blk(':root, [data-theme="light"]')+re.findall(r'\n:root \{([^}]*)\}',_gk)[0]+'}\n'
+GK_DARK=':root{'+_blk('[data-theme="dark"]')+'}\n'
 faces=''.join(f"@font-face{{font-family:'{fam}';font-weight:{w};font-display:swap;src:url({B[f'{fam.lower()}-{w}.woff2']}) format('woff2')}}\n" for fam,ws in [('Jost',[500,600,700]),('Fredoka',[500,600,700]),('Nunito',[500,600,700,800])] for w in ws)
-ART={'art-farm-0':'cow','art-farm-1':'pig','art-farm-2':'sheep','art-farm-3':'chicken','art-farm-4':'horse','art-farm-5':'duck'}
-TITLES={'Start':'Super Solver, tap to play','Main':'Super Solver, home','MainDark':'Super Solver, home (dark)','Pack':'Super Solver, pack ribbon','Sliders':'Super Solver, sliders coming soon','Puzzle':'Super Solver, puzzle','PuzzleDark':'Super Solver, puzzle (dark)','Finish':'Super Solver, solved','Superstar':'Super Solver, Superstar solved','Pin':'Super Solver, grown-up PIN','Settings':'Super Solver, settings'}
+# art-<pack>-<i> class -> picture file, read from the app's own css/art.css
+ART={c:f[:-4] for c,f in re.findall(r'\.(art-[a-z]+-\d+)\{background-image:url\(\.\./art/([\w-]+\.jpg)\)',open('/home/user/app/css/art.css').read())}
+TITLES={'Start':'Super Solver, tap to play','Main':'Super Solver, home','MainDark':'Super Solver, home (dark)','Pack':'Super Solver, pack ribbon','PackPets':'Super Solver, Domestic Pets ribbon','PackSea':'Super Solver, Sea Creatures ribbon','PackDogs':'Super Solver, Dogs ribbon','Sliders':'Super Solver, sliders coming soon','Puzzle':'Super Solver, puzzle','PuzzleDark':'Super Solver, puzzle (dark)','Finish':'Super Solver, solved','Superstar':'Super Solver, Superstar solved','Pin':'Super Solver, grown-up PIN','Settings':'Super Solver, settings'}
 for name,s in snap.items():
   rules=[]
   for i in s['imgs']:
@@ -23,7 +29,7 @@ for name,s in snap.items():
     # backdrop-filter blurs the canvas behind the board; blur the screen under the overlay instead
     s['html']=re.sub(r'(-webkit-)?backdrop-filter: blur\(\d+px\);','',s['html'])
     s['html']=s['html'].replace('<div class="pk-fade" style="','<div class="pk-fade" data-under="1" style="filter: blur(3px); ',1) if 'data-under' not in s['html'] else s['html']
-  bg='#1F2A42' if s['theme']=='dark' else '#EEE7DC'
+  bg='#1F2A42' if s['theme']=='dark' else '#EDEAE5'
   doc=f'''<!doctype html>
 <html lang="en">
 <head>
@@ -38,7 +44,7 @@ for name,s in snap.items():
 {faces}body{{margin:0;background:{bg}}}
 button{{font-family:inherit;border:0;padding:0;margin:0;cursor:pointer;color:inherit;background:none}}
 input{{font-family:inherit}}
-{root}{arts}{css}
+{GK_LIGHT}{GK_DARK if s['theme']=='dark' else ''}{root}{arts}{css}
 </style>
 </helmet>
 {s['html']}
