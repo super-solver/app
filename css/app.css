@@ -36,8 +36,8 @@ html.pk-tfade,html.pk-tfade body,html.pk-tfade *,html.pk-tfade *::before,html.pk
 button{transition:transform .12s ease}
 button:active{transform:scale(.97)}
 /* Skin layer (js/theme.js, js/skins.js): colours and drawn scenery only. Kid screens only (.kid); Settings and PIN stay plain. */
-.sk > .deco{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
-.sk > .deco svg{display:block;width:100%;height:100%}
+.sk > .deco{position:absolute;left:-1133px;top:-744px;width:3399px;height:2232px;z-index:-1;pointer-events:none}
+.sk > .deco svg{display:block}
 .sk .kid [role=radio][aria-checked=true]{background:var(--pill) !important;color:#FFFFFF !important;box-shadow:0 3px 0 rgba(0,0,0,0.22) !important}
 .sk .kid [role=radio][aria-checked=true] svg *{stroke:#FFFFFF}
 .sk .hdr > button{box-shadow:0 4px 0 rgba(0,0,0,0.16) !important}
@@ -46,4 +46,3 @@ button:active{transform:scale(.97)}
 .sk .hdr > button[aria-label="Dark theme"]{background:var(--hDark) !important}
 .sk .hdr > button[aria-label="Piece outlines"],.sk .hdr > button[aria-label="Guide picture"]{background:var(--hHelp) !important}
 .sk .hdr > button[aria-label^="Grown-up"]{background:var(--hGear) !important;box-shadow:none !important}
-.hdr > button[aria-label="Dark theme"]:disabled{opacity:.35;box-shadow:none !important}

@@ -1,5 +1,5 @@
 // Capture live-app screens as static Design canvas artboards (DOM snapshot -> .dc.html). Usage: node capture.js OUTDIR
-const {chromium}=require('/opt/node-tools/node_modules/playwright-core');const fs=require('fs');
+const {chromium}=require('playwright');const fs=require('fs');
 const OUT=process.argv[2]||'/tmp/comps/project';const APP='/home/user/app';
 const SHAPES=JSON.parse(fs.readFileSync(APP+'/data/shapes.json'));
 const SER=()=>{const V=new Set(['area','base','br','col','embed','hr','img','input','link','meta','source','track','wbr']);
@@ -14,7 +14,7 @@ const SER=()=>{const V=new Set(['area','base','br','col','embed','hr','img','inp
   if(V.has(tag))return '<'+tag+a+'>';
   return '<'+tag+a+'>'+[...n.childNodes].map(walk).join('')+'</'+tag+'>';};
  const root=document.querySelector('#stage').firstElementChild;const html=walk(root);return {html,imgs:[...imgs],theme:document.documentElement.dataset.theme||'light'};};
-(async()=>{const b=await chromium.launch({executablePath:'/opt/pw-browsers/chromium-1243/chrome-linux64/chrome'});
+(async()=>{const b=await chromium.launch();
 const shots={};
 const run=async(name,state,steps)=>{const ctx=await b.newContext({viewport:{width:1133,height:744},hasTouch:true});const p=await ctx.newPage();
  const cdp=await ctx.newCDPSession(p);const touch=async(t,x,y)=>cdp.send('Input.dispatchTouchEvent',{type:t,touchPoints:t==='touchEnd'?[]:[{x,y}]});
