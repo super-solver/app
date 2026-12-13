@@ -1,36 +1,35 @@
-# Theme layers (Super Solver and Peck & Say)
+# Theme layers: Graykit Layered Theme
 
-Ross's direction, 13-Dec-2026. Both apps follow the same layering.
+Super Solver is built on **Graykit Layered Theme 0.1.1** (github.com/peck-and-say/graykit, tag 0.1.1),
+copied into `graykit/` (never linked to main). Peck & Say uses the same base.
 
-1. **Core (shared).** A mostly grayscale base: page, card, sheet, ink, muted, line, soft, track, toggle.
-   It has light and dark variants. It is the same for Peck & Say and Super Solver.
-   Grown-up screens (Settings, PIN, backup) always use the core, unchanged.
-2. **App shade shift.** Each app nudges the core shades a little (for example a warmer or cooler
-   gray), and nothing more. No pack, category or brand colours at this level.
-3. **Expanded theme (optional).** A playful layer on top of the kid screens: colour, pattern, art.
-   It is switched on per app, never on the grown-up screens.
-4. **Pack theme (Super Solver, optional).** One variant per pack (farm, sea...), no light/dark split.
-   A pack without one falls back to the layer below.
+| Layer | What | Where in Super Solver |
+|---|---|---|
+| Graykit base | Neutral colors (light + dark), radius steps, fonts, type, motion | `graykit/graykit.css` (loaded first), base values in `TV` / `PST` in `js/Main.js` |
+| Accent | Content colors and the app's touch: pack tile colors, piece tray, confetti, medal gold, lifted-piece shadow | `TV` keys tray, farm/pets/sea/dogs/mine (+e edges), csh, grid, veil, boardBg |
+| Skin (later) | Real materials and illustration: Crayon (playful base, light + chalkboard dark) and the four pack themes | not built yet; `js/theme.js` `SUPER_SOLVER` / `PACKS` |
+
+Accent and Skin never change sizes, spacing, type or motion. Grown-up screens (PIN, rotate prompt,
+Settings, update button, footer) always stay plain base and follow Peck & Say's docs/SHARED-SCREENS.md.
 
 ## Rules
 
-- Dark mode uses the neutral core. Coloured tints (gold, red, purple) in dark are not allowed
-  until a layer 3 or 4 theme adds them on purpose.
-- Peck & Say is the reference for the core. Copy its tokens; do not invent new ones.
-- Status/feedback colours (solved green, error red) are part of the core, not of a theme.
+- Base colors come from `graykit/tokens.json`. `node tools/tests/graykit-tokens.js` checks every base value in `TV` and `PST`.
+- Kid screens use `faint-mark` for marks (off slashes, unearned stars); grown-up screens use `faint` for text.
+- Dark mode has no shadows (Graykit): surfaces step up in tone instead.
+- Corners use Graykit steps: `--radius-sm` 16, `--radius-md` 20, `--radius-lg` 24, `--radius-xl` 28, plus pills and circles.
+- Dark stays neutral navy. Colored tints in dark only come from a Skin on purpose.
+- Light/dark is chosen only in Settings; a Skin without both variants disables the toggle.
 
-## Where it lives now (Super Solver 0.1.10)
+## Updating Graykit
 
-- `TV.light` / `TV.dark` in `js/Main.js` = core + Super Solver shade shift (kid screens).
-- `PST` in `js/Main.js` = Peck & Say settings tokens (grown-up screens), copied exactly.
-- Pack tile colours (`farm`, `pets`, `sea`, `dogs`, `mine` and their `e` edges) are neutral in dark
-  (`#34425F` / `#4A5A7A`, Peck & Say's dark card and line). In light they are still pastel tints;
-  they move to the pack-theme layer when it is built.
+Copy the new tagged version's graykit.css, tokens.json, CHANGELOG.md, README.md, fonts/ and licenses/ into `graykit/`,
+run `node tools/tests/graykit-tokens.js`, then adjust `TV` / `PST` to any new base values.
 
-## Synced with Peck & Say
+## History
 
-- 0.1.10: light theme moved from oat to neutral, same values as Peck & Say ff88595 (bg #EDEAE5,
-  page/sheet #F8F6F3, soft #EEEBE6, tab-off #E3DED6, line #D9D4CC, ink #2D2A27, muted #615C56 / #67625C,
-  faint #8B867F, track #F3F1ED, shadows rgba(40,30,20,x)). Dark theme unchanged.
-- Rotate prompt, PIN, Settings, update button, footer: copied from Peck & Say. Its
-  docs/SHARED-SCREENS.md lists every change to these screens; check it before each release.
+- 0.1.11: moved onto Graykit 0.1.1. Kid: muted #615C56, faint-mark marks, softer light shadows, no dark shadows,
+  dark track = tab #25314A (icon buttons stay soft #3A4867: tab was too faint on the dark bg), chip = go-soft/go-text, solved green = go-text, radii snapped
+  (pack tiles 34 to 28, ribbon tiles 26 to 24, board/rows 18 to 20, panels 32 to 28, thumbnails 10/12 to 16).
+  Shared screens synced to Peck & Say 0.2.70 (Graykit faint #6C6760 / #A0AABF, radius steps) and 0.2.69 (rotate prompt on base colors).
+- 0.1.10: light theme moved from oat to neutral (Peck & Say ff88595).

@@ -1,39 +1,27 @@
-@font-face{font-family:Jost;font-style:normal;font-weight:500;font-display:swap;src:url(../fonts/jost-latin-500-normal.woff2) format('woff2')}
-@font-face{font-family:Jost;font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/jost-latin-600-normal.woff2) format('woff2')}
-@font-face{font-family:Jost;font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/jost-latin-700-normal.woff2) format('woff2')}
-html,body{margin:0;height:100%;overflow:hidden;background:#EDEAE5;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}
 /* The page color follows the app's own theme (set from Main.js), never the phone's. A layer taller than the screen, so no strip of another color shows at the edges (Peck & Say). */
-html[data-theme=dark],html[data-theme=dark] body{background:#1F2A42}
-#bg{position:absolute;left:-50px;right:-50px;top:-100px;height:calc(100lvh + 300px);z-index:-1;background:#EDEAE5;pointer-events:none}
-html[data-theme=dark] #bg{background:#1F2A42}
+#bg{position:absolute;left:-50px;right:-50px;top:-100px;height:calc(100lvh + 300px);z-index:-1;background:var(--bg);pointer-events:none}
 #stage{position:fixed;left:50%;width:1133px;height:744px;transform-origin:50% 50%}
-@font-face{font-family:'Nunito';font-weight:500;font-display:swap;src:url(../fonts/nunito-latin-500-normal.woff2) format('woff2')}
-@font-face{font-family:'Nunito';font-weight:600;font-display:swap;src:url(../fonts/nunito-latin-600-normal.woff2) format('woff2')}
-@font-face{font-family:'Nunito';font-weight:700;font-display:swap;src:url(../fonts/nunito-latin-700-normal.woff2) format('woff2')}
-@font-face{font-family:'Nunito';font-weight:800 900;font-display:swap;src:url(../fonts/nunito-latin-800-normal.woff2) format('woff2')}
-@font-face{font-family:'Fredoka';font-weight:500;font-display:swap;src:url(../fonts/fredoka-latin-500-normal.woff2) format('woff2')}
-@font-face{font-family:'Fredoka';font-weight:600;font-display:swap;src:url(../fonts/fredoka-latin-600-normal.woff2) format('woff2')}
-@font-face{font-family:'Fredoka';font-weight:700 900;font-display:swap;src:url(../fonts/fredoka-latin-700-normal.woff2) format('woff2')}
 /* Rounded lettering is Nunito extra bold (Peck & Say). Settings and the PIN pad keep their own lettering. */
 [data-font="round"] :is(span,button,h1,h2,p):not(.ss-set *){font-weight:800 !important}
 
 /* Rotate prompt (shared screen, copied from Peck & Say css/app.css): any touch device held upright. iOS web apps can't lock orientation.
-   Words and drawing follow the device: iPhone, iPad, or any other device. Neutral core colors. */
+   Words and drawing follow the device: iPhone, iPad, or any other device. Graykit base colors (P&S 0.2.69). */
 #rotate{display:none}
 #rotate .rot-dev svg{display:none}
 html.dev-iphone #rotate .rot-iphone,html.dev-ipad #rotate .rot-ipad,html.dev-other #rotate .rot-other{display:block}
-#rotate .rot-body{fill:#FFFFFF;stroke:#2B2B2B;stroke-width:4}
-#rotate .rot-mark{fill:#2B2B2B}
+#rotate .rot-body{fill:#FFFFFF;stroke:#2D2A27;stroke-width:4}
+#rotate .rot-mark{fill:#2D2A27}
 @media (orientation: portrait) and (pointer: coarse){
-  #rotate{display:flex;position:fixed;inset:0;z-index:1000;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:32px;box-sizing:border-box;background:#ECECEB;color:#2B2B2B;font-family:Futura,'Futura PT','Jost',system-ui,sans-serif;text-align:center}
+  #rotate{display:flex;position:fixed;inset:0;z-index:1000;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:32px;box-sizing:border-box;background:#EDEAE5;color:#2D2A27;font-family:Futura,'Futura PT','Jost',system-ui,sans-serif;text-align:center}
   #rotate .rot-arrow{margin-top:-26px}
   #rotate h1{margin:8px 0 0;font-size:23px;font-weight:700;white-space:nowrap}
-  #rotate p{margin:0;font-size:17px;color:#616161}
+  #rotate p{margin:0;font-size:17px;color:#615C56}
   #rotate .rot-dev{animation:pk-rot 2.4s ease-in-out infinite}
-  html[data-theme=dark] #rotate{background:#1D1E21;color:#EDEDEF}
-  html[data-theme=dark] #rotate p{color:#B3B5BA}
-  html[data-theme=dark] #rotate .rot-body{fill:#313338;stroke:#EDEDEF}
-  html[data-theme=dark] #rotate .rot-mark{fill:#EDEDEF}
+  html[data-theme=dark] #rotate{background:#1F2A42;color:#EEF1F6}
+  html[data-theme=dark] #rotate p{color:#B4BDD0}
+  html[data-theme=dark] #rotate .rot-body{fill:#34425F;stroke:#EEF1F6}
+  html[data-theme=dark] #rotate .rot-mark{fill:#EEF1F6}
   html[data-theme=dark] #rotate .rot-arrow path{stroke:#7FC495}
 }
 @media (orientation: portrait) and (pointer: coarse) and (min-width: 700px){

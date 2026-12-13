@@ -1,7 +1,7 @@
 // Super Solver service worker: keeps the whole app on the iPad so it works offline.
 // A new version installs in the background and waits until a grown-up taps "update ready" in settings.
 // Written by tools/stamp.py.
-const VERSION = '8e80094bf5';
+const VERSION = '5a827bbc3e';
 const CACHE = 'supersolver-' + VERSION;
 const FILES = [
  "art/beagle.jpg",
@@ -36,16 +36,17 @@ const FILES = [
  "css/art.css",
  "css/screens.css",
  "data/shapes.json",
- "fonts/fredoka-latin-500-normal.woff2",
- "fonts/fredoka-latin-600-normal.woff2",
- "fonts/fredoka-latin-700-normal.woff2",
- "fonts/jost-latin-500-normal.woff2",
- "fonts/jost-latin-600-normal.woff2",
- "fonts/jost-latin-700-normal.woff2",
- "fonts/nunito-latin-500-normal.woff2",
- "fonts/nunito-latin-600-normal.woff2",
- "fonts/nunito-latin-700-normal.woff2",
- "fonts/nunito-latin-800-normal.woff2",
+ "graykit/fonts/fredoka-latin-500-normal.woff2",
+ "graykit/fonts/fredoka-latin-600-normal.woff2",
+ "graykit/fonts/fredoka-latin-700-normal.woff2",
+ "graykit/fonts/jost-latin-500-normal.woff2",
+ "graykit/fonts/jost-latin-600-normal.woff2",
+ "graykit/fonts/jost-latin-700-normal.woff2",
+ "graykit/fonts/nunito-latin-500-normal.woff2",
+ "graykit/fonts/nunito-latin-600-normal.woff2",
+ "graykit/fonts/nunito-latin-700-normal.woff2",
+ "graykit/fonts/nunito-latin-800-normal.woff2",
+ "graykit/graykit.css",
  "icons/icon-180.png",
  "icons/icon-192.png",
  "icons/icon-512-maskable.png",
