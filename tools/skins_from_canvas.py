@@ -68,13 +68,12 @@ def family(v, dark):
     # Ross 12-13 (comments on dark Sea): top-bar buttons must look like one family inside each skin.
     # The gear is the skin's own toggle tone (no flat grey). In dark, Back and Music are the skin's
     # Play and pill colours mixed into its card (no muddy browns or olives), the rest sit on the card.
-    # Dark (Ross rejected the tinted set): every button sits on the skin's card; only Back keeps a
-    # thin ring in the skin's Play colour (--hRing, css/app.css). Light keeps the board colours.
+    # Dark (Ross rejected the tinted set, then the ring on Back): every button sits on the skin's card.
+    # Light keeps the board colours. --hRing stays transparent (kept as a hook in css/app.css).
     v['hGear'] = v['toggle']
     v['hRing'] = 'transparent'
     if dark:
         v['hBack'] = v['hMusic'] = v['hDark'] = v['hHelp'] = v['hGear'] = v['card']
-        v['hRing'] = v['go']
     # Ross 12-13: trays were too see-through (globally): at least 94% opaque.
     m = re.match(r'rgba\((\d+),\s*(\d+),\s*(\d+),\s*([\d.]+)\)', v['tray'])
     if m and float(m.group(4)) < 0.94:
