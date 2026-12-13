@@ -35,7 +35,7 @@ function shp(id,d){const L=(SHAPES[id]||SHAPES[DEFSH])[d=='star'?'hard':d];if(!L
 const SNAP={Low:0.15,Medium:0.3,High:0.5};
 const PERM={};
 function perm(n){if(PERM[n])return PERM[n];const a=[];for(let i=0;i<n;i++)a.push(i);let s=7;for(let i=n-1;i>0;i--){s=(s*9301+49297)%233280;const j=Math.floor(s/233280*(i+1));const t=a[i];a[i]=a[j];a[j]=t;}PERM[n]=a;return a;}
-const PICK_NOTE={'Standard':'Press and hold a piece, then drag it to the board.','Double-Tap':'Tap a piece twice to choose it, then tap the board where it goes. Press and hold still works.','Left Drag':'Swipe a piece toward the board to pick it up right away. Up and down still scrolls. Press and hold still works.'};
+const PICK_NOTE={'Standard':'Press and hold a piece, then drag it to the board.','Double-Tap':'Tap a piece twice to choose it, then tap the board where it goes. Press and hold still works.','Left Drag':'The strip stays still: any swipe on a piece picks it up right away. After each piece goes in, the next ones move up into view. Press and hold still works.'};
 const HOLD={'1 Second':1000,'2 Seconds':2000,'3 Seconds':3000};
 const CONF=['#F2B632','#E86A5C','#5B8FD6','#C978C2','#FF8FB1','#4FC3E8'];
 class Component extends DCLogic {
@@ -61,7 +61,9 @@ class Component extends DCLogic {
   curDiff(){const st=this.S();return st.sel[st.pid]||'easy';}
   key(){return this.S().pid+'|'+this.curDiff();}
   place(){const st=this.S();const k=this.key();const got=st.placed[k]||{};const sh=shp(st.pid,this.curDiff());const o=this.sess(k,sh.length).order;for(let i=0;i<o.length;i++){if(!got[sh[o[i]].id]){this.placeId(sh[o[i]].id);return;}}}
-  placeId(pid){const st=this.S();const k=this.key();const tot=shp(st.pid,this.curDiff()).length;const got=Object.assign({},st.placed[k]||{});got[pid]=1;const pl=Object.assign({},st.placed);pl[k]=got;this.setState({placed:pl,drag:null});this.sfx('place');if(Object.keys(got).length>=tot)setTimeout(()=>this.solve(),450);}
+  placeId(pid){const st=this.S();const k=this.key();const tot=shp(st.pid,this.curDiff()).length;const got=Object.assign({},st.placed[k]||{});got[pid]=1;const pl=Object.assign({},st.placed);pl[k]=got;this.setState({placed:pl,drag:null});this.sfx('place');
+    // Left Drag: the strip can't be scrolled by hand, so bring the next pieces into view.
+    if(st.pickup==='Left Drag')setTimeout(()=>{const t=this._root&&this._root.querySelector('.noscroll');if(t&&t.scrollTo)t.scrollTo({top:0,behavior:'smooth'});},60);if(Object.keys(got).length>=tot)setTimeout(()=>this.solve(),450);}
   artPt(cx,cy){const r=this._root.getBoundingClientRect();const k=r.width/1133||1;return {x:(cx-r.left)/k,y:(cy-r.top)/k};}
   pickDown(pc,e){if(e.button>0||this.S().drag)return;const sx=e.clientX,sy=e.clientY,last={x:sx,y:sy};
     const star=this.curDiff()==='star',mouse=e.pointerType==='mouse';let moved=0;
@@ -69,7 +71,8 @@ class Component extends DCLogic {
     const go=()=>{stop();this.startDrag(pc,last);};
     const mv=(ev)=>{last.x=ev.clientX;last.y=ev.clientY;const dx=ev.clientX-sx,dy=ev.clientY-sy;moved=Math.max(moved,Math.hypot(dx,dy));
       // A swipe toward the board (left) picks the piece up at once; an up/down swipe scrolls the strip.
-      if(moved>10){if(mouse||(this.S().pickup==='Left Drag'&&dx<0&&-dx>Math.abs(dy)))go();else stop();}};
+      // Left Drag: the strip is locked, so any swipe on a piece picks it up.
+      if(moved>10){if(mouse||this.S().pickup==='Left Drag')go();else stop();}};
     const up=()=>{stop();if(moved>10)return;const cur=this.S().rsel,now=Date.now();const dbl=!!this._lt&&this._lt.id===pc.id&&now-this._lt.t<450;this._lt={id:pc.id,t:now};
       // Double tap always leaves the piece chosen (then tap the board to put it there). Superstar: a single tap also chooses, to show the turn buttons.
       if(dbl&&(star||this.S().pickup==='Double-Tap'))this.setState({rsel:pc.id});else if(cur===pc.id)this.setState({rsel:null});else if(star)this.setState({rsel:pc.id});};
@@ -180,7 +183,7 @@ class Component extends DCLogic {
     const dr=st.drag;const order=this.sess(id+'|'+d,tot).order;v.tray=[];for(let i=0;i<tot;i++){const p=SHp[order[i]];if(got[p.id])continue;const s=Math.min(1,150/p.w);
       v.tray.push({cls:art,s:s,bw:(p.w*s).toFixed(1)+'px',bh:(p.h*s).toFixed(1)+'px',w:p.w+'px',h:p.h+'px',bp:(-p.x)+'px '+(-p.y)+'px',dl:p.dl,aria:'Puzzle piece',
         op:dr&&dr.id===p.id?0:1,rot:d==='star'?this.rotOf(p.id)+'deg':'0deg',sel:d==='star'&&st.rsel===p.id,sc:st.rsel===p.id?'1.14':'1',anim:st.rsel===p.id?'pcsel 1.6s ease-in-out .2s infinite':'none',z:st.rsel===p.id?'2':'auto',ccw:()=>this.turn(p.id,-90),cw:()=>this.turn(p.id,90),down:(e)=>this.pickDown(p,e)});}
-    v.boardTap=(e)=>this.boardTap(e);v.traySpace=(e)=>{if(e.target===e.currentTarget&&this.S().rsel)this.setState({rsel:null});};
+    v.boardTap=(e)=>this.boardTap(e);const lockT=st.pickup==='Left Drag';v.trayOY=lockT?'hidden':'auto';v.trayTA=lockT?'none':'pan-y';v.traySpace=(e)=>{if(e.target===e.currentTarget&&this.S().rsel)this.setState({rsel:null});};
     v.noDrag=(e)=>{e.preventDefault();};v.dragOn=!!dr;const dp=dr&&SHp.find(p=>p.id===dr.id);const pt=this._dp||{x:0,y:0};
     v.fl=dp?{cls:art,l:(pt.x-dp.w/2)+'px',t:(pt.y-dp.h/2)+'px',w:dp.w+'px',h:dp.h+'px',bp:(-dp.x)+'px '+(-dp.y)+'px',dl:dp.dl,rot:d==='star'?this.rotOf(dp.id)+'deg':'0deg'}:{cls:'',l:'0px',t:'0px',w:'0px',h:'0px',bp:'0px 0px',dl:'',rot:'0deg'};
     v.leftLabel=(tot-placed)+' left';
@@ -293,7 +296,7 @@ ${(v.onBoard || []).map((x) => html`<div class=${x?.cls} aria-hidden="true" styl
 <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; border-radius: 32px; background: var(--tray); box-shadow: var(--trayIn); overflow: hidden">
 <span style="flex: none; height: 46px; display: flex; align-items: flex-end; justify-content: center; font-size: 15px; font-weight: 600; color: var(--muted)">${v.leftLabel}</span>
 <div style="flex: 1; min-height: 0; position: relative">
-<div class="noscroll" onClick=${v.traySpace} style="position: absolute; inset: 0; overflow-x: hidden; overflow-y: auto; touch-action: pan-y; display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 12px 0 20px; box-sizing: border-box">
+<div class="noscroll" onClick=${v.traySpace} style="position: absolute; inset: 0; overflow-x: hidden; overflow-y: ${v.trayOY}; touch-action: ${v.trayTA}; display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 12px 0 20px; box-sizing: border-box">
 ${(v.tray || []).map((x) => html`<div style="width: 100%; flex: none; display: flex; align-items: center; justify-content: center; gap: 6px">${x?.sel ? html`<button onClick=${x?.ccw} aria-label="Turn anticlockwise" style="width: 48px; height: 48px; flex: none; border-radius: 24px; background: var(--card); box-shadow: var(--sh); color: var(--ink); display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v5h5M4.5 9A8 8 0 1 1 6 17.5" style="fill: none; stroke: currentColor; stroke-width: 2.6px; stroke-linecap: round; stroke-linejoin: round"></path></svg></button>` : null}<button onPointerDown=${x?.down} onDragStart=${v.noDrag} draggable="false" aria-label=${x?.aria} style="width: ${x?.bw}; height: ${x?.bh}; flex: none; position: relative; opacity: ${x?.op}; transform: rotate(${x?.rot}); scale: ${x?.sc}; animation: ${x?.anim}; transition: transform .2s ease, scale .2s ease; z-index: ${x?.z}; filter: drop-shadow(0 4px 5px rgba(40,30,20,0.32)); cursor: grab; touch-action: pan-y; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-user-drag: none"><span class=${x?.cls} style="position: absolute; left: 0; top: 0; width: ${x?.w}; height: ${x?.h}; transform: scale(${x?.s}); transform-origin: 0 0; background-color: ${v.pzTint}; background-size: 760px 570px; background-position: ${x?.bp}; clip-path: path('${x?.dl}'); -webkit-clip-path: path('${x?.dl}')"></span></button>${x?.sel ? html`<button onClick=${x?.cw} aria-label="Turn clockwise" style="width: 48px; height: 48px; flex: none; border-radius: 24px; background: var(--card); box-shadow: var(--sh); color: var(--ink); display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4v5h-5M19.5 9A8 8 0 1 0 18 17.5" style="fill: none; stroke: currentColor; stroke-width: 2.6px; stroke-linecap: round; stroke-linejoin: round"></path></svg></button>` : null}</div>`)}
 </div>
 </div>
