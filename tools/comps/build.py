@@ -1,0 +1,54 @@
+# Turn capture.js snapshots into Design canvas artboards (project/<Name>.dc.html). Usage: python3 build.py SNAPDIR BLOBS.json
+import json,sys,re,html
+D=sys.argv[1];B=json.load(open(sys.argv[2]));snap=json.load(open(D+'/snap.json'))
+css=open('/home/user/app/css/screens.css').read()
+faces=''.join(f"@font-face{{font-family:'{fam}';font-weight:{w};font-display:swap;src:url({B[f'{fam.lower()}-{w}.woff2']}) format('woff2')}}\n" for fam,ws in [('Jost',[500,600,700]),('Fredoka',[500,600,700]),('Nunito',[500,600,700,800])] for w in ws)
+ART={'art-farm-0':'cow','art-farm-1':'pig','art-farm-2':'sheep','art-farm-3':'chicken','art-farm-4':'horse','art-farm-5':'duck'}
+TITLES={'Start':'Super Solver, tap to play','Main':'Super Solver, home','MainDark':'Super Solver, home (dark)','Pack':'Super Solver, pack ribbon','Puzzle':'Super Solver, puzzle','PuzzleDark':'Super Solver, puzzle (dark)','Finish':'Super Solver, solved','Superstar':'Super Solver, Superstar solved','Pin':'Super Solver, grown-up PIN','Settings':'Super Solver, settings'}
+for name,s in snap.items():
+  rules=[]
+  for i in s['imgs']:
+    if i.startswith('url:art/'):
+      f=i[8:];cn=re.sub(r'[^A-Za-z0-9]+','-',f);rules.append('.img-'+cn+'{background-image:url('+B[f]+') !important}')
+  root='\n'.join(rules)+'\n' if rules else ''
+  def fix(m):
+    tag=m.group(0);u=re.search(r'var\(--img-art-([\w-]+)\)',tag).group(1)
+    tag=re.sub(r'var\(--img-art-[\w-]+\) ?','',tag)
+    if ' class="' in tag: tag=tag.replace(' class="',' class="img-'+u+' ',1)
+    else: tag=tag.replace(' style="',' class="img-'+u+'" style="',1)
+    return tag
+  s['html']=re.sub(r'<[a-z]+[^>]*var\(--img-art-[^>]*>',fix,s['html'])
+  arts=''.join(f".{c}{{background-image:url({B[ART[c]+'.jpg']})}}\n" for c in s['imgs'] if c in ART)
+  if 'backdrop-filter' in s['html']:
+    # backdrop-filter blurs the canvas behind the board; blur the screen under the overlay instead
+    s['html']=re.sub(r'(-webkit-)?backdrop-filter: blur\(\d+px\);','',s['html'])
+    s['html']=s['html'].replace('<div class="pk-fade" style="','<div class="pk-fade" data-under="1" style="filter: blur(3px); ',1) if 'data-under' not in s['html'] else s['html']
+  bg='#1F2A42' if s['theme']=='dark' else '#EEE7DC'
+  doc=f'''<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{TITLES[name]}</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+{faces}body{{margin:0;background:{bg}}}
+button{{font-family:inherit;border:0;padding:0;margin:0;cursor:pointer;color:inherit;background:none}}
+input{{font-family:inherit}}
+{root}{arts}{css}
+</style>
+</helmet>
+{s['html']}
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{{"$preview":{{"width":1133,"height":744}}}}'>
+class Component extends DCLogic {{
+renderVals() {{ return {{}}; }}
+}}
+</script>
+</body>
+</html>
+'''
+  open(f'{D}/project/{name}.dc.html','w').write(doc);print(name,len(doc))
