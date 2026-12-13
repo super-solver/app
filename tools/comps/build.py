@@ -12,7 +12,7 @@ GK_DARK=':root{'+_blk('[data-theme="dark"]')+'}\n'
 faces=''.join(f"@font-face{{font-family:'{fam}';font-weight:{w};font-display:swap;src:url({B[f'{fam.lower()}-{w}.woff2']}) format('woff2')}}\n" for fam,ws in [('Jost',[500,600,700]),('Fredoka',[500,600,700]),('Nunito',[500,600,700,800])] for w in ws)
 # art-<pack>-<i> class -> picture file, read from the app's own css/art.css
 ART={c:f[:-4] for c,f in re.findall(r'\.(art-[a-z]+-\d+)\{background-image:url\(\.\./art/([\w-]+\.jpg)\)',open('/home/user/app/css/art.css').read())}
-TITLES={'Start':'Super Solver, tap to play','Main':'Super Solver, home','MainDark':'Super Solver, home (dark)','Pack':'Super Solver, pack ribbon','PackPets':'Super Solver, Domestic Pets ribbon','PackSea':'Super Solver, Sea Creatures ribbon','PackDogs':'Super Solver, Dogs ribbon','Sliders':'Super Solver, sliders coming soon','Puzzle':'Super Solver, puzzle','PuzzleDark':'Super Solver, puzzle (dark)','Finish':'Super Solver, solved','Superstar':'Super Solver, Superstar solved','Pin':'Super Solver, grown-up PIN','Settings':'Super Solver, settings'}
+TITLES={'Start':'Super Solver, tap to play','Main':'Super Solver, home','MainDark':'Super Solver, home (dark)','Pack':'Super Solver, pack ribbon','PackPets':'Super Solver, Domestic Pets ribbon','PackSea':'Super Solver, Sea Creatures ribbon','PackDogs':'Super Solver, Dogs ribbon','Sliders':'Super Solver, sliders coming soon','Puzzle':'Super Solver, puzzle','PuzzleDark':'Super Solver, puzzle (dark)','Finish':'Super Solver, solved','Superstar':'Super Solver, Superstar solved','MyPuzzles':'Super Solver, My Puzzles: add a puzzle','Pin':'Super Solver, grown-up PIN','Settings':'Super Solver, settings'}
 for name,s in snap.items():
   rules=[]
   for i in s['imgs']:
