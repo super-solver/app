@@ -31,5 +31,6 @@ run `node tools/tests/graykit-tokens.js`, then adjust `TV` / `PST` to any new ba
 - 0.1.11: moved onto Graykit 0.1.1. Kid: muted #615C56, faint-mark marks, softer light shadows, no dark shadows,
   dark track = tab #25314A (icon buttons stay soft #3A4867: tab was too faint on the dark bg), chip = go-soft/go-text, solved green = go-text, radii snapped
   (pack tiles 34 to 28, ribbon tiles 26 to 24, board/rows 18 to 20, panels 32 to 28, thumbnails 10/12 to 16).
+  Backup page copied from Peck & Say 0.2.71 (progress screen js/busy.js, in-app Backup Ready / Restore This Backup? rows, file checked before anything changes).
   Shared screens synced to Peck & Say 0.2.70 (Graykit faint #6C6760 / #A0AABF, radius steps) and 0.2.69 (rotate prompt on base colors).
 - 0.1.10: light theme moved from oat to neutral (Peck & Say ff88595).

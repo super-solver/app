@@ -20,7 +20,7 @@ await tap(p.getByText(/^Version /).first());console.log('footer',(await p.getByT
 await tap(p.getByText('Backup',{exact:true}).first());
 const dl=p.waitForEvent('download',{timeout:5000}).catch(()=>null);await tap(p.getByRole('button',{name:'Save Backup'}));const d=await dl;
 let path=null;if(d){path='/tmp/s4/'+d.suggestedFilename();await d.saveAs(path);}console.log('backup file',path);
-await p.screenshot({path:SH+'app-settings-backup.png'});
+console.log('saved mark',await p.getByText('Saved ✓').count());await p.screenshot({path:SH+'graykit/v0111-backup-saved.png'});
 // change PIN to 2468
 await tap(p.getByText('Grown-Up Lock',{exact:true}).first());await tap(p.getByRole('button',{name:/Change PIN/}));
 await pin('2468');console.log('title2',await p.locator('h1').last().innerText());await pin('2468');
@@ -32,8 +32,11 @@ await p.screenshot({path:SH+'app-pack-farm-rounded.png'});
 // old pin fails, new pin works
 await gear();await pin('1234');console.log('old pin rejected',await p.getByText('Try Again').count()>0);await pin('2468');console.log('new pin ok',await p.getByText('Appearance').count()>0);
 // restore from the backup (PIN 1234 era, font geo? backup saved after Rounded)
-if(path){p.on('dialog',d=>{console.log('dialog:',d.message().slice(0,80));d.accept();});await tap(p.getByText('Backup',{exact:true}).first());await p.locator('input[type=file]').setInputFiles(path);await p.waitForTimeout(400);
- await p.screenshot({path:'/tmp/s4/restore-confirm.png'});
- await p.waitForTimeout(1500);
+if(path){p.on('dialog',d=>{console.log('UNEXPECTED dialog:',d.message().slice(0,80));d.accept();});await tap(p.getByText('Backup',{exact:true}).first());
+ await p.locator('input[type=file]').setInputFiles('/tmp/s4/notes.txt');await p.waitForTimeout(600);console.log('bad file msg',await p.getByText('This file isn’t a Super Solver backup.').count());
+ await p.locator('input[type=file]').setInputFiles(path);await p.waitForTimeout(800);
+ console.log('ask row',await p.getByText('Restore This Backup?').count());await p.screenshot({path:SH+'graykit/v0111-backup-restore-ask.png'});
+ await tap(p.getByRole('button',{name:'Yes, Restore'}));
+ await p.waitForTimeout(2500);
  console.log('after restore saved',await p.evaluate(()=>{const s=JSON.parse(localStorage.getItem('supersolver.app'));return [s.font,s.pinCode,JSON.stringify(s.prog)]}));}
 console.log('errs',errs);await b.close();})().catch(e=>{console.error(String(e).slice(0,700));process.exit(1)});
