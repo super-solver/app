@@ -33,6 +33,7 @@ run `node tools/tests/graykit-tokens.js`, then adjust `TV` / `PST` to any new ba
 
 ## History
 
+- 0.1.13: iPad status bar strip: #topfill, a full-width fixed strip the height of the status bar in the page colour, re-shown on every colour change so iPadOS 26 samples it (otherwise it shows a frosted blur / the launch colour; WebKit colour extension, see github.com/rexdotsh/ios-pwa-top-blur). To-do dots hollow ink rings; dark top-bar buttons on the skin card; gear = skin toggle tone; trays 94% opaque; tray arrows in their own bands.
 - 0.1.13: sun/moon works again on kid screens (Ross: every skin has light and dark); a change of skin (Home, pack, Plain) crossfades like the light/dark switch; scenery is mirrored past the screen edges so side bars and the status bar strip carry the scenery.
 - 0.1.12: Skins built (Crayon + Farm/Pets/Sea/Dogs, light and dark), Look switch in Settings, top-bar sun/moon disabled while a Skin is on (light/dark is chosen in Settings). PIN sheet pinned to base colors.
 
