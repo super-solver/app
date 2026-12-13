@@ -22,3 +22,4 @@ BOTH a jigsaw puzzle and a slider puzzle. Nothing is jigsaw-only by design.
 
 - Jigsaw: live.
 - Sliders: toggle + Coming soon card only (0.1.9). Gameplay not built yet.
+- My Puzzles (0.1.14): Settings > My Puzzles > + Add a Puzzle: picture from Photos or Files, 4:3 crop (drag, pinch, Zoom), name. Saved on the iPad (IndexedDB pic:<id> 1520x1140 + src:<id> for Edit) and in backups, never uploaded. Each borrows a built-in piece cut (round robin). Home tile opens them; they wear Crayon; their solves don't open packs. Slider from the same picture comes with Sliders.

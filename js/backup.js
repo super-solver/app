@@ -1,5 +1,5 @@
 // Backup: one JSON file with every saved setting and all progress (Peck & Say's pattern, synced to P&S 0.2.71).
-// Chosen sound files (the Wow sound) ride along as data URLs. My Puzzles pictures will join when My Puzzles is built.
+// Chosen sound files (the Wow sound) and My Puzzles pictures (pic:/src:<id>) ride along as data URLs.
 import { store, audio } from './dc.js';
 
 const toDataURL = (blob) => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = () => rej(r.error); r.readAsDataURL(blob); });
