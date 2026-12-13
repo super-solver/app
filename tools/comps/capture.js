@@ -37,6 +37,7 @@ await run('Start',base,async()=>{});
 await run('Main',base,async(p,tap)=>{await tap(p.getByText('Tap to Play'));});
 await run('MainDark',dark,async(p,tap)=>{await tap(p.getByText('Tap to Play'));});
 await run('Pack',base,toPack);
+await run('Sliders',Object.assign({},base,{game:'sliders'}),toPack);
 await run('Puzzle',base,toPuzzle);
 await run('PuzzleDark',dark,toPuzzle);
 const almost={};SHAPES['farm:1'].easy.slice(0,-1).forEach(x=>almost[x.id]=1);

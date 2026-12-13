@@ -4,7 +4,7 @@ D=sys.argv[1];B=json.load(open(sys.argv[2]));snap=json.load(open(D+'/snap.json')
 css=open('/home/user/app/css/screens.css').read()
 faces=''.join(f"@font-face{{font-family:'{fam}';font-weight:{w};font-display:swap;src:url({B[f'{fam.lower()}-{w}.woff2']}) format('woff2')}}\n" for fam,ws in [('Jost',[500,600,700]),('Fredoka',[500,600,700]),('Nunito',[500,600,700,800])] for w in ws)
 ART={'art-farm-0':'cow','art-farm-1':'pig','art-farm-2':'sheep','art-farm-3':'chicken','art-farm-4':'horse','art-farm-5':'duck'}
-TITLES={'Start':'Super Solver, tap to play','Main':'Super Solver, home','MainDark':'Super Solver, home (dark)','Pack':'Super Solver, pack ribbon','Puzzle':'Super Solver, puzzle','PuzzleDark':'Super Solver, puzzle (dark)','Finish':'Super Solver, solved','Superstar':'Super Solver, Superstar solved','Pin':'Super Solver, grown-up PIN','Settings':'Super Solver, settings'}
+TITLES={'Start':'Super Solver, tap to play','Main':'Super Solver, home','MainDark':'Super Solver, home (dark)','Pack':'Super Solver, pack ribbon','Sliders':'Super Solver, sliders coming soon','Puzzle':'Super Solver, puzzle','PuzzleDark':'Super Solver, puzzle (dark)','Finish':'Super Solver, solved','Superstar':'Super Solver, Superstar solved','Pin':'Super Solver, grown-up PIN','Settings':'Super Solver, settings'}
 for name,s in snap.items():
   rules=[]
   for i in s['imgs']:
