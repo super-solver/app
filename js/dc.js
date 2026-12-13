@@ -39,3 +39,19 @@ export class DCLogic extends Component {
   }
   render() { return this.constructor.tpl(this.renderVals(), this); }
 }
+
+// ---------- sound files chosen by a grown-up (IndexedDB, survives relaunch; same idea as Peck & Say) ----------
+const DB = 'supersolver', OS = 'audio';
+function db() {
+  return new Promise((res, rej) => { const r = indexedDB.open(DB, 1); r.onupgradeneeded = () => r.result.createObjectStore(OS); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+}
+function tx(mode, fn) {
+  return db().then((d) => new Promise((res, rej) => { const t = d.transaction(OS, mode); const out = fn(t.objectStore(OS)); t.oncomplete = () => res(out && out.result); t.onerror = () => rej(t.error); }));
+}
+export const audio = {
+  put(id, blob) { return tx('readwrite', (s) => s.put(blob, id)); },
+  get(id) { return tx('readonly', (s) => s.get(id)); },
+  del(id) { return tx('readwrite', (s) => s.delete(id)); },
+  clear() { return tx('readwrite', (s) => s.clear()); },
+  async all() { const d = await db(); return new Promise((res, rej) => { const out = {}; const t = d.transaction(OS, 'readonly'); const c = t.objectStore(OS).openCursor(); c.onsuccess = () => { const k = c.result; if (k) { out[k.key] = k.value; k.continue(); } }; t.oncomplete = () => res(out); t.onerror = () => rej(t.error); }); }
+};
