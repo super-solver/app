@@ -26,7 +26,8 @@ const TV={
   trayIn:'inset 0 8px 16px rgba(0,0,0,0.35), inset 0 -4px 10px rgba(0,0,0,0.2)',line:'#4A5A7A',soft:'#3A4867',chip:'#2F4A3A',chipInk:'#BFE3C9',
   sh:'0 2px 0 rgba(0,0,0,0.2), 0 10px 24px rgba(0,0,0,0.3)',csh:'0 2px 0 rgba(0,0,0,0.25), 0 14px 28px rgba(0,0,0,0.45)',grid:'rgba(238,241,246,0.35)',
   veil:'rgba(10,15,30,0.55)',boardBg:'#1F2A42',redSoft:'#5A2F33',redInk:'#FFB4A8',
-  farm:'#5A4A3A',farme:'#8A6C48',pets:'#5C3F4E',petse:'#8E5E76',sea:'#2F4A66',seae:'#4F79A3',dogs:'#355239',dogse:'#5E8A60',mine:'#3E3A66',minee:'#6A60A8',good:'#A8E0B6'}};
+  // Neutral pack tiles in dark, as Peck & Say's dark cards (card #34425F, line #4A5A7A); pack colour comes back with pack themes.
+  farm:'#34425F',farme:'#4A5A7A',pets:'#34425F',petse:'#4A5A7A',sea:'#34425F',seae:'#4A5A7A',dogs:'#34425F',dogse:'#4A5A7A',mine:'#34425F',minee:'#4A5A7A',good:'#A8E0B6'}};
 let SHAPES={};
 export function setShapes(s){SHAPES=s;}
 const ART={"farm:0": "art art-farm-0", "farm:1": "art art-farm-1", "farm:2": "art art-farm-2", "farm:3": "art art-farm-3", "farm:4": "art art-farm-4", "farm:5": "art art-farm-5", "pets:0": "art art-pets-0", "pets:1": "art art-pets-1", "pets:2": "art art-pets-2", "pets:3": "art art-pets-3", "pets:4": "art art-pets-4", "pets:5": "art art-pets-5", "sea:0": "art art-sea-0", "sea:1": "art art-sea-1", "sea:2": "art art-sea-2", "sea:3": "art art-sea-3", "sea:4": "art art-sea-4", "sea:5": "art art-sea-5", "dogs:0": "art art-dogs-0", "dogs:1": "art art-dogs-1", "dogs:2": "art art-dogs-2", "dogs:3": "art art-dogs-3", "dogs:4": "art art-dogs-4", "dogs:5": "art art-dogs-5"};

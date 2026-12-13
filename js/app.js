@@ -21,7 +21,7 @@ fit();
 (function () {
   const ua = navigator.userAgent;
   const ipad = /iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
-  const name = ipad ? 'iPad' : /iPhone|iPod/.test(ua) ? 'iPhone' : 'Phone';
+  const name = ipad ? 'iPad' : /iPhone|iPod/.test(ua) ? 'iPhone' : 'Device'; // Ross 13-Dec: non-Apple devices get the generic word
   const t = document.getElementById('rot-title'); if (t) t.textContent = 'Turn Your ' + name + ' Sideways';
   if (ipad) { // a wider, shorter tablet; no phone camera bar
     const b = document.getElementById('rot-body'), c = document.getElementById('rot-cam');
