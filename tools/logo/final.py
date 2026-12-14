@@ -155,13 +155,12 @@ def bird_lockup(size, dark=False, sticker=False):
 
 
 def board_bird_lockup():
-    cell = lambda dark, sticker, cap: (f'<div style="border-radius:26px;background:{"#1D2626" if dark else "#FFF4D6"};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px">'
-                                       f'<div class="cap{" capd" if dark else ""}">{cap}</div>{bird_lockup(54, dark, sticker)}</div>')
-    inner = head('Lockup with the Curious bird', 'Final logotype, then the bird (new pose) with its purple-piece balloon. Top: drawn bird, as it perches in the app. '
-                 'Bottom: the icon version, a die-cut sticker (white edge 3.6%, soft shadow in light only).')
-    inner += (f'<div style="flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:14px">'
-              f'{cell(False, False, "Light, drawn bird")}{cell(True, False, "Dark, drawn bird")}'
-              f'{cell(False, True, "Light, die-cut sticker (icon version)")}{cell(True, True, "Dark, die-cut sticker (icon version)")}</div>')
+    """Ross 12-14 pick: die-cut sticker bird on light, drawn bird on dark."""
+    cell = lambda dark, cap: (f'<div style="flex:1;border-radius:28px;background:{"#1D2626" if dark else "#FFF4D6"};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px">'
+                              f'<div class="cap{" capd" if dark else ""}">{cap}</div>{bird_lockup(84, dark, sticker=not dark)}</div>')
+    inner = head('Lockup with the Curious bird', 'Final lockup (Ross 12-14): logotype, then the bird with its purple-piece balloon. '
+                 'Light: the bird as a die-cut sticker (white edge, soft shadow). Dark: the drawn bird, no edge.')
+    inner += cell(False, 'Light: sticker bird') + cell(True, 'Dark: drawn bird')
     return page('Logo · Lockup with the bird', inner)
 
 
