@@ -78,6 +78,18 @@ def family(v, dark):
     m = re.match(r'rgba\((\d+),\s*(\d+),\s*(\d+),\s*([\d.]+)\)', v['tray'])
     if m and float(m.group(4)) < 0.94:
         v['tray'] = 'rgba(%s,%s,%s,0.94)' % m.groups()[:3]
+    # Ross 12-14: the pack ribbon band (the area that holds the puzzle cards) was too dark: lighter and
+    # a little see-through, with a subtle edge line. Piece trays keep --tray.
+    t = [int(x) for x in m.groups()[:3]] if m else [128, 128, 128]
+    c = [int(v['card'][i:i + 2], 16) for i in (1, 3, 5)]
+    if dark:
+        r = [round(t[i] * .5 + c[i] * .5) for i in range(3)]
+        v['ribbon'] = 'rgba(%d,%d,%d,0.72)' % tuple(r)
+        v['ribbonLine'] = 'rgba(255,255,255,0.14)'
+    else:
+        r = [round(t[i] * .55 + 255 * .45) for i in range(3)]
+        v['ribbon'] = 'rgba(%d,%d,%d,0.66)' % tuple(r)
+        v['ribbonLine'] = 'rgba(%d,%d,%d,0.9)' % tuple(round(x * .8) for x in t)
 
 
 def main():
