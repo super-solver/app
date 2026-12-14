@@ -1,0 +1,26 @@
+# Super Solver roadmap
+
+Updated 14-Dec-2026. Ross sets the order; one step at a time, each one shown with screenshots before it ships.
+
+## Shipped (live up to 0.1.19)
+- 0.1.0 to 0.1.10: jigsaw app on GitHub Pages: 4 packs × 6 puzzles, Easy/Medium/Hard, snap, guide, music, light/dark, grown-up PIN and Settings copied from Peck & Say, Jigsaw/Sliders toggle (Sliders "Coming soon").
+- 0.1.11 to 0.1.13: Graykit base colours; playful skins (Crayon + Farm/Pets/Sea/Dogs, light and dark), Playful/Plain look.
+- 0.1.14: My Puzzles (own photos, on the device only).
+- 0.1.15 to 0.1.17: levels 12/20/24, secret Superstar 35, hidden SuperNova 48; helpers fade; About screen.
+- 0.1.18 to 0.1.19: Graykit 0.1.2 and 0.1.4 (shared About parts, icon-bg); Light / Dark / Follow System.
+
+## In progress: 0.1.20
+- Graykit 0.1.6: shared stage backdrop for About, PIN, My Puzzles sheet and Superstar medal (ready, waiting for Ross's go).
+- Logo and icon: Crayon rainbow logotype + the Curious bird (new pose, gold star in its speech balloon); sticker app icon; bird perched by the title (tap = star balloon + chirp, hold 2 s = About). On the canvas, waiting for Ross's picks.
+
+## Next, in order
+1. Pack reset: Settings › Unlocks, "Reset progress" for each pack, with a confirm dialog. Later the dialog offers Jigsaw / Slider / Both.
+2. Sliders: same pictures cropped square, gap bottom-right, solvable shuffle. Easy 3×3, Medium 5×5, Hard 7×7; Superstar 9×9 later.
+3. Peck & Say process audit: report only.
+
+## Parked
+- SuperNova: rules, unlock and screens (it unlocks only once Superstar is reached in both Jigsaw and Sliders).
+- Secret 7th puzzle.
+- Pack "New Game+" reset.
+- Swipeable Home for more packs.
+- Graykit suggestions (notes/graykit-suggestions.md): the Light / Dark / Follow System wording and the iPad status-bar strip (#topfill). The stage backdrop and scaled-stage guidance landed in Graykit 0.1.6.

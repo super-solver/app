@@ -1,0 +1,156 @@
+# Super Solver logo + icon, final round (Ross 12-14): Crayon rainbow logotype (direction A) + Peck & Say's Curious bird
+# in a new pose with a gold star in its speech balloon (tools/logo/bird.py). Sticker icon per the P&S brand notes.
+# Usage: python3 -I tools/logo/final.py OUTDIR  -> OUTDIR/Logo-Icon.dc.html, Logo-Lockup.dc.html, Status-Logo.dc.html
+import base64, json, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from bird import bird, balloon, mascot
+
+OUT = sys.argv[1]
+APP = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
+B = json.load(open(os.path.join(APP, 'tools', 'comps', 'blobs.json')))
+FACES = ''.join(f"@font-face{{font-family:'{f}';font-weight:{w};src:url({B[k]}) format('woff2')}}\n" for f, w, k in [
+    ('Jost', 500, 'jost-500.woff2'), ('Jost', 600, 'jost-600.woff2'), ('Jost', 700, 'jost-700.woff2'), ('Fredoka', 700, 'fredoka-700.woff2')])
+
+RAIN = ['#E8453C', '#F28C28', '#F2B632', '#3DAA5C', '#2E86DE', '#8E5BD9']
+ROT = [-4, 3, -2, 4, -3, 0, 3, -3, 2, -4, 3, -2]
+DY = [1, -2, 1, -1, 2, 0, -1, 2, -2, 1, -1, 2]
+
+
+def logotype(size, dark=False):
+    """Direction A, Crayon rainbow: Fredoka Bold, one rainbow colour and a whisper tilt per letter, white (light) or chalkboard (dark) edge."""
+    edge = '#1D2626' if dark else '#FFFFFF'
+    out, k = [], 0
+    for ch in 'Super Solver':
+        if ch == ' ':
+            out.append('<span style="display:inline-block;width:0.22em"></span>'); continue
+        out.append(f'<span style="display:inline-block;transform:translateY({DY[k] * size / 84:.1f}px) rotate({ROT[k]}deg);color:{RAIN[k % 6]};'
+                   f'-webkit-text-stroke:{5 * size / 84:.1f}px {edge};paint-order:stroke fill;margin-right:-0.02em">{ch}</span>'); k += 1
+    return (f'<span style="font-family:Fredoka;font-weight:700;font-size:{size}px;line-height:1;white-space:nowrap;display:inline-flex;align-items:center">'
+            + ''.join(out) + '</span>')
+
+
+# Icon backgrounds: Super Solver's own (P&S uses a sky fade). Shadow = the background's own hue, darker (light icons only).
+BGS = {'violet': ('#DCD0F8', '#9A7BE0', 'rgba(92,62,170,0.42)'),
+       'teal': ('#CDEFE6', '#4FBCA2', 'rgba(26,120,98,0.42)')}
+N = [0]
+
+
+def icon_svg(px, bg='violet', ios_dark=False, r=0.2237, shadow=True):
+    """The sticker icon. ios_dark simulates iOS Dark icons: black background, art dimmed (web apps cannot ship their own dark icon)."""
+    N[0] += 1; i = N[0]
+    top, bot, sh = BGS[bg]
+    fill = '#000000' if ios_dark else f'url(#g{i})'
+    sh_node = '' if ios_dark or not shadow else '<feMergeNode in="s"/>'
+    dim = ' style="filter:brightness(0.82) saturate(0.9)"' if ios_dark else ''
+    return (f'<svg viewBox="0 0 100 100" width="{px}" height="{px}" style="border-radius:{px * r:.1f}px;flex:none;display:block">'
+            f'<defs><linearGradient id="g{i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{top}"/><stop offset="1" stop-color="{bot}"/></linearGradient>'
+            f'<filter id="f{i}" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB">'
+            '<feMorphology in="SourceAlpha" operator="dilate" radius="3.6" result="d"/>'
+            '<feFlood flood-color="#FFFFFF"/><feComposite in2="d" operator="in" result="w"/>'
+            f'<feOffset in="d" dy="2.8" result="o"/><feFlood flood-color="{sh}"/><feComposite in2="o" operator="in" result="s"/>'
+            f'<feMerge>{sh_node}<feMergeNode in="w"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>'
+            f'<rect width="100" height="100" fill="{fill}"/>'
+            f'<g{dim}><g filter="url(#f{i})" transform="translate(50 52) scale(0.84) translate(-50 -50)">{mascot()}</g></g></svg>')
+
+
+def css():
+    return (f'<helmet><style>{FACES}body{{margin:0}}'
+            '.cap{font-family:Jost,system-ui,sans-serif;font-size:12px;font-weight:600;letter-spacing:.4px;color:#615C56}'
+            '.capd{color:#B8C4C4}</style></helmet>')
+
+
+def page(title, inner, w=1133, h=744):
+    return f'''<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>{title}</title><script src="./support.js"></script></head>
+<body><x-dc>{css()}
+<div style="width:{w}px;height:{h}px;box-sizing:border-box;padding:26px 30px;background:#EDEAE5;font-family:Jost,system-ui,sans-serif;color:#2D2A27;display:flex;flex-direction:column;gap:16px">{inner}</div></x-dc>
+<script type="text/x-dc" data-dc-script data-props='{{"$preview":{{"width":{w},"height":{h}}}}}'>
+class Component extends DCLogic {{ renderVals() {{ return {{}}; }} }}
+</script></body></html>'''
+
+
+def head(t, note):
+    return f'<div style="display:flex;align-items:baseline;gap:14px"><div style="font-size:28px;font-weight:700;white-space:nowrap">{t}</div><div style="font-size:14px;color:#615C56;line-height:1.4">{note}</div></div>'
+
+
+def home_row(bgc, txt, dark, bg='violet'):
+    apps = ''.join(f'<div style="display:flex;flex-direction:column;align-items:center;gap:5px">{x}<span style="font-family:Jost;font-size:11px;color:{txt}">{n}</span></div>'
+                   for x, n in [(f'<div style="width:64px;height:64px;border-radius:14px;background:{"#1C1C1E" if dark else "#D9DEE8"}"></div>', 'Photos'),
+                                (icon_svg(64, bg, dark), 'Super Solver'),
+                                (f'<div style="width:64px;height:64px;border-radius:14px;background:{"#1C1C1E" if dark else "#CFE6F5"}"></div>', 'Peck &amp; Say')])
+    return f'<div style="border-radius:18px;background:{bgc};display:flex;gap:22px;justify-content:center;padding:14px 10px">{apps}</div>'
+
+
+# ---------- board 1: the icon ----------
+def board_icon():
+    def col(bg, label, rec):
+        return (f'<div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start">'
+                f'<div class="cap">{label}{" · recommended" if rec else ""}</div>'
+                f'<div style="display:flex;gap:16px;align-items:flex-end">{icon_svg(180, bg)}'
+                f'<div style="display:flex;flex-direction:column;gap:6px;align-items:center">{icon_svg(120, bg, True)}<div class="cap">iOS Dark icons</div></div></div>'
+                f'{home_row("linear-gradient(135deg,#BFD7F2,#F3D9E6)", "#1E2235", False, bg)}{home_row("#000", "#EDEEF5", True, bg)}'
+                f'<div style="display:flex;gap:12px;align-items:center">{icon_svg(40, bg)}{icon_svg(29, bg)}{icon_svg(40, bg, True)}{icon_svg(29, bg, True)}'
+                f'<span class="cap" style="margin-left:6px">Spotlight 40, Settings 29</span></div></div>')
+    inner = head('App icon', 'Curious bird, new pose: turned the other way, looking up at a star balloon, wing up in a cheer, one foot hopping. '
+                 'Sticker style from Peck &amp; Say: white die-cut edge (3.6% of the width), shadow in the background\'s own hue (light only). '
+                 'One icon must hold up when iOS turns icons dark (right of each big icon).')
+    inner += f'<div style="flex:1;display:grid;grid-template-columns:1fr 1fr;gap:30px">{col("violet", "Violet fade", True)}{col("teal", "Teal fade (Crayon Play button colour)", False)}</div>'
+    return page('Logo · App icon', inner)
+
+
+# ---------- board 2: lockup + bird in the app ----------
+def peek(size, say=False, dark=False):
+    """The bird perched at the end of the title. Tap = star balloon (5 s) + chirp; hold 2 s = About."""
+    bal = (f'<svg viewBox="0 0 44 42" width="{size * .62:.0f}" height="{size * .59:.0f}" style="position:absolute;left:{size * .74:.0f}px;top:{-size * .42:.0f}px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.18))">'
+           f'{balloon(2, 2, 1.0)}</svg>') if say else ''
+    return (f'<span style="position:relative;display:inline-block;width:{size}px;height:{size}px;margin-left:{size * .06:.0f}px;vertical-align:middle">'
+            f'<svg viewBox="0 0 100 100" width="{size}" height="{size}">{bird(dark)}</svg>{bal}</span>')
+
+
+def board_lockup():
+    cr, crd = '#FFF4D6', '#1D2626'
+    start = (f'<div style="grid-column:1/3;border-radius:28px;background:{cr};box-shadow:inset 0 0 0 2px #EFDDB0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:14px">'
+             f'<div class="cap">Start screen (84 px title), bird perched at the end. Hold the bird 2 s = About</div>'
+             f'<div style="display:flex;align-items:center">{logotype(84)}{peek(104)}</div></div>')
+    home = lambda dark, say: (f'<div style="border-radius:22px;background:{crd if dark else cr};{"" if dark else "box-shadow:inset 0 0 0 2px #EFDDB0;"}display:flex;flex-direction:column;gap:12px;padding:16px 22px 10px">'
+                              f'<div class="cap{" capd" if dark else ""}">Home (32 px title), {"dark" if dark else "light"}{", after a tap: star balloon + chirp, fades after 5 s" if say else ""}</div>'
+                              f'<div style="display:flex;align-items:center;height:70px;padding-top:{18 if say else 0}px">{logotype(32, dark)}{peek(50, say, dark)}</div></div>')
+    about = lambda dark: (f'<div style="border-radius:22px;background:{"#2A3753" if dark else "#F8F6F3"};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:14px">'
+                          f'<div class="cap{" capd" if dark else ""}">About lockup, {"dark" if dark else "light"}: logotype, then icon</div>'
+                          f'<div style="display:flex;align-items:center;gap:18px">{logotype(44, dark)}{icon_svg(80)}</div></div>')
+    inner = head('Logotype and bird', 'Logotype = direction A, Crayon rainbow (Fredoka Bold, rainbow letters, whisper tilts, white edge; chalkboard edge in dark). '
+                 'In the app the bird replaces the title hold: it perches at the end of Super Solver on Start and Home.')
+    inner += (f'<div style="flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:200px 150px 150px;gap:14px">'
+              f'{start}{home(False, False)}{home(False, True)}{about(False)}{about(True)}</div>')
+    return page('Logo · Logotype and bird', inner)
+
+
+SEC = [('PICKED (ROSS 12-14)', ['Logotype: direction A, Crayon rainbow.', 'Mascot: the Curious bird from Peck &amp; Say, in a new pose, with a gold star in its speech balloon instead of the &amp;.']),
+       ('TO PICK', ['Icon background: Violet fade (recommended: gold bird and star pop on violet) or Teal fade.', 'Bird pose OK as drawn, or another angle.']),
+       ('IN THE APP (AFTER YOUR GO)', ['Bird perches at the end of the title on Start and Home. Tap: star balloon + chirp, fades after 5 s. Hold 2 s: About (replaces the title hold).',
+                                       'About lockup: logotype, then icon.', 'Icons: opaque PNGs, apple-touch 180/167/152, manifest 192/512 + 512 maskable (art in the middle 80%).',
+                                       'To see the new icon on the iPad: back up, remove the app from the Home Screen, add it again from Safari.']),
+       ('FONTS', ['Fredoka (already credited). No new fonts: the star is drawn, not Titan One.'])]
+
+
+def status():
+    secs = ''.join(f'<div style="display:flex;flex-direction:column;gap:10px"><div class="lbl">{h}</div><ul>' + ''.join(f'<li>{t}</li>' for t in it) + '</ul></div>' for h, it in SEC)
+    return f'''<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Status · Logo and icon</title><script src="./support.js"></script></head>
+<body><x-dc><helmet><style>{FACES}body{{margin:0;background:#212225}}
+.lbl{{font-family:Jost,system-ui,sans-serif;font-size:12px;letter-spacing:1.2px;font-weight:600;color:#FFB224}}
+ul{{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:15px;line-height:1.55}}</style></helmet>
+<div style="width:960px;min-height:744px;box-sizing:border-box;padding:48px 48px 48px 56px;background:#212225;border-left:8px solid #FFB224;font-family:Jost,system-ui,sans-serif;color:#EDEEF0;display:flex;flex-direction:column;gap:30px">
+<div style="display:flex;flex-direction:column;gap:12px"><div class="lbl">STATUS · FINAL ROUND · NOTE, NOT PART OF THE APP</div>
+<h1 style="margin:0;font-weight:600;font-size:40px;line-height:1.1;color:#FCFCFD">Super Solver logo and icon</h1></div>{secs}</div>
+</x-dc><script type="text/x-dc" data-dc-script data-props='{{"$preview":{{"width":960,"height":744}}}}'>
+class Component extends DCLogic {{ renderVals() {{ return {{}}; }} }}
+</script></body></html>'''
+
+
+if __name__ == '__main__':
+    os.makedirs(OUT, exist_ok=True)
+    open(os.path.join(OUT, 'Logo-Icon.dc.html'), 'w').write(board_icon())
+    open(os.path.join(OUT, 'Logo-Lockup.dc.html'), 'w').write(board_lockup())
+    open(os.path.join(OUT, 'Status-Logo.dc.html'), 'w').write(status())
+    print('ok')
