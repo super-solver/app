@@ -2,22 +2,26 @@
 
 Updated 14-Dec-2026. Ross sets the order; one step at a time, each one shown with screenshots before it ships.
 
-## Shipped (live up to 0.1.19)
+## Shipped (live up to 0.2.0)
 - 0.1.0 to 0.1.10: jigsaw app on GitHub Pages: 4 packs × 6 puzzles, Easy/Medium/Hard, snap, guide, music, light/dark, grown-up PIN and Settings copied from Peck & Say, Jigsaw/Sliders toggle (Sliders "Coming soon").
 - 0.1.11 to 0.1.13: Graykit base colours; playful skins (Crayon + Farm/Pets/Sea/Dogs, light and dark), Playful/Plain look.
 - 0.1.14: My Puzzles (own photos, on the device only).
 - 0.1.15 to 0.1.17: levels 12/20/24, secret Superstar 35, hidden SuperNova 48; helpers fade; About screen.
 - 0.1.18 to 0.1.19: Graykit 0.1.2 and 0.1.4 (shared About parts, icon-bg); Light / Dark / Follow System.
-
-## In progress: 0.1.20
-- Graykit 0.1.6: shared stage backdrop for About, PIN, My Puzzles sheet and Superstar medal (ready, waiting for Ross's go).
-- Logo and icon: Crayon rainbow logotype + the Curious bird (new pose, gold star in its speech balloon); sticker app icon; bird perched by the title (tap = star balloon + chirp, hold 2 s = About). On the canvas, waiting for Ross's picks.
+- 0.1.20: Graykit 0.1.6 stage backdrop; Crayon rainbow logotype + Curious bird (tap = balloon + chirp, hold 2 s = About); deep gold sticker app icon.
+- 0.1.21: iPhone fit fix (stage measured against the real screen height); larger Home logotype and bird.
+- 0.2.0: version milestone (same app as 0.1.21).
 
 ## Next, in order
+0. My Puzzles Edit remembers each puzzle's crop (today Edit resets to centred, zoom 1). Built and tested on the branch stash, waiting for Ross's go.
 1. My Puzzles "add" ghost card: a dashed + card in the My Puzzles ribbon. Tapping it asks for the PIN, then opens the Add a Puzzle sheet. It is a second way in, next to Settings › My Puzzles (top of the list for next session).
 2. Pack reset: Settings › Unlocks, "Reset progress" for each pack, with a confirm dialog. Later the dialog offers Jigsaw / Slider / Both.
 3. Sliders: same pictures cropped square, gap bottom-right, solvable shuffle. Easy 3×3, Medium 5×5, Hard 7×7; Superstar 9×9 later.
 4. Peck & Say process audit: report only.
+
+## Notes for later
+- Sliders: show a square guide in the Add a Puzzle crop frame for the slider crop (Ross 14-Dec).
+- Peck & Say uses the same stage fit code that cut off on iPhone in 0.1.20; it may need the 0.1.21 fix.
 
 ## Parked
 - SuperNova: rules, unlock and screens (it unlocks only once Superstar is reached in both Jigsaw and Sliders).
