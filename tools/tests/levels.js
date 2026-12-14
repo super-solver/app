@@ -40,8 +40,8 @@ const fade=async(d,n)=>{await p.evaluate(([d,n,o])=>{const s=JSON.parse(localSto
   const g=await p.getByRole('button',{name:'Guide picture'}).evaluate(e=>e.disabled).catch(()=>'?'),o=await p.getByRole('button',{name:'Piece outlines'}).evaluate(e=>e.disabled).catch(()=>'?');
   const op=await p.evaluate(()=>[...document.querySelectorAll('[class^=art]')].map(e=>getComputedStyle(e).opacity).filter(x=>x!=='1').slice(0,2));
   return {placed:n,guideLocked:g,outlinesLocked:o,guideOpacity:op.join(' '),sub:await p.locator('h1 + span').first().innerText()};};
-for(const [d,n] of [['hard',5],['hard',9],['hard',12],['hard',16],['star',3],['star',7],['star',11],['star',16]])console.log(d,JSON.stringify(await fade(d,n)));
-await fade('hard',12);await p.screenshot({path:SH+'hard-12-outlines-gone.png'});
+for(const [d,n] of [['hard',4],['hard',8],['hard',11],['hard',14],['star',3],['star',7],['star',11],['star',16]])console.log(d,JSON.stringify(await fade(d,n)));
+await fade('hard',11);await p.screenshot({path:SH+'hard-11-outlines-gone.png'});
 await fade('star',11);await p.screenshot({path:SH+'star-11-outlines-gone.png'});
 // 5. About: hold the title
 await p.reload();await p.waitForTimeout(1000);

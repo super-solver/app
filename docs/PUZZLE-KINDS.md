@@ -24,7 +24,7 @@ BOTH a jigsaw puzzle and a slider puzzle. Nothing is jigsaw-only by design.
 |---|---|---|---|---|
 | Easy | 12 | 4x3 | always | stay |
 | Medium | 20 | 5x4 | Easy solved | stay |
-| Hard | 24 | 6x4 | Easy solved | outlines fade 6-12 placed, then guide picture 10-16, then off |
+| Hard | 24 | 6x4 | Easy solved | outlines fade 5-11 placed, then guide picture 8-14, then off |
 | Superstar | 35 | 7x5 | secret: Hard solved | outlines fade 4-11 placed, then guide picture 7-16, then off; no turning |
 | SuperNova | 48 | 8x6 | hidden, not offered yet | turning pieces (only level with turning); rules later |
 

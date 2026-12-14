@@ -18,7 +18,7 @@ const PACKS=[
  {k:'dogs',name:'Dogs',at:9,items:['Puppy','Beagle','Poodle','Dalmatian','Corgi','Retriever'],tints:['#D8EDCF','#F2E3CF','#F1E0EE','#ECECEC','#FBE3C6','#F6E7C4']}];
 // Levels (0.1.15): Easy 12, Medium 20, Hard 24, Superstar 35 (secret, opens after Hard), SuperNova 48 with turning (hidden, not offered yet).
 // fade: Hard Mode Fades Helpers. Outlines (o) fade first, then the guide picture (g) (Ross 12-14): each starts fading at *0 of the pieces placed and is off for good at *1.
-const DIFFS={easy:{c:4,r:3,label:'Easy',long:'Easy'},med:{c:5,r:4,label:'Med',long:'Medium'},hard:{c:6,r:4,label:'Hard',long:'Hard',fade:{o0:.25,o1:.5,g0:.4,g1:.65}},star:{c:7,r:5,label:'',long:'Superstar',fade:{o0:.1,o1:.3,g0:.2,g1:.45}},nova:{c:8,r:6,label:'',long:'SuperNova',turn:true}};
+const DIFFS={easy:{c:4,r:3,label:'Easy',long:'Easy'},med:{c:5,r:4,label:'Med',long:'Medium'},hard:{c:6,r:4,label:'Hard',long:'Hard',fade:{o0:.2,o1:.45,g0:.33,g1:.58}},star:{c:7,r:5,label:'',long:'Superstar',fade:{o0:.1,o1:.3,g0:.2,g1:.45}},nova:{c:8,r:6,label:'',long:'SuperNova',turn:true}};
 const TURNS=d=>!!(DIFFS[d]&&DIFFS[d].turn);
 // Saved progress from before 0.1.15 (lv missing): old Medium 24 = new Hard (same cut), old Hard 48 = new SuperNova cut without turning, old Superstar 48 + turning = SuperNova.
 // Solved: old Medium -> Medium + Hard; old Hard -> Medium + Hard (Superstar opens); old Superstar -> Superstar + SuperNova.
