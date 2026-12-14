@@ -56,9 +56,7 @@ await run('MyPuzzles',base,async(p,tap)=>{await tap(p.getByText('Tap to Play'));
  await p.locator('#mp-name').fill('Our dog');await p.locator('input[aria-label=Zoom]').fill('1.3');await p.waitForTimeout(300);
  // the picture is a blob: URL in the app; inline it so the board keeps it
  await p.evaluate(()=>{const im=document.querySelector('[role=dialog] img');const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext('2d').drawImage(im,0,0);im.src=c.toDataURL('image/jpeg',0.8);});});
-await run('About',base,async(p,tap)=>{await tap(p.locator('h1').first(),2300);await p.waitForTimeout(400);
- // the app icon is a file in icons/; inline it so the board keeps it
- await p.evaluate(async()=>{const el=[...document.querySelectorAll('[role=dialog] div')].find(e=>/icon-192/.test(e.style.backgroundImage));const b=await (await fetch('icons/icon-192.png')).blob();const u=await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b);});el.style.backgroundImage='url('+u+')';});});
+await run('About',base,async(p,tap)=>{await tap(p.locator('h1').first(),2300);await p.waitForTimeout(400);});
 await run('Pin',base,async(p,tap)=>{await tap(p.getByText('Tap to Play'));await tap(p.locator('[aria-label*="ettings"][aria-label*="hold"]').first(),1300);for(const k of '12')await tap(p.getByRole('button',{name:k,exact:true}).first());});
 await run('Settings',base,async(p,tap)=>{await tap(p.getByText('Tap to Play'));await tap(p.locator('[aria-label*="ettings"][aria-label*="hold"]').first(),1300);for(const k of '1234')await tap(p.getByRole('button',{name:k,exact:true}).first());await p.waitForTimeout(600);});
 fs.writeFileSync(OUT+'/../snap.json',JSON.stringify(shots));await b.close();})().catch(e=>{console.error(String(e).slice(0,800));process.exit(1)});
