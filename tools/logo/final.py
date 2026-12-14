@@ -104,7 +104,7 @@ def board_icon():
                 f'<span class="cap" style="margin-left:6px">Spotlight 40, Settings 29</span></div></div>')
     inner = head('App icon · Variant 2 on gold', 'Ross 12-14: Variant 2 (star in the background, piece in the balloon) on a gold background with a purple piece. '
                  'The gold bird stays apart from the gold background by its white die-cut edge and an amber shadow. Violet shown for comparison.')
-    inner += (f'<div style="flex:1;display:grid;grid-template-columns:1fr 1fr;gap:30px">{col("gold", "Light gold", True)}{col("amber", "Deep gold (amber)")}</div>'
+    inner += (f'<div style="flex:1;display:grid;grid-template-columns:1fr 1fr;gap:30px">{col("amber", "Deep gold · chosen (Ross 12-14)")}{col("gold", "Light gold (not chosen)")}</div>'
               f'<div style="display:flex;gap:14px;align-items:center"><span class="cap">Before (violet):</span>{icon_svg(64, "violet", variant=2)}{icon_svg(64, "violet", True, variant=2)}</div>')
     return page('Logo · App icon', inner)
 
@@ -124,8 +124,8 @@ def board_lockup():
             f'<div class="cap">Logotype (Crayon rainbow), shown at 96 px (Start screen uses 84 px), bird perched at the end. Hold the bird 2 s = About</div>'
             f'<div style="display:flex;align-items:center">{logotype(96)}{peek(116, variant=2)}</div></div>')
     lock = lambda v, dark: (f'<div style="border-radius:22px;background:{"#2A3753" if dark else "#F8F6F3"};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:12px">'
-                            f'<div class="cap{" capd" if dark else ""}">About lockup, {"light gold" if v == 1 else "deep gold"} icon: logotype, then icon</div>'
-                            f'<div style="display:flex;align-items:center;gap:18px">{logotype(46, dark)}{icon_svg(84, 'gold' if v == 1 else 'amber', variant=2)}</div></div>')
+                            f'<div class="cap{" capd" if dark else ""}">About lockup, {"dark" if dark else "light"}, deep gold icon: logotype, then icon</div>'
+                            f'<div style="display:flex;align-items:center;gap:18px">{logotype(46, dark)}{icon_svg(84, 'amber', variant=2)}</div></div>')
     home = lambda v, dark: (f'<div style="border-radius:22px;background:{crd if dark else cr};{"" if dark else "box-shadow:inset 0 0 0 2px #EFDDB0;"}display:flex;flex-direction:column;gap:8px;padding:12px 22px">'
                             f'<div class="cap{" capd" if dark else ""}">Home title 32 px, {"dark" if dark else "light"}, after a tap: balloon + chirp (5 s)</div>'
                             f'<div style="display:flex;align-items:center;height:62px;padding-top:16px">{logotype(32, dark)}{peek(50, True, dark, v)}</div></div>')
@@ -166,7 +166,7 @@ def board_bird_lockup():
 
 SEC = [('PICKED (ROSS 12-14)', ['Logotype: direction A, Crayon rainbow.', 'Mascot: the Curious bird from Peck &amp; Say, in a new pose, with a gold star in its speech balloon instead of the &amp;, holding a puzzle piece in its raised wing (Ross 12-14).']),
        ('PICKED', ['Variant 2 (Ross 12-14): star in the background, piece in the balloon.']),
-       ('TO PICK', ['Background: Light gold (recommended) or Deep gold, both with a purple piece.']),
+       ('PICKED BACKGROUND', ['Deep gold (Ross 12-14), purple piece. Lockup: sticker bird on light, drawn bird on dark.']),
        ('IN THE APP (AFTER YOUR GO)', ['Bird perches at the end of the title on Start and Home. Tap: star balloon + chirp, fades after 5 s. Hold 2 s: About (replaces the title hold).',
                                        'About lockup: logotype, then icon.', 'Icons: opaque PNGs, apple-touch 180/167/152, manifest 192/512 + 512 maskable (art in the middle 80%).',
                                        'To see the new icon on the iPad: back up, remove the app from the Home Screen, add it again from Safari.']),
