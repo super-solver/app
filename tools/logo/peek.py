@@ -66,10 +66,10 @@ def board():
                  f'{cell(final.icon_svg(64, "amber", variant=2), "now (0.2.1)", "#D9DEE8", "#1E2235")}'
                  f'{cell(peek_icon(64, k, True), "Dark icons", "#000", "#EDEEF5")}</div>'
                  f'<div style="display:flex;gap:14px;align-items:center">{peek_icon(60, k)}{peek_icon(40, k)}{peek_icon(29, k)}<span class="cap">60 · 40 · 29 px</span></div></div>')
-    inner = head('App icon · peeking bird (proposal)',
+    inner = head('App icon · peeking bird (B chosen, live 0.2.2)',
                  'Ross 12-14: the Peck &amp; Say treatment for Super Solver. The Curious bird is scaled up 1.6x and pushed off the bottom left, '
                  'raised wing kept, larger eye on the left, still saying a purple jigsaw piece. Deep gold fade with the big white star behind. '
-                 'A/B/C = where the star sits. Dark icons simulated (iOS swaps the background for black and dims the art). Not built yet.')
+                 'A/B/C = where the star sits; Ross chose B (12-14), shipped in 0.2.2. Dark icons simulated (iOS swaps the background for black and dims the art).')
     inner += f'<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px">{cols}</div>'
     return page('Logo · App icon, peeking bird', inner, w=1133, h=744)
 
