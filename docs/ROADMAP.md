@@ -13,13 +13,14 @@ Updated 14-Dec-2026. Ross sets the order; one step at a time, each one shown wit
 - 0.2.0: version milestone (same app as 0.1.21).
 
 ## Next, in order
-0. My Puzzles Edit remembers each puzzle's crop (today Edit resets to centred, zoom 1). Built and tested on the branch stash, waiting for Ross's go.
+0. My Puzzles Edit remembers each puzzle's crop (today Edit resets to centered, zoom 1). Built and tested on the branch stash, waiting for Ross's go.
 1. My Puzzles "add" ghost card: a dashed + card in the My Puzzles ribbon. Tapping it asks for the PIN, then opens the Add a Puzzle sheet. It is a second way in, next to Settings › My Puzzles (top of the list for next session).
 2. Pack reset: Settings › Unlocks, "Reset progress" for each pack, with a confirm dialog. Later the dialog offers Jigsaw / Slider / Both.
 3. Sliders: same pictures cropped square, gap bottom-right, solvable shuffle. Easy 3×3, Medium 5×5, Hard 7×7; Superstar 9×9 later.
 4. Peck & Say process audit: report only.
 
 ## Notes for later
+- Choose or add background music loops, possibly tied to each pack's background pictures (Ross 14-Dec).
 - Sliders: show a square guide in the Add a Puzzle crop frame for the slider crop (Ross 14-Dec).
 - Peck & Say uses the same stage fit code that cut off on iPhone in 0.1.20; it may need the 0.1.21 fix.
 
