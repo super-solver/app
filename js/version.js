@@ -1,4 +1,4 @@
 // Written by tools/stamp.py.
-export const VERSION = '0.1.16';
-export const BUILD = 'd60046';
+export const VERSION = '0.1.17';
+export const BUILD = '1865a7';
 export const RELEASED = '13-Dec-2026';
