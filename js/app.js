@@ -9,12 +9,20 @@ probe.style.cssText = 'position:fixed;top:0;left:0;height:env(safe-area-inset-to
 document.body.appendChild(probe);
 function fit() {
   const top = probe.getBoundingClientRect().height || 0;
-  const H = window.innerHeight - top;
+  // iPhone home-screen apps can report innerHeight taller than the screen in landscape, which cut off the bottom.
+  // Take the smallest honest height: window, visual viewport, and the screen's short side when landscape.
+  const vv = window.visualViewport;
+  let vh = window.innerHeight;
+  if (vv && vv.height) vh = Math.min(vh, vv.height);
+  if (window.innerWidth > window.innerHeight && screen.width && screen.height) vh = Math.min(vh, Math.min(screen.width, screen.height));
+  const H = vh - top;
   const s = Math.min(window.innerWidth / 1133, H / 744);
   stage.style.top = (top + H / 2) + 'px';
   stage.style.transform = 'translate(-50%, -50%) scale(' + s + ')';
 }
 window.addEventListener('resize', fit);
+window.addEventListener('orientationchange', () => { fit(); setTimeout(fit, 300); setTimeout(fit, 800); });
+if (window.visualViewport) window.visualViewport.addEventListener('resize', fit);
 fit();
 
 // Piece outlines for every puzzle, then the screens.
