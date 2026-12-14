@@ -34,9 +34,8 @@ def bird(dark=False, hold=True):
         # eyes looking up and right: big near eye on the right
         f'<circle cx="43" cy="49" r="4.2" fill="{eye}"/><circle cx="58" cy="48" r="5.4" fill="{eye}"/>'
         '<circle cx="44.4" cy="47.4" r="1.4" fill="#FFFFFF"/><circle cx="60" cy="46.2" r="1.8" fill="#FFFFFF"/>'
-        # open beak, pointing up-right (a happy "ta-da")
+        # beak pointing up-right; single beak like Peck & Say (Ross 12-14 removed the open lower beak)
         f'<path d="M48 54 L60 51 L54 58 Z" fill="{BEAK}" stroke="{BEAK}" stroke-width="1.5" stroke-linejoin="round"/>'
-        f'<path d="M50 58.5 L56 57.5 L52 62 Z" fill="{BEAK2}" stroke="{BEAK2}" stroke-width="1.2" stroke-linejoin="round"/>'
         '</g>')
 
 

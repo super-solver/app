@@ -3,7 +3,7 @@
 # It still says a purple jigsaw piece in its white balloon, with the big white star behind on the deep gold fade.
 # Larger eye on the left (Ross 12-14). Same white die-cut edge and same-hue shadow as the shipped icon.
 # Usage: python3 -I tools/logo/peek.py OUTDIR  -> OUTDIR/Logo-Peek.dc.html
-import os, sys
+import os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import final  # noqa: E402
 from final import BGS, PC, page, head, N  # noqa: E402
@@ -24,6 +24,9 @@ def peek_bird(dark=False):
     b = bird(dark, hold=False)
     b = b.replace('<circle cx="43" cy="49" r="4.2"', '<circle cx="43" cy="49" r="5.4"').replace('<circle cx="58" cy="48" r="5.4"', '<circle cx="58" cy="48" r="4.2"')
     b = b.replace('<circle cx="44.4" cy="47.4" r="1.4"', '<circle cx="44.8" cy="47.0" r="1.8"').replace('<circle cx="60" cy="46.2" r="1.8"', '<circle cx="59.4" cy="46.6" r="1.4"')
+    # single beak like Peck & Say: drop the open lower beak (Ross 12-14)
+    b = re.sub(r'<path d="M50 58\.5 L56 57\.5 L52 62 Z"[^>]*/>', '', b)
+    assert 'M50 58.5' not in b
     return b
 
 
