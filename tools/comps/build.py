@@ -4,6 +4,8 @@ D=sys.argv[1];B=json.load(open(sys.argv[2]));snap=json.load(open(D+'/snap.json')
 css=open('/home/user/app/css/screens.css').read()
 # Skin rules (.sk/.hdr) from css/app.css, so skinned boards keep their top-bar colours, pills and scenery layer.
 css+='\n'+'\n'.join(l for l in open('/home/user/app/css/app.css').read().splitlines() if l.startswith(('.sk','.hdr')))+'\n.sk > .deco{clip-path:inset(744px 1133px)}'
+# Graykit 0.1.2 About parts (.gk-scrim/.gk-about/.gk-close); the canvas can't blur behind a board, so the scrim's backdrop blur is dropped (the screen under it is blurred instead, below).
+css+='\n'+'\n'.join(l for l in open('/home/user/app/graykit/graykit-components.css').read().splitlines() if l.startswith(('.gk-scrim','.gk-about','.gk-close')))+'\n.gk-scrim{-webkit-backdrop-filter:none !important;backdrop-filter:none !important}'
 # Graykit 0.1.1 tokens (radius steps, base colors) as plain :root vars; fonts come from blobs below.
 _gk=re.sub(r'@font-face\{[^}]*\}\n?','',open('/home/user/app/graykit/graykit.css').read())
 _blk=lambda sel:re.search(re.escape(sel)+r'\s*\{([^}]*)\}',_gk).group(1)
@@ -27,7 +29,7 @@ for name,s in snap.items():
     return tag
   s['html']=re.sub(r'<[a-z]+[^>]*var\(--img-art-[^>]*>',fix,s['html'])
   arts=''.join(f".{c}{{background-image:url({B[ART[c]+'.jpg']})}}\n" for c in s['imgs'] if c in ART)
-  if 'backdrop-filter' in s['html']:
+  if 'backdrop-filter' in s['html'] or 'gk-scrim' in s['html']:
     # backdrop-filter blurs the canvas behind the board; blur the screen under the overlay instead
     s['html']=re.sub(r'(-webkit-)?backdrop-filter: blur\(\d+px\);','',s['html'])
     s['html']=re.sub(r'<div class="pk-fade( kid)?" style="',lambda m:'<div class="pk-fade'+(m.group(1) or '')+'" data-under="1" style="filter: blur(3px); ',s['html'],count=1) if 'data-under' not in s['html'] else s['html']
