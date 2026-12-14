@@ -11,9 +11,9 @@ Updated 14-Dec-2026. Ross sets the order; one step at a time, each one shown wit
 - 0.1.20: Graykit 0.1.6 stage backdrop; Crayon rainbow logotype + Curious bird (tap = balloon + chirp, hold 2 s = About); deep gold sticker app icon.
 - 0.1.21: iPhone fit fix (stage measured against the real screen height); larger Home logotype and bird.
 - 0.2.0: version milestone (same app as 0.1.21).
+- 0.2.1: My Puzzles Edit remembers each puzzle's crop (zoom and position).
 
 ## Next, in order
-0. My Puzzles Edit remembers each puzzle's crop (today Edit resets to centered, zoom 1). Built and tested on the branch stash, waiting for Ross's go.
 1. My Puzzles "add" ghost card: a dashed + card in the My Puzzles ribbon. Tapping it asks for the PIN, then opens the Add a Puzzle sheet. It is a second way in, next to Settings › My Puzzles (top of the list for next session).
 2. Pack reset: Settings › Unlocks, "Reset progress" for each pack, with a confirm dialog. Later the dialog offers Jigsaw / Slider / Both.
 3. Sliders: same pictures cropped square, gap bottom-right, solvable shuffle. Easy 3×3, Medium 5×5, Hard 7×7; Superstar 9×9 later.

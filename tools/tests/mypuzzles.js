@@ -16,7 +16,8 @@ const fr=await p.locator('[role=dialog] div[style*="width: 600px; height: 450px"
 await touch('touchStart',[{x:cx-60,y:cy,id:1},{x:cx+60,y:cy,id:2}]);for(let k=1;k<=8;k++){await touch('touchMove',[{x:cx-60-k*12,y:cy,id:1},{x:cx+60+k*12,y:cy,id:2}]);await p.waitForTimeout(20);}await touch('touchEnd',[]);
 await touch('touchStart',[{x:cx,y:cy,id:3}]);for(let k=1;k<=6;k++){await touch('touchMove',[{x:cx,y:cy-k*15,id:3}]);await p.waitForTimeout(20);}await touch('touchEnd',[]);
 console.log('zoom after pinch',await p.locator('input[aria-label=Zoom]').inputValue());
-await p.locator('#mp-name').fill('Test Garden');await p.screenshot({path:SH+'3-add-cropped.png'});
+const IMG=async()=>p.evaluate(()=>{const i=document.querySelector('[role=dialog] img');return i?[i.style.left,i.style.top,i.style.width].join(' '):null;});
+console.log('crop before save',await IMG());await p.locator('#mp-name').fill('Test Garden');await p.screenshot({path:SH+'3-add-cropped.png'});
 await p.getByRole('button',{name:'Make Puzzle'}).click();await p.waitForTimeout(1500);await p.screenshot({path:SH+'4-settings-list.png'});
 console.log('saved list',await p.evaluate(()=>JSON.stringify(JSON.parse(localStorage.getItem('supersolver.app')).mine)));
 await p.getByText('Back to Puzzles').click();await p.waitForTimeout(600);await p.screenshot({path:SH+'5-home-with-puzzle.png'});
@@ -29,7 +30,7 @@ await p.getByRole('button',{name:'Back'}).first().click();await p.waitForTimeout
 await openSet();await p.locator('.ss-set').getByText('Backup',{exact:true}).first().click();await p.waitForTimeout(400);const dl=p.waitForEvent('download',{timeout:8000});await p.getByRole('button',{name:'Save Backup'}).click();
 const d=await dl;await d.saveAs('/tmp/mp/bk.json');const j=JSON.parse(fs.readFileSync('/tmp/mp/bk.json'));console.log('backup pictures',Object.keys(j.audio||{}),'mine in settings',!!(j.settings.app&&j.settings.app.mine&&j.settings.app.mine.length));
 await p.reload();await p.waitForTimeout(1200);await p.getByText('Tap to Play').click();await p.waitForTimeout(600);console.log('after relaunch thumb css',await p.evaluate(()=>(document.getElementById('mine-art')||{}).textContent?.length>10));
-await openSet();await p.locator('.ss-set').getByText('My Puzzles',{exact:true}).first().click();await p.waitForTimeout(300);await p.getByRole('button',{name:'Edit'}).click();await p.waitForTimeout(1200);await p.screenshot({path:SH+'9-edit.png'});
+await openSet();await p.locator('.ss-set').getByText('My Puzzles',{exact:true}).first().click();await p.waitForTimeout(300);await p.getByRole('button',{name:'Edit'}).click();await p.waitForTimeout(1200);await p.screenshot({path:SH+'9-edit.png'});console.log('crop on Edit',await IMG(),'zoom',await p.locator('input[aria-label=Zoom]').inputValue());
 await p.getByRole('button',{name:'Cancel'}).click();await p.waitForTimeout(300);
 await p.getByRole('button',{name:'Delete…'}).click();await p.waitForTimeout(300);await p.screenshot({path:SH+'10-delete-confirm.png'});
 await p.getByRole('button',{name:'Yes, Delete'}).click();await p.waitForTimeout(600);

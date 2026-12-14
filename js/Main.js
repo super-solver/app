@@ -112,9 +112,9 @@ class Component extends DCLogic {
     this.dropPics([id]);this.setState({mine:mine,prog:clean(st.prog),placed:clean(st.placed),sel:clean(st.sel),pack:st.pack==='mine'&&!mine.length?'farm':st.pack},()=>mineCss(mine));this.toast('Puzzle deleted');}
   // Add a Puzzle / Edit Puzzle sheet (grown-up, inside Settings)
   openEditor(id){const m=id?(this.S().mine||[]).find(x=>x.id===id):null;this.mpClear();this.setState({mp:{id:id||null,name:m?m.name:'',has:false,busy:false,err:''}});
-    if(id)audio.get('src:'+id).then(b=>b||audio.get('pic:'+id)).then(b=>{if(b)this.mpLoad(b,false);}).catch(()=>{});}
+    if(id)audio.get('src:'+id).then(b=>b?this.mpLoad(b,false,true):audio.get('pic:'+id).then(p=>{if(p)this.mpLoad(p,false);})).catch(()=>{});}
   mpClear(){if(this._mpU)URL.revokeObjectURL(this._mpU);this._mpU=null;this._mpImg=null;this._mpBlob=null;this._mpNew=false;this._pts={};}
-  mpLoad(blob,isNew){loadImage(blob).then(({im,u})=>{this.mpClear();this._mpImg=im;this._mpU=u;this._mpBlob=blob;this._mpNew=isNew;this._mv={z:1,ox:null,oy:null};const mp=this.S().mp;if(mp)this.setState({mp:Object.assign({},mp,{has:true,err:''})});})
+  mpLoad(blob,isNew,keep){loadImage(blob).then(({im,u})=>{this.mpClear();this._mpImg=im;this._mpU=u;this._mpBlob=blob;this._mpNew=isNew;this._mv={z:1,ox:null,oy:null};const mp=this.S().mp;const m=keep&&mp&&mp.id?(this.S().mine||[]).find(x=>x.id===mp.id):null;if(m&&m.crop){const w=im.naturalWidth,h=im.naturalHeight,c=m.crop;const s1=Math.max(MPW/w,MPH/h)*Math.max(1,Math.min(4,c.z));this._mv={z:c.z,ox:-c.x*w*s1,oy:-c.y*h*s1};}if(mp)this.setState({mp:Object.assign({},mp,{has:true,err:''})});})
     .catch(()=>{const mp=this.S().mp;if(mp)this.setState({mp:Object.assign({},mp,{err:'That picture can’t be opened here. Try another one.'})});});}
   mpGeom(){const im=this._mpImg;if(!im)return null;const w=im.naturalWidth,h=im.naturalHeight;const v=this._mv;const s0=Math.max(MPW/w,MPH/h);const z=Math.max(1,Math.min(4,v.z));const s=s0*z;const W=w*s,H=h*s;
     let ox=v.ox==null?(MPW-W)/2:v.ox,oy=v.oy==null?(MPH-H)/2:v.oy;ox=Math.min(0,Math.max(MPW-W,ox));oy=Math.min(0,Math.max(MPH-H,oy));v.ox=ox;v.oy=oy;v.z=z;return {s,W,H,ox,oy};}
@@ -130,8 +130,10 @@ class Component extends DCLogic {
     try{const im=this._mpImg;const cv=document.createElement('canvas');cv.width=1520;cv.height=1140;const c=cv.getContext('2d');c.imageSmoothingQuality='high';
       c.drawImage(im,-g.ox/g.s,-g.oy/g.s,MPW/g.s,MPH/g.s,0,0,1520,1140);const pic=await toJpeg(cv,0.88);
       let src=null;if(this._mpNew){const w=im.naturalWidth,h=im.naturalHeight,k=Math.min(1,2048/Math.max(w,h));const c2=document.createElement('canvas');c2.width=Math.round(w*k);c2.height=Math.round(h*k);c2.getContext('2d').drawImage(im,0,0,c2.width,c2.height);src=await toJpeg(c2,0.9);}
+      // Remember the crop (as fractions of the source picture) so Edit opens where it was left.
+      const crop={z:+this._mv.z.toFixed(3),x:+(-g.ox/g.W).toFixed(4),y:+(-g.oy/g.H).toFixed(4)};
       const list=(st.mine||[]).slice();let id=mp.id;
-      if(!id){id='m'+Date.now().toString(36);list.push({id:id,name:name,cut:CUTS[list.length%CUTS.length]});}else{const i=list.findIndex(m=>m.id===id);if(i>=0)list[i]=Object.assign({},list[i],{name:name});}
+      if(!id){id='m'+Date.now().toString(36);list.push({id:id,name:name,cut:CUTS[list.length%CUTS.length],crop:crop});}else{const i=list.findIndex(m=>m.id===id);if(i>=0)list[i]=Object.assign({},list[i],{name:name,crop:crop});}
       await audio.put('pic:'+id,pic);if(src)await audio.put('src:'+id,src);
       if(MINEURL[id])URL.revokeObjectURL(MINEURL[id]);MINEURL[id]=URL.createObjectURL(pic);mineCss(list);
       this.mpClear();this.setState({mine:list,mp:null});this.toast(mp.id?'Puzzle saved':'Puzzle added');}
