@@ -1,4 +1,4 @@
-# App icons from the final logo (Ross 12-14): Curious bird sticker, purple-piece balloon, big star on a deep gold fade.
+# App icons (Ross 12-14, option B): Curious bird peeking in from the bottom left, purple-piece balloon, big star on a deep gold fade.
 # Writes icons/icon-180/167/152/192/512.png and icon-512-maskable.png (art in the middle 80%), all opaque RGB.
 # Usage (repo root): python3 -I tools/logo/icons.py   (needs node + playwright; renders with Chromium)
 import os, subprocess, sys, tempfile
@@ -6,6 +6,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.argv = [sys.argv[0], tempfile.mkdtemp()]
 import final  # noqa: E402  (icon_svg: the same art as the canvas boards)
+import peek  # noqa: E402  (peeking-bird icon, option B, Ross 12-14)
 from PIL import Image  # noqa: E402
 
 APP = os.path.abspath(os.path.join(HERE, '..', '..'))
@@ -14,9 +15,7 @@ tmp = tempfile.mkdtemp()
 jobs = []
 for name, px, maskable in [('icon-180', 180, False), ('icon-167', 167, False), ('icon-152', 152, False),
                            ('icon-192', 192, False), ('icon-512', 512, False), ('icon-512-maskable', 512, True)]:
-    svg = final.icon_svg(px, 'amber', variant=2, r=0)
-    if maskable:  # keep the art inside the middle 80% (safe zone): shrink the sticker, keep the full background
-        svg = svg.replace('translate(50 52) scale(0.84)', 'translate(50 52) scale(0.68)')
+    svg = peek.peek_icon(px, 'B', r=0, maskable=maskable)  # maskable: art kept inside the middle 80%
     page = os.path.join(tmp, name + '.html')
     open(page, 'w').write(f'<!doctype html><html><body style="margin:0;background:#000">{svg}</body></html>')
     jobs.append((page, os.path.join(tmp, name + '.png'), px, os.path.join(OUT, name + '.png')))

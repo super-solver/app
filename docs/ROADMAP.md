@@ -12,6 +12,7 @@ Updated 14-Dec-2026. Ross sets the order; one step at a time, each one shown wit
 - 0.1.21: iPhone fit fix (stage measured against the real screen height); larger Home logotype and bird.
 - 0.2.0: version milestone (same app as 0.1.21).
 - 0.2.1: My Puzzles Edit remembers each puzzle's crop (zoom and position).
+- 0.2.2: app icon redrawn Peck & Say style: Curious bird peeking in from the bottom left, big star behind (option B).
 
 ## Next, in order
 1. My Puzzles "add" ghost card: a dashed + card in the My Puzzles ribbon. Tapping it asks for the PIN, then opens the Add a Puzzle sheet. It is a second way in, next to Settings › My Puzzles (top of the list for next session).

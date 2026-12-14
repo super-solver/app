@@ -72,7 +72,7 @@ LOGO = [V,
         'Explorations A to D (lower rows) are kept for history; direction A\'s Crayon rainbow logotype was chosen, with the Curious bird from Peck &amp; Say in a new pose.']),
     ('Not Shown or Approximated', ['Motion and sound: in the app a tap on the bird pops its purple-piece balloon with a chirp for 5 seconds; a 2-second hold grows the bird and opens About.',
         'iOS icon modes: Dark icons are simulated (black background, dimmed art); Tinted icons are not shown. The real home screen may crop and shade the icon slightly differently.']),
-    ('Not Built Yet', ['Nothing: the logotype, bird and icon are in the app (0.1.20). Home lockup enlarged in 0.1.21 (logotype 44 px, bird 60 px).']),
+    ('Not Built Yet', ['Nothing: the logotype, bird and icon are in the app (0.1.20). App icon changed in 0.2.2 to the peeking bird, option B (top row; Ross 12-14). Home lockup enlarged in 0.1.21 (logotype 44 px, bird 60 px).']),
     ('Known Issues', ['To see the new icon, back up, remove Super Solver from the Home Screen, then add it again from Safari.']),
     ('How This Sheet Is Kept', KEPT)]
 
