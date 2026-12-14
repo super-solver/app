@@ -63,7 +63,7 @@ THEMES = [V,
     ('On This Canvas', ['Design drafts for the Playful themes (12-13): base light/dark and four pack themes, rows A to I. Crayon (row H, dark row I) was chosen as the base skin.',
         'These are drafts, not snapshots. The live skins (built 0.1.12 and 0.1.13) are on the Live comps page, which is the truth when the two differ.']),
     ('Not Shown or Approximated', ['Motion: the skin crossfade when moving between Home and a pack. Device edges: in the app the scenery is mirrored past the stage into the side bars and status-bar strip.']),
-    ('Not Built Yet', ['Rows A and B (Sky base) were not chosen and will not be built.']),
+    ('Not Built Yet', ['Rows A and B (Sky base) were not chosen and will not be built.', 'Crayon doodles: since 0.2.5 the live app scatters them at random with random turns (top board shows before/after); the drafts below still show the older layout.']),
     ('Known Issues', ['Draft colors may differ slightly from the live skins after Ross\'s 12-13 review (trays, dots, dark top bar).']),
     ('How This Sheet Is Kept', KEPT)]
 

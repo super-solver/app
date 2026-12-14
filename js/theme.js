@@ -24,10 +24,38 @@ export function themeFor(TV, dark, pack, plain) {
 const WIDE = {};
 function wide(key, svg) {
   if (WIDE[key]) return WIDE[key];
-  const inner = svg.slice(svg.indexOf('>') + 1, svg.lastIndexOf('</svg>'));
+  let inner = svg.slice(svg.indexOf('>') + 1, svg.lastIndexOf('</svg>'));
+  // Crayon doodles (stars, smileys, squiggles) are not mirrored: mirrored copies doubled up at the screen edges
+  // (Ross 12-14). They are scattered afresh over the whole area, no two close, each turned at random.
+  const cols = [];
+  const take = (re) => { inner = inner.replace(re, (m) => { const c = /stroke="(#[0-9A-Fa-f]{6})"/.exec(m); if (c) cols.push(c[1]); return ''; }); };
+  take(/<polygon points="[^"]*" fill="none" stroke="#[0-9A-Fa-f]{6}" stroke-width="3\.5" stroke-linejoin="round"\/>/g);
+  take(/<path d="M[-\d.]+ [-\d.]+c8 -14 16 14 24 0s16 14 24 0" fill="none" stroke="#[0-9A-Fa-f]{6}" stroke-width="4" stroke-linecap="round"\/>/g);
+  take(/<g transform="translate\([-\d.]+ [-\d.]+\)" fill="none" stroke="#[0-9A-Fa-f]{6}" stroke-width="3\.5" stroke-linecap="round"><circle r="13"\/>.*?<\/g>/g);
+  const scatter = cols.length ? doodles(key, [...new Set(cols)], /^<g opacity="0\.75"><g opacity="0\.7">/.test(inner) ? 0.525 : 0.7) : '';
   const T = ['scale(-1,1)', 'translate(2266,0) scale(-1,1)', 'scale(1,-1)', 'translate(0,1488) scale(1,-1)',
     'scale(-1,-1)', 'translate(2266,0) scale(-1,-1)', 'translate(0,1488) scale(-1,-1)', 'translate(2266,1488) scale(-1,-1)'];
   return (WIDE[key] = '<svg viewBox="-1133 -744 3399 2232" width="3399" height="2232" aria-hidden="true"><g id="skd">' + inner + '</g>' +
-    T.map((t) => '<use href="#skd" transform="' + t + '"/>').join('') + '</svg>');
+    T.map((t) => '<use href="#skd" transform="' + t + '"/>').join('') + scatter + '</svg>');
+}
+// One doodle per cell of a 170 px grid over the whole mirrored area, placed at random inside the middle of its cell
+// (so neighbours stay at least ~70 px apart) and turned at random. Seeded by the skin, so the layout never jumps.
+function doodles(key, cols, op) {
+  let h = 2166136261; for (const ch of key) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
+  const rnd = () => { h += 0x6D2B79F5; let t = h; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const STAR = 'M0 -13 L3.8 -4.2 L13 -3.6 L6 2.6 L8.2 12 L0 7 L-8.2 12 L-6 2.6 L-13 -3.6 L-3.8 -4.2 Z';
+  const C = 170; let out = '';
+  for (let y = -744; y < 1488; y += C) for (let x = -1133; x < 2266; x += C) {
+    if (rnd() < 0.12) continue; // a few empty cells, so it doesn't read as a grid
+    const px = x + 35 + rnd() * (C - 70), py = y + 35 + rnd() * (C - 70);
+    const c = cols[Math.floor(rnd() * cols.length)], k = rnd() * 3 | 0;
+    const r = Math.round(k === 2 ? rnd() * 70 - 35 : rnd() * 360); // smileys stay upright-ish, or they frown
+    if (px > -30 && px < 1163 && py > -60 && py < 112) continue; // keep the title and top buttons clear
+    const tr = 'translate(' + px.toFixed(0) + ' ' + py.toFixed(0) + ') rotate(' + r + ')';
+    out += k === 0 ? '<path transform="' + tr + ' scale(' + (0.8 + rnd() * 0.5).toFixed(2) + ')" d="' + STAR + '" fill="none" stroke="' + c + '" stroke-width="3.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>'
+      : k === 1 ? '<path transform="' + tr + '" d="M-24 0c8 -14 16 14 24 0s16 14 24 0" fill="none" stroke="' + c + '" stroke-width="4" stroke-linecap="round"/>'
+      : '<g transform="' + tr + '" fill="none" stroke="' + c + '" stroke-width="3.5" stroke-linecap="round"><circle r="13"/><circle cx="-4.5" cy="-3" r="1.2" fill="' + c + '"/><circle cx="4.5" cy="-3" r="1.2" fill="' + c + '"/><path d="M-6 3 Q0 9 6 3"/></g>';
+  }
+  return '<g opacity="' + op + '">' + out + '</g>';
 }
 export function baseTheme(TV, dark) { return dark ? TV.dark : TV.light; }
