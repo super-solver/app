@@ -24,8 +24,8 @@ def logotype(size, dark=False):
         if ch == ' ':
             out.append('<span style="display:inline-block;width:0.22em"></span>'); continue
         # Ross 12-14: the p of Super sits on top of its neighbours (k 2); l-v-e of Solver set tighter (k 7, 8)
-        # Ross 12-14: both capital S overlap the next letter, on top (k 0, 5); e of Super nudged right over the r (k 3); o of Solver nudged right (k 6)
-        ml, mr = {0: ('0', '-0.07em'), 2: ('-0.05em', '-0.06em'), 3: ('0.03em', '-0.10em'), 5: ('0', '-0.07em'), 6: ('0.03em', '-0.05em'), 7: ('0', '-0.08em'), 8: ('0', '-0.08em')}.get(k, ('0', '-0.02em'))
+        # Ross 12-14: both capital S overlap the next letter, on top (k 0, 5); e of Super nudged right over the r (k 3); r of Super nudged right (k 4); o of Solver nudged right (k 6)
+        ml, mr = {0: ('0', '-0.07em'), 2: ('-0.05em', '-0.06em'), 3: ('0.03em', '-0.10em'), 4: ('0.04em', '-0.06em'), 5: ('0', '-0.07em'), 6: ('0.03em', '-0.05em'), 7: ('0', '-0.08em'), 8: ('0', '-0.08em')}.get(k, ('0', '-0.02em'))
         z = 'position:relative;z-index:2;' if k in (0, 2, 3, 5) else 'position:relative;z-index:1;'
         out.append(f'<span style="display:inline-block;{z}transform:translateY({DY[k] * size / 84:.1f}px) rotate({ROT[k]}deg);color:{RAIN[k % 6]};'
                    f'-webkit-text-stroke:{5 * size / 84:.1f}px {edge};paint-order:stroke fill;margin-left:{ml};margin-right:{mr}">{ch}</span>'); k += 1
