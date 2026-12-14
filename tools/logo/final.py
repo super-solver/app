@@ -136,18 +136,32 @@ def board_lockup():
     return page('Logo · Logotype and lockup', inner)
 
 
-def bird_lockup(size, dark=False):
+def sticker_bird(px, dark=False):
+    """The icon's bird as a die-cut sticker on its own: white edge 3.6% of the width, soft shadow (light only)."""
+    N[0] += 1; i = N[0]
+    sh = '' if dark else '<feOffset in="d" dy="2.8" result="o"/><feFlood flood-color="rgba(120,90,30,0.28)"/><feComposite in2="o" operator="in" result="s"/>'
+    return (f'<svg viewBox="-4 -4 108 108" width="{px:.0f}" height="{px:.0f}" style="display:block;overflow:visible"><defs><filter id="f{i}" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB">'
+            '<feMorphology in="SourceAlpha" operator="dilate" radius="3.6" result="d"/><feFlood flood-color="#FFFFFF"/><feComposite in2="d" operator="in" result="w"/>'
+            f'{sh}<feMerge>{"" if dark else "<feMergeNode in=\"s\"/>"}<feMergeNode in="w"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>'
+            f'<g filter="url(#f{i})">{mascot(dark, variant=2, pc=PURPLE)}</g></svg>')
+
+
+def bird_lockup(size, dark=False, sticker=False):
     """Logotype, then the Curious bird with its purple-piece balloon (Variant 2 pose)."""
     b = size * 2.0
+    art = sticker_bird(b, dark) if sticker else f'<svg viewBox="0 0 100 100" width="{b:.0f}" height="{b:.0f}">{mascot(dark, variant=2, pc=PURPLE)}</svg>'
     return (f'<div style="display:flex;align-items:center;gap:{size * .08:.0f}px">{logotype(size, dark)}'
-            f'<svg viewBox="0 0 100 100" width="{b:.0f}" height="{b:.0f}" style="margin-top:{-size * .5:.0f}px">{mascot(dark, variant=2, pc=PURPLE)}</svg></div>')
+            f'<div style="margin-top:{-size * .5:.0f}px">{art}</div></div>')
 
 
 def board_bird_lockup():
-    cell = lambda dark, bgc, cap: (f'<div style="flex:1;border-radius:28px;background:{bgc};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px">'
-                                   f'<div class="cap{" capd" if dark else ""}">{cap}</div>{bird_lockup(84, dark)}</div>')
-    inner = head('Lockup with the Curious bird', 'Final logotype, then the bird (new pose) with its purple-piece speech balloon. Light on Crayon cream, dark on chalkboard.')
-    inner += cell(False, '#FFF4D6', 'Light') + cell(True, '#1D2626', 'Dark')
+    cell = lambda dark, sticker, cap: (f'<div style="border-radius:26px;background:{"#1D2626" if dark else "#FFF4D6"};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px">'
+                                       f'<div class="cap{" capd" if dark else ""}">{cap}</div>{bird_lockup(54, dark, sticker)}</div>')
+    inner = head('Lockup with the Curious bird', 'Final logotype, then the bird (new pose) with its purple-piece balloon. Top: drawn bird, as it perches in the app. '
+                 'Bottom: the icon version, a die-cut sticker (white edge 3.6%, soft shadow in light only).')
+    inner += (f'<div style="flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:14px">'
+              f'{cell(False, False, "Light, drawn bird")}{cell(True, False, "Dark, drawn bird")}'
+              f'{cell(False, True, "Light, die-cut sticker (icon version)")}{cell(True, True, "Dark, die-cut sticker (icon version)")}</div>')
     return page('Logo · Lockup with the bird', inner)
 
 
