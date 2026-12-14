@@ -91,7 +91,7 @@ def board_icon():
                 f'{home_row("linear-gradient(135deg,#BFD7F2,#F3D9E6)", "#1E2235", False, bg)}{home_row("#000", "#EDEEF5", True, bg)}'
                 f'<div style="display:flex;gap:12px;align-items:center">{icon_svg(40, bg)}{icon_svg(29, bg)}{icon_svg(40, bg, True)}{icon_svg(29, bg, True)}'
                 f'<span class="cap" style="margin-left:6px">Spotlight 40, Settings 29</span></div></div>')
-    inner = head('App icon', 'Curious bird, new pose: turned the other way, looking up at a star balloon, wing up in a cheer, one foot hopping. '
+    inner = head('App icon', 'Curious bird, new pose: turned the other way, looking up at a star balloon, holding a red puzzle piece up in its raised wing, one foot hopping. '
                  'Sticker style from Peck &amp; Say: white die-cut edge (3.6% of the width), shadow in the background\'s own hue (light only). '
                  'One icon must hold up when iOS turns icons dark (right of each big icon).')
     inner += f'<div style="flex:1;display:grid;grid-template-columns:1fr 1fr;gap:30px">{col("violet", "Violet fade", True)}{col("teal", "Teal fade (Crayon Play button colour)", False)}</div>'
@@ -125,7 +125,7 @@ def board_lockup():
     return page('Logo · Logotype and bird', inner)
 
 
-SEC = [('PICKED (ROSS 12-14)', ['Logotype: direction A, Crayon rainbow.', 'Mascot: the Curious bird from Peck &amp; Say, in a new pose, with a gold star in its speech balloon instead of the &amp;.']),
+SEC = [('PICKED (ROSS 12-14)', ['Logotype: direction A, Crayon rainbow.', 'Mascot: the Curious bird from Peck &amp; Say, in a new pose, with a gold star in its speech balloon instead of the &amp;, holding a puzzle piece in its raised wing (Ross 12-14).']),
        ('TO PICK', ['Icon background: Violet fade (recommended: gold bird and star pop on violet) or Teal fade.', 'Bird pose OK as drawn, or another angle.']),
        ('IN THE APP (AFTER YOUR GO)', ['Bird perches at the end of the title on Start and Home. Tap: star balloon + chirp, fades after 5 s. Hold 2 s: About (replaces the title hold).',
                                        'About lockup: logotype, then icon.', 'Icons: opaque PNGs, apple-touch 180/167/152, manifest 192/512 + 512 maskable (art in the middle 80%).',

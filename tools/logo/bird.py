@@ -1,9 +1,14 @@
 # Super Solver mascot: Peck & Say's Curious bird (Ross's own mascot, reused on purpose, Ross 12-14),
 # drawn in a new pose: turned the other way, looking up at a speech balloon that holds a gold star,
-# near wing raised in a cheer, one foot lifted in a hop. Same colours as Peck & Say js/peck.js.
+# near wing raised holding a red jigsaw piece (Ross 12-14), one foot lifted in a hop. Same colours as Peck & Say js/peck.js.
 # All shapes live in a 100 x 100 box. Used by tools/logo/final.py (canvas boards) and tools/logo/icons.py (PNGs).
 BODY, BELLY, WING, BEAK, BEAK2, CHEEK = '#F2B33D', '#FFD98A', '#D9961F', '#D9661C', '#B8521A', '#F08A6A'
 GOLD, GOLD_EDGE = '#F7C948', '#C08A0E'
+PIECE = ('M20 20 H42 C44 20 44 16 42 13 C38 7 42 1 50 1 C58 1 62 7 58 13 C56 16 56 20 58 20 H80 '
+         'V42 C80 44 84 44 87 42 C93 38 99 42 99 50 C99 58 93 62 87 58 C84 56 80 56 80 58 V80 '
+         'H58 C56 80 56 76 58 73 C62 67 58 61 50 61 C42 61 38 67 42 73 C44 76 44 80 42 80 H20 '
+         'V58 C20 56 24 56 27 58 C33 62 39 58 39 50 C39 42 33 38 27 42 C24 44 20 44 20 42 Z')  # box x 20..99, y 1..80
+PIECE_FILL, PIECE_EDGE = '#E8453C', '#B02A22'  # rainbow red from the logotype: reads on violet, teal and black
 STAR = 'M50 22 L58.5 39.5 L77.5 42 L63.5 55 L67 74 L50 65 L33 74 L36.5 55 L22.5 42 L41.5 39.5 Z'  # centre ~(50,48)
 
 
@@ -22,6 +27,8 @@ def bird(dark=False):
         # cheeks
         f'<ellipse cx="59" cy="60" rx="3.8" ry="2.6" fill="{CHEEK}" opacity="0.7"/>'
         f'<ellipse cx="38" cy="58" rx="3" ry="2.4" fill="{CHEEK}" opacity="0.6"/>'
+        # jigsaw piece held up in the raised wing (drawn first so the wing tip wraps over it)
+        f'<g transform="translate(82 39) rotate(-14) scale(0.34) translate(-59.5 -40.5)"><path d="{PIECE}" fill="{PIECE_FILL}" stroke="{PIECE_EDGE}" stroke-width="4" stroke-linejoin="round"/></g>'
         # near wing raised in a cheer (a smooth teardrop reaching up-right)
         f'<path d="M65 69 C64 61 70 51 77 46 C81 43 84 46 83 50 C81 57 76 64 71 71 Z" fill="{WING}"/>'
         # eyes looking up and right: big near eye on the right
@@ -44,4 +51,4 @@ def balloon(x=0, y=0, k=1.0, tail='left'):
 
 def mascot(dark=False):
     """Bird + star balloon, the way the icon and the About lockup show it (100 x 100 box)."""
-    return f'<g transform="translate(-4 4) scale(0.94)">{bird(dark)}</g>' + balloon(57, 5, 0.98)
+    return f'<g transform="translate(-4 4) scale(0.94)">{bird(dark)}</g>' + balloon(63, 1, 0.84)
