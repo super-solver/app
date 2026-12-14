@@ -318,7 +318,7 @@ class Component extends DCLogic {
     v.secMine=st.sec==='mine';v.secBackup=st.sec==='backup';
     v.secPlay=st.sec==='play';v.secLook=st.sec==='look';v.secUnlock=st.sec==='unlock';v.secLock=st.sec==='lock';
     v.segSnap=this.seg(['Low','Medium','High'],st.snap,(x)=>this.setState({snap:x}));v.segPick=this.seg(['Standard','Double-Tap','Left Drag'],st.pickup,(x)=>this.setState({pickup:x}));v.pickNote=PICK_NOTE[st.pickup];
-    v.segTheme=this.seg(['Light','Dark','Match iPad'],{light:'Light',dark:'Dark',auto:'Match iPad'}[st.mode],(x)=>this.setMode({Light:'light',Dark:'dark','Match iPad':'auto'}[x]));
+    v.segTheme=this.seg(['Light','Dark','Follow System'],{light:'Light',dark:'Dark',auto:'Follow System'}[st.mode],(x)=>this.setMode({Light:'light',Dark:'dark','Follow System':'auto'}[x]));
     v.segHold=this.seg(['1 Second','2 Seconds','3 Seconds'],st.hold,(x)=>this.setState({hold:x}));
     const SW=[['guideDef','Show Guide Picture','Dimmed picture behind the pieces'],['outlineDef','Show Piece Outlines','Shapes on the board where pieces go'],
       ['hardFade','Hard Mode Fades Helpers','Outlines fade first, then the guide picture. Superstar fades sooner than Hard'],['musicDef','Background Music','Plays after Tap to Play'],['sfx','Sound Effects','Snaps and cheers']];
