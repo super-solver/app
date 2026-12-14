@@ -12,7 +12,7 @@ PIECE_FILL, PIECE_EDGE = '#E8453C', '#B02A22'  # rainbow red from the logotype: 
 STAR = 'M50 22 L58.5 39.5 L77.5 42 L63.5 55 L67 74 L50 65 L33 74 L36.5 55 L22.5 42 L41.5 39.5 Z'  # centre ~(50,48)
 
 
-def bird(dark=False):
+def bird(dark=False, hold=True):
     eye = '#1F2A42' if dark else '#2B2118'
     return (
         '<g transform="rotate(9 46 62)">'
@@ -28,7 +28,7 @@ def bird(dark=False):
         f'<ellipse cx="59" cy="60" rx="3.8" ry="2.6" fill="{CHEEK}" opacity="0.7"/>'
         f'<ellipse cx="38" cy="58" rx="3" ry="2.4" fill="{CHEEK}" opacity="0.6"/>'
         # jigsaw piece held up in the raised wing (drawn first so the wing tip wraps over it)
-        f'<g transform="translate(82 39) rotate(-14) scale(0.34) translate(-59.5 -40.5)"><path d="{PIECE}" fill="{PIECE_FILL}" stroke="{PIECE_EDGE}" stroke-width="4" stroke-linejoin="round"/></g>'
+        + (f'<g transform="translate(82 39) rotate(-14) scale(0.34) translate(-59.5 -40.5)"><path d="{PIECE}" fill="{PIECE_FILL}" stroke="{PIECE_EDGE}" stroke-width="4" stroke-linejoin="round"/></g>' if hold else '') +
         # near wing raised in a cheer (a smooth teardrop reaching up-right)
         f'<path d="M65 69 C64 61 70 51 77 46 C81 43 84 46 83 50 C81 57 76 64 71 71 Z" fill="{WING}"/>'
         # eyes looking up and right: big near eye on the right
@@ -40,15 +40,18 @@ def bird(dark=False):
         '</g>')
 
 
-def balloon(x=0, y=0, k=1.0, tail='left'):
+def balloon(x=0, y=0, k=1.0, tail='left', what='star'):
     """White speech balloon with a gold star. Box 0..40 x 0..34 before scale; tail points down-left."""
     t = 'M10 28 L4 40 L20 30 Z' if tail == 'left' else 'M30 28 L36 40 L20 30 Z'
     return (f'<g transform="translate({x} {y}) scale({k})">'
             f'<rect x="0" y="0" width="40" height="32" rx="14" fill="#FFFFFF"/><path d="{t}" fill="#FFFFFF"/>'
-            f'<g transform="translate(20 16) rotate(-8) scale(0.42) translate(-50 -48)"><path d="{STAR}" fill="{GOLD}" stroke="{GOLD_EDGE}" stroke-width="4" stroke-linejoin="round"/></g>'
+            + (f'<g transform="translate(20 16) rotate(-8) scale(0.42) translate(-50 -48)"><path d="{STAR}" fill="{GOLD}" stroke="{GOLD_EDGE}" stroke-width="4" stroke-linejoin="round"/></g>' if what == 'star' else
+               f'<g transform="translate(20 16.5) rotate(-10) scale(0.3) translate(-59.5 -40.5)"><path d="{PIECE}" fill="{PIECE_FILL}" stroke="{PIECE_EDGE}" stroke-width="5" stroke-linejoin="round"/></g>') +
             '</g>')
 
 
-def mascot(dark=False):
+def mascot(dark=False, variant=1):
     """Bird + star balloon, the way the icon and the About lockup show it (100 x 100 box)."""
+    if variant == 2:  # star lives in the icon background; the balloon holds the piece; the wing just cheers
+        return f'<g transform="translate(-4 4) scale(0.94)">{bird(dark, hold=False)}</g>' + balloon(60, 2, 0.92, what='piece')
     return f'<g transform="translate(-4 4) scale(0.94)">{bird(dark)}</g>' + balloon(63, 1, 0.84)

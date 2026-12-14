@@ -3,7 +3,7 @@
 # Usage: python3 -I tools/logo/final.py OUTDIR  -> OUTDIR/Logo-Icon.dc.html, Logo-Lockup.dc.html, Status-Logo.dc.html
 import base64, json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from bird import bird, balloon, mascot
+from bird import bird, balloon, mascot, STAR
 
 OUT = sys.argv[1]
 APP = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
@@ -35,7 +35,7 @@ BGS = {'violet': ('#DCD0F8', '#9A7BE0', 'rgba(92,62,170,0.42)'),
 N = [0]
 
 
-def icon_svg(px, bg='violet', ios_dark=False, r=0.2237, shadow=True):
+def icon_svg(px, bg='violet', ios_dark=False, r=0.2237, shadow=True, variant=1):
     """The sticker icon. ios_dark simulates iOS Dark icons: black background, art dimmed (web apps cannot ship their own dark icon)."""
     N[0] += 1; i = N[0]
     top, bot, sh = BGS[bg]
@@ -50,7 +50,8 @@ def icon_svg(px, bg='violet', ios_dark=False, r=0.2237, shadow=True):
             f'<feOffset in="d" dy="2.8" result="o"/><feFlood flood-color="{sh}"/><feComposite in2="o" operator="in" result="s"/>'
             f'<feMerge>{sh_node}<feMergeNode in="w"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>'
             f'<rect width="100" height="100" fill="{fill}"/>'
-            f'<g{dim}><g filter="url(#f{i})" transform="translate(50 52) scale(0.84) translate(-50 -50)">{mascot()}</g></g></svg>')
+            + (f'<g transform="translate(50 54) rotate(-12) scale(1.75) translate(-50 -48)" opacity="{0.22 if ios_dark else 0.42}"><path d="{STAR}" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round"/></g>' if variant == 2 else '') +
+            f'<g{dim}><g filter="url(#f{i})" transform="translate(50 52) scale(0.84) translate(-50 -50)">{mascot(variant=variant)}</g></g></svg>')
 
 
 def css():
@@ -73,60 +74,63 @@ def head(t, note):
     return f'<div style="display:flex;align-items:baseline;gap:14px"><div style="font-size:28px;font-weight:700;white-space:nowrap">{t}</div><div style="font-size:14px;color:#615C56;line-height:1.4">{note}</div></div>'
 
 
-def home_row(bgc, txt, dark, bg='violet'):
+def home_row(bgc, txt, dark, bg='violet', variant=1):
     apps = ''.join(f'<div style="display:flex;flex-direction:column;align-items:center;gap:5px">{x}<span style="font-family:Jost;font-size:11px;color:{txt}">{n}</span></div>'
                    for x, n in [(f'<div style="width:64px;height:64px;border-radius:14px;background:{"#1C1C1E" if dark else "#D9DEE8"}"></div>', 'Photos'),
-                                (icon_svg(64, bg, dark), 'Super Solver'),
+                                (icon_svg(64, bg, dark, variant=variant), 'Super Solver'),
                                 (f'<div style="width:64px;height:64px;border-radius:14px;background:{"#1C1C1E" if dark else "#CFE6F5"}"></div>', 'Peck &amp; Say')])
     return f'<div style="border-radius:18px;background:{bgc};display:flex;gap:22px;justify-content:center;padding:14px 10px">{apps}</div>'
 
 
-# ---------- board 1: the icon ----------
+# ---------- board 1: the icon, two variants ----------
+V = {1: 'Variant 1: piece in the raised wing, star in the balloon', 2: 'Variant 2: star in the background, piece in the balloon'}
+
+
 def board_icon():
-    def col(bg, label, rec):
+    def col(v):
         return (f'<div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start">'
-                f'<div class="cap">{label}{" · recommended" if rec else ""}</div>'
-                f'<div style="display:flex;gap:16px;align-items:flex-end">{icon_svg(180, bg)}'
-                f'<div style="display:flex;flex-direction:column;gap:6px;align-items:center">{icon_svg(120, bg, True)}<div class="cap">iOS Dark icons</div></div></div>'
-                f'{home_row("linear-gradient(135deg,#BFD7F2,#F3D9E6)", "#1E2235", False, bg)}{home_row("#000", "#EDEEF5", True, bg)}'
-                f'<div style="display:flex;gap:12px;align-items:center">{icon_svg(40, bg)}{icon_svg(29, bg)}{icon_svg(40, bg, True)}{icon_svg(29, bg, True)}'
+                f'<div class="cap" style="font-size:14px;color:#2D2A27">{V[v]}</div>'
+                f'<div style="display:flex;gap:16px;align-items:flex-end">{icon_svg(180, variant=v)}'
+                f'<div style="display:flex;flex-direction:column;gap:6px;align-items:center">{icon_svg(120, ios_dark=True, variant=v)}<div class="cap">iOS Dark icons</div></div>'
+                f'<div style="display:flex;flex-direction:column;gap:6px;align-items:center">{icon_svg(120, "teal", variant=v)}<div class="cap">Teal fade</div></div></div>'
+                f'{home_row("linear-gradient(135deg,#BFD7F2,#F3D9E6)", "#1E2235", False, variant=v)}{home_row("#000", "#EDEEF5", True, variant=v)}'
+                f'<div style="display:flex;gap:12px;align-items:center">{icon_svg(40, variant=v)}{icon_svg(29, variant=v)}{icon_svg(40, ios_dark=True, variant=v)}{icon_svg(29, ios_dark=True, variant=v)}'
                 f'<span class="cap" style="margin-left:6px">Spotlight 40, Settings 29</span></div></div>')
-    inner = head('App icon', 'Curious bird, new pose: turned the other way, looking up at a star balloon, holding a red puzzle piece up in its raised wing, one foot hopping. '
-                 'Sticker style from Peck &amp; Say: white die-cut edge (3.6% of the width), shadow in the background\'s own hue (light only). '
-                 'One icon must hold up when iOS turns icons dark (right of each big icon).')
-    inner += f'<div style="flex:1;display:grid;grid-template-columns:1fr 1fr;gap:30px">{col("violet", "Violet fade", True)}{col("teal", "Teal fade (Crayon Play button colour)", False)}</div>'
+    inner = head('App icon', 'The Curious bird from Peck &amp; Say in a new pose: turned the other way, looking up at its speech balloon, wing raised, one foot hopping. '
+                 'Sticker style: white die-cut edge (3.6% of the width), shadow in the background\'s own hue (light only). Violet fade recommended; Teal shown for comparison.')
+    inner += f'<div style="flex:1;display:grid;grid-template-columns:1fr 1fr;gap:30px">{col(1)}{col(2)}</div>'
     return page('Logo · App icon', inner)
 
 
 # ---------- board 2: lockup + bird in the app ----------
-def peek(size, say=False, dark=False):
+def peek(size, say=False, dark=False, variant=1):
     """The bird perched at the end of the title. Tap = star balloon (5 s) + chirp; hold 2 s = About."""
     bal = (f'<svg viewBox="0 0 44 42" width="{size * .62:.0f}" height="{size * .59:.0f}" style="position:absolute;left:{size * .74:.0f}px;top:{-size * .42:.0f}px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.18))">'
-           f'{balloon(2, 2, 1.0)}</svg>') if say else ''
+           f'{balloon(2, 2, 1.0, what="star" if variant == 1 else "piece")}</svg>') if say else ''
     return (f'<span style="position:relative;display:inline-block;width:{size}px;height:{size}px;margin-left:{size * .06:.0f}px;vertical-align:middle">'
-            f'<svg viewBox="0 0 100 100" width="{size}" height="{size}">{bird(dark)}</svg>{bal}</span>')
+            f'<svg viewBox="0 0 100 100" width="{size}" height="{size}">{bird(dark, hold=variant == 1)}</svg>{bal}</span>')
 
 
 def board_lockup():
     cr, crd = '#FFF4D6', '#1D2626'
-    start = (f'<div style="grid-column:1/3;border-radius:28px;background:{cr};box-shadow:inset 0 0 0 2px #EFDDB0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:14px">'
-             f'<div class="cap">Start screen (84 px title), bird perched at the end. Hold the bird 2 s = About</div>'
-             f'<div style="display:flex;align-items:center">{logotype(84)}{peek(104)}</div></div>')
-    home = lambda dark, say: (f'<div style="border-radius:22px;background:{crd if dark else cr};{"" if dark else "box-shadow:inset 0 0 0 2px #EFDDB0;"}display:flex;flex-direction:column;gap:12px;padding:16px 22px 10px">'
-                              f'<div class="cap{" capd" if dark else ""}">Home (32 px title), {"dark" if dark else "light"}{", after a tap: star balloon + chirp, fades after 5 s" if say else ""}</div>'
-                              f'<div style="display:flex;align-items:center;height:70px;padding-top:{18 if say else 0}px">{logotype(32, dark)}{peek(50, say, dark)}</div></div>')
-    about = lambda dark: (f'<div style="border-radius:22px;background:{"#2A3753" if dark else "#F8F6F3"};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:14px">'
-                          f'<div class="cap{" capd" if dark else ""}">About lockup, {"dark" if dark else "light"}: logotype, then icon</div>'
-                          f'<div style="display:flex;align-items:center;gap:18px">{logotype(44, dark)}{icon_svg(80)}</div></div>')
-    inner = head('Logotype and bird', 'Logotype = direction A, Crayon rainbow (Fredoka Bold, rainbow letters, whisper tilts, white edge; chalkboard edge in dark). '
-                 'In the app the bird replaces the title hold: it perches at the end of Super Solver on Start and Home.')
-    inner += (f'<div style="flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:200px 150px 150px;gap:14px">'
-              f'{start}{home(False, False)}{home(False, True)}{about(False)}{about(True)}</div>')
-    return page('Logo · Logotype and bird', inner)
+    hero = (f'<div style="grid-column:1/3;border-radius:28px;background:{cr};box-shadow:inset 0 0 0 2px #EFDDB0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:14px">'
+            f'<div class="cap">Logotype (Crayon rainbow), shown at 96 px (Start screen uses 84 px), bird perched at the end. Hold the bird 2 s = About</div>'
+            f'<div style="display:flex;align-items:center">{logotype(96)}{peek(116)}</div></div>')
+    lock = lambda v, dark: (f'<div style="border-radius:22px;background:{"#2A3753" if dark else "#F8F6F3"};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:12px">'
+                            f'<div class="cap{" capd" if dark else ""}">About lockup, variant {v}, {"dark" if dark else "light"}: logotype, then icon</div>'
+                            f'<div style="display:flex;align-items:center;gap:18px">{logotype(46, dark)}{icon_svg(84, variant=v)}</div></div>')
+    home = lambda v, dark: (f'<div style="border-radius:22px;background:{crd if dark else cr};{"" if dark else "box-shadow:inset 0 0 0 2px #EFDDB0;"}display:flex;flex-direction:column;gap:8px;padding:12px 22px">'
+                            f'<div class="cap{" capd" if dark else ""}">Home title 32 px, variant {v}, {"dark" if dark else "light"}, after a tap: balloon + chirp (5 s)</div>'
+                            f'<div style="display:flex;align-items:center;height:62px;padding-top:16px">{logotype(32, dark)}{peek(50, True, dark, v)}</div></div>')
+    inner = head('Logotype and lockup', 'Logotype = direction A, Crayon rainbow: Fredoka Bold, rainbow letters, whisper tilts, white edge (chalkboard edge in dark). '
+                 'In the app the bird perches at the end of the title on Start and Home.')
+    inner += (f'<div style="flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:210px 130px 130px;gap:14px">'
+              f'{hero}{lock(1, False)}{lock(2, False)}{home(1, False)}{home(2, True)}</div>')
+    return page('Logo · Logotype and lockup', inner)
 
 
 SEC = [('PICKED (ROSS 12-14)', ['Logotype: direction A, Crayon rainbow.', 'Mascot: the Curious bird from Peck &amp; Say, in a new pose, with a gold star in its speech balloon instead of the &amp;, holding a puzzle piece in its raised wing (Ross 12-14).']),
-       ('TO PICK', ['Icon background: Violet fade (recommended: gold bird and star pop on violet) or Teal fade.', 'Bird pose OK as drawn, or another angle.']),
+       ('TO PICK', ['Variant 1 (piece in the wing, star in the balloon) or Variant 2 (star in the background, piece in the balloon).', 'Icon background: Violet fade (recommended) or Teal fade.']),
        ('IN THE APP (AFTER YOUR GO)', ['Bird perches at the end of the title on Start and Home. Tap: star balloon + chirp, fades after 5 s. Hold 2 s: About (replaces the title hold).',
                                        'About lockup: logotype, then icon.', 'Icons: opaque PNGs, apple-touch 180/167/152, manifest 192/512 + 512 maskable (art in the middle 80%).',
                                        'To see the new icon on the iPad: back up, remove the app from the Home Screen, add it again from Safari.']),
