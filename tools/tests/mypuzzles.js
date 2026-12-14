@@ -7,7 +7,7 @@ const openSet=async()=>{const g=p.getByRole('button',{name:/Grown-up/}).first();
  for(const d of '1234'){const k=p.getByRole('button',{name:d,exact:true});const kb=await k.boundingBox();await p.mouse.move(kb.x+10,kb.y+10);await p.mouse.down();await p.mouse.up();await p.waitForTimeout(100);}await p.waitForTimeout(600);};
 await p.goto('http://localhost:8765/?nosw&dev');await p.evaluate(()=>{localStorage.clear();indexedDB.deleteDatabase('supersolver');});await p.reload();await p.waitForTimeout(900);
 await p.getByText('Tap to Play').click();await p.waitForTimeout(500);await p.screenshot({path:SH+'1-home-empty.png'});
-console.log('tile disabled when empty',await p.getByRole('button',{name:/^My Puzzles/}).isDisabled());
+console.log('tile enabled when empty (ghost card, 0.2.6)',!(await p.getByRole('button',{name:/^My Puzzles/}).isDisabled()));
 await openSet();await p.locator('.ss-set').getByText('My Puzzles',{exact:true}).first().click();await p.waitForTimeout(400);await p.getByText('+ Add a Puzzle').click();await p.waitForTimeout(500);
 await p.screenshot({path:SH+'2-add-empty.png'});
 await p.locator('input[type=file][accept="image/*"]').first().setInputFiles('/tmp/mp/photo.jpg');await p.waitForTimeout(1200);

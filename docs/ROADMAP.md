@@ -2,7 +2,7 @@
 
 Updated 14-Dec-2026. Ross sets the order; one step at a time, each one shown with screenshots before it ships.
 
-## Shipped (live up to 0.2.0)
+## Shipped (live up to 0.2.5; 0.2.6 awaiting Ross's go)
 - 0.1.0 to 0.1.10: jigsaw app on GitHub Pages: 4 packs × 6 puzzles, Easy/Medium/Hard, snap, guide, music, light/dark, grown-up PIN and Settings copied from Peck & Say, Jigsaw/Sliders toggle (Sliders "Coming soon").
 - 0.1.11 to 0.1.13: Graykit base colours; playful skins (Crayon + Farm/Pets/Sea/Dogs, light and dark), Playful/Plain look.
 - 0.1.14: My Puzzles (own photos, on the device only).
@@ -16,12 +16,12 @@ Updated 14-Dec-2026. Ross sets the order; one step at a time, each one shown wit
 - 0.2.3: single beak on the Curious bird everywhere (icon, Start, Home, About), like Peck & Say.
 - 0.2.4: audio: Wow clip plays through the same sound channel as music and effects; sound wakes on every touch; audio mixes with other apps (ambient, Ross 12-14).
 - 0.2.5: Crayon doodles scattered at random with random turns (no doubles at the screen edges).
+- 0.2.6: My Puzzles ghost "+" card (PIN, then Add a Puzzle over the ribbon; the Home tile opens even with no puzzles); Farm dark skin in night blue (Ross 12-14).
 
 ## Next, in order
-1. My Puzzles "add" ghost card: a dashed + card in the My Puzzles ribbon. Tapping it asks for the PIN, then opens the Add a Puzzle sheet. It is a second way in, next to Settings › My Puzzles (top of the list for next session).
-2. Pack reset: Settings › Unlocks, "Reset progress" for each pack, with a confirm dialog. Later the dialog offers Jigsaw / Slider / Both.
-3. Sliders: same pictures cropped square, gap bottom-right, solvable shuffle. Easy 3×3, Medium 5×5, Hard 7×7; Superstar 9×9 later.
-4. Peck & Say process audit: report only.
+1. Pack reset: Settings › Unlocks, "Reset progress" for each pack, with a confirm dialog. Later the dialog offers Jigsaw / Slider / Both.
+2. Sliders: same pictures cropped square, gap bottom-right, solvable shuffle. Easy 3×3, Medium 5×5, Hard 7×7; Superstar 9×9 later.
+3. Peck & Say process audit: report only.
 
 ## Notes for later
 - Choose or add background music loops, possibly tied to each pack's background pictures (Ross 14-Dec).
@@ -29,6 +29,7 @@ Updated 14-Dec-2026. Ross sets the order; one step at a time, each one shown wit
 - Peck & Say uses the same stage fit code that cut off on iPhone in 0.1.20; it may need the 0.1.21 fix.
 
 ## Parked
+- Mocked 12-14, not approved for build: SuperNova picker on the puzzle card (E M H, star, SuperNova coin; subtle orbit when solved), falling-star easter egg in Farm dark (proposed 1 in 8 per Farm dark screen, once per session).
 - SuperNova: rules, unlock and screens (it unlocks only once Superstar is reached in both Jigsaw and Sliders).
 - Secret 7th puzzle.
 - Pack "New Game+" reset.
