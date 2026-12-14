@@ -25,8 +25,9 @@ pics=page('Super Solver, puzzle pictures',f'<div style="width:1133px;height:744p
 open(f'{D}/project/Pictures.dc.html','w').write(pics)
 # Status sheet: the Trial Time canvas note treatment (Ross 12-13): a 960-wide dark sheet with an amber
 # left edge, hung off the left edge of the boards (x -1040, y 0), labelled as a note, not part of the app.
-SEC=[('BASE: GRAYKIT 0.1.1',['From 0.1.11 the app is built on Graykit Layered Theme 0.1.1 (copied into graykit/). Plain look: Graykit base colors and corner steps. Grown-up screens (PIN, Settings, backup, rotate prompt, footer) match Peck & Say 0.2.72.','One deviation: in dark, the round icon buttons keep #3A4867, because Graykit tab #25314A made the Back button nearly invisible.']),
+SEC=[('BASE: GRAYKIT 0.1.1',['From 0.1.11 the app is built on Graykit Layered Theme 0.1.1 (copied into graykit/). Plain look: Graykit base colors and corner steps. Grown-up screens (PIN, Settings, backup, rotate prompt, footer) match Peck & Say 0.2.74. About (board 14) is the Peck & Say About screen with the Super Solver title, icon and credits, opened by holding the Super Solver title for 2 seconds.','One deviation: in dark, the round icon buttons keep #3A4867, because Graykit tab #25314A made the Back button nearly invisible.']),
  ('SKINS (0.1.12+)',['Kid screens wear a Skin by default: Crayon on Start and Home, each pack its own skin on its ribbon, puzzle and solved screens, light and dark (from the Playful themes page, with Ross\'s 12-13 review: hollow progress dots, dark top-bar buttons on the skin card, trays 94% solid, tray arrows in their own bands). My Puzzles and packs without a skin wear Crayon.','Settings > Appearance > Look: Playful or Plain (Plain = the Graykit base look, nothing drawn behind the screens). Grown-up screens always stay plain.','Scenery is simple drawn shapes, mirrored past the screen edges in the app (side bars on iPhone). Boards show the 1133 x 744 part only.']),
+ ('LEVELS (0.1.15)',['Easy 12 (4x3), Medium 20 (5x4), Hard 24 (6x4), Superstar 35 (7x5, secret after Hard, no turning). SuperNova 48 (8x6) with turning is built but hidden: not on any board.','Hard Mode Fades Helpers: on Hard the guide fades from 12 to 18 of 24 placed, outlines by 20; on Superstar the guide fades from 9 to 18 of 35, outlines by 21. Boards 4 and 11 show the start and end of a puzzle, so the fades are not shown.','Saves from before 0.1.15 move once: old Medium or Hard solved = Medium + Hard solved; old Superstar = Superstar + SuperNova; old Medium boards carry on as Hard.']),
  ('MY PUZZLES (0.1.14)',['Board 6 is the live Add a Puzzle sheet (Settings > My Puzzles). The picture shown is a stand-in; real ones come from Photos or Files and stay on the iPad. The Home tile, pack and puzzle screens for My Puzzles use the Crayon skin; their thumbnails come from the iPad, so they are not drawn on the canvas.']),
  ('ON THIS CANVAS',['Every board marked "live" is a snapshot of the real app at 1133 × 744 (iPad mini), taken from the live code, not redrawn.',
   'Boards 3 to 3d: the four pack ribbons. Board 10: all 24 built-in puzzle pictures (the same files the app ships).']),
@@ -43,14 +44,14 @@ status=f"""<!doctype html>
 <body><x-dc><helmet><style>{faces}body{{margin:0;background:#212225}}
 .lbl{{font-family:Jost,system-ui,sans-serif;font-size:12px;letter-spacing:1.2px;font-weight:600;color:#FFB224}}
 ul{{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:15px;line-height:1.55}}</style></helmet>
-<div style="width:960px;min-height:960px;box-sizing:border-box;padding:48px 48px 48px 56px;background:#212225;border-left:8px solid #FFB224;font-family:Jost,system-ui,sans-serif;color:#EDEEF0;display:flex;flex-direction:column;gap:36px">
+<div style="width:960px;min-height:1800px;box-sizing:border-box;padding:48px 48px 48px 56px;background:#212225;border-left:8px solid #FFB224;font-family:Jost,system-ui,sans-serif;color:#EDEEF0;display:flex;flex-direction:column;gap:36px">
 <div style="display:flex;flex-direction:column;gap:12px"><div class="lbl">STATUS · CURRENT · NOTE, NOT PART OF THE APP</div>
 <h1 style="margin:0;font-weight:600;font-size:40px;line-height:1.1;letter-spacing:-0.6px;color:#FCFCFD">Super Solver comps · {VER}</h1>
 <div><span style="display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:999px;box-shadow:inset 0 0 0 1px #FFB224;color:#FFB224;font-size:12px;font-weight:600;letter-spacing:1px">{VER.upper()} · 2026-12-13</span></div></div>
 {secs}
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{{"$preview":{{"width":960,"height":960}}}}'>
+<script type="text/x-dc" data-dc-script data-props='{{"$preview":{{"width":960,"height":1800}}}}'>
 class Component extends DCLogic {{ renderVals() {{ return {{}}; }} }}
 </script></body></html>
 """
