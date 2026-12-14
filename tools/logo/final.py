@@ -136,6 +136,21 @@ def board_lockup():
     return page('Logo · Logotype and lockup', inner)
 
 
+def bird_lockup(size, dark=False):
+    """Logotype, then the Curious bird with its purple-piece balloon (Variant 2 pose)."""
+    b = size * 2.0
+    return (f'<div style="display:flex;align-items:center;gap:{size * .08:.0f}px">{logotype(size, dark)}'
+            f'<svg viewBox="0 0 100 100" width="{b:.0f}" height="{b:.0f}" style="margin-top:{-size * .5:.0f}px">{mascot(dark, variant=2, pc=PURPLE)}</svg></div>')
+
+
+def board_bird_lockup():
+    cell = lambda dark, bgc, cap: (f'<div style="flex:1;border-radius:28px;background:{bgc};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px">'
+                                   f'<div class="cap{" capd" if dark else ""}">{cap}</div>{bird_lockup(84, dark)}</div>')
+    inner = head('Lockup with the Curious bird', 'Final logotype, then the bird (new pose) with its purple-piece speech balloon. Light on Crayon cream, dark on chalkboard.')
+    inner += cell(False, '#FFF4D6', 'Light') + cell(True, '#1D2626', 'Dark')
+    return page('Logo · Lockup with the bird', inner)
+
+
 SEC = [('PICKED (ROSS 12-14)', ['Logotype: direction A, Crayon rainbow.', 'Mascot: the Curious bird from Peck &amp; Say, in a new pose, with a gold star in its speech balloon instead of the &amp;, holding a puzzle piece in its raised wing (Ross 12-14).']),
        ('PICKED', ['Variant 2 (Ross 12-14): star in the background, piece in the balloon.']),
        ('TO PICK', ['Background: Light gold (recommended) or Deep gold, both with a purple piece.']),
@@ -165,4 +180,5 @@ if __name__ == '__main__':
     open(os.path.join(OUT, 'Logo-Icon.dc.html'), 'w').write(board_icon())
     open(os.path.join(OUT, 'Logo-Lockup.dc.html'), 'w').write(board_lockup())
     open(os.path.join(OUT, 'Status-Logo.dc.html'), 'w').write(status())
+    open(os.path.join(OUT, 'Logo-Bird.dc.html'), 'w').write(board_bird_lockup())
     print('ok')
