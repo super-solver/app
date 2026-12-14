@@ -23,8 +23,11 @@ def logotype(size, dark=False):
     for ch in 'Super Solver':
         if ch == ' ':
             out.append('<span style="display:inline-block;width:0.22em"></span>'); continue
-        out.append(f'<span style="display:inline-block;transform:translateY({DY[k] * size / 84:.1f}px) rotate({ROT[k]}deg);color:{RAIN[k % 6]};'
-                   f'-webkit-text-stroke:{5 * size / 84:.1f}px {edge};paint-order:stroke fill;margin-right:-0.02em">{ch}</span>'); k += 1
+        # Ross 12-14: the p of Super sits on top of its neighbours (k 2); l-v-e of Solver set tighter (k 7, 8)
+        ml, mr = {2: ('-0.05em', '-0.06em'), 7: ('0', '-0.08em'), 8: ('0', '-0.08em')}.get(k, ('0', '-0.02em'))
+        z = 'position:relative;z-index:2;' if k == 2 else 'position:relative;z-index:1;'
+        out.append(f'<span style="display:inline-block;{z}transform:translateY({DY[k] * size / 84:.1f}px) rotate({ROT[k]}deg);color:{RAIN[k % 6]};'
+                   f'-webkit-text-stroke:{5 * size / 84:.1f}px {edge};paint-order:stroke fill;margin-left:{ml};margin-right:{mr}">{ch}</span>'); k += 1
     return (f'<span style="font-family:Fredoka;font-weight:700;font-size:{size}px;line-height:1;white-space:nowrap;display:inline-flex;align-items:center">'
             + ''.join(out) + '</span>')
 
