@@ -40,9 +40,9 @@ const fade=async(d,n)=>{await p.evaluate(([d,n,o])=>{const s=JSON.parse(localSto
   const g=await p.getByRole('button',{name:'Guide picture'}).evaluate(e=>e.disabled).catch(()=>'?'),o=await p.getByRole('button',{name:'Piece outlines'}).evaluate(e=>e.disabled).catch(()=>'?');
   const op=await p.evaluate(()=>[...document.querySelectorAll('[class^=art]')].map(e=>getComputedStyle(e).opacity).filter(x=>x!=='1').slice(0,2));
   return {placed:n,guideLocked:g,outlinesLocked:o,guideOpacity:op.join(' '),sub:await p.locator('h1 + span').first().innerText()};};
-for(const [d,n] of [['hard',11],['hard',15],['hard',18],['hard',20],['star',8],['star',13],['star',18],['star',21]])console.log(d,JSON.stringify(await fade(d,n)));
-await fade('hard',15);await p.screenshot({path:SH+'hard-15-fading.png'});
-await fade('star',18);await p.screenshot({path:SH+'star-18-guide-gone.png'});
+for(const [d,n] of [['hard',5],['hard',9],['hard',12],['hard',16],['star',3],['star',7],['star',11],['star',16]])console.log(d,JSON.stringify(await fade(d,n)));
+await fade('hard',12);await p.screenshot({path:SH+'hard-12-outlines-gone.png'});
+await fade('star',11);await p.screenshot({path:SH+'star-11-outlines-gone.png'});
 // 5. About: hold the title
 await p.reload();await p.waitForTimeout(1000);
 const h=p.locator('h1').first();await tap(h,200);console.log('short tap about',await p.locator('[aria-label="About Super Solver"]').count());

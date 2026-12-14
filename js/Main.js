@@ -17,8 +17,8 @@ const PACKS=[
  {k:'sea',name:'Sea Creatures',at:6,items:['Octopus','Whale','Dolphin','Crab','Sea Turtle','Clownfish'],tints:['#CFE6F8','#D6E2F5','#D3EEF5','#FADAD2','#D5F0E6','#FFE2C8']},
  {k:'dogs',name:'Dogs',at:9,items:['Puppy','Beagle','Poodle','Dalmatian','Corgi','Retriever'],tints:['#D8EDCF','#F2E3CF','#F1E0EE','#ECECEC','#FBE3C6','#F6E7C4']}];
 // Levels (0.1.15): Easy 12, Medium 20, Hard 24, Superstar 35 (secret, opens after Hard), SuperNova 48 with turning (hidden, not offered yet).
-// fade: Hard Mode Fades Helpers. Guide/outlines start fading at g0/o0 of the pieces placed and are off for good at g1/o1.
-const DIFFS={easy:{c:4,r:3,label:'Easy',long:'Easy'},med:{c:5,r:4,label:'Med',long:'Medium'},hard:{c:6,r:4,label:'Hard',long:'Hard',fade:{g0:.5,g1:.75,o0:.6,o1:.85}},star:{c:7,r:5,label:'',long:'Superstar',fade:{g0:.25,g1:.5,o0:.35,o1:.6}},nova:{c:8,r:6,label:'',long:'SuperNova',turn:true}};
+// fade: Hard Mode Fades Helpers. Outlines (o) fade first, then the guide picture (g) (Ross 12-14): each starts fading at *0 of the pieces placed and is off for good at *1.
+const DIFFS={easy:{c:4,r:3,label:'Easy',long:'Easy'},med:{c:5,r:4,label:'Med',long:'Medium'},hard:{c:6,r:4,label:'Hard',long:'Hard',fade:{o0:.25,o1:.5,g0:.4,g1:.65}},star:{c:7,r:5,label:'',long:'Superstar',fade:{o0:.1,o1:.3,g0:.2,g1:.45}},nova:{c:8,r:6,label:'',long:'SuperNova',turn:true}};
 const TURNS=d=>!!(DIFFS[d]&&DIFFS[d].turn);
 // Saved progress from before 0.1.15 (lv missing): old Medium 24 = new Hard (same cut), old Hard 48 = new SuperNova cut without turning, old Superstar 48 + turning = SuperNova.
 // Solved: old Medium -> Medium + Hard; old Hard -> Medium + Hard (Superstar opens); old Superstar -> Superstar + SuperNova.
@@ -271,7 +271,7 @@ class Component extends DCLogic {
     v.toggleGuide=()=>{if(!gL)this.setState({guide:!st.guide});};v.guideLocked=gL;v.guideOnStr=g?'true':'false';v.guideBg=on(g);v.guideBtnOp=gL?0.4:1;v.guideOn=g;v.guideOff=!g;v.guideOp=g?+(0.28*gK).toFixed(3):0;
     const art=P.art;v.outlineD=SHp.map(p=>p.d).join(' ');
     v.onBoard=SHp.filter(p=>got[p.id]).map(p=>({cls:P.art?P.art+' cellin':'cellin',l:p.x+'px',t:p.y+'px',w:p.w+'px',h:p.h+'px',bp:(-p.x)+'px '+(-p.y)+'px',dl:p.dl}));
-    v.fadeNote='';if(oL||gL)v.pzSub+=' · '+(oL?'Helpers faded away. You can do it!':'Guide picture faded away');
+    v.fadeNote='';if(oL||gL)v.pzSub+=' · '+(oL&&gL?'Helpers faded away. You can do it!':(oL?'Outlines faded away':'Guide picture faded away'));
     const dr=st.drag;const order=this.sess(id+'|'+d,tot).order;v.tray=[];for(let i=0;i<tot;i++){const p=SHp[order[i]];if(got[p.id])continue;const s=Math.min(1,150/p.w);
       v.tray.push({cls:art,s:s,bw:(p.w*s).toFixed(1)+'px',bh:(p.h*s).toFixed(1)+'px',w:p.w+'px',h:p.h+'px',bp:(-p.x)+'px '+(-p.y)+'px',dl:p.dl,aria:'Puzzle piece',
         op:dr&&dr.id===p.id?0:1,rot:TURNS(d)?this.rotOf(p.id)+'deg':'0deg',sel:TURNS(d)&&st.rsel===p.id,sc:st.rsel===p.id?'1.14':'1',anim:st.rsel===p.id?'pcsel 1.6s ease-in-out .2s infinite':'none',z:st.rsel===p.id?'2':'auto',ccw:()=>this.turn(p.id,-90),cw:()=>this.turn(p.id,90),down:(e)=>this.pickDown(p,e)});}
@@ -321,7 +321,7 @@ class Component extends DCLogic {
     v.segTheme=this.seg(['Light','Dark','Match iPad'],{light:'Light',dark:'Dark',auto:'Match iPad'}[st.mode],(x)=>this.setMode({Light:'light',Dark:'dark','Match iPad':'auto'}[x]));
     v.segHold=this.seg(['1 Second','2 Seconds','3 Seconds'],st.hold,(x)=>this.setState({hold:x}));
     const SW=[['guideDef','Show Guide Picture','Dimmed picture behind the pieces'],['outlineDef','Show Piece Outlines','Shapes on the board where pieces go'],
-      ['hardFade','Hard Mode Fades Helpers','Hard fades the guide and outlines near the end, Superstar from halfway'],['musicDef','Background Music','Plays after Tap to Play'],['sfx','Sound Effects','Snaps and cheers']];
+      ['hardFade','Hard Mode Fades Helpers','Outlines fade first, then the guide picture. Superstar fades sooner than Hard'],['musicDef','Background Music','Plays after Tap to Play'],['sfx','Sound Effects','Snaps and cheers']];
     v.switches=SW.map(a=>{const c=!!st[a[0]];return {toggle:()=>{const o={};o[a[0]]=!c;this.setState(o);},checked:c?'true':'false',label:a[1],hint:a[2],track:c?'#3D6B4C':'var(--line)',side:c?'flex-end':'flex-start'};});
     v.easyText='Jigsaw progress · '+n+' Easy solves';
     v.packRows=PACKS.map(p=>{const op=this.packOpen(p,st,n);return {name:p.name,note:p.at===0?'Open from the start':'Opens at '+p.at+' Easy solves',locked:!op,isOpen:op,unlock:()=>{const e=Object.assign({},this.S().extra);e[p.k]=true;this.setState({extra:e});}};});
