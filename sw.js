@@ -1,7 +1,7 @@
 // Super Solver service worker: keeps the whole app on the iPad so it works offline.
 // A new version installs in the background and waits until a grown-up taps "update ready" in settings.
 // Written by tools/stamp.py.
-const VERSION = '1865a70778';
+const VERSION = '5cefa75152';
 const CACHE = 'supersolver-' + VERSION;
 const FILES = [
  "art/beagle.jpg",
@@ -46,6 +46,7 @@ const FILES = [
  "graykit/fonts/nunito-latin-600-normal.woff2",
  "graykit/fonts/nunito-latin-700-normal.woff2",
  "graykit/fonts/nunito-latin-800-normal.woff2",
+ "graykit/graykit-components.css",
  "graykit/graykit.css",
  "icons/icon-180.png",
  "icons/icon-192.png",
