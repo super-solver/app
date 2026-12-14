@@ -40,18 +40,22 @@ def bird(dark=False, hold=True):
         '</g>')
 
 
-def balloon(x=0, y=0, k=1.0, tail='left', what='star'):
+def balloon(x=0, y=0, k=1.0, tail='left', what='star', pc=None):
+    pf, pe = pc or (PIECE_FILL, PIECE_EDGE)
     """White speech balloon with a gold star. Box 0..40 x 0..34 before scale; tail points down-left."""
     t = 'M10 28 L4 40 L20 30 Z' if tail == 'left' else 'M30 28 L36 40 L20 30 Z'
     return (f'<g transform="translate({x} {y}) scale({k})">'
             f'<rect x="0" y="0" width="40" height="32" rx="14" fill="#FFFFFF"/><path d="{t}" fill="#FFFFFF"/>'
             + (f'<g transform="translate(20 16) rotate(-8) scale(0.42) translate(-50 -48)"><path d="{STAR}" fill="{GOLD}" stroke="{GOLD_EDGE}" stroke-width="4" stroke-linejoin="round"/></g>' if what == 'star' else
-               f'<g transform="translate(20 16.5) rotate(-10) scale(0.3) translate(-59.5 -40.5)"><path d="{PIECE}" fill="{PIECE_FILL}" stroke="{PIECE_EDGE}" stroke-width="5" stroke-linejoin="round"/></g>') +
+               f'<g transform="translate(20 16.5) rotate(-10) scale(0.3) translate(-59.5 -40.5)"><path d="{PIECE}" fill="{pf}" stroke="{pe}" stroke-width="5" stroke-linejoin="round"/></g>') +
             '</g>')
 
 
-def mascot(dark=False, variant=1):
+PURPLE = ('#8E5BD9', '#5E36A8')  # logotype violet (Ross 12-14: purple piece on gold)
+
+
+def mascot(dark=False, variant=1, pc=None):
     """Bird + star balloon, the way the icon and the About lockup show it (100 x 100 box)."""
     if variant == 2:  # star lives in the icon background; the balloon holds the piece; the wing just cheers
-        return f'<g transform="translate(-4 4) scale(0.94)">{bird(dark, hold=False)}</g>' + balloon(60, 2, 0.92, what='piece')
+        return f'<g transform="translate(-4 4) scale(0.94)">{bird(dark, hold=False)}</g>' + balloon(60, 2, 0.92, what='piece', pc=pc)
     return f'<g transform="translate(-4 4) scale(0.94)">{bird(dark)}</g>' + balloon(63, 1, 0.84)
