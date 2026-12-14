@@ -14,6 +14,7 @@ Updated 14-Dec-2026. Ross sets the order; one step at a time, each one shown wit
 - 0.2.1: My Puzzles Edit remembers each puzzle's crop (zoom and position).
 - 0.2.2: app icon redrawn Peck & Say style: Curious bird peeking in from the bottom left, big star behind (option B).
 - 0.2.3: single beak on the Curious bird everywhere (icon, Start, Home, About), like Peck & Say.
+- 0.2.4: audio: Wow clip plays through the same sound channel as music and effects; sound wakes on every touch; audio mixes with other apps (ambient, Ross 12-14).
 
 ## Next, in order
 1. My Puzzles "add" ghost card: a dashed + card in the My Puzzles ribbon. Tapping it asks for the PIN, then opens the Add a Puzzle sheet. It is a second way in, next to Settings › My Puzzles (top of the list for next session).

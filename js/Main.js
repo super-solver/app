@@ -91,7 +91,12 @@ class Component extends DCLogic {
   S(){return Object.assign({screen:'start',mode:'light',plain:false,music:false,prog:{},sel:{},placed:{},extra:{},allUnlocked:false,newPack:null,pack:'farm',pid:null,guide:true,outline:true,
     snap:'High',hold:'1 Second',guideDef:true,outlineDef:true,hardFade:true,musicDef:false,sfx:true,setOpen:false,pinOpen:false,pin:'',pinBad:false,sec:'play',pickup:'Left Drag',gearP:0,fin:null,track:'Track 1',vol:4,mine:[],backup:null,confirm:null,toast:''},this.state||{});}
   componentWillUnmount(){this.stopMusic();clearInterval(this._gt);clearTimeout(this._ht);if(this._mv){window.removeEventListener('pointermove',this._mv);window.removeEventListener('pointerup',this._up);window.removeEventListener('pointercancel',this._up);window.removeEventListener('touchmove',this._tm);}}
-  ac(){try{if(!this._ac){const A=window.AudioContext||window.webkitAudioContext;this._ac=new A();}if(this._ac.state==='suspended')this._ac.resume();return this._ac;}catch(e){return null;}}
+  ac(){try{if(!this._ac){const A=window.AudioContext||window.webkitAudioContext;try{if(navigator.audioSession)navigator.audioSession.type='ambient';}catch(_){}this._ac=new A();}if(this._ac.state!=='running')this._ac.resume().catch(()=>{});return this._ac;}catch(e){return null;}}
+  // iOS pauses (or 'interrupts') the sound when other audio, a call or Siri plays: wake it on every touch, and play one silent sample to unlock it (as Peck & Say).
+  wake(){const ac=this._ac;if(!ac)return;if(ac.state!=='running')ac.resume().catch(()=>{});if(!this._unl){try{const b=ac.createBuffer(1,1,22050),x=ac.createBufferSource();x.buffer=b;x.connect(ac.destination);x.start(0);this._unl=1;}catch(_){}}}
+  // The Wow clip plays through the same audio context as music and effects (an <audio> player started after a delay was blocked by iOS).
+  wowBuf(blob){const ac=this.ac();if(!ac||!blob)return;blob.arrayBuffer().then(ab=>new Promise((res,rej)=>ac.decodeAudioData(ab,res,rej))).then(b=>{this._wowB=b;}).catch(()=>{this._wowB=null;});}
+  playWow(delay){const ac=this.ac(),b=this._wowB;if(!ac||!b)return false;const x=ac.createBufferSource(),g=ac.createGain();g.gain.value=0.9;x.buffer=b;x.connect(g);g.connect(ac.destination);x.start(ac.currentTime+delay);return true;}
   note(f,t,len,vol,type){const ac=this._ac;if(!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(vol,t+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t+len);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+len+0.05);}
   startMusic(){const ac=this.ac();if(!ac||this._mt)return;const N=[523.25,659.25,783.99,659.25,587.33,698.46,880,698.46];let i=0;const tick=()=>{if(!this.S().music)return;this.note(N[i%N.length]/2,ac.currentTime,0.55,0.04,'triangle');i++;};tick();this._mt=setInterval(tick,420);}
   stopMusic(){clearInterval(this._mt);this._mt=null;}
@@ -101,7 +106,7 @@ class Component extends DCLogic {
     else if(kind==='star'){[523.25,659.25,783.99,1046.5,1318.5,1568].forEach((f,j)=>this.note(f,t+j*0.09,0.5,0.1,'triangle'));}
     else{[523.25,659.25,783.99,1046.5].forEach((f,j)=>this.note(f,t+j*0.12,0.45,0.11,'triangle'));}}
   setMode(v){if(v===this.S().mode)return;clearTimeout(this._v2);if(document.startViewTransition){try{document.startViewTransition(()=>new Promise(r=>this.setState({mode:v},r)));return;}catch(e){}}const de0=document.documentElement;de0.classList.add('pk-tfade');this.setState({mode:v});this._v2=setTimeout(()=>de0.classList.remove('pk-tfade'),500);}
-  componentDidMount(){this.loadPics();try{const au=+sessionStorage.getItem('ss-after-update')||0;sessionStorage.removeItem('ss-after-update');if(au&&Date.now()-au<60000)this.setState({setOpen:true});}catch(e){}}
+  componentDidMount(){this.loadPics();const wk=()=>this.wake();['pointerdown','touchend','click'].forEach(t=>document.addEventListener(t,wk,{capture:true,passive:true}));try{const au=+sessionStorage.getItem('ss-after-update')||0;sessionStorage.removeItem('ss-after-update');if(au&&Date.now()-au<60000)this.setState({setOpen:true});}catch(e){}}
   dark(){const m=this.S().mode;if(m==='auto'){try{return window.matchMedia('(prefers-color-scheme: dark)').matches;}catch(e){return false;}}return m==='dark';}
   packOf(k){if(k!=='mine')return PACKS.find(x=>x.k===k)||PACKS[0];const L=this.S().mine||[];return {k:'mine',name:'My Puzzles',at:0,items:L.map(m=>m.name),tints:L.map(()=>MINE_TINT),ids:L.map(m=>m.id)};}
   pidOf(pk,i){return pk.ids?pk.k+':'+pk.ids[i]:pk.k+':'+i;}
@@ -199,7 +204,7 @@ class Component extends DCLogic {
     const conf=[];
     let sp=null,bp=null;if(d==='star'){sp=[];for(let q=0;q<16;q++){const a=Math.random()*Math.PI*2,rr=150+Math.random()*80;const z=14+Math.random()*26;sp.push({x:(220+Math.cos(a)*rr-z/2).toFixed(0)+'px',y:(230+Math.sin(a)*rr-z/2).toFixed(0)+'px',z:z.toFixed(0)+'px',d:(1.2+Math.random()*1.6).toFixed(2)+'s',t:(1.1+Math.random()*1).toFixed(2)+'s'});}
       bp=[];for(let q=0;q<24;q++){const a=q/24*Math.PI*2,rr=230+Math.random()*120;bp.push({c:['#FFD866','#FFF6C2','#F2B632','#FFFFFF'][q%4],x:(Math.cos(a)*rr).toFixed(0)+'px',y:(Math.sin(a)*rr).toFixed(0)+'px',d:(0.45+Math.random()*0.15).toFixed(2)+'s'});}}
-    this.setState({prog:prog,placed:pl,newPack:newPack,screen:'finish',fin:{star:star,rewards:rewards,d:d,conf:conf,sp:sp,bp:bp}});clearTimeout(this._ct);this._ct=setTimeout(()=>this.makeConf(),60);this.sfx(d==='star'?'medal':(star?'star':'win'));if((d==='hard'||d==='star')&&this._wow&&this.S().sfx){setTimeout(()=>{try{new Audio(this._wow).play().catch(()=>{});}catch(x){}},d==='star'?900:300);}}
+    this.setState({prog:prog,placed:pl,newPack:newPack,screen:'finish',fin:{star:star,rewards:rewards,d:d,conf:conf,sp:sp,bp:bp}});clearTimeout(this._ct);this._ct=setTimeout(()=>this.makeConf(),60);this.sfx(d==='star'?'medal':(star?'star':'win'));if((d==='hard'||d==='star')&&this.S().sfx)this.playWow(d==='star'?0.9:0.3);}
   makeConf(){const st=this.S();if(!st.fin)return;const pn=this._panel;let ox=24,oy=98,cx=542,cy=274,W=1085,surf=[];
     try{if(pn&&this._root){const pr=pn.getBoundingClientRect(),rr=this._root.getBoundingClientRect();const k=pr.width/pn.offsetWidth||1;
       const rel=(el)=>{const r=el.getBoundingClientRect();return {x1:(r.left-pr.left)/k,x2:(r.right-pr.left)/k,y:(r.top-pr.top)/k};};
@@ -301,7 +306,7 @@ class Component extends DCLogic {
     v.pinDots=[0,1,2,3].map(i=>({bg:i<st.pin.length?ink:'transparent'}));
     v.pinKeys=['1','2','3','4','5','6','7','8','9','','0','del'].map(k=>({tap:()=>{if(k)this.pinTap(k);},aria:k==='del'?'Delete':(k||'blank'),bg:k==='del'?'transparent':'var(--card)',vis:k?'visible':'hidden',fs:k==='del'?'16px':'28px',label:k==='del'?'Delete':k}));
     // settings
-    if(!this._wl){this._wl=1;audio.get('wow').then(b=>{if(b)this._wow=URL.createObjectURL(b);}).catch(()=>{});}
+    if(!this._wl){this._wl=1;audio.get('wow').then(b=>{if(b){this._wow=URL.createObjectURL(b);this.wowBuf(b);}}).catch(()=>{});}
     v.setOpen=st.setOpen;v.closeSet=()=>this.setState({setOpen:false,reset:null,bk:null});UI=this;
     v.pinStep=st.pinStep;v.pinCancel=()=>this.setState({pinOpen:false,pin:'',pinStep:null,pinNew:null,pinBad:false});
     v.changePin=()=>this.setState({pinOpen:true,pin:'',pinStep:'new1',pinNew:null,pinBad:false});v.pinNote=st.pinCode?'Your own PIN is set':'1234 until you change it';
@@ -339,7 +344,7 @@ class Component extends DCLogic {
     // Any file type can be picked (no filter, as in Peck & Say); it plays at once so the grown-up hears it, and is kept on this iPad.
     v.onWowFile=(e)=>{const f=e&&e.target&&e.target.files&&e.target.files[0];if(e&&e.target)e.target.value='';if(!f)return;const url=URL.createObjectURL(f);
       const bad=()=>this.toast('That file could not be played on this iPad. MP3, M4A and WAV files work.');
-      try{new Audio(url).play().then(()=>{this._wow=url;this.setState({wowName:f.name});audio.put('wow',f).catch(()=>{});}).catch(x=>{if(x&&x.name==='NotAllowedError'){this._wow=url;this.setState({wowName:f.name});audio.put('wow',f).catch(()=>{});}else bad();});}catch(x){bad();}};
+      try{new Audio(url).play().then(()=>{this._wow=url;this.wowBuf(f);this.setState({wowName:f.name});audio.put('wow',f).catch(()=>{});}).catch(x=>{if(x&&x.name==='NotAllowedError'){this._wow=url;this.wowBuf(f);this.setState({wowName:f.name});audio.put('wow',f).catch(()=>{});}else bad();});}catch(x){bad();}};
     v.checkUpdates=()=>{this.setState({chk:'busy'});const c=window.SS_CHECK?window.SS_CHECK():Promise.resolve();Promise.resolve(c).catch(()=>{}).then(()=>setTimeout(()=>{this.setState({chk:window.SS_UPDATE?null:'none'});},3500));};
     v.mine=(st.mine||[]).map((m)=>({name:m.name,tint:MINE_TINT,cls:'art-mine-'+m.id,edit:()=>this.openEditor(m.id),idle:st.mineDel!==m.id,asking:st.mineDel===m.id,ask:()=>this.setState({mineDel:m.id}),cancel:()=>this.setState({mineDel:null}),go:()=>{this.setState({mineDel:null});this.deleteMine(m.id);}}));// delete asks inline, like Start Fresh (Peck & Say)
     v.mineEmpty=(st.mine||[]).length===0;v.addPuzzle=()=>this.openEditor(null);
@@ -356,7 +361,7 @@ class Component extends DCLogic {
     v.backupNote=store.get('lastBackup')?('Last backup: '+dayLabel(store.get('lastBackup'))):'No backup yet';
     const RS=[['Reset Progress','Clears checkmarks, saved boards and unlocks. My Puzzles and settings stay.',()=>{this.reset();}],
       ['Reset Settings','Snap, sound, theme and lock timing go back to their defaults.',()=>this.setState({snap:'High',hold:'1 Second',guideDef:true,outlineDef:true,hardFade:true,musicDef:false,sfx:true,mode:'light',track:'Track 1',vol:4,font:'geo',pickup:'Left Drag'})],
-      ['Reset All','Everything back to day one, including My Puzzles and the PIN (1234).',()=>{this.reset();this.dropPics((this.S().mine||[]).map(m=>m.id));this.setState({mine:[],pack:this.S().pack==='mine'?'farm':this.S().pack,snap:'High',hold:'1 Second',guideDef:true,outlineDef:true,hardFade:true,musicDef:false,sfx:true,mode:'light',track:'Track 1',vol:4,font:'geo',pinCode:null,pickup:'Left Drag',wowName:null});this._wow=null;audio.clear().catch(()=>{});}]];
+      ['Reset All','Everything back to day one, including My Puzzles and the PIN (1234).',()=>{this.reset();this.dropPics((this.S().mine||[]).map(m=>m.id));this.setState({mine:[],pack:this.S().pack==='mine'?'farm':this.S().pack,snap:'High',hold:'1 Second',guideDef:true,outlineDef:true,hardFade:true,musicDef:false,sfx:true,mode:'light',track:'Track 1',vol:4,font:'geo',pinCode:null,pickup:'Left Drag',wowName:null});this._wow=null;this._wowB=null;audio.clear().catch(()=>{});}]];
     const pst=PST[dk?'dark':'light'];v.pst=pst;v.redSoft=pst.redSoft;v.redInk=pst.redInk;v.greenInk=pst.greenInk;
     // Start Fresh: ask inline, then Done ✓ (Peck & Say).
     const rs=st.reset||'';v.resetCancel=()=>this.setState({reset:null});
