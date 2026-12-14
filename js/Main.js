@@ -460,15 +460,15 @@ ${v.mpErr ? html`<div style="padding: 12px 16px; border-radius: var(--radius-md)
 </div>
 <div style="display: flex; justify-content: flex-end; align-items: center; gap: 12px"><button onClick=${v.mpCancel} style="height: 52px; padding: 0 22px; font-size: 18px; color: var(--muted)">Cancel</button><button onClick=${v.mpMake} aria-disabled=${v.mpReady ? 'false' : 'true'} style="height: 56px; padding: 0 32px; border-radius: var(--radius-xl); background: #3D6B4C; color: #FFFFFF; font-size: 20px; font-weight: 700; opacity: ${v.mpGoOp}">${v.mpGoLabel}</button></div>
 </div></div>` : null}
-${v.aboutOpen ? html`<div class="pk-fade" onClick=${v.aboutBackdrop} style="${v.pinBase}position: absolute; inset: -300px; padding: 300px; box-sizing: border-box; z-index: 30; background: rgba(40,34,28,0.45); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); display: flex; align-items: center; justify-content: center">
-<div role="dialog" aria-modal="true" aria-label="About Super Solver" onClick=${(e) => e.stopPropagation()} style="position: relative; width: 560px; box-sizing: border-box; padding: 40px 40px 30px; border-radius: var(--radius-xl); background: var(--sheet); color: var(--ink); box-shadow: 0 20px 50px rgba(0,0,0,0.25); display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center">
-<button onClick=${v.aboutClose} aria-label="Close" style="position: absolute; top: 14px; right: 14px; width: 44px; height: 44px; border-radius: 22px; background: var(--soft); display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="#C8402F" stroke-width="3" stroke-linecap="round"></path></svg></button>
-<div style="display: flex; align-items: center; gap: 20px; margin-top: 6px"><span role="img" aria-label="Super Solver" style="font-size: 54px; font-weight: 700; line-height: 1; white-space: nowrap">${v.title}</span><div style="width: 96px; height: 96px; flex: none; border-radius: 21px; overflow: hidden; background: url(icons/icon-192.png) center / cover no-repeat; box-shadow: ${v.aboutDark ? 'inset 0 0 0 1px rgba(255,255,255,0.08)' : 'none'}"></div></div>
-<div style="font-size: 17px; color: var(--muted)">jigsaw and slider puzzles for little solvers</div>
-<div style="font-size: 20px; font-weight: 700">Designed by Ross A. Reyman</div>
-<div style="font-size: 16px; color: var(--muted)">Version ${v.version} · Released ${v.released}</div>
-<div style="width: 100%; height: 1.5px; background: var(--line)"></div>
-<div style="font-size: 12px; line-height: 1.55; color: var(--muted)">Puzzle pictures: made with Draw Things (FLUX.1 [dev])<br/>Fonts: Jost, Nunito and Fredoka, SIL Open Font License<br/>Large language models (LLMs) were used to assist development.</div>
+${v.aboutOpen ? html`<div class="gk-scrim pk-fade" data-theme=${v.aboutDark ? 'dark' : 'light'} onClick=${v.aboutBackdrop} style="position: absolute; inset: -300px; padding: 300px; box-sizing: border-box">
+<div class="gk-about" role="dialog" aria-modal="true" aria-label="About Super Solver" onClick=${(e) => e.stopPropagation()}>
+<button class="gk-close" onClick=${v.aboutClose} aria-label="Close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"></path></svg></button>
+<div class="gk-about__lockup"><span role="img" aria-label="Super Solver" style="font-size: 54px; font-weight: 700; line-height: 1; white-space: nowrap">${v.title}</span><div class="gk-about__icon" style="background: url(icons/icon-192.png) center / cover no-repeat; box-shadow: ${v.aboutDark ? 'inset 0 0 0 1px rgba(255,255,255,0.08)' : 'none'}"></div></div>
+<div class="gk-about__tag">jigsaw and slider puzzles for little solvers</div>
+<div class="gk-about__by">Designed by Ross A. Reyman</div>
+<div class="gk-about__ver">Version ${v.version} · Released ${v.released}</div>
+<div class="gk-about__rule"></div>
+<div class="gk-about__credits">Puzzle pictures: made with Draw Things (FLUX.1 [dev])<br/>Fonts: Jost, Nunito and Fredoka, SIL Open Font License<br/>Large language models (LLMs) were used to assist development.</div>
 </div></div>` : null}
 ${v.pinOpen ? html`<div class="pk-fade ss-set" style="${v.pinBase}font-family: ${v.setFont}; position: absolute; inset: -300px; padding: 300px; box-sizing: border-box; z-index: 30; background: rgba(40,34,28,0.45); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); display: flex; align-items: center; justify-content: center">
 <div class="pk-rise" role="dialog" aria-label="Enter your PIN" style="width: 400px; box-sizing: border-box; padding: 32px 32px 20px; border-radius: 32px; background: var(--page); color: var(--ink); box-shadow: 0 24px 60px rgba(40,30,20,0.25); display: flex; flex-direction: column; align-items: center; gap: 18px">

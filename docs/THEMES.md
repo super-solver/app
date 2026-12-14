@@ -1,6 +1,6 @@
 # Theme layers: Graykit Layered Theme
 
-Super Solver is built on **Graykit Layered Theme 0.1.1** (github.com/peck-and-say/graykit, tag 0.1.1),
+Super Solver is built on **Graykit Layered Theme 0.1.2** (github.com/peck-and-say/graykit, tag 0.1.2),
 copied into `graykit/` (never linked to main). Peck & Say uses the same base.
 
 | Layer | What | Where in Super Solver |
@@ -33,6 +33,7 @@ run `node tools/tests/graykit-tokens.js`, then adjust `TV` / `PST` to any new ba
 
 ## History
 
+- 0.1.18: Graykit 0.1.2: graykit-components.css loaded; About uses .gk-scrim/.gk-about/.gk-close with data-theme on the scrim so it shows the plain base colours over any skin. Scrim keeps absolute inset -300px (Graykit has fixed inset 0, which stops at the scaled stage, so iPhone side bars were not covered).
 - 0.1.13: iPad status bar strip: #topfill, a full-width fixed strip the height of the status bar in the page colour, re-shown on every colour change so iPadOS 26 samples it (otherwise it shows a frosted blur / the launch colour; WebKit colour extension, see github.com/rexdotsh/ios-pwa-top-blur). To-do dots hollow ink rings; dark top-bar buttons on the skin card; gear = skin toggle tone; trays 94% opaque; tray arrows in their own bands.
 - 0.1.13: sun/moon works again on kid screens (Ross: every skin has light and dark); a change of skin (Home, pack, Plain) crossfades like the light/dark switch; scenery is mirrored past the screen edges so side bars and the status bar strip carry the scenery.
 - 0.1.12: Skins built (Crayon + Farm/Pets/Sea/Dogs, light and dark), Look switch in Settings, top-bar sun/moon disabled while a Skin is on (light/dark is chosen in Settings). PIN sheet pinned to base colors.
