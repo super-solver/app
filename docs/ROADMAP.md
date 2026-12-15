@@ -2,7 +2,7 @@
 
 Updated 15-Dec-2026. Ross sets the order; one step at a time, each one shown with screenshots before it ships.
 
-## Shipped (live up to 0.2.8)
+## Shipped (live up to 0.2.9)
 - 0.1.0 to 0.1.10: jigsaw app on GitHub Pages: 4 packs × 6 puzzles, Easy/Medium/Hard, snap, guide, music, light/dark, grown-up PIN and Settings copied from Peck & Say, Jigsaw/Sliders toggle (Sliders "Coming soon").
 - 0.1.11 to 0.1.13: Graykit base colours; playful skins (Crayon + Farm/Pets/Sea/Dogs, light and dark), Playful/Plain look.
 - 0.1.14: My Puzzles (own photos, on the device only).
@@ -19,6 +19,7 @@ Updated 15-Dec-2026. Ross sets the order; one step at a time, each one shown wit
 - 0.2.6: My Puzzles ghost "+" card (PIN, then Add a Puzzle over the ribbon; the Home tile opens even with no puzzles); Farm dark skin in night blue (Ross 12-14).
 - 0.2.7: grown-up text names the device it runs on ("this iPad", "this iPhone", "this device"), like the rotate prompt; Peck & Say note in notes/pns-device-wording.md.
 - 0.2.8: Settings › Unlocks "Reset Pack…" (asks inline; clears that pack's checkmarks and boards in progress; its Easy solves stay counted so open packs stay open); Settings › My Puzzles up/down re-order; Home bird balloon hangs below the bird (above it was cut off by the top edge).
+- 0.2.9: Crayon dark in a neutral grey-blue instead of green, so the doodles stand out (Ross 15-Dec).
 
 ## Next, in order
 1. Crayon dark in a neutral grey-blue (mock first; Crayon light unchanged).
