@@ -42,7 +42,7 @@ button:active{transform:scale(.96)}
 <div style="position: absolute; inset: 0; transform-style: preserve-3d; transform: {{boardTf}}">
 <div style="position: absolute; inset: 0; border-radius: 22px; background: #E7E3DC; box-shadow: inset 0 3px 8px rgba(0,0,0,.18); backface-visibility: hidden; -webkit-backface-visibility: hidden">
 <sc-for list="{{tiles}}" as="t" hint-placeholder-count="9">
-<button onClick="{{t.tap}}" aria-label="{{t.aria}}" style="position: absolute; left: {{t.x}}px; top: {{t.y}}px; width: {{t.w}}px; height: {{t.w}}px; border-radius: {{t.r}}px; background-image: url({{img}}); background-size: {{bgSize}}; background-position: {{t.bp}}; box-shadow: 0 3px 0 rgba(0,0,0,.18), 0 6px 12px rgba(0,0,0,.12); opacity: {{t.op}}; transform: {{t.tf}}; transition: left {{slideMs}}ms ease-out, top {{slideMs}}ms ease-out, opacity .35s ease, transform .35s cubic-bezier(.3,1.5,.6,1); display: block">
+<button onClick="{{t.tap}}" aria-label="{{t.aria}}" style="position: absolute; left: {{t.x}}px; top: {{t.y}}px; width: {{t.w}}px; height: {{t.w}}px; border-radius: {{t.r}}px; background-image: url({{img}}); background-size: {{bgSize}}; background-position: {{t.bp}}; box-shadow: 0 3px 0 rgba(0,0,0,.18), 0 6px 12px rgba(0,0,0,.12); opacity: {{t.op}}; transform: {{t.tf}}; transition: {{tileTr}}; display: block">
 <sc-if value="{{nums}}"><span style="position: absolute; left: 6px; top: 5px; min-width: {{numSz}}px; height: {{numSz}}px; border-radius: 99px; background: rgba(255,255,255,.88); color: #2A2350; font-size: {{numFs}}px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{t.n}}</span></sc-if>
 </button>
 </sc-for>
@@ -95,7 +95,7 @@ class Component extends DCLogic {
   spin(start){this.sfx('whoosh');this.setState({phase:'spin'});const t0=performance.now(),D=800;const ease=(p)=>p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
     const step=(now)=>{const p=Math.min(1,(now-t0)/D),e=ease(p),a=180*e,w=Math.sin(Math.PI*p);const Y=this.S().axis==='Y';
       const tf=Y?'rotateY('+a.toFixed(1)+'deg) rotateX('+(8*w).toFixed(1)+'deg) rotateZ('+(3*w).toFixed(1)+'deg) scale('+(1-.1*w).toFixed(3)+')':'rotateX('+a.toFixed(1)+'deg) rotateY('+(8*w).toFixed(1)+'deg) rotateZ('+(-3*w).toFixed(1)+'deg) scale('+(1-.1*w).toFixed(3)+')';
-      if(p<1){this.setState({tf:tf});this._raf=requestAnimationFrame(step);}else{this.setState({cells:start.slice(),phase:'play',tf:'none'});this.sfx('pop');}};
+      if(p<1){this.setState({tf:tf});this._raf=requestAnimationFrame(step);}else{this.setState({cells:start.slice(),tf:'none'});requestAnimationFrame(()=>requestAnimationFrame(()=>this.setState({phase:'play'})));}};
     this._swapped=false;cancelAnimationFrame(this._raf);this._raf=requestAnimationFrame(step);}
 
   ac(){if(!this._ac){try{this._ac=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}if(this._ac&&this._ac.state!=='running')this._ac.resume();return this._ac;}
@@ -123,7 +123,7 @@ class Component extends DCLogic {
     const sc=st.start||cells;const bpos={};sc.forEach((h,i)=>{bpos[h]=i;});const back=[...Array(N*N).keys()].map(h=>{const i=bpos[h],r=Math.floor(i/N),c=i%N,hr=Math.floor(h/N),hc=h%N;return {x:Math.round(c*t+gp/2),y:Math.round(r*t+gp/2),w:Math.round(t-gp),r:rad,bp:(-(S/6+hc*t+gp/2)).toFixed(1)+'px '+(-(hr*t+gp/2)).toFixed(1)+'px',op:h===last?0:1};});
     const lvls=LV.map((l,i)=>({label:l[1]+'×'+l[1],on:i===st.lv?'true':'false',bg:i===st.lv?'#7A4A24':'transparent',fg:i===st.lv?'#FFFFFF':'#2D2A27',pick:()=>{this.setState({lv:i,start:null},()=>this.begin(true));}}));
     return {name:PICS[st.pic][0],img:PICS[st.pic][1],sub:LV[st.lv][0]+' · '+N+' × '+N+' slider'+(st.phase==='play'&&!st.solved?' · tap a tile next to the gap':''),levels:lvls,tiles:tiles,back:back,backTf:st.axis==='Y'?'rotateY(180deg)':'rotateX(180deg)',gapSz:(190/N).toFixed(1),
-      bgSize:(S*4/3).toFixed(1)+'px '+S+'px',peekPos:(-S/6).toFixed(1)+'px 0px',boardTf:st.tf,boardMs:st.ms,slideMs:st.phase==='play'?140:0,
+      bgSize:(S*4/3).toFixed(1)+'px '+S+'px',peekPos:(-S/6).toFixed(1)+'px 0px',boardTf:st.tf,boardMs:st.ms,slideMs:st.phase==='play'?140:0,tileTr:st.phase==='spin'?'none':'left '+(st.phase==='play'?140:0)+'ms ease-out, top '+(st.phase==='play'?140:0)+'ms ease-out, opacity .35s ease, transform .35s cubic-bezier(.3,1.5,.6,1)',
       nums:st.nums,numSz:N<=3?30:N<=5?22:18,numFs:N<=3?17:N<=5?13:11,numsStr:st.nums?'true':'false',numsBg:st.nums?'#FFD45C':'#FFFDF7',
       peek:st.peek,peekStr:st.peek?'true':'false',peekBg:st.peek?'#FFD45C':'#FFFDF7',line:st.line,lineStr:st.line?'true':'false',lineBg:st.line?'#BFE8C9':'#FFFDF7',lineLabel:st.line?'ON (testing)':'OFF (release)',axisLabel:st.axis+' axis',toggleAxis:()=>{this.setState({axis:st.axis==='Y'?'X':'Y'},()=>this.begin(false));},
       moves:st.moves,solved:st.solved,undoOp:st.hist.length&&!st.solved?1:0.45,
