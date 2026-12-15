@@ -28,6 +28,8 @@ const SL={easy:{n:3,mix:40},med:{n:4,mix:90},hard:{n:5,mix:160},star:{n:6,mix:24
 // Packs with sliders in this build (Ross 12-15: Farm Animals first, plus My Puzzles; every pack in 0.3.0)
 const SLIDE_PACKS={farm:1,mine:1};
 const SLB=560;// slider board size (square)
+// After a solve the picture's picker moves one level up (Ross 12-15). Hard -> Superstar (it opens then); Superstar stays.
+const UPNEXT={easy:'med',med:'hard',hard:'star',star:'star',nova:'nova'};
 const TURNS=d=>!!(DIFFS[d]&&DIFFS[d].turn);
 // Saved progress from before 0.1.15 (lv missing): old Medium 24 = new Hard (same cut), old Hard 48 = new SuperNova cut without turning, old Superstar 48 + turning = SuperNova.
 // Solved: old Medium -> Medium + Hard; old Hard -> Medium + Hard (Superstar opens); old Superstar -> Superstar + SuperNova.
@@ -224,7 +226,8 @@ class Component extends DCLogic {
     const sb=Object.assign({},st.sboard);delete sb[this.skey()];
     let sp=null,bp=null;if(d==='star'){sp=[];for(let q=0;q<16;q++){const a=Math.random()*Math.PI*2,rr=150+Math.random()*80;const z=14+Math.random()*26;sp.push({x:(220+Math.cos(a)*rr-z/2).toFixed(0)+'px',y:(230+Math.sin(a)*rr-z/2).toFixed(0)+'px',z:z.toFixed(0)+'px',d:(1.2+Math.random()*1.6).toFixed(2)+'s',t:(1.1+Math.random()*1).toFixed(2)+'s'});}
       bp=[];for(let q=0;q<24;q++){const a=q/24*Math.PI*2,rr=230+Math.random()*120;bp.push({c:['#FFD866','#FFF6C2','#F2B632','#FFFFFF'][q%4],x:(Math.cos(a)*rr).toFixed(0)+'px',y:(Math.sin(a)*rr).toFixed(0)+'px',d:(0.45+Math.random()*0.15).toFixed(2)+'s'});}}
-    this.slStop();this.setState({sprog:sprog,sboard:sb,newPack:newPack,screen:'finish',sl:null,fin:{kind:'slider',star:star,rewards:rewards,d:d,conf:[],sp:sp,bp:bp,moves:sl?sl.moves:0}});clearTimeout(this._ct);this._ct=setTimeout(()=>this.makeConf(),60);this.sfx(d==='star'?'medal':(star?'star':'win'));if((d==='hard'||d==='star')&&this.S().sfx)this.playWow(d==='star'?0.9:0.3);}
+    const ssel=Object.assign({},st.ssel);ssel[id]=UPNEXT[d];
+    this.slStop();this.setState({ssel:ssel,sprog:sprog,sboard:sb,newPack:newPack,screen:'finish',sl:null,fin:{kind:'slider',star:star,rewards:rewards,d:d,conf:[],sp:sp,bp:bp,moves:sl?sl.moves:0}});clearTimeout(this._ct);this._ct=setTimeout(()=>this.makeConf(),60);this.sfx(d==='star'?'medal':(star?'star':'win'));if((d==='hard'||d==='star')&&this.S().sfx)this.playWow(d==='star'?0.9:0.3);}
   done(id,d){const st=this.S();const p=st.prog[id];return !!(p&&p[d]);}
   easyCount(prog){let n=(this.S().bank||0);Object.keys(prog).forEach(k=>{if(k.indexOf('mine:')!==0&&prog[k].easy)n++;});return n;}// My Puzzles solves don't open packs
   packOpen(pk,st,n){return st.allUnlocked||!!st.extra[pk.k]||pk.at<=n;}
@@ -287,7 +290,8 @@ class Component extends DCLogic {
     const conf=[];
     let sp=null,bp=null;if(d==='star'){sp=[];for(let q=0;q<16;q++){const a=Math.random()*Math.PI*2,rr=150+Math.random()*80;const z=14+Math.random()*26;sp.push({x:(220+Math.cos(a)*rr-z/2).toFixed(0)+'px',y:(230+Math.sin(a)*rr-z/2).toFixed(0)+'px',z:z.toFixed(0)+'px',d:(1.2+Math.random()*1.6).toFixed(2)+'s',t:(1.1+Math.random()*1).toFixed(2)+'s'});}
       bp=[];for(let q=0;q<24;q++){const a=q/24*Math.PI*2,rr=230+Math.random()*120;bp.push({c:['#FFD866','#FFF6C2','#F2B632','#FFFFFF'][q%4],x:(Math.cos(a)*rr).toFixed(0)+'px',y:(Math.sin(a)*rr).toFixed(0)+'px',d:(0.45+Math.random()*0.15).toFixed(2)+'s'});}}
-    this.setState({prog:prog,placed:pl,newPack:newPack,screen:'finish',fin:{star:star,rewards:rewards,d:d,conf:conf,sp:sp,bp:bp}});clearTimeout(this._ct);this._ct=setTimeout(()=>this.makeConf(),60);this.sfx(d==='star'?'medal':(star?'star':'win'));if((d==='hard'||d==='star')&&this.S().sfx)this.playWow(d==='star'?0.9:0.3);}
+    const sel=Object.assign({},st.sel);sel[id]=UPNEXT[d];
+    this.setState({sel:sel,prog:prog,placed:pl,newPack:newPack,screen:'finish',fin:{star:star,rewards:rewards,d:d,conf:conf,sp:sp,bp:bp}});clearTimeout(this._ct);this._ct=setTimeout(()=>this.makeConf(),60);this.sfx(d==='star'?'medal':(star?'star':'win'));if((d==='hard'||d==='star')&&this.S().sfx)this.playWow(d==='star'?0.9:0.3);}
   makeConf(){const st=this.S();if(!st.fin)return;const pn=this._panel;let ox=24,oy=98,cx=542,cy=274,W=1085,surf=[];
     try{if(pn&&this._root){const pr=pn.getBoundingClientRect(),rr=this._root.getBoundingClientRect();const k=pr.width/pn.offsetWidth||1;
       const rel=(el)=>{const r=el.getBoundingClientRect();return {x1:(r.left-pr.left)/k,x2:(r.right-pr.left)/k,y:(r.top-pr.top)/k};};
@@ -329,7 +333,9 @@ class Component extends DCLogic {
     if(!this.rootRef){this.rootRef=(el)=>{this._root=el;};this.boardRef=(el)=>{this._board=el;};this.slFaceRef=(el)=>{this._slFace=el;};this.floatRef=(el)=>{this._fl=el;this.moveFloat();};this.ribbonRef=(el)=>{this._rib=el;if(el)setTimeout(()=>this.ribEnds(),0);};this.panelRef=(el)=>{this._panel=el;};this.finImgRef=(el)=>{this._finImg=el;};this.nextRef=(el)=>{this._next=el;};this.againRef=(el)=>{this._again=el;};}
     const st=this.S();const sc=st.screen;const dk=this.dark();const tv=themeFor(TV,dk,(sc==='pack'||sc==='puzzle'||sc==='slider'||sc==='finish')?st.pack:null,st.plain);const bt=TV[dk?'dark':'light'];
     // Page color behind the stage and under the status bar = the app's background (Peck & Say).
-    try{const de=document.documentElement,pc=tv.bgFlat||tv.bg,tid=dk?'dark':'light';if(de.dataset.theme!==tid||de.style.background!==pc){de.dataset.theme=tid;de.style.background=pc;document.body.style.background=pc;const bg=document.getElementById('bg');if(bg)bg.style.background=pc;const tf=document.getElementById('topfill');if(tf&&tf.dataset.c!==pc){tf.dataset.c=pc;tf.style.display='none';tf.style.background=pc;requestAnimationFrame(()=>requestAnimationFrame(()=>{tf.style.display='';}));}const m=document.querySelector('meta[name=theme-color]');if(m)setTimeout(()=>m.setAttribute('content',pc),150);}}catch(e){}const ink=dk?'#EEF1F6':'#2D2A27',inv=dk?'#1F2A42':'#FFFFFF';
+    try{const de=document.documentElement,pc=tv.bgFlat||tv.bg,tid=dk?'dark':'light';if(de.dataset.theme!==tid||de.style.background!==pc){de.dataset.theme=tid;de.style.background=pc;document.body.style.background=pc;const bg=document.getElementById('bg');if(bg)bg.style.background=pc;const tf=document.getElementById('topfill');if(tf&&tf.dataset.c!==pc){tf.dataset.c=pc;tf.style.display='none';tf.style.background=pc;requestAnimationFrame(()=>requestAnimationFrame(()=>{tf.style.display='';}));}const m=document.querySelector('meta[name=theme-color]');if(m)setTimeout(()=>m.setAttribute('content',pc),150);}}catch(e){}
+    // Over a dimmed sheet the strip steps aside (opacity 0, still rendered, so the status bar keeps its colour) instead of showing an undimmed band.
+    try{const tf=document.getElementById('topfill');const ov=!!(st.pinOpen||st.gate||st.about||st.setOpen||st.mp||(st.fin&&st.fin.d==='star'&&st.fin.sp&&!st.fin.medalSeen&&sc==='finish'));const o=ov?'0':'';if(tf&&tf.style.opacity!==o)tf.style.opacity=o;}catch(e){}const ink=dk?'#EEF1F6':'#2D2A27',inv=dk?'#1F2A42':'#FFFFFF';
     const n=this.easyCount(st.prog);
     const on=(b)=>b?'var(--card)':'var(--toggle)';
     const v={devOn:DEV,rootRef:this.rootRef,boardRef:this.boardRef,slFaceRef:this.slFaceRef,floatRef:this.floatRef,ribbonRef:this.ribbonRef,panelRef:this.panelRef,finImgRef:this.finImgRef,nextRef:this.nextRef,againRef:this.againRef,tv:tv,scheme:dk?'dark':'light',
@@ -420,7 +426,7 @@ class Component extends DCLogic {
     const SLD=f.kind==='slider';const dn=(x,y)=>SLD?this.sdone(x,y):this.done(x,y);
     // slider finish: square picture; the jigsaw keeps its 4:3 one
     v.finW=SLD?'470px':'600px';v.finH=SLD?'470px':'450px';v.finBs=SLD?'626.7px 470px':'100% 100%';v.finBp=SLD?'-78.3px 0px':'0px 0px';
-    v.starNote=SLD?'A secret level for '+P.name+'. A 6 × 6 slider!':'A secret level for '+P.name+'. Pieces can turn!';
+    v.starNote=SLD?'A secret level for '+P.name+'. A 6 × 6 slider!':'A secret level for '+P.name+'. 35 pieces!';
     v.finSub=DIFFS[f.d].long+(SLD?' slider solved · '+(f.moves||0)+((f.moves||0)===1?' move':' moves'):' solved');v.finStar=dn(id,'star');v.finPlain=!v.finStar;v.medal=f.d==='star'&&!!f.sp&&!f.medalSeen;v.sparkles=f.sp||[];v.burstP=f.bp||[];v.medalDone=()=>{const F=this.S().fin;if(F)this.setState({fin:Object.assign({},F,{medalSeen:true})});};
     [['sE','easy'],['sM','med'],['sH','hard']].forEach(a=>{const g=dn(id,a[1]);v[a[0]+'f']=g?'#F2B632':'var(--line)';v[a[0]+'k']=g?'#A87A14':'var(--faint)';v[a[0]+'c']=g&&a[1]===f.d?'pop':'';});
     v.starsAria=['easy','med','hard'].filter(x=>dn(id,x)).map(x=>DIFFS[x].long).join(', ')+' solved';const isStar=f.d==='star';v.confetti=isStar?[]:f.conf;v.starConf=isStar?f.conf.map(c=>Object.assign({},c,{l:(parseFloat(c.l)+(f.ox||24)).toFixed(0)+'px',tp:(parseFloat(c.tp)+(f.oy||98)).toFixed(0)+'px'})):[];v.starReward=!!f.star;v.plainReward=!f.star;v.rewards=f.rewards;
@@ -478,7 +484,12 @@ class Component extends DCLogic {
     v.checkUpdates=()=>{this.setState({chk:'busy'});const c=window.SS_CHECK?window.SS_CHECK():Promise.resolve();Promise.resolve(c).catch(()=>{}).then(()=>setTimeout(()=>{this.setState({chk:window.SS_UPDATE?null:'none'});},3500));};
     v.mine=(st.mine||[]).map((m,i,a)=>({name:m.name,up:()=>this.moveMine(i,-1),down:()=>this.moveMine(i,1),upOff:i===0,downOff:i===a.length-1,many:a.length>1,tint:MINE_TINT,cls:'art-mine-'+m.id,edit:()=>this.openEditor(m.id),idle:st.mineDel!==m.id,asking:st.mineDel===m.id,ask:()=>this.setState({mineDel:m.id}),cancel:()=>this.setState({mineDel:null}),go:()=>{this.setState({mineDel:null});this.deleteMine(m.id);}}));// delete asks inline, like Start Fresh (Peck & Say)
     v.mineEmpty=(st.mine||[]).length===0;v.addPuzzle=()=>this.openEditor(null);
-    v.ghost=st.pack==='mine';v.ghostAdd=()=>this.setState({pinOpen:true,pin:'',pinBad:false,pinStep:null,pinNext:'add'});
+    v.ghost=st.pack==='mine';v.ghostAdd=()=>this.setState({gate:true,gateP:0});
+    // Grown-Ups Only (Peck & Say add-card gate): hold the lock (Grown-Up Lock timing), then the PIN. A tap anywhere else closes it.
+    v.gateOpen=!!st.gate;v.gateSecs=(HOLD[st.hold]||1000)/1000;v.gateText='Press and hold the lock for '+(v.gateSecs===1?'1 second':v.gateSecs+' seconds')+'. A quick tap does nothing, so little fingers can’t get in.';
+    v.gateRing=(364.4*(1-(st.gateP||0))).toFixed(1);v.gateClose=()=>{clearInterval(this._gh);this.setState({gate:false,gateP:0});};v.gateBack=(e)=>{if(e.target===e.currentTarget)v.gateClose();};
+    v.gateDown=(e)=>{if(e&&e.preventDefault)e.preventDefault();clearInterval(this._gh);const t0=Date.now(),ms=HOLD[this.S().hold]||1000;this._gh=setInterval(()=>{const q=Math.min(1,(Date.now()-t0)/ms);if(q>=1){clearInterval(this._gh);this.setState({gate:false,gateP:0,pinOpen:true,pin:'',pinBad:false,pinStep:null,pinNext:'add'});}else this.setState({gateP:q});},30);};
+    v.gateUp=()=>{clearInterval(this._gh);if(this.S().gate)this.setState({gateP:0});};
     {const mp=st.mp;v.mpOpen=!!mp;if(mp){const g=this.mpGeom();v.mpTitle=mp.id?'Edit Puzzle':'Add a Puzzle';v.mpHas=!!g;v.mpNone=!g;v.mpErr=mp.err||'';v.mpName=mp.name;v.mpBusy=mp.busy;
       v.mpImg=g?{src:this._mpU,l:g.ox.toFixed(1)+'px',t:g.oy.toFixed(1)+'px',w:g.W.toFixed(1)+'px',h:g.H.toFixed(1)+'px'}:null;v.mpZ=g?this._mv.z.toFixed(2):'1';
       v.mpOnName=(e)=>{const m=this.S().mp;if(m)this.setState({mp:Object.assign({},m,{name:e.target.value.slice(0,40)})});};
@@ -645,6 +656,16 @@ ${v.aboutOpen ? html`<div class="gk-scrim gk-scrim--stage pk-fade" data-theme=${
 <div class="gk-about__ver">Version ${v.version} · Released ${v.released}</div>
 <div class="gk-about__rule"></div>
 <div class="gk-about__credits">Puzzle pictures: made with Draw Things (FLUX.1 [dev])<br/>Fonts: Jost, Nunito and Fredoka, SIL Open Font License<br/>Large language models (LLMs) were used to assist development.</div>
+</div></div>` : null}
+${v.gateOpen ? html`<div class="gk-scrim gk-scrim--stage pk-fade ss-set" onClick=${v.gateBack} style="${v.pinBase}font-family: ${v.setFont}; z-index: 30">
+<div class="pk-rise" role="dialog" aria-label="Grown-ups only" style="width: 440px; box-sizing: border-box; padding: 36px 32px 24px; border-radius: 32px; background: var(--page); color: var(--ink); box-shadow: 0 24px 60px rgba(40,30,20,0.25); display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center">
+<h1 style="margin: 0; font-size: 28px; font-weight: 700">Grown-Ups Only</h1>
+<p style="margin: 0 0 8px; font-size: 17px; line-height: 1.4; color: var(--muted)">${v.gateText}</p>
+<button onPointerDown=${v.gateDown} onPointerUp=${v.gateUp} onPointerLeave=${v.gateUp} onPointerCancel=${v.gateUp} onContextMenu=${v.noDrag} aria-label="Press and hold to unlock" style="width: 132px; height: 132px; border-radius: 66px; position: relative; display: flex; align-items: center; justify-content: center; background: var(--card); box-shadow: 0 1px 0 rgba(40,30,20,0.06), 0 8px 20px rgba(40,30,20,0.08); touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none">
+<svg width="132" height="132" viewBox="0 0 132 132" aria-hidden="true" style="position: absolute; left: 0; top: 0"><circle cx="66" cy="66" r="58" style="fill: none; stroke: var(--soft); stroke-width: 8px"></circle><circle cx="66" cy="66" r="58" style="fill: none; stroke: #3D6B4C; stroke-width: 8px; stroke-linecap: round; stroke-dasharray: 364.4; stroke-dashoffset: ${v.gateRing}; transform: rotate(-90deg); transform-origin: 66px 66px"></circle></svg>
+<svg width="46" height="46" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" style="fill: #3D6B4C"></rect><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" style="fill: none; stroke: #3D6B4C; stroke-width: 2.4px; stroke-linecap: round"></path><circle cx="12" cy="15.5" r="1.6" style="fill: var(--card)"></circle></svg>
+</button>
+<button onClick=${v.gateClose} aria-label="Close" style="width: 56px; height: 56px; margin-top: 6px; border-radius: var(--radius-xl); background: #D9443C; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 6px rgba(0,0,0,0.18)"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" style="fill: none; stroke: #FFFFFF; stroke-width: 3.2px; stroke-linecap: round"></path></svg></button>
 </div></div>` : null}
 ${v.pinOpen ? html`<div class="gk-scrim gk-scrim--stage pk-fade ss-set" style="${v.pinBase}font-family: ${v.setFont}; z-index: 30">
 <div class="pk-rise" role="dialog" aria-label="Enter your PIN" style="width: 400px; box-sizing: border-box; padding: 32px 32px 20px; border-radius: 32px; background: var(--page); color: var(--ink); box-shadow: 0 24px 60px rgba(40,30,20,0.25); display: flex; flex-direction: column; align-items: center; gap: 18px">
