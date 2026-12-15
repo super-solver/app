@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sliders prototype</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+@font-face{font-family:Jost;font-weight:500;src:url(/_blob/c3e8849ab9f1143af2f30461208bc376) format('woff2')}
+@font-face{font-family:Jost;font-weight:600;src:url(/_blob/124b64ded0cd3dfa067a669ee199ffce) format('woff2')}
+@font-face{font-family:Jost;font-weight:700;src:url(/_blob/51fd57592ebd0a09833369f191a75580) format('woff2')}
+button{font-family:inherit;cursor:pointer;border:0;padding:0;-webkit-tap-highlight-color:transparent}
+button:active{transform:scale(.96)}
+</style>
+</helmet>
+<div style="width: 1133px; height: 744px; position: relative; box-sizing: border-box; padding: 20px 24px 24px; display: flex; flex-direction: column; gap: 14px; background: linear-gradient(#CDEBF7, #E6F4FB 60%, #BFE3A8); font-family: Jost, system-ui, sans-serif; color: #2D2A27; overflow: hidden; user-select: none; -webkit-user-select: none">
+<div style="display: flex; align-items: center; gap: 14px; height: 64px">
+<div style="width: 56px; height: 56px; flex: none; border-radius: 28px; background: #F2C49B; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" style="fill: none; stroke: #2D2A27; stroke-width: 2.8px; stroke-linecap: round; stroke-linejoin: round"></path></svg></div>
+<div style="display: flex; flex-direction: column; min-width: 0">
+<span style="font-size: 32px; font-weight: 700; line-height: 1.05">{{name}}</span>
+<span style="font-size: 15px; font-weight: 600; color: #6B625A">{{sub}}</span>
+</div>
+<div style="flex: 1"></div>
+<div role="group" aria-label="Level" style="display: flex; gap: 4px; padding: 4px; border-radius: 26px; background: rgba(255,255,255,.7)">
+<sc-for list="{{levels}}" as="l" hint-placeholder-count="3">
+<button onClick="{{l.pick}}" aria-pressed="{{l.on}}" style="height: 44px; padding: 0 16px; border-radius: 22px; background: {{l.bg}}; color: {{l.fg}}; font-size: 16px; font-weight: 700">{{l.label}}</button>
+</sc-for>
+</div>
+<button onClick="{{toggleAxis}}" aria-label="Spin axis" style="height: 52px; padding: 0 12px; border-radius: 26px; background: #FFFDF7; box-shadow: 0 3px 0 rgba(0,0,0,.12); font-size: 14px; font-weight: 700; color: #2D2A27; display: flex; flex-direction: column; justify-content: center; line-height: 1.1"><span>Spin</span><span style="font-size: 12px; font-weight: 600; color: #6B625A">{{axisLabel}}</span></button>
+<button onClick="{{nextPic}}" aria-label="Next picture" style="width: 52px; height: 52px; border-radius: 26px; background: #FFFDF7; box-shadow: 0 3px 0 rgba(0,0,0,.12); display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" style="fill: none; stroke: #2D2A27; stroke-width: 2px"></rect><path d="M6 16l4-4 3 3 2-2 3 3" style="fill: none; stroke: #2D2A27; stroke-width: 2px; stroke-linejoin: round"></path><circle cx="16" cy="9" r="1.6" style="fill: #2D2A27"></circle></svg></button>
+<button onClick="{{toggleNums}}" aria-label="Number helper" aria-pressed="{{numsStr}}" style="width: 52px; height: 52px; border-radius: 26px; background: {{numsBg}}; box-shadow: 0 3px 0 rgba(0,0,0,.12); font-size: 18px; font-weight: 700; color: #2D2A27">12</button>
+<button onClick="{{togglePeek}}" aria-label="Peek at the picture" aria-pressed="{{peekStr}}" style="width: 52px; height: 52px; border-radius: 26px; background: {{peekBg}}; box-shadow: 0 3px 0 rgba(0,0,0,.12); display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" style="fill: none; stroke: #2D2A27; stroke-width: 2px"></path><circle cx="12" cy="12" r="3" style="fill: #2D2A27"></circle></svg></button>
+<button onClick="{{toggleLine}}" aria-label="Line slide (grown-up setting)" aria-pressed="{{lineStr}}" style="height: 52px; padding: 0 14px; border-radius: 26px; background: {{lineBg}}; box-shadow: 0 3px 0 rgba(0,0,0,.12); font-size: 14px; font-weight: 700; color: #2D2A27; display: flex; flex-direction: column; justify-content: center; line-height: 1.1"><span>Line slide</span><span style="font-size: 12px; font-weight: 600; color: #6B625A">{{lineLabel}}</span></button>
+</div>
+<div style="flex: 1; min-height: 0; display: flex; gap: 20px">
+<div style="flex: 1; min-width: 0; border-radius: 28px; background: #FFFDF7; box-shadow: 0 4px 0 rgba(0,0,0,.08); display: flex; align-items: center; justify-content: center; position: relative">
+<div style="width: 580px; height: 580px; position: relative; perspective: 1100px">
+<div style="position: absolute; inset: 0; border-radius: 22px; background: rgba(45,42,39,.10); box-shadow: inset 0 3px 8px rgba(0,0,0,.18); transform-style: preserve-3d; transform: {{boardTf}}; transition: transform {{boardMs}}ms cubic-bezier(.45,.05,.35,1)">
+<sc-for list="{{tiles}}" as="t" hint-placeholder-count="9">
+<button onClick="{{t.tap}}" aria-label="{{t.aria}}" style="position: absolute; left: {{t.x}}px; top: {{t.y}}px; width: {{t.w}}px; height: {{t.w}}px; border-radius: {{t.r}}px; background-image: url({{img}}); background-size: {{bgSize}}; background-position: {{t.bp}}; box-shadow: 0 3px 0 rgba(0,0,0,.18), 0 6px 12px rgba(0,0,0,.12); opacity: {{t.op}}; transform: {{t.tf}}; transition: left {{slideMs}}ms ease-out, top {{slideMs}}ms ease-out, opacity .35s ease, transform .35s cubic-bezier(.3,1.5,.6,1); display: block">
+<sc-if value="{{nums}}"><span style="position: absolute; left: 6px; top: 5px; min-width: {{numSz}}px; height: {{numSz}}px; border-radius: 99px; background: rgba(255,255,255,.88); color: #2A2350; font-size: {{numFs}}px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{t.n}}</span></sc-if>
+</button>
+</sc-for>
+<sc-if value="{{peek}}"><div style="position: absolute; inset: 0; border-radius: 22px; background-image: url({{img}}); background-size: {{bgSize}}; background-position: {{peekPos}}; box-shadow: 0 0 0 6px #FFFFFF, 0 12px 30px rgba(0,0,0,.25); pointer-events: none"></div></sc-if>
+</div>
+</div>
+<sc-if value="{{solved}}">
+<div style="position: absolute; inset: 0; border-radius: 28px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 26px; pointer-events: none">
+<div style="padding: 12px 28px; border-radius: 30px; background: #FFFFFF; box-shadow: 0 8px 24px rgba(0,0,0,.18); font-size: 34px; font-weight: 700; color: #3D7A2E">Super solving! · {{moves}} moves</div>
+</div>
+</sc-if>
+</div>
+<div style="width: 270px; flex: none; border-radius: 28px; background: rgba(255,253,247,.92); box-sizing: border-box; padding: 18px; display: flex; flex-direction: column; align-items: center; gap: 12px">
+<span style="font-size: 16px; font-weight: 700; color: #6B625A">{{moves}} moves</span>
+<div style="width: 190px; height: 190px; border-radius: 18px; background-image: url({{img}}); background-size: 253px 190px; background-position: center; box-shadow: 0 0 0 5px #FFFFFF, 0 8px 18px rgba(0,0,0,.18)"></div>
+<span style="font-size: 14px; font-weight: 700; color: #6B625A">Make this picture</span>
+<div style="flex: 1"></div>
+<button onClick="{{undo}}" aria-label="Undo" style="width: 100%; height: 88px; border-radius: 44px; background: #F0588A; color: #FFFFFF; opacity: {{undoOp}}; box-shadow: 0 6px 0 #B83A66; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 26px; font-weight: 700"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5" style="fill: none; stroke: #FFFFFF; stroke-width: 2.8px; stroke-linecap: round; stroke-linejoin: round"></path><path d="M4 9h10a6 6 0 010 12h-3" style="fill: none; stroke: #FFFFFF; stroke-width: 2.8px; stroke-linecap: round"></path></svg>Undo</button>
+<button onClick="{{startOver}}" style="width: 100%; height: 64px; border-radius: 32px; background: #FFFFFF; color: #2D2A27; box-shadow: 0 5px 0 rgba(0,0,0,.14); display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 21px; font-weight: 700"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 11-2.3-5.7M20 4v5h-5" style="fill: none; stroke: #2D2A27; stroke-width: 2.6px; stroke-linecap: round; stroke-linejoin: round"></path></svg><span style="display: flex; flex-direction: column; line-height: 1.05">Start Over<span style="font-size: 12px; font-weight: 600; color: #6B625A">same mix-up</span></span></button>
+<button onClick="{{newMix}}" style="height: 36px; padding: 0 14px; border-radius: 18px; background: transparent; color: #6B625A; font-size: 14px; font-weight: 600; text-decoration: underline">New mix (prototype only)</button>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1133,"height":744}}'>
+const PICS=[['Cow','/_blob/a3b0cb633f2e4e3ee8461e67f7e60d56'],['Pig','/_blob/ecada466e36b02d832d8cd1c658ff51b'],['Sheep','/_blob/841a21ddaacddae5d4ad3193c800c55f'],['Chicken','/_blob/df0c986b2217b663a7cfae92ae1f98df'],['Horse','/_blob/ebab431feecf2303080366be03ec1ad6'],['Duck','/_blob/09f97d5f0f40a761a4eb7460aa8d8577']];
+const LV=[['Easy',3,40],['Medium',5,160],['Hard',7,320]];
+const S=580;
+class Component extends DCLogic {
+  S(){return Object.assign({lv:0,pic:0,axis:'Y',nums:false,peek:false,line:true,cells:null,start:null,hist:[],moves:0,phase:'show',tf:'none',ms:0,popped:false,solved:false},this.state||{});}
+  componentDidMount(){this.begin(true);}
+  componentWillUnmount(){(this._t||[]).forEach(clearTimeout);}
+  later(ms,f){this._t=this._t||[];this._t.push(setTimeout(f,ms));}
+  solvedCells(N){return [...Array(N*N).keys()];}
+  mix(N,steps){const a=this.solvedCells(N);let g=N*N-1,last=-1;for(let k=0;k<steps||this.isDone(a);k++){const r=Math.floor(g/N),c=g%N,nb=[];if(r>0)nb.push(g-N);if(r<N-1)nb.push(g+N);if(c>0)nb.push(g-1);if(c<N-1)nb.push(g+1);const ch=nb.filter(x=>x!==last);const t=ch[Math.floor(Math.random()*ch.length)];a[g]=a[t];a[t]=N*N-1;last=g;g=t;}return a;}
+  isDone(a){for(let i=0;i<a.length;i++)if(a[i]!==i)return false;return true;}
+  // start sequence: solved picture, last tile pops away, flip on X with a wobble while it mixes, settle
+  begin(fresh){(this._t||[]).forEach(clearTimeout);this._t=[];const st=this.S();const N=LV[st.lv][1];
+    const start=fresh||!st.start?this.mix(N,LV[st.lv][2]):st.start.slice();
+    this.setState({cells:this.solvedCells(N),start:start,hist:[],moves:0,phase:'show',popped:false,solved:false,peek:false,tf:'none',ms:0});
+    this.later(fresh?1600:300,()=>{this.setState({popped:true});this.sfx('pop');});
+    this.later(fresh?2200:900,()=>{this.sfx('whoosh');const Y=this.S().axis==='Y';this.setState({phase:'spin',ms:330,tf:Y?'rotateY(68deg) rotateX(10deg) rotateZ(3deg) scale(.9)':'rotateX(68deg) rotateY(10deg) rotateZ(-3deg) scale(.9)'});});
+    this.later(fresh?2530:1230,()=>{const Y=this.S().axis==='Y';this.setState({cells:start.slice(),ms:300,tf:Y?'rotateY(-36deg) rotateX(-7deg) rotateZ(-2deg) scale(.95)':'rotateX(-36deg) rotateY(-7deg) rotateZ(2deg) scale(.95)'});});
+    this.later(fresh?2830:1530,()=>{this.setState({ms:420,tf:'none'});});
+    this.later(fresh?3250:1950,()=>{this.setState({phase:'play',ms:0});});}
+  ac(){if(!this._ac){try{this._ac=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}if(this._ac&&this._ac.state!=='running')this._ac.resume();return this._ac;}
+  tone(f,t0,d,type,v){const ac=this.ac();if(!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,ac.currentTime+t0);g.gain.setValueAtTime(0.0001,ac.currentTime+t0);g.gain.exponentialRampToValueAtTime(v||0.18,ac.currentTime+t0+0.01);g.gain.exponentialRampToValueAtTime(0.0001,ac.currentTime+t0+d);o.connect(g);g.connect(ac.destination);o.start(ac.currentTime+t0);o.stop(ac.currentTime+t0+d+0.05);}
+  sfx(k){const ac=this.ac();if(!ac)return;
+    if(k==='slide'){const n=ac.createBufferSource(),b=ac.createBuffer(1,ac.sampleRate*0.08,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length);n.buffer=b;const f=ac.createBiquadFilter();f.type='bandpass';f.frequency.value=900;const g=ac.createGain();g.gain.value=0.35;n.connect(f);f.connect(g);g.connect(ac.destination);n.start();this.tone(520,0.05,0.06,'triangle',0.08);}
+    else if(k==='pop'){this.tone(700,0,0.08,'sine',0.2);this.tone(1050,0.05,0.1,'sine',0.15);}
+    else if(k==='whoosh'){const n=ac.createBufferSource(),b=ac.createBuffer(1,ac.sampleRate*0.7,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++){const x=i/d.length;d[i]=(Math.random()*2-1)*Math.sin(Math.PI*x);}n.buffer=b;const f=ac.createBiquadFilter();f.type='bandpass';f.frequency.setValueAtTime(400,ac.currentTime);f.frequency.exponentialRampToValueAtTime(1800,ac.currentTime+0.6);const g=ac.createGain();g.gain.value=0.25;n.connect(f);f.connect(g);g.connect(ac.destination);n.start();}
+    else if(k==='win'){[523,659,784,1047].forEach((f,i)=>this.tone(f,i*0.11,0.35,'triangle',0.16));this.tone(1319,0.5,0.6,'sine',0.12);}
+    else if(k==='nope'){this.tone(220,0,0.08,'square',0.04);}}
+  tap(home){const st=this.S();if(st.phase!=='play'||st.solved)return;const N=LV[st.lv][1];const a=st.cells.slice();const gi=a.indexOf(N*N-1),ti=a.indexOf(home);
+    const gr=Math.floor(gi/N),gc=gi%N,tr=Math.floor(ti/N),tc=ti%N;let steps=0;
+    if(Math.abs(gr-tr)+Math.abs(gc-tc)===1)steps=1;else if(st.line&&(gr===tr||gc===tc))steps=Math.abs(gr-tr)+Math.abs(gc-tc);
+    if(!steps){this.sfx('nope');return;}
+    const dr=Math.sign(tr-gr),dc=Math.sign(tc-gc);let g=gi;for(let k=0;k<steps;k++){const n=g+dr*N+dc;a[g]=a[n];a[n]=N*N-1;g=n;}
+    const hist=st.hist.concat([st.cells]);const done=this.isDone(a);this.sfx('slide');
+    this.setState({cells:a,hist:hist,moves:st.moves+1});
+    if(done){this.later(260,()=>{this.setState({solved:true,popped:false});this.sfx('win');});}}
+  renderVals(){const st=this.S();const N=LV[st.lv][1];const t=S/N,gp=N<=3?6:N<=5?4:3,rad=N<=3?14:N<=5?9:6;const cells=st.cells||this.solvedCells(N);
+    const pos={};cells.forEach((h,i)=>{pos[h]=i;});const last=N*N-1;
+    const tiles=[...Array(N*N).keys()].map(h=>{const i=pos[h],r=Math.floor(i/N),c=i%N,hr=Math.floor(h/N),hc=h%N;const isGap=h===last;
+      const gone=isGap&&st.popped;const hide=isGap&&st.phase!=='show'&&!st.solved&&!st.popped;
+      return {x:Math.round(c*t+gp/2),y:Math.round(r*t+gp/2),w:Math.round(t-gp),r:rad,n:h+1,aria:'Tile '+(h+1),bp:(-(S/6+hc*t+gp/2)).toFixed(1)+'px '+(-(hr*t+gp/2)).toFixed(1)+'px',
+        op:(isGap&&(gone||hide||st.phase==='spin'||st.phase==='play'))?0:1,tf:gone?'translateY(-30px) scale(1.2)':'none',tap:()=>this.tap(h)};});
+    const lvls=LV.map((l,i)=>({label:l[1]+'×'+l[1],on:i===st.lv?'true':'false',bg:i===st.lv?'#7A4A24':'transparent',fg:i===st.lv?'#FFFFFF':'#2D2A27',pick:()=>{this.setState({lv:i,start:null},()=>this.begin(true));}}));
+    return {name:PICS[st.pic][0],img:PICS[st.pic][1],sub:LV[st.lv][0]+' · '+N+' × '+N+' slider'+(st.phase==='play'&&!st.solved?' · tap a tile next to the gap':''),levels:lvls,tiles:tiles,
+      bgSize:(S*4/3).toFixed(1)+'px '+S+'px',peekPos:(-S/6).toFixed(1)+'px 0px',boardTf:st.tf,boardMs:st.ms,slideMs:st.phase==='play'?140:0,
+      nums:st.nums,numSz:N<=3?30:N<=5?22:18,numFs:N<=3?17:N<=5?13:11,numsStr:st.nums?'true':'false',numsBg:st.nums?'#FFD45C':'#FFFDF7',
+      peek:st.peek,peekStr:st.peek?'true':'false',peekBg:st.peek?'#FFD45C':'#FFFDF7',line:st.line,lineStr:st.line?'true':'false',lineBg:st.line?'#BFE8C9':'#FFFDF7',lineLabel:st.line?'ON (testing)':'OFF (release)',axisLabel:st.axis+' axis',toggleAxis:()=>{this.setState({axis:st.axis==='Y'?'X':'Y'},()=>this.begin(false));},
+      moves:st.moves,solved:st.solved,undoOp:st.hist.length&&!st.solved?1:0.45,
+      toggleNums:()=>this.setState({nums:!st.nums}),togglePeek:()=>this.setState({peek:!st.peek}),toggleLine:()=>this.setState({line:!st.line}),
+      nextPic:()=>{this.setState({pic:(st.pic+1)%PICS.length,start:null},()=>this.begin(true));},
+      undo:()=>{const s=this.S();if(!s.hist.length||s.solved||s.phase!=='play')return;const h=s.hist.slice();const prev=h.pop();this.sfx('slide');this.setState({cells:prev,hist:h,moves:s.moves+1});},
+      startOver:()=>this.begin(false),newMix:()=>this.begin(true)};}
+}
+</script>
+</body>
+</html>
