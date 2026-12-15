@@ -27,8 +27,8 @@ button:active{transform:scale(.96)}
 </div>
 <div style="flex: 1"></div>
 <div role="group" aria-label="Level" style="display: flex; gap: 4px; padding: 4px; border-radius: 26px; background: rgba(255,255,255,.7)">
-<sc-for list="{{levels}}" as="l" hint-placeholder-count="3">
-<button onClick="{{l.pick}}" aria-pressed="{{l.on}}" style="height: 44px; padding: 0 16px; border-radius: 22px; background: {{l.bg}}; color: {{l.fg}}; font-size: 16px; font-weight: 700">{{l.label}}</button>
+<sc-for list="{{levels}}" as="l" hint-placeholder-count="5">
+<button onClick="{{l.pick}}" aria-pressed="{{l.on}}" style="height: 44px; padding: 0 11px; border-radius: 22px; background: {{l.bg}}; color: {{l.fg}}; font-size: 16px; font-weight: 700">{{l.label}}</button>
 </sc-for>
 </div>
 <button onClick="{{toggleAxis}}" aria-label="Spin axis" style="height: 52px; padding: 0 12px; border-radius: 26px; background: #FFFDF7; box-shadow: 0 3px 0 rgba(0,0,0,.12); font-size: 14px; font-weight: 700; color: #2D2A27; display: flex; flex-direction: column; justify-content: center; line-height: 1.1"><span>Spin</span><span style="font-size: 12px; font-weight: 600; color: #6B625A">{{axisLabel}}</span></button>
@@ -77,7 +77,7 @@ button:active{transform:scale(.96)}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1133,"height":744}}'>
 const PICS=[['Cow','/_blob/a3b0cb633f2e4e3ee8461e67f7e60d56'],['Pig','/_blob/ecada466e36b02d832d8cd1c658ff51b'],['Sheep','/_blob/841a21ddaacddae5d4ad3193c800c55f'],['Chicken','/_blob/df0c986b2217b663a7cfae92ae1f98df'],['Horse','/_blob/ebab431feecf2303080366be03ec1ad6'],['Duck','/_blob/09f97d5f0f40a761a4eb7460aa8d8577']];
-const LV=[['Easy',3,40],['Medium',5,160],['Hard',7,320]];
+const LV=[['Easy',3,40],['Medium',4,90],['Hard',5,160],['Superstar',6,240],['SuperNova',7,320]];
 const S=580;
 class Component extends DCLogic {
   S(){return Object.assign({lv:0,pic:0,axis:'Y',flash:false,nums:false,peek:false,line:true,cells:null,start:null,hist:[],moves:0,phase:'show',tf:'none',ms:0,popped:false,solved:false},this.state||{});}
@@ -116,7 +116,7 @@ class Component extends DCLogic {
     const hist=st.hist.concat([st.cells]);const done=this.isDone(a);this.sfx('slide');
     this.setState({cells:a,hist:hist,moves:st.moves+1});
     if(done){this.later(260,()=>{this.setState({solved:true,popped:false});this.sfx('win');});}}
-  renderVals(){const st=this.S();const N=LV[st.lv][1];const t=S/N,gp=N<=3?6:N<=5?4:3,rad=N<=3?14:N<=5?9:6;const cells=st.cells||this.solvedCells(N);
+  renderVals(){const st=this.S();const N=LV[st.lv][1];const t=S/N,gp=N<=3?6:N<=4?5:N<=5?4:3,rad=N<=3?14:N<=4?11:N<=5?9:7;const cells=st.cells||this.solvedCells(N);
     const pos={};cells.forEach((h,i)=>{pos[h]=i;});const last=N*N-1;
     const tiles=[...Array(N*N).keys()].map(h=>{const i=pos[h],r=Math.floor(i/N),c=i%N,hr=Math.floor(h/N),hc=h%N;const isGap=h===last;
       const gone=isGap&&st.popped;const hide=isGap&&st.phase!=='show'&&!st.solved&&!st.popped;
