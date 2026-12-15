@@ -16,9 +16,9 @@ const DEV = /[?&]dev\b/.test(location.search);
 
 const PACKS=[
  {k:'farm',name:'Farm Animals',at:0,items:['Cow','Pig','Sheep','Chicken','Horse','Duck'],tints:['#FCE6C8','#F9D3DA','#E8EEF5','#FFF0C2','#EADBC8','#DDF0F7']},
- {k:'pets',name:'Domestic Pets',at:3,items:['Cat','Rabbit','Hamster','Goldfish','Parrot','Turtle'],tints:['#F8D9E2','#EFE3D6','#FBE6C9','#FFE0C7','#DDF2D2','#D9EEDF']},
- {k:'sea',name:'Sea Creatures',at:6,items:['Octopus','Whale','Dolphin','Crab','Sea Turtle','Clownfish'],tints:['#CFE6F8','#D6E2F5','#D3EEF5','#FADAD2','#D5F0E6','#FFE2C8']},
- {k:'dogs',name:'Dogs',at:9,items:['Puppy','Beagle','Poodle','Dalmatian','Corgi','Retriever'],tints:['#D8EDCF','#F2E3CF','#F1E0EE','#ECECEC','#FBE3C6','#F6E7C4']}];
+ {k:'dogs',name:'Dogs',at:3,items:['Puppy','Beagle','Poodle','Dalmatian','Corgi','Retriever'],tints:['#D8EDCF','#F2E3CF','#F1E0EE','#ECECEC','#FBE3C6','#F6E7C4']},
+ {k:'pets',name:'Domestic Pets',at:6,items:['Cat','Rabbit','Hamster','Goldfish','Parrot','Turtle'],tints:['#F8D9E2','#EFE3D6','#FBE6C9','#FFE0C7','#DDF2D2','#D9EEDF']},
+ {k:'sea',name:'Sea Creatures',at:9,items:['Octopus','Whale','Dolphin','Crab','Sea Turtle','Clownfish'],tints:['#CFE6F8','#D6E2F5','#D3EEF5','#FADAD2','#D5F0E6','#FFE2C8']}];
 // Levels (0.1.15): Easy 12, Medium 20, Hard 24, Superstar 35 (secret, opens after Hard), SuperNova 48 with turning (hidden, not offered yet).
 // fade: Hard Mode Fades Helpers. Outlines (o) fade first, then the guide picture (g) (Ross 12-14): each starts fading at *0 of the pieces placed and is off for good at *1.
 const DIFFS={easy:{c:4,r:3,label:'Easy',long:'Easy'},med:{c:5,r:4,label:'Med',long:'Medium'},hard:{c:6,r:4,label:'Hard',long:'Hard',fade:{o0:.2,o1:.45,g0:.33,g1:.58}},star:{c:7,r:5,label:'',long:'Superstar',fade:{o0:.1,o1:.3,g0:.2,g1:.45}},nova:{c:8,r:6,label:'',long:'SuperNova',turn:true}};
