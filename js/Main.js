@@ -196,8 +196,8 @@ class Component extends DCLogic {
     const id=this._slId,t0=performance.now(),D=800;const ease=(p)=>p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
     const step=(now)=>{if(id!==this._slId)return;const el=this._slFace;const p=Math.min(1,(now-t0)/D),a=180*ease(p),w=Math.sin(Math.PI*p);
       const tf=ax==='Y'?'rotateY('+a.toFixed(1)+'deg) rotateX('+(8*w).toFixed(1)+'deg) rotateZ('+(3*w).toFixed(1)+'deg) scale('+(1-.1*w).toFixed(3)+')':'rotateX('+a.toFixed(1)+'deg) rotateY('+(8*w).toFixed(1)+'deg) rotateZ('+(-3*w).toFixed(1)+'deg) scale('+(1-.1*w).toFixed(3)+')';
-      if(p<1){if(el)el.style.transform=tf;this._slR=requestAnimationFrame(step);}
-      else{if(el)el.style.transform='none';this.slSet({cells:start.slice()});requestAnimationFrame(()=>requestAnimationFrame(()=>{if(id!==this._slId)return;this.slSet({phase:'play'});this.sfx('pop');this.slLater(350,()=>this.snudge());this.sidle();}));}};
+      if(p<1){if(el){el.style.transform=tf;/* Safari can draw the front tiles mirrored past 90 deg: show only the face that points at the viewer */const fr=el.children[0],bk=el.children[1];if(fr)fr.style.visibility=a>90?'hidden':'';if(bk)bk.style.visibility=a>90?'':'hidden';}this._slR=requestAnimationFrame(step);}
+      else{if(el){el.style.transform='none';[...el.children].forEach(c=>{c.style.visibility='';});}this.slSet({cells:start.slice()});requestAnimationFrame(()=>requestAnimationFrame(()=>{if(id!==this._slId)return;this.slSet({phase:'play'});this.sfx('pop');this.slLater(350,()=>this.snudge());this.sidle();}));}};
     this._slR=requestAnimationFrame(step);}
   // Nudge hint (Ross 12-15): a tile next to the empty square slides halfway in and back, twice. With Slide a Whole Row on,
   // every other nudge moves a line of 2+ tiles together. Repeats after 7 s without a move. Off in Settings > Play.
