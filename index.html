@@ -5,7 +5,7 @@
 <title>Super Solver</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="description" content="Super Solver: jigsaw puzzles for iPad.">
-<meta name="theme-color" content="#EDEAE5">
+<meta name="theme-color" content="#FFF4D6">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <!-- No black-translucent (Ross 12-15 photo): on iPadOS 26+ it leaves a frosted/light band over the status bar. With the default style the page starts below the status bar, and WebKit paints the bar in the colour of #topfill (full-width fixed strip at the top). Takes effect after the icon is removed and added again. -->
@@ -17,6 +17,13 @@
 <link rel="apple-touch-icon" sizes="167x167" href="icons/icon-167.png">
 <link rel="apple-touch-icon" sizes="152x152" href="icons/icon-152.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<script>
+// 0.3.1 (Ross 12-15 photo: bar light everywhere): iPadOS seems to take the status-bar colour from the page background when the app opens,
+// before the app script runs. Paint the saved theme's Start colour on <html> right away (Crayon or Plain, light or dark), before any CSS.
+(function(){try{var s=JSON.parse(localStorage.getItem('supersolver.app')||'{}'),m=s.mode||'light',d=m==='dark'||(m==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);
+var c=s.plain?(d?'#1F2A42':'#EDEAE5'):(d?'#1E222B':'#FFF4D6'),h=document.documentElement;h.dataset.theme=d?'dark':'light';h.style.background=c;
+var t=document.querySelector('meta[name=theme-color]');if(t)t.setAttribute('content',c);}catch(e){}})();
+</script>
 <link rel="stylesheet" href="graykit/graykit.css">
 <link rel="stylesheet" href="graykit/graykit-components.css">
 <link rel="stylesheet" href="css/app.css">
