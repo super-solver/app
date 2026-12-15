@@ -2,7 +2,7 @@
 
 Updated 15-Dec-2026. Ross sets the order; one step at a time, each one shown with screenshots before it ships.
 
-## Shipped (live up to 0.3.1)
+## Shipped (live up to 0.3.2)
 - 0.1.0 to 0.1.10: jigsaw app on GitHub Pages: 4 packs × 6 puzzles, Easy/Medium/Hard, snap, guide, music, light/dark, grown-up PIN and Settings copied from Peck & Say, Jigsaw/Sliders toggle (Sliders "Coming soon").
 - 0.1.11 to 0.1.13: Graykit base colours; playful skins (Crayon + Farm/Pets/Sea/Dogs, light and dark), Playful/Plain look.
 - 0.1.14: My Puzzles (own photos, on the device only).
@@ -24,6 +24,7 @@ Updated 15-Dec-2026. Ross sets the order; one step at a time, each one shown wit
 - 0.2.51: iPad status bar uses the standard style with a solid top strip (no frosted band; re-add the icon), picker moves up one level after a solve, Grown-Ups Only hold gate before Add a Puzzle, slider numbers solid white with glow, solid Undo when off, Superstar line says 35 pieces.
 - 0.3.0: sliders in every pack; pack order Farm, Dogs, Pets, Sea (Start screen too); pack reset asks Jigsaw / Sliders / Both; Slide a Whole Row off by default; the app ships its own Wow (Pixabay, ejah_music), Settings can replace it.
 - 0.3.1: status bar, second try: the saved theme colour is painted before anything else loads, and the manifest no longer sets a fixed light theme colour (re-add the icon).
+- 0.3.2: slider spin on iPad: tiles hide when turned away, so the picture no longer shows reversed (Ross 12-15).
 
 ## Next, in order
 1. Ross tests 0.3.0 on the iPad (status bar after re-adding the icon, sliders in every pack); fix what he finds.
@@ -42,7 +43,6 @@ Updated 15-Dec-2026. Ross sets the order; one step at a time, each one shown wit
 - Peck & Say uses the same stage fit code that cut off on iPhone in 0.1.20; it may need the 0.1.21 fix.
 
 ## Parked
-- Slider spin on iPad (Ross 15-Dec, later): Top to Bottom spin shows the picture upside down, then snaps upright (Side to Side likely mirrored). Likely Safari not hiding the front tiles past halfway; fix = -webkit-backface-visibility: hidden on each tile, check on iPad.
 - Mocked 12-14, not approved for build: SuperNova picker on the puzzle card (E M H, star, SuperNova coin; subtle orbit when solved). Falling star moved to Polish pass.
 - SuperNova: rules, unlock and screens (it unlocks only once Superstar is reached in both Jigsaw and Sliders).
 - Secret 7th puzzle.
