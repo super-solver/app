@@ -121,7 +121,7 @@ class Component extends DCLogic {
   mix(N,steps){const a=this.solvedCells(N);let g=N*N-1,last=-1;for(let k=0;k<steps||this.isDone(a);k++){const r=Math.floor(g/N),c=g%N,nb=[];if(r>0)nb.push(g-N);if(r<N-1)nb.push(g+N);if(c>0)nb.push(g-1);if(c<N-1)nb.push(g+1);const ch=nb.filter(x=>x!==last);const t=ch[Math.floor(Math.random()*ch.length)];a[g]=a[t];a[t]=N*N-1;last=g;g=t;}return a;}
   isDone(a){for(let i=0;i<a.length;i++)if(a[i]!==i)return false;return true;}
   // start sequence: solved picture, last tile pops away, flip on X with a wobble while it mixes, settle
-  begin(fresh){(this._t||[]).forEach(clearTimeout);clearTimeout(this._idle);this._t=[];cancelAnimationFrame(this._raf);const st=this.S();const N=LV[st.lv][1];
+  begin(fresh){(this._t||[]).forEach(clearTimeout);clearTimeout(this._idle);this._nn=0;this._t=[];cancelAnimationFrame(this._raf);const st=this.S();const N=LV[st.lv][1];
     const start=fresh||!st.start?this.mix(N,LV[st.lv][2]):st.start.slice();
     this.setState({flash:false,cells:this.solvedCells(N),start:start,hist:[],moves:0,phase:'show',popped:false,solved:false,merge:false,fin:false,conf:[],peek:false,tf:'none',ms:0,nudge:null});
     this.later(fresh?1600:300,()=>{this.setState({popped:true});this.sfx('pop');});
@@ -135,8 +135,11 @@ class Component extends DCLogic {
 
   // nudge hint (Ross 12-15): a tile next to the gap slides halfway in and back, twice; again after 7 s without a move
   doNudge(){const st=this.S();if(st.phase!=='play'||st.solved||st.hint!=='Nudge')return;const N=LV[st.lv][1];const g=st.cells.indexOf(N*N-1),r=Math.floor(g/N),c=g%N;const nb=[];
-    if(r>0)nb.push([g-N,0,1]);if(r<N-1)nb.push([g+N,0,-1]);if(c>0)nb.push([g-1,1,0]);if(c<N-1)nb.push([g+1,-1,0]);const pk=nb[Math.floor(Math.random()*nb.length)];
-    this.setState({nudge:{h:st.cells[pk[0]],dx:pk[1],dy:pk[2]},nk:st.nk+1});this.later(2300,()=>{if(this.S().nk===st.nk+1)this.setState({nudge:null});});}
+    if(r>0)nb.push([g-N,0,1,r]);if(r<N-1)nb.push([g+N,0,-1,N-1-r]);if(c>0)nb.push([g-1,1,0,c]);if(c<N-1)nb.push([g+1,-1,0,N-1-c]);
+    // with Line slide on, every other idle nudge moves a whole line (2+ tiles) toward the gap, to teach batch moves
+    this._nn=(this._nn||0)+1;const lines=nb.filter(x=>x[3]>=2);const batch=st.line&&lines.length&&this._nn%2===0;const pool=batch?lines:nb;const pk=pool[Math.floor(Math.random()*pool.length)];
+    const hs=[];const n=batch?Math.min(pk[3],2+Math.floor(Math.random()*(pk[3]-1))):1;for(let k=0;k<n;k++){const ix=pk[0]-(pk[1]*k)-(pk[2]*N*k);hs.push(st.cells[ix]);}
+    this.setState({nudge:{hs:hs,dx:pk[1],dy:pk[2]},nk:st.nk+1});this.later(2300,()=>{if(this.S().nk===st.nk+1)this.setState({nudge:null});});}
   idle(){clearTimeout(this._idle);this._idle=setTimeout(()=>{this.doNudge();this.idle();},7000);}
   ac(){if(!this._ac){try{this._ac=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}if(this._ac&&this._ac.state!=='running')this._ac.resume();return this._ac;}
   tone(f,t0,d,type,v){const ac=this.ac();if(!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,ac.currentTime+t0);g.gain.setValueAtTime(0.0001,ac.currentTime+t0);g.gain.exponentialRampToValueAtTime(v||0.18,ac.currentTime+t0+0.01);g.gain.exponentialRampToValueAtTime(0.0001,ac.currentTime+t0+d);o.connect(g);g.connect(ac.destination);o.start(ac.currentTime+t0);o.stop(ac.currentTime+t0+d+0.05);}
@@ -176,7 +179,7 @@ class Component extends DCLogic {
     const tiles=[...Array(N*N).keys()].map(h=>{const i=pos[h],r=Math.floor(i/N),c=i%N,hr=Math.floor(h/N),hc=h%N;const isGap=h===last;
       const gone=isGap&&st.popped;const hide=isGap&&st.phase!=='show'&&!st.solved&&!st.popped;
       if(st.merge)return {nx:'0px',ny:'0px',anim:'none',z:1,x:(c*t).toFixed(2),y:(r*t).toFixed(2),w:(t+0.6).toFixed(2),r:0,n:h+1,aria:'Tile '+(h+1),bp:(-(S/6+hc*t)).toFixed(1)+'px '+(-(hr*t)).toFixed(1)+'px',sh:'0 0 0 rgba(0,0,0,0), 0 0 0 rgba(0,0,0,0)',op:1,tf:'none',tap:()=>{}};
-      return {x:Math.round(c*t+gp/2),y:Math.round(r*t+gp/2),w:Math.round(t-gp),r:rad,n:h+1,aria:'Tile '+(h+1),bp:(-(S/6+hc*t+gp/2)).toFixed(1)+'px '+(-(hr*t+gp/2)).toFixed(1)+'px',sh:'0 3px 0 rgba(0,0,0,.18), 0 6px 12px rgba(0,0,0,.12)',nx:nu&&nu.h===h?(nu.dx*t*0.5).toFixed(0)+'px':'0px',ny:nu&&nu.h===h?(nu.dy*t*0.5).toFixed(0)+'px':'0px',anim:nu&&nu.h===h?'nudge 1s cubic-bezier(.45,0,.3,1) 2':'none',z:nu&&nu.h===h?3:1,
+      return {x:Math.round(c*t+gp/2),y:Math.round(r*t+gp/2),w:Math.round(t-gp),r:rad,n:h+1,aria:'Tile '+(h+1),bp:(-(S/6+hc*t+gp/2)).toFixed(1)+'px '+(-(hr*t+gp/2)).toFixed(1)+'px',sh:'0 3px 0 rgba(0,0,0,.18), 0 6px 12px rgba(0,0,0,.12)',nx:nu&&nu.hs.includes(h)?(nu.dx*t*0.5).toFixed(0)+'px':'0px',ny:nu&&nu.hs.includes(h)?(nu.dy*t*0.5).toFixed(0)+'px':'0px',anim:nu&&nu.hs.includes(h)?'nudge 1s cubic-bezier(.45,0,.3,1) 2':'none',z:nu&&nu.hs.includes(h)?3:1,
         op:(isGap&&(gone||hide||st.phase==='spin'||(st.phase==='play'&&!st.merge)))?0:1,tf:gone?'translateY(-30px) scale(1.2)':'none',tap:()=>this.tap(h)};});
     const sc=st.start||cells;const bpos={};sc.forEach((h,i)=>{bpos[h]=i;});const back=[...Array(N*N).keys()].map(h=>{const i=bpos[h],r=Math.floor(i/N),c=i%N,hr=Math.floor(h/N),hc=h%N;return {x:Math.round(c*t+gp/2),y:Math.round(r*t+gp/2),w:Math.round(t-gp),r:rad,bp:(-(S/6+hc*t+gp/2)).toFixed(1)+'px '+(-(hr*t+gp/2)).toFixed(1)+'px',op:h===last?0:1};});
     const gi=cells.indexOf(last),ggr=Math.floor(gi/N),ggc=gi%N;
