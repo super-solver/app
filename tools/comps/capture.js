@@ -59,4 +59,12 @@ await run('MyPuzzles',base,async(p,tap)=>{await tap(p.getByText('Tap to Play'));
 await run('About',base,async(p,tap)=>{await tap(p.locator('h1').first(),2300);await p.waitForTimeout(400);});
 await run('Pin',base,async(p,tap)=>{await tap(p.getByText('Tap to Play'));await tap(p.locator('[aria-label*="ettings"][aria-label*="hold"]').first(),1300);for(const k of '12')await tap(p.getByRole('button',{name:k,exact:true}).first());});
 await run('Settings',base,async(p,tap)=>{await tap(p.getByText('Tap to Play'));await tap(p.locator('[aria-label*="ettings"][aria-label*="hold"]').first(),1300);for(const k of '1234')await tap(p.getByRole('button',{name:k,exact:true}).first());await p.waitForTimeout(600);});
+const pinIn=async(p,tap)=>{await tap(p.getByText('Tap to Play'));await tap(p.locator('[aria-label*="ettings"][aria-label*="hold"]').first(),1300);for(const k of '1234')await tap(p.getByRole('button',{name:k,exact:true}).first());await p.waitForTimeout(600);};
+// 0.2.51 / 0.3.0 boards: Grown-Ups Only gate, slider board (light + dark, Number helper on), Unlocks reset choice
+await run('Gate',base,async(p,tap)=>{await tap(p.getByText('Tap to Play'));await tap(p.getByRole('button',{name:/^My Puzzles/}).first());await tap(p.getByRole('button',{name:/Add a Puzzle/}).first());await p.waitForTimeout(500);});
+const slState=(m)=>Object.assign({},base,{mode:m,game:'sliders',sprog:{'farm:0':{easy:true}},ssel:{'farm:0':'med'},slNums:true,slideNudge:false});
+const toSlider=async(p,tap)=>{await toPack(p,tap);await tap(p.getByRole('button',{name:/^Play Medium/}).first());await p.waitForTimeout(4600);};
+await run('SliderPlay',slState('light'),toSlider);
+await run('SliderPlayDark',slState('dark'),toSlider);
+await run('Unlocks',Object.assign({},base,{sprog:{'farm:0':{easy:true}}}),async(p,tap)=>{await pinIn(p,tap);await tap(p.getByText('Unlocks',{exact:true}).first());await tap(p.getByRole('button',{name:'Reset Pack…'}).first());});
 fs.writeFileSync(OUT+'/../snap.json',JSON.stringify(shots));await b.close();})().catch(e=>{console.error(String(e).slice(0,800));process.exit(1)});
