@@ -14,7 +14,7 @@ day = datetime.datetime.now(ZoneInfo('America/Los_Angeles')).strftime('%d-%b-%Y'
 
 SKIP = {'sw.js', 'README.md', 'LICENSE', 'CHANGELOG.md', 'tokens.json'}
 files = []
-for top in ['index.html', 'manifest.webmanifest', 'css', 'js', 'graykit', 'icons', 'art', 'data']:
+for top in ['index.html', 'manifest.webmanifest', 'css', 'js', 'graykit', 'icons', 'art', 'data', 'sounds']:
     if os.path.isfile(top):
         files.append(top)
         continue

@@ -1,4 +1,4 @@
-// Sliders (0.2.50): My Puzzles slider ribbon + board, Hard solve -> Superstar unlocked, Superstar medal, Settings > Play slider rows, other packs say coming soon.
+// Sliders (0.2.50): My Puzzles slider ribbon + board, Hard solve -> Superstar unlocked, Superstar medal, Settings > Play slider rows, every pack has sliders (0.3.0): the 3rd Easy slider solve opens Dogs.
 // Usage: node tools/tests/sliders-more.js [OUTDIR]   (needs :8765 and /tmp/mp/photo.jpg)
 const {chromium}=require('/opt/node-tools/node_modules/playwright-core');const fs=require('fs');const OUT=(process.argv[2]||'/mnt/project-files/super-solver/screens/sliders-build')+'/';
 const PHOTO=fs.readFileSync('/tmp/mp/photo.jpg').toString('base64');
@@ -22,11 +22,11 @@ await tap(p.getByRole('button',{name:'Try Superstar'}),3900);await p.screenshot(
 // Superstar one move from solved -> medal
 await seed({sprog:{'farm:1':{easy:true,med:true,hard:true}},ssel:{'farm:1':'star'},sboard:{'farm:1|star':{start:near(6),cells:near(6),moves:80}}});await tap(p.getByText('Farm Animals').first());
 await tap(p.getByRole('button',{name:'Play Superstar'}).first(),900);await tap(p.getByRole('button',{name:'Tile 35'}),2400);await p.waitForTimeout(2000);await p.screenshot({path:OUT+'24-superstar-medal.png'});
-// other pack: coming soon; a 3rd Easy slider solve opens Domestic Pets
+// a 3rd Easy slider solve opens Dogs (0.3.0 order), which has sliders
 await seed({sprog:{'farm:0':{easy:true},'farm:1':{easy:true}},sboard:{'farm:2|easy':{start:near(3),cells:near(3),moves:9}}});await tap(p.getByText('Farm Animals').first());
 await p.evaluate(()=>document.querySelector('.noscroll').scrollLeft=400);await p.waitForTimeout(400);
 await tap(p.getByRole('button',{name:'Play Easy'}).nth(2),900);await tap(p.getByRole('button',{name:'Tile 8'}),3200);await p.screenshot({path:OUT+'25-new-pack.png'});
 console.log('new pack text',await p.getByText('New pack unlocked:').count());
 await tap(p.getByRole('button',{name:'Back',exact:true}),900);await tap(p.getByRole('button',{name:'Back',exact:true}),900);await p.screenshot({path:OUT+'26-home.png'});
-await tap(p.getByText('Domestic Pets').first(),900);await p.screenshot({path:OUT+'27-pets-soon.png'});console.log('pets soon',await p.getByText('Sliders are on the way!').count());
+await tap(p.getByText('Dogs').first(),900);await p.screenshot({path:OUT+'27-dogs-sliders.png'});console.log('dogs slider cards',await p.locator('[role=img][aria-label$=" slider"]').count(),'soon',await p.getByText('Sliders are on the way!').count());
 console.log('errs',errs);await ctx.close();await b.close();})();
