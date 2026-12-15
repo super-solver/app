@@ -1,4 +1,4 @@
-// Pack screen Jigsaw/Sliders toggle: Sliders shows the coming-soon card; choice is remembered.
+// Pack screen Jigsaw/Sliders toggle: Farm Animals shows slider cards (0.2.50); choice is remembered.
 const {chromium}=require('/opt/node-tools/node_modules/playwright-core');const SH='/mnt/project-files/super-solver/screens/';
 (async()=>{const b=await chromium.launch({executablePath:'/opt/pw-browsers/chromium-1243/chrome-linux64/chrome'});
 for(const [tag,vw,vh,mode] of [['ipad',1133,744,'light'],['ipad-dark',1133,744,'dark'],['iphone',852,393,'light']]){
@@ -9,6 +9,6 @@ await p.goto('http://localhost:8765/?nosw');await p.evaluate(m=>localStorage.set
 await tap(p.getByText('Tap to Play'));await tap(p.getByText('Farm Animals').first());
 await p.screenshot({path:`${SH}sliders-jigsaw-${tag}.png`});
 await tap(p.getByRole('radio',{name:/Sliders/}));await p.waitForTimeout(500);await p.screenshot({path:`${SH}sliders-soon-${tag}.png`});
-console.log(tag,'soon shown',await p.getByText('Sliders are on the way!').count(),'saved',await p.evaluate(()=>JSON.parse(localStorage.getItem('supersolver.app')).game));
+console.log(tag,'slider cards',await p.locator('[role=img][aria-label$=" slider"]').count(),'saved',await p.evaluate(()=>JSON.parse(localStorage.getItem('supersolver.app')).game));
 await tap(p.getByRole('radio',{name:/Jigsaw/}));console.log(tag,'back to jigsaw cards',await p.locator('[role=img][aria-label$="puzzle"]').count(),'errs',errs);await ctx.close();}
 await b.close();})();
