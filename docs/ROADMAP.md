@@ -30,6 +30,7 @@ Updated 15-Dec-2026. Ross sets the order; one step at a time, each one shown wit
 - Idle shimmer: pack tiles and puzzle thumbnails now and then shimmer with a wipe (like the Superstar medal) to invite a tap. Long interval, only one shimmer on screen at a time.
 - Falling-star easter egg in Farm dark (mocked 12-14, canvas P3).
 - Other small easter eggs.
+- Superstar medal shimmer: the wipe should travel fully off the medal (today it stops at the right edge, then vanishes abruptly) (Ross 15-Dec).
 - Home with more than 4 packs needs the swipeable Home first (Home is a fixed 4-tile grid today).
 
 ## Notes for later
