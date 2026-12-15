@@ -10,7 +10,7 @@ def cell(l, h): return f'<div style="display:flex;flex-direction:column;gap:6px"
 G = lambda *a: f'<div style="display:grid;grid-template-columns:repeat({len(a)},1fr);gap:12px 18px">{"".join(a)}</div>'
 note = lambda t: f'<div style="font-size:13px;line-height:1.45;background:#FFF6DC;border-left:5px solid #FFB224;border-radius:8px;padding:8px 12px">{t}</div>'
 body = G(cell('1 · Pack ribbon, Sliders on: square pictures', img('sl-ribbon', 530)), cell('2 · Easy 3 × 3: tap a tile next to the gap', img('sl-puzzle-easy', 530))) + \
-  G(*[cell(l, img(f'sl-start-{i}', 255)) for i, l in enumerate(['3a · Solved picture, about 2 s', '3b · Bottom-right tile pops away', '3c · Quick spin while it mixes', '3d · Settles: ready to play'], 1)]) + \
+  G(*[cell(l, img(f'sl-start-{i}', 200)) for i, l in enumerate(['3a · Solved, about 2 s', '3b · Last tile pops away', '3c · Flips forward on X, slight wobble', '3d · Swings back, tiles mixed', '3e · Settles: ready'], 1)]) + \
   G(cell('4 · Medium 5 × 5, dark, number helper on', img('sl-puzzle-med-dark', 530)), cell('5 · Solved: same fanfare and Solved screen, square picture', img('sl-solved', 530))) + \
   note('<b>Levels:</b> Easy 3 × 3, Medium 5 × 5, Hard 7 × 7. Superstar 9 × 9 is secret after Hard (later). SuperNova slider is super secret, rules to be decided (later). Slider checkmarks and pack unlocks are separate from the jigsaw.<br>'
        '<b>Buttons:</b> Undo (big, pink), Start Over (back to the same mix-up, with the spin). Header: picture button = Peek (shows the whole picture over the board); the piece-outline button becomes the number helper (grown-up default in Settings). Line slide (tap a tile in the gap\'s row or column) is a grown-up setting, ON while testing, OFF at release.<br>'

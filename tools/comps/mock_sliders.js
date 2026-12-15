@@ -46,7 +46,7 @@ const hideDev=async(p)=>p.evaluate(()=>{document.querySelectorAll('div,span').fo
   await p.evaluate(([N,sc,img])=>{setSub('Easy · 3 × 3 slider');mkPuzzle(N,sc,{img,moves:4});},[N,sc,img]);await p.waitForTimeout(300);await p.screenshot({path:`${OUT}/sl-puzzle-easy.png`});
   const card=await p.evaluate(()=>{const r=document.getElementById('slcard').getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height};});
   const solved=[...Array(9).keys()];
-  const frames=[[solved,{full:true}],[solved,{pop:true}],[await p.evaluate(()=>scramble(3,6,7)),{board:'transform:rotate(-160deg) scale(.82);filter:blur(1.2px)'}],[sc,{}]];
+  const frames=[[solved,{full:true}],[solved,{pop:true}],[await p.evaluate(()=>scramble(3,3,7)),{board:'transform:perspective(1100px) rotateX(62deg) rotateY(9deg) rotateZ(-3deg) scale(.9);filter:blur(.8px);box-shadow:0 40px 50px rgba(0,0,0,.25)'}],[await p.evaluate(()=>scramble(3,20,7)),{board:'transform:perspective(1100px) rotateX(-38deg) rotateY(-7deg) rotateZ(2deg) scale(.94);filter:blur(.6px);box-shadow:0 -30px 40px rgba(0,0,0,.18)'}],[sc,{}]];
   for(let i=0;i<frames.length;i++){await p.evaluate(([cells,o,img])=>{const c=document.getElementById('slcard');c.innerHTML=`<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center">${board(560,3,cells,Object.assign({img},o))}</div>`;},[frames[i][0],frames[i][1],img]);await p.waitForTimeout(200);await p.screenshot({path:`${OUT}/sl-start-${i+1}.png`,clip:card});}
  });
  // 3 puzzle 5x5 dark with number helper
