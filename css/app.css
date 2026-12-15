@@ -1,11 +1,6 @@
 html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}
 /* The page color follows the app's own theme (set from Main.js), never the phone's. A layer taller than the screen, so no strip of another color shows at the edges (Peck & Say). */
 #bg{position:absolute;left:-50px;right:-50px;top:-100px;height:calc(100lvh + 300px);z-index:-1;background:var(--bg);pointer-events:none}
-/* iPadOS 26+: the status bar takes its colour from an opaque full-width fixed element at the very top (WebKit
-   colour extension: hit-tested 4px down at the top centre, more than 10px tall), otherwise it shows a frosted blur.
-   Works only without black-translucent (index.html). 14px tall, over the stage's own top padding in the same colour;
-   Main.js gives it the page colour on every change. */
-#topfill{position:fixed;top:0;left:0;right:0;height:calc(env(safe-area-inset-top,0px) + 14px);z-index:5;pointer-events:none;background:var(--bg)}
 #stage{position:fixed;left:50%;width:1133px;height:744px;transform-origin:50% 50%}
 /* Rounded lettering is Nunito extra bold (Peck & Say). Settings and the PIN pad keep their own lettering. */
 [data-font="round"] :is(span,button,h1,h2,p):not(.ss-set *){font-weight:800 !important}

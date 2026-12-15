@@ -2,7 +2,7 @@
 
 Updated 15-Dec-2026. Ross sets the order; one step at a time, each one shown with screenshots before it ships.
 
-## Shipped (live up to 0.3.2)
+## Shipped (live up to 0.3.4)
 - 0.1.0 to 0.1.10: jigsaw app on GitHub Pages: 4 packs × 6 puzzles, Easy/Medium/Hard, snap, guide, music, light/dark, grown-up PIN and Settings copied from Peck & Say, Jigsaw/Sliders toggle (Sliders "Coming soon").
 - 0.1.11 to 0.1.13: Graykit base colours; playful skins (Crayon + Farm/Pets/Sea/Dogs, light and dark), Playful/Plain look.
 - 0.1.14: My Puzzles (own photos, on the device only).
@@ -25,6 +25,8 @@ Updated 15-Dec-2026. Ross sets the order; one step at a time, each one shown wit
 - 0.3.0: sliders in every pack; pack order Farm, Dogs, Pets, Sea (Start screen too); pack reset asks Jigsaw / Sliders / Both; Slide a Whole Row off by default; the app ships its own Wow (Pixabay, ejah_music), Settings can replace it.
 - 0.3.1: status bar, second try: the saved theme colour is painted before anything else loads, and the manifest no longer sets a fixed light theme colour (re-add the icon).
 - 0.3.2: slider spin on iPad: tiles hide when turned away, so the picture no longer shows reversed (Ross 12-15).
+- 0.3.3: slider flip shows only the facing side (back = the mix-up); Settings › Play › Drag Tiles (off by default).
+- 0.3.4: status bar copied exactly from Peck & Say 0.3.4 (black-translucent, theme-color and manifest #1F2A42, page colour switched live, no top strip). Re-add the icon.
 
 ## Next, in order
 1. Ross tests 0.3.0 on the iPad (status bar after re-adding the icon, sliders in every pack); fix what he finds.
