@@ -666,7 +666,7 @@ ${v.aboutOpen ? html`<div class="gk-scrim gk-scrim--stage pk-fade" data-theme=${
 <div class="gk-about__by">Designed by Ross A. Reyman</div>
 <div class="gk-about__ver">Version ${v.version} · Released ${v.released}</div>
 <div class="gk-about__rule"></div>
-<div class="gk-about__credits">Puzzle pictures: made with Draw Things (FLUX.1 [dev])<br/>Fonts: Jost, Nunito and Fredoka, SIL Open Font License<br/>Large language models (LLMs) were used to assist development.</div>
+<div class="gk-about__credits">Puzzle pictures: made with Draw Things (FLUX.1 [dev])<br/>Fonts: Jost, Nunito and Fredoka, SIL Open Font License<br/>Wow sound: “Anime WOW - Sound Effect” by ejah_music, Pixabay (Pixabay Content License)<br/>Large language models (LLMs) were used to assist development.</div>
 </div></div>` : null}
 ${v.gateOpen ? html`<div class="gk-scrim gk-scrim--stage pk-fade ss-set" onClick=${v.gateBack} style="${v.pinBase}font-family: ${v.setFont}; z-index: 30">
 <div class="pk-rise" role="dialog" aria-label="Grown-ups only" style="width: 440px; box-sizing: border-box; padding: 36px 32px 24px; border-radius: 32px; background: var(--page); color: var(--ink); box-shadow: 0 24px 60px rgba(40,30,20,0.25); display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center">
