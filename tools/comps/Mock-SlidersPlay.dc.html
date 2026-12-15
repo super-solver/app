@@ -15,6 +15,7 @@ body{margin:0}
 @font-face{font-family:Jost;font-weight:700;src:url(/_blob/51fd57592ebd0a09833369f191a75580) format('woff2')}
 button{font-family:inherit;cursor:pointer;border:0;padding:0;-webkit-tap-highlight-color:transparent}
 button:active{transform:scale(.96)}
+@keyframes gapPulse{0%{opacity:0;transform:scale(.85)}15%{opacity:1;transform:scale(1)}35%{opacity:.25}55%{opacity:1}75%{opacity:.25}90%{opacity:1}100%{opacity:0}}
 </style>
 </helmet>
 <div style="width: 1133px; height: 744px; position: relative; box-sizing: border-box; padding: 20px 24px 24px; display: flex; flex-direction: column; gap: 14px; background: linear-gradient(#CDEBF7, #E6F4FB 60%, #BFE3A8); font-family: Jost, system-ui, sans-serif; color: #2D2A27; overflow: hidden; user-select: none; -webkit-user-select: none">
@@ -46,6 +47,7 @@ button:active{transform:scale(.96)}
 <sc-if value="{{nums}}"><span style="position: absolute; left: 6px; top: 5px; min-width: {{numSz}}px; height: {{numSz}}px; border-radius: 99px; background: rgba(255,255,255,.88); color: #2A2350; font-size: {{numFs}}px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{t.n}}</span></sc-if>
 </button>
 </sc-for>
+<sc-if value="{{flash}}"><div style="position: absolute; left: {{gx}}px; top: {{gy}}px; width: {{gw}}px; height: {{gw}}px; box-sizing: border-box; border-radius: {{gr}}px; border: 5px solid #FFB020; background: rgba(255,214,92,.35); box-shadow: 0 0 22px 6px rgba(255,176,32,.7); pointer-events: none; animation: gapPulse 2.2s ease-in-out both"></div></sc-if>
 </div>
 <div style="position: absolute; inset: 0; border-radius: 22px; background: #E7E3DC; box-shadow: inset 0 3px 8px rgba(0,0,0,.18); backface-visibility: hidden; -webkit-backface-visibility: hidden; transform: {{backTf}}">
 <sc-for list="{{back}}" as="b" hint-placeholder-count="9">
@@ -78,7 +80,7 @@ const PICS=[['Cow','/_blob/a3b0cb633f2e4e3ee8461e67f7e60d56'],['Pig','/_blob/eca
 const LV=[['Easy',3,40],['Medium',5,160],['Hard',7,320]];
 const S=580;
 class Component extends DCLogic {
-  S(){return Object.assign({lv:0,pic:0,axis:'Y',nums:false,peek:false,line:true,cells:null,start:null,hist:[],moves:0,phase:'show',tf:'none',ms:0,popped:false,solved:false},this.state||{});}
+  S(){return Object.assign({lv:0,pic:0,axis:'Y',flash:false,nums:false,peek:false,line:true,cells:null,start:null,hist:[],moves:0,phase:'show',tf:'none',ms:0,popped:false,solved:false},this.state||{});}
   componentDidMount(){this.begin(true);}
   componentWillUnmount(){(this._t||[]).forEach(clearTimeout);cancelAnimationFrame(this._raf);}
   later(ms,f){this._t=this._t||[];this._t.push(setTimeout(f,ms));}
@@ -88,14 +90,14 @@ class Component extends DCLogic {
   // start sequence: solved picture, last tile pops away, flip on X with a wobble while it mixes, settle
   begin(fresh){(this._t||[]).forEach(clearTimeout);this._t=[];cancelAnimationFrame(this._raf);const st=this.S();const N=LV[st.lv][1];
     const start=fresh||!st.start?this.mix(N,LV[st.lv][2]):st.start.slice();
-    this.setState({cells:this.solvedCells(N),start:start,hist:[],moves:0,phase:'show',popped:false,solved:false,peek:false,tf:'none',ms:0});
+    this.setState({flash:false,cells:this.solvedCells(N),start:start,hist:[],moves:0,phase:'show',popped:false,solved:false,peek:false,tf:'none',ms:0});
     this.later(fresh?1600:300,()=>{this.setState({popped:true});this.sfx('pop');});
     this.later(fresh?2200:900,()=>{this.spin(start);});}
   // half turn (about 0.8 s, Ross 12-15): front face solved, back face mixed; at the end the front takes the mix and the board resets to 0
   spin(start){this.sfx('whoosh');this.setState({phase:'spin'});const t0=performance.now(),D=800;const ease=(p)=>p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
     const step=(now)=>{const p=Math.min(1,(now-t0)/D),e=ease(p),a=180*e,w=Math.sin(Math.PI*p);const Y=this.S().axis==='Y';
       const tf=Y?'rotateY('+a.toFixed(1)+'deg) rotateX('+(8*w).toFixed(1)+'deg) rotateZ('+(3*w).toFixed(1)+'deg) scale('+(1-.1*w).toFixed(3)+')':'rotateX('+a.toFixed(1)+'deg) rotateY('+(8*w).toFixed(1)+'deg) rotateZ('+(-3*w).toFixed(1)+'deg) scale('+(1-.1*w).toFixed(3)+')';
-      if(p<1){this.setState({tf:tf});this._raf=requestAnimationFrame(step);}else{this.setState({cells:start.slice(),tf:'none'});requestAnimationFrame(()=>requestAnimationFrame(()=>this.setState({phase:'play'})));}};
+      if(p<1){this.setState({tf:tf});this._raf=requestAnimationFrame(step);}else{this.setState({cells:start.slice(),tf:'none'});requestAnimationFrame(()=>requestAnimationFrame(()=>{this.setState({phase:'play',flash:true});this.sfx('pop');this.later(2300,()=>this.setState({flash:false}));}));}};
     this._swapped=false;cancelAnimationFrame(this._raf);this._raf=requestAnimationFrame(step);}
 
   ac(){if(!this._ac){try{this._ac=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}if(this._ac&&this._ac.state!=='running')this._ac.resume();return this._ac;}
@@ -121,8 +123,9 @@ class Component extends DCLogic {
       return {x:Math.round(c*t+gp/2),y:Math.round(r*t+gp/2),w:Math.round(t-gp),r:rad,n:h+1,aria:'Tile '+(h+1),bp:(-(S/6+hc*t+gp/2)).toFixed(1)+'px '+(-(hr*t+gp/2)).toFixed(1)+'px',
         op:(isGap&&(gone||hide||st.phase==='spin'||st.phase==='play'))?0:1,tf:gone?'translateY(-30px) scale(1.2)':'none',tap:()=>this.tap(h)};});
     const sc=st.start||cells;const bpos={};sc.forEach((h,i)=>{bpos[h]=i;});const back=[...Array(N*N).keys()].map(h=>{const i=bpos[h],r=Math.floor(i/N),c=i%N,hr=Math.floor(h/N),hc=h%N;return {x:Math.round(c*t+gp/2),y:Math.round(r*t+gp/2),w:Math.round(t-gp),r:rad,bp:(-(S/6+hc*t+gp/2)).toFixed(1)+'px '+(-(hr*t+gp/2)).toFixed(1)+'px',op:h===last?0:1};});
+    const gi=cells.indexOf(last),ggr=Math.floor(gi/N),ggc=gi%N;
     const lvls=LV.map((l,i)=>({label:l[1]+'×'+l[1],on:i===st.lv?'true':'false',bg:i===st.lv?'#7A4A24':'transparent',fg:i===st.lv?'#FFFFFF':'#2D2A27',pick:()=>{this.setState({lv:i,start:null},()=>this.begin(true));}}));
-    return {name:PICS[st.pic][0],img:PICS[st.pic][1],sub:LV[st.lv][0]+' · '+N+' × '+N+' slider'+(st.phase==='play'&&!st.solved?' · tap a tile next to the gap':''),levels:lvls,tiles:tiles,back:back,backTf:st.axis==='Y'?'rotateY(180deg)':'rotateX(180deg)',gapSz:(190/N).toFixed(1),
+    return {name:PICS[st.pic][0],img:PICS[st.pic][1],sub:LV[st.lv][0]+' · '+N+' × '+N+' slider'+(st.phase==='play'&&!st.solved?' · tap a tile next to the gap':''),flash:st.flash,gx:Math.round(ggc*t+gp/2),gy:Math.round(ggr*t+gp/2),gw:Math.round(t-gp),gr:rad,levels:lvls,tiles:tiles,back:back,backTf:st.axis==='Y'?'rotateY(180deg)':'rotateX(180deg)',gapSz:(190/N).toFixed(1),
       bgSize:(S*4/3).toFixed(1)+'px '+S+'px',peekPos:(-S/6).toFixed(1)+'px 0px',boardTf:st.tf,boardMs:st.ms,slideMs:st.phase==='play'?140:0,tileTr:st.phase==='spin'?'none':'left '+(st.phase==='play'?140:0)+'ms ease-out, top '+(st.phase==='play'?140:0)+'ms ease-out, opacity .35s ease, transform .35s cubic-bezier(.3,1.5,.6,1)',
       nums:st.nums,numSz:N<=3?30:N<=5?22:18,numFs:N<=3?17:N<=5?13:11,numsStr:st.nums?'true':'false',numsBg:st.nums?'#FFD45C':'#FFFDF7',
       peek:st.peek,peekStr:st.peek?'true':'false',peekBg:st.peek?'#FFD45C':'#FFFDF7',line:st.line,lineStr:st.line?'true':'false',lineBg:st.line?'#BFE8C9':'#FFFDF7',lineLabel:st.line?'ON (testing)':'OFF (release)',axisLabel:st.axis+' axis',toggleAxis:()=>{this.setState({axis:st.axis==='Y'?'X':'Y'},()=>this.begin(false));},
