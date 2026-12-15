@@ -15,7 +15,12 @@ body{margin:0}
 @font-face{font-family:Jost;font-weight:700;src:url(/_blob/51fd57592ebd0a09833369f191a75580) format('woff2')}
 button{font-family:inherit;cursor:pointer;border:0;padding:0;-webkit-tap-highlight-color:transparent}
 button:active{transform:scale(.96)}
-@keyframes gapPulse{0%{opacity:0;transform:scale(.85)}15%{opacity:1;transform:scale(1)}35%{opacity:.25}55%{opacity:1}75%{opacity:.25}90%{opacity:1}100%{opacity:0}}
+@keyframes shineSweep{0%{transform:translateX(-120%) skewX(-18deg);opacity:0}15%{opacity:1}100%{transform:translateX(260%) skewX(-18deg);opacity:0}}
+@keyframes pk-rise{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}.pk-rise{animation:pk-rise .28s cubic-bezier(.2,.8,.2,1) both}
+@keyframes pop{0%{transform:scale(.5);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}.pop{animation:pop .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes cfall{0%{opacity:0;transform:translate(0,0);animation-timing-function:cubic-bezier(.05,.85,.3,1)}1%{opacity:1}8%{transform:translate(var(--dx),calc(var(--up) * -1));animation-timing-function:cubic-bezier(.3,.12,.7,.95)}100%{transform:translate(var(--fx),var(--fy))}}.cfall{animation-name:cfall;animation-fill-mode:both;display:block}@keyframes csway{from{transform:translateX(calc(var(--sw) * -1)) rotate(calc(var(--sa) * -1))}to{transform:translateX(var(--sw)) rotate(var(--sa))}}.csway{animation-name:csway;animation-direction:alternate;animation-timing-function:ease-in-out;animation-fill-mode:both;display:block}@keyframes ctumble{from{transform:rotate(0) rotateX(0)}to{transform:rotate(var(--r)) rotateX(var(--fl))}}.ctumble{animation-name:ctumble;animation-timing-function:cubic-bezier(.25,.5,.5,1);animation-fill-mode:both;display:block}
+@keyframes spin{from{transform:rotate(-20deg) scale(.4);opacity:0}to{transform:none;opacity:1}}.spin{animation:spin .8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes gapPulse{0%{opacity:0;transform:scale(4)}8%{opacity:.9}32%{opacity:1;transform:scale(1);animation-timing-function:ease-in-out}44%{transform:scale(1.1)}56%{transform:scale(1)}68%{transform:scale(1.1)}80%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
 </style>
 </helmet>
 <div style="width: 1133px; height: 744px; position: relative; box-sizing: border-box; padding: 20px 24px 24px; display: flex; flex-direction: column; gap: 14px; background: linear-gradient(#CDEBF7, #E6F4FB 60%, #BFE3A8); font-family: Jost, system-ui, sans-serif; color: #2D2A27; overflow: hidden; user-select: none; -webkit-user-select: none">
@@ -37,17 +42,19 @@ button:active{transform:scale(.96)}
 <button onClick="{{togglePeek}}" aria-label="Peek at the picture" aria-pressed="{{peekStr}}" style="width: 52px; height: 52px; border-radius: 26px; background: {{peekBg}}; box-shadow: 0 3px 0 rgba(0,0,0,.12); display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" style="fill: none; stroke: #2D2A27; stroke-width: 2px"></path><circle cx="12" cy="12" r="3" style="fill: #2D2A27"></circle></svg></button>
 <button onClick="{{toggleLine}}" aria-label="Line slide (grown-up setting)" aria-pressed="{{lineStr}}" style="height: 52px; padding: 0 14px; border-radius: 26px; background: {{lineBg}}; box-shadow: 0 3px 0 rgba(0,0,0,.12); font-size: 14px; font-weight: 700; color: #2D2A27; display: flex; flex-direction: column; justify-content: center; line-height: 1.1"><span>Line slide</span><span style="font-size: 12px; font-weight: 600; color: #6B625A">{{lineLabel}}</span></button>
 </div>
+<sc-if value="{{playing}}">
 <div style="flex: 1; min-height: 0; display: flex; gap: 20px">
 <div style="flex: 1; min-width: 0; border-radius: 28px; background: #FFFDF7; box-shadow: 0 4px 0 rgba(0,0,0,.08); display: flex; align-items: center; justify-content: center; position: relative">
 <div style="width: 580px; height: 580px; position: relative; perspective: 1100px">
 <div style="position: absolute; inset: 0; transform-style: preserve-3d; transform: {{boardTf}}">
-<div style="position: absolute; inset: 0; border-radius: 22px; background: #E7E3DC; box-shadow: inset 0 3px 8px rgba(0,0,0,.18); backface-visibility: hidden; -webkit-backface-visibility: hidden">
+<div style="position: absolute; inset: 0; border-radius: 22px; overflow: {{faceOv}}; background: #E7E3DC; box-shadow: inset 0 3px 8px rgba(0,0,0,.18); backface-visibility: hidden; -webkit-backface-visibility: hidden">
 <sc-for list="{{tiles}}" as="t" hint-placeholder-count="9">
-<button onClick="{{t.tap}}" aria-label="{{t.aria}}" style="position: absolute; left: {{t.x}}px; top: {{t.y}}px; width: {{t.w}}px; height: {{t.w}}px; border-radius: {{t.r}}px; background-image: url({{img}}); background-size: {{bgSize}}; background-position: {{t.bp}}; box-shadow: 0 3px 0 rgba(0,0,0,.18), 0 6px 12px rgba(0,0,0,.12); opacity: {{t.op}}; transform: {{t.tf}}; transition: {{tileTr}}; display: block">
+<button onClick="{{t.tap}}" aria-label="{{t.aria}}" style="position: absolute; left: {{t.x}}px; top: {{t.y}}px; width: {{t.w}}px; height: {{t.w}}px; border-radius: {{t.r}}px; background-image: url({{img}}); background-size: {{bgSize}}; background-position: {{t.bp}}; box-shadow: {{t.sh}}; opacity: {{t.op}}; transform: {{t.tf}}; transition: {{tileTr}}; display: block">
 <sc-if value="{{nums}}"><span style="position: absolute; left: 6px; top: 5px; min-width: {{numSz}}px; height: {{numSz}}px; border-radius: 99px; background: rgba(255,255,255,.88); color: #2A2350; font-size: {{numFs}}px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{t.n}}</span></sc-if>
 </button>
 </sc-for>
-<sc-if value="{{flash}}"><div style="position: absolute; left: {{gx}}px; top: {{gy}}px; width: {{gw}}px; height: {{gw}}px; box-sizing: border-box; border-radius: {{gr}}px; border: 5px solid #FFB020; background: rgba(255,214,92,.35); box-shadow: 0 0 22px 6px rgba(255,176,32,.7); pointer-events: none; animation: gapPulse 2.2s ease-in-out both"></div></sc-if>
+<sc-if value="{{merge}}"><div style="position: absolute; inset: 0; border-radius: 22px; box-shadow: 0 0 0 0 rgba(255,255,255,0); pointer-events: none; overflow: hidden"><div style="position: absolute; top: -10%; bottom: -10%; left: 0; width: 45%; background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.75), rgba(255,255,255,0)); animation: shineSweep 1s ease-in-out .45s both"></div></div></sc-if>
+<sc-if value="{{flash}}"><div style="position: absolute; left: {{gx}}px; top: {{gy}}px; width: {{gw}}px; height: {{gw}}px; box-sizing: border-box; border-radius: {{gr}}px; border: 5px solid #FFB020; background: rgba(255,214,92,.35); box-shadow: 0 0 22px 6px rgba(255,176,32,.7); pointer-events: none; animation: gapPulse 2.4s cubic-bezier(.25,.7,.3,1) both; z-index: 5"></div></sc-if>
 </div>
 <div style="position: absolute; inset: 0; border-radius: 22px; background: #E7E3DC; box-shadow: inset 0 3px 8px rgba(0,0,0,.18); backface-visibility: hidden; -webkit-backface-visibility: hidden; transform: {{backTf}}">
 <sc-for list="{{back}}" as="b" hint-placeholder-count="9">
@@ -57,11 +64,6 @@ button:active{transform:scale(.96)}
 <sc-if value="{{peek}}"><div style="position: absolute; inset: 0; border-radius: 22px; background-image: url({{img}}); background-size: {{bgSize}}; background-position: {{peekPos}}; box-shadow: 0 0 0 6px #FFFFFF, 0 12px 30px rgba(0,0,0,.25); pointer-events: none"></div></sc-if>
 </div>
 </div>
-<sc-if value="{{solved}}">
-<div style="position: absolute; inset: 0; border-radius: 28px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 26px; pointer-events: none">
-<div style="padding: 12px 28px; border-radius: 30px; background: #FFFFFF; box-shadow: 0 8px 24px rgba(0,0,0,.18); font-size: 34px; font-weight: 700; color: #3D7A2E">Super solving! · {{moves}} moves</div>
-</div>
-</sc-if>
 </div>
 <div style="width: 270px; flex: none; border-radius: 28px; background: rgba(255,253,247,.92); box-sizing: border-box; padding: 18px; display: flex; flex-direction: column; align-items: center; gap: 12px">
 <span style="font-size: 16px; font-weight: 700; color: #6B625A">{{moves}} moves</span>
@@ -73,14 +75,42 @@ button:active{transform:scale(.96)}
 <button onClick="{{newMix}}" style="height: 36px; padding: 0 14px; border-radius: 18px; background: transparent; color: #6B625A; font-size: 14px; font-weight: 600; text-decoration: underline">New mix (prototype only)</button>
 </div>
 </div>
+</sc-if>
+<sc-if value="{{fin}}">
+<div style="flex: 1; min-height: 0; border-radius: 32px; background: #FFFDF7; box-shadow: 0 4px 0 rgba(0,0,0,.08); position: relative">
+<sc-for list="{{conf}}" as="f" hint-placeholder-count="0"><span aria-hidden="true" class="cfall" style="position: absolute; z-index: 1; top: {{f.tp}}; left: {{f.l}}; width: 12px; height: 18px; --dx: {{f.dx}}; --up: {{f.up}}; --fx: {{f.fx}}; --fy: {{f.fy}}; animation-delay: {{f.d}}; animation-duration: {{f.t}}"><span class="csway" style="width: 12px; height: 18px; --sw: {{f.sw}}; --sa: {{f.sa}}; animation-duration: {{f.sd}}; animation-delay: {{f.sdl}}; animation-iteration-count: {{f.sn}}"><span class="ctumble" style="width: 12px; height: 18px; border-radius: 3px; background: {{f.c}}; --r: {{f.r}}; --fl: {{f.fl}}; animation-delay: {{f.d}}; animation-duration: {{f.t}}"></span></span></span></sc-for>
+<div class="pk-rise" role="img" aria-label="Finished picture" style="position: absolute; z-index: 2; left: 100px; top: 76px; width: 470px; height: 470px; border-radius: 22px; background-image: url({{img}}); background-size: 626.7px 470px; background-position: -78.3px 0px; box-shadow: 0 12px 30px rgba(40,30,20,0.18)">
+<span class="pop" style="position: absolute; left: 16px; top: 16px; height: 40px; padding: 0 16px 0 12px; border-radius: 22px; background: #3D7A2E; color: #FFFFFF; display: flex; align-items: center; gap: 6px; font-size: 18px; font-weight: 700; animation-delay: .35s"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" style="fill: none; stroke: currentColor; stroke-width: 3.4px; stroke-linecap: round; stroke-linejoin: round"></path></svg>Solved</span>
+</div>
+<div style="position: absolute; z-index: 2; left: 662px; top: 0; bottom: 0; width: 320px; display: flex; flex-direction: column; justify-content: center; align-items: stretch; gap: 18px">
+<sc-if value="{{starReward}}">
+<div class="pop spin" style="align-self: center; width: 140px; height: 140px; border-radius: 70px; background: radial-gradient(circle, #FFE9A8 0%, #F2B632 70%); box-shadow: 0 0 0 6px #FFE08A, 0 0 40px rgba(242,182,50,0.7); display: flex; align-items: center; justify-content: center"><svg width="96" height="96" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.75 5.6 6.15.9-4.45 4.35 1.05 6.15L12 16.9l-5.5 2.9 1.05-6.15L3.1 9.3l6.15-.9z" style="fill: #FFFFFF; stroke: #A87A14; stroke-width: 1.3px; stroke-linejoin: round"></path></svg></div>
+<h2 class="pop" style="margin: 0; font-size: 46px; font-weight: 700; line-height: 1.05; text-align: center; color: #C98F0A">Superstar unlocked!</h2>
+<span style="font-size: 17px; font-weight: 600; text-align: center; color: #6B625A">A secret level for {{name}}. A 6 × 6 slider!</span>
+<button onClick="{{tryStar}}" style="width: 100%; height: 80px; border-radius: 40px; background: #F2B632; color: #2D2A27; font-size: 26px; font-weight: 700; box-shadow: 0 8px 0 #C98F0A">Try Superstar</button>
+</sc-if>
+<sc-if value="{{plainReward}}">
+<div role="img" aria-label="{{starsAria}}" style="align-self: center; display: flex; gap: 6px; align-items: flex-end">
+<sc-for list="{{stars}}" as="s" hint-placeholder-count="3"><span class="{{s.cls}}" style="display: flex"><svg width="{{s.z}}" height="{{s.z}}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.75 5.6 6.15.9-4.45 4.35 1.05 6.15L12 16.9l-5.5 2.9 1.05-6.15L3.1 9.3l6.15-.9z" style="fill: {{s.f}}; stroke: {{s.k}}; stroke-width: 1.3px; stroke-linejoin: round"></path></svg></span></sc-for>
+</div>
+<h2 class="pop" style="margin: 0; font-size: 46px; font-weight: 700; line-height: 1.05; text-align: center; color: #3D7A2E">Super solving!</h2>
+<sc-for list="{{rewards}}" as="r" hint-placeholder-count="1"><div style="display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-radius: 22px; line-height: 1.25; background: #E4F1D9; color: #2F5E23; font-size: 18px; font-weight: 700"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.75 5.6 6.15.9-4.45 4.35 1.05 6.15L12 16.9l-5.5 2.9 1.05-6.15L3.1 9.3l6.15-.9z" style="fill: #F2B632; stroke: #A87A14; stroke-width: 1.3px; stroke-linejoin: round"></path></svg><span style="flex: 1; display: flex; flex-direction: column">{{r.text}}<sc-if value="{{r.sub}}"><span>{{r.sub}}</span></sc-if></span></div></sc-for>
+<button onClick="{{nextPuzzle}}" style="width: 100%; height: 80px; border-radius: 40px; background: #D9452F; color: #FFFFFF; box-shadow: 0 6px 0 #A8321F; font-size: 26px; font-weight: 700; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.1">Next Puzzle<span style="font-size: 16px; font-weight: 600; opacity: .85">{{nextDiff}}</span></button>
+</sc-if>
+<button onClick="{{playAgain}}" style="width: 100%; height: 68px; border-radius: 34px; background: #F3E6CF; color: #2D2A27; font-size: 21px; font-weight: 700; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.1">Play Again<span style="font-size: 15px; font-weight: 600; color: #6B625A">{{againDiff}}</span></button>
+</div>
+</div>
+</sc-if>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1133,"height":744}}'>
 const PICS=[['Cow','/_blob/a3b0cb633f2e4e3ee8461e67f7e60d56'],['Pig','/_blob/ecada466e36b02d832d8cd1c658ff51b'],['Sheep','/_blob/841a21ddaacddae5d4ad3193c800c55f'],['Chicken','/_blob/df0c986b2217b663a7cfae92ae1f98df'],['Horse','/_blob/ebab431feecf2303080366be03ec1ad6'],['Duck','/_blob/09f97d5f0f40a761a4eb7460aa8d8577']];
 const LV=[['Easy',3,40],['Medium',4,90],['Hard',5,160],['Superstar',6,240],['SuperNova',7,320]];
 const S=580;
+// slider pack unlocks count Easy slider solves (same tiers as jigsaw, kept separately)
+const PACKS=[['Domestic Pets',3],['Sea Creatures',6],['Dogs',9]];
 class Component extends DCLogic {
-  S(){return Object.assign({lv:0,pic:0,axis:'Y',flash:false,nums:false,peek:false,line:true,cells:null,start:null,hist:[],moves:0,phase:'show',tf:'none',ms:0,popped:false,solved:false},this.state||{});}
+  S(){return Object.assign({lv:0,pic:0,axis:'Y',flash:false,nums:false,peek:false,line:true,cells:null,start:null,hist:[],moves:0,phase:'show',tf:'none',ms:0,popped:false,solved:false,merge:false,fin:false,conf:[],won:{}},this.state||{});}
   componentDidMount(){this.begin(true);}
   componentWillUnmount(){(this._t||[]).forEach(clearTimeout);cancelAnimationFrame(this._raf);}
   later(ms,f){this._t=this._t||[];this._t.push(setTimeout(f,ms));}
@@ -90,14 +120,14 @@ class Component extends DCLogic {
   // start sequence: solved picture, last tile pops away, flip on X with a wobble while it mixes, settle
   begin(fresh){(this._t||[]).forEach(clearTimeout);this._t=[];cancelAnimationFrame(this._raf);const st=this.S();const N=LV[st.lv][1];
     const start=fresh||!st.start?this.mix(N,LV[st.lv][2]):st.start.slice();
-    this.setState({flash:false,cells:this.solvedCells(N),start:start,hist:[],moves:0,phase:'show',popped:false,solved:false,peek:false,tf:'none',ms:0});
+    this.setState({flash:false,cells:this.solvedCells(N),start:start,hist:[],moves:0,phase:'show',popped:false,solved:false,merge:false,fin:false,conf:[],peek:false,tf:'none',ms:0});
     this.later(fresh?1600:300,()=>{this.setState({popped:true});this.sfx('pop');});
     this.later(fresh?2200:900,()=>{this.spin(start);});}
   // half turn (about 0.8 s, Ross 12-15): front face solved, back face mixed; at the end the front takes the mix and the board resets to 0
   spin(start){this.sfx('whoosh');this.setState({phase:'spin'});const t0=performance.now(),D=800;const ease=(p)=>p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
     const step=(now)=>{const p=Math.min(1,(now-t0)/D),e=ease(p),a=180*e,w=Math.sin(Math.PI*p);const Y=this.S().axis==='Y';
       const tf=Y?'rotateY('+a.toFixed(1)+'deg) rotateX('+(8*w).toFixed(1)+'deg) rotateZ('+(3*w).toFixed(1)+'deg) scale('+(1-.1*w).toFixed(3)+')':'rotateX('+a.toFixed(1)+'deg) rotateY('+(8*w).toFixed(1)+'deg) rotateZ('+(-3*w).toFixed(1)+'deg) scale('+(1-.1*w).toFixed(3)+')';
-      if(p<1){this.setState({tf:tf});this._raf=requestAnimationFrame(step);}else{this.setState({cells:start.slice(),tf:'none'});requestAnimationFrame(()=>requestAnimationFrame(()=>{this.setState({phase:'play',flash:true});this.sfx('pop');this.later(2300,()=>this.setState({flash:false}));}));}};
+      if(p<1){this.setState({tf:tf});this._raf=requestAnimationFrame(step);}else{this.setState({cells:start.slice(),tf:'none'});requestAnimationFrame(()=>requestAnimationFrame(()=>{this.setState({phase:'play',flash:true});this.sfx('pop');this.later(2500,()=>this.setState({flash:false}));}));}};
     this._swapped=false;cancelAnimationFrame(this._raf);this._raf=requestAnimationFrame(step);}
 
   ac(){if(!this._ac){try{this._ac=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}if(this._ac&&this._ac.state!=='running')this._ac.resume();return this._ac;}
@@ -107,6 +137,7 @@ class Component extends DCLogic {
     else if(k==='pop'){this.tone(700,0,0.08,'sine',0.2);this.tone(1050,0.05,0.1,'sine',0.15);}
     else if(k==='whoosh'){const n=ac.createBufferSource(),b=ac.createBuffer(1,ac.sampleRate*0.7,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++){const x=i/d.length;d[i]=(Math.random()*2-1)*Math.sin(Math.PI*x);}n.buffer=b;const f=ac.createBiquadFilter();f.type='bandpass';f.frequency.setValueAtTime(400,ac.currentTime);f.frequency.exponentialRampToValueAtTime(1800,ac.currentTime+0.6);const g=ac.createGain();g.gain.value=0.25;n.connect(f);f.connect(g);g.connect(ac.destination);n.start();}
     else if(k==='win'){[523,659,784,1047].forEach((f,i)=>this.tone(f,i*0.11,0.35,'triangle',0.16));this.tone(1319,0.5,0.6,'sine',0.12);}
+    else if(k==='chime'){[784,988,1175,1568].forEach((f,i)=>this.tone(f,i*0.07,0.5,'sine',0.1));}
     else if(k==='nope'){this.tone(220,0,0.08,'square',0.04);}}
   tap(home){const st=this.S();if(st.phase!=='play'||st.solved)return;const N=LV[st.lv][1];const a=st.cells.slice();const gi=a.indexOf(N*N-1),ti=a.indexOf(home);
     const gr=Math.floor(gi/N),gc=gi%N,tr=Math.floor(ti/N),tc=ti%N;let steps=0;
@@ -115,18 +146,40 @@ class Component extends DCLogic {
     const dr=Math.sign(tr-gr),dc=Math.sign(tc-gc);let g=gi;for(let k=0;k<steps;k++){const n=g+dr*N+dc;a[g]=a[n];a[n]=N*N-1;g=n;}
     const hist=st.hist.concat([st.cells]);const done=this.isDone(a);this.sfx('slide');
     this.setState({cells:a,hist:hist,moves:st.moves+1});
-    if(done){this.later(260,()=>{this.setState({solved:true,popped:false});this.sfx('win');});}}
+    if(done){this.setState({solved:true,flash:false,peek:false});
+      // solve (Ross 12-15): gaps close and the missing corner drops back in so the picture solidifies, a shine sweeps across, then the jigsaw-style finish screen with confetti
+      this.later(180,()=>{this.setState({merge:true,popped:false});this.sfx('chime');});
+      this.later(1650,()=>{const s=this.S();const key=s.pic+':'+s.lv;const first=!s.won[key];const easyN=(w)=>PICS.filter((_,i)=>w[i+':0']).length;const before=easyN(s.won);const won=Object.assign({},s.won);won[key]=true;const after=easyN(won);
+        const rw=[];if(s.lv===0&&first)rw.push({text:'Medium and Hard sliders are open'});if(s.lv===3&&first)rw.push({text:'Superstar slider solved. Wow!'});
+        PACKS.forEach(pk=>{if(pk[1]>before&&pk[1]<=after)rw.push({text:'New pack unlocked:',sub:pk[0]});});
+        this.setState({fin:true,won:won,rewards:rw,starRw:s.lv===2&&first,conf:[]});this.sfx('win');this.later(60,()=>this.setState({conf:this.makeConf()}));});}}
+  // same recipe as the app's jigsaw makeConf(): bursts from the middle of the panel, a few pieces settle on top of the picture
+  makeConf(){const st=this.S();const cx=542,cy=311;const surf=[{x1:100,x2:570,y:76},{x1:100,x2:570,y:76},{x1:662,x2:982,y:300}].slice(0,Math.min(3,st.lv+1));const star=st.lv>=3;
+    const UNITS=[1,2,3,9,9][st.lv],N=40*UNITS,WAVES=[1,1,2,6,6][st.lv],per=Math.ceil(N/WAVES),c0x=cx-6,c0y=cy-9;const CONF=['#F2B632','#E86A5C','#5B8FD6','#C978C2','#FF8FB1','#4FC3E8'],GOLD=['#F2B632','#FFD866','#FFF6C2','#E8A317'];const conf=[];
+    for(let i=0;i<N;i++){const settle=i<surf.length;const sf=surf[i];const up=280+Math.random()*180;let dx=-560+Math.random()*1120;let fx,fy,r;
+      if(settle){const tx=sf.x1+14+Math.random()*Math.max(10,sf.x2-sf.x1-28);fx=tx-cx;fy=sf.y-6-cy;dx=fx*0.85;r=(Math.random()<.5?-1:1)*(360+Math.round(Math.random())*360)+90+(-14+Math.random()*28);}
+      else{fx=dx*(0.8+Math.random()*0.6)+(-300+Math.random()*600);fy=820+Math.random()*120;r=(Math.random()<.5?-1:1)*(360+Math.random()*720);}
+      const wave=Math.floor(i/per);const T=settle?3+Math.random()*0.6:(star?4.2+Math.random()*2.4:3+Math.random()*1.8);const D=Math.random()*(star?0.5:0.1)+wave*(star?1.1:0.7)+(star?0.3:0);const sw=settle?8+Math.random()*10:22+Math.random()*48;const sd=0.55+Math.random()*0.6;
+      const fl=settle?720:Math.round(360+Math.random()*1080);let sn='infinite';if(settle){let n=Math.floor(T*0.85/sd);if(n%2)n--;sn=String(Math.max(2,n));fx+=sw;}
+      const pal=star?GOLD:CONF;conf.push({sw:sw.toFixed(0)+'px',sa:(settle?3:8+Math.random()*16).toFixed(0)+'deg',sd:sd.toFixed(2)+'s',sdl:(D+T*0.08).toFixed(2)+'s',sn:sn,fl:fl+'deg',l:c0x.toFixed(0)+'px',tp:c0y.toFixed(0)+'px',c:pal[i%pal.length],dx:dx.toFixed(0)+'px',up:up.toFixed(0)+'px',fx:fx.toFixed(0)+'px',fy:fy.toFixed(0)+'px',r:r.toFixed(0)+'deg',d:D.toFixed(2)+'s',t:T.toFixed(2)+'s'});}
+    return conf;}
   renderVals(){const st=this.S();const N=LV[st.lv][1];const t=S/N,gp=N<=3?6:N<=4?5:N<=5?4:3,rad=N<=3?14:N<=4?11:N<=5?9:7;const cells=st.cells||this.solvedCells(N);
     const pos={};cells.forEach((h,i)=>{pos[h]=i;});const last=N*N-1;
     const tiles=[...Array(N*N).keys()].map(h=>{const i=pos[h],r=Math.floor(i/N),c=i%N,hr=Math.floor(h/N),hc=h%N;const isGap=h===last;
       const gone=isGap&&st.popped;const hide=isGap&&st.phase!=='show'&&!st.solved&&!st.popped;
-      return {x:Math.round(c*t+gp/2),y:Math.round(r*t+gp/2),w:Math.round(t-gp),r:rad,n:h+1,aria:'Tile '+(h+1),bp:(-(S/6+hc*t+gp/2)).toFixed(1)+'px '+(-(hr*t+gp/2)).toFixed(1)+'px',
-        op:(isGap&&(gone||hide||st.phase==='spin'||st.phase==='play'))?0:1,tf:gone?'translateY(-30px) scale(1.2)':'none',tap:()=>this.tap(h)};});
+      if(st.merge)return {x:(c*t).toFixed(2),y:(r*t).toFixed(2),w:(t+0.6).toFixed(2),r:0,n:h+1,aria:'Tile '+(h+1),bp:(-(S/6+hc*t)).toFixed(1)+'px '+(-(hr*t)).toFixed(1)+'px',sh:'0 0 0 rgba(0,0,0,0), 0 0 0 rgba(0,0,0,0)',op:1,tf:'none',tap:()=>{}};
+      return {x:Math.round(c*t+gp/2),y:Math.round(r*t+gp/2),w:Math.round(t-gp),r:rad,n:h+1,aria:'Tile '+(h+1),bp:(-(S/6+hc*t+gp/2)).toFixed(1)+'px '+(-(hr*t+gp/2)).toFixed(1)+'px',sh:'0 3px 0 rgba(0,0,0,.18), 0 6px 12px rgba(0,0,0,.12)',
+        op:(isGap&&(gone||hide||st.phase==='spin'||(st.phase==='play'&&!st.merge)))?0:1,tf:gone?'translateY(-30px) scale(1.2)':'none',tap:()=>this.tap(h)};});
     const sc=st.start||cells;const bpos={};sc.forEach((h,i)=>{bpos[h]=i;});const back=[...Array(N*N).keys()].map(h=>{const i=bpos[h],r=Math.floor(i/N),c=i%N,hr=Math.floor(h/N),hc=h%N;return {x:Math.round(c*t+gp/2),y:Math.round(r*t+gp/2),w:Math.round(t-gp),r:rad,bp:(-(S/6+hc*t+gp/2)).toFixed(1)+'px '+(-(hr*t+gp/2)).toFixed(1)+'px',op:h===last?0:1};});
     const gi=cells.indexOf(last),ggr=Math.floor(gi/N),ggc=gi%N;
     const lvls=LV.map((l,i)=>({label:l[1]+'×'+l[1],on:i===st.lv?'true':'false',bg:i===st.lv?'#7A4A24':'transparent',fg:i===st.lv?'#FFFFFF':'#2D2A27',pick:()=>{this.setState({lv:i,start:null},()=>this.begin(true));}}));
-    return {name:PICS[st.pic][0],img:PICS[st.pic][1],sub:LV[st.lv][0]+' · '+N+' × '+N+' slider'+(st.phase==='play'&&!st.solved?' · tap a tile next to the gap':''),flash:st.flash,gx:Math.round(ggc*t+gp/2),gy:Math.round(ggr*t+gp/2),gw:Math.round(t-gp),gr:rad,levels:lvls,tiles:tiles,back:back,backTf:st.axis==='Y'?'rotateY(180deg)':'rotateX(180deg)',gapSz:(190/N).toFixed(1),
-      bgSize:(S*4/3).toFixed(1)+'px '+S+'px',peekPos:(-S/6).toFixed(1)+'px 0px',boardTf:st.tf,boardMs:st.ms,slideMs:st.phase==='play'?140:0,tileTr:st.phase==='spin'?'none':'left '+(st.phase==='play'?140:0)+'ms ease-out, top '+(st.phase==='play'?140:0)+'ms ease-out, opacity .35s ease, transform .35s cubic-bezier(.3,1.5,.6,1)',
+    return {name:PICS[st.pic][0],img:PICS[st.pic][1],sub:st.fin?LV[st.lv][0]+' slider solved · '+st.moves+' moves':LV[st.lv][0]+' · '+N+' × '+N+' slider'+(st.phase==='play'&&!st.solved?' · tap a tile next to the gap':''),merge:st.merge,faceOv:st.merge?'hidden':'visible',fin:st.fin,playing:!st.fin,conf:st.conf,
+      stars:[[0,56],[2,76],[1,56]].map(a=>{const g=!!st.won[st.pic+':'+a[0]];return {z:a[1],f:g?'#F2B632':'#E3D9C6',k:g?'#A87A14':'#B8AC97',cls:g&&a[0]===st.lv?'pop':''};}),starsAria:['Easy','Medium','Hard'].filter((_,i)=>st.won[st.pic+':'+i]).join(', ')+' solved',
+      rewards:st.rewards||[],starReward:!!st.starRw,plainReward:!st.starRw,tryStar:()=>{this.setState({lv:3,start:null},()=>this.begin(true));},
+      nextDiff:LV[st.lv][0],againDiff:LV[[1,2,2,3,4][st.lv]][0],
+      nextPuzzle:()=>{this.setState({pic:(st.pic+1)%PICS.length,start:null},()=>this.begin(true));},
+      playAgain:()=>{this.setState({lv:[1,2,2,3,4][st.lv],start:null},()=>this.begin(true));},flash:st.flash,gx:Math.round(ggc*t+gp/2),gy:Math.round(ggr*t+gp/2),gw:Math.round(t-gp),gr:rad,levels:lvls,tiles:tiles,back:back,backTf:st.axis==='Y'?'rotateY(180deg)':'rotateX(180deg)',gapSz:(190/N).toFixed(1),
+      bgSize:(S*4/3).toFixed(1)+'px '+S+'px',peekPos:(-S/6).toFixed(1)+'px 0px',boardTf:st.tf,boardMs:st.ms,slideMs:st.phase==='play'?140:0,tileTr:st.merge?'left .5s cubic-bezier(.2,.8,.2,1), top .5s cubic-bezier(.2,.8,.2,1), width .5s cubic-bezier(.2,.8,.2,1), height .5s cubic-bezier(.2,.8,.2,1), border-radius .5s ease, box-shadow .4s ease, background-position .5s cubic-bezier(.2,.8,.2,1), opacity .5s ease .15s':st.phase==='spin'?'none':'left '+(st.phase==='play'?140:0)+'ms ease-out, top '+(st.phase==='play'?140:0)+'ms ease-out, opacity .35s ease, transform .35s cubic-bezier(.3,1.5,.6,1)',
       nums:st.nums,numSz:N<=3?30:N<=5?22:18,numFs:N<=3?17:N<=5?13:11,numsStr:st.nums?'true':'false',numsBg:st.nums?'#FFD45C':'#FFFDF7',
       peek:st.peek,peekStr:st.peek?'true':'false',peekBg:st.peek?'#FFD45C':'#FFFDF7',line:st.line,lineStr:st.line?'true':'false',lineBg:st.line?'#BFE8C9':'#FFFDF7',lineLabel:st.line?'ON (testing)':'OFF (release)',axisLabel:st.axis+' axis',toggleAxis:()=>{this.setState({axis:st.axis==='Y'?'X':'Y'},()=>this.begin(false));},
       moves:st.moves,solved:st.solved,undoOp:st.hist.length&&!st.solved?1:0.45,
