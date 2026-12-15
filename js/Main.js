@@ -24,7 +24,8 @@ const PACKS=[
 const DIFFS={easy:{c:4,r:3,label:'Easy',long:'Easy'},med:{c:5,r:4,label:'Med',long:'Medium'},hard:{c:6,r:4,label:'Hard',long:'Hard',fade:{o0:.2,o1:.45,g0:.33,g1:.58}},star:{c:7,r:5,label:'',long:'Superstar',fade:{o0:.1,o1:.3,g0:.2,g1:.45}},nova:{c:8,r:6,label:'',long:'SuperNova',turn:true}};
 // Sliders (0.2.50, Ross 12-15): same keys and names as the jigsaw levels. Easy 3x3, Medium 4x4, Hard 5x5, Superstar 6x6 (secret, after Hard),
 // SuperNova 7x7 (super secret, not offered yet). mix = random legal moves from the solved picture (never undoing the last one).
-const SL={easy:{n:3,mix:40},med:{n:4,mix:90},hard:{n:5,mix:160},star:{n:6,mix:240},nova:{n:7,mix:320}};
+// Grids (Ross 12-15, 0.3.5: easier ladder): c columns x r rows. Square levels use the centre square of the picture, 4:3 levels the whole picture.
+const SL={easy:{c:3,r:3,mix:40},med:{c:4,r:3,mix:70},hard:{c:4,r:4,mix:90},star:{c:5,r:4,mix:120},nova:{c:5,r:5,mix:160}};
 // Packs with sliders in this build (Ross 12-15: Farm Animals first, plus My Puzzles; every pack in 0.3.0)
 const SLIDE_PACKS={farm:1,dogs:1,pets:1,sea:1,mine:1};
 const SLB=560;// slider board size (square)
@@ -82,7 +83,9 @@ const CONF=['#F2B632','#E86A5C','#5B8FD6','#C978C2','#FF8FB1','#4FC3E8'];
 class Component extends DCLogic {
   constructor(p){super(p);this.state=migrateLevels(this.state);
     // 0.3.0 (Ross 12-15): Slide a Whole Row is OFF for release; earlier builds saved it ON while testing, so switch it off once (marker sl3).
-    if(!this.state.sl3)this.state=Object.assign({},this.state,{slideLine:false,sl3:1});}
+    if(!this.state.sl3)this.state=Object.assign({},this.state,{slideLine:false,sl3:1});
+    // 0.3.5 (Ross 12-15): new grids from Medium up, so saved slider boards above Easy restart once (marker sl5). Stars and unlocks stay.
+    if(!this.state.sl5){const sb={};Object.keys(this.state.sboard||{}).forEach(k=>{if(/\|easy$/.test(k))sb[k]=this.state.sboard[k];});this.state=Object.assign({},this.state,{sboard:sb,sl5:1});}}
   // About (P&S 0.2.74 About screen): press and hold the Super Solver title for 2 s, no PIN. Red X or tap outside closes.
   aboutDown(e){if(e&&e.button>0)return;clearTimeout(this._abT);this._abLong=false;this.setState({abHeld:true});this._abT=setTimeout(()=>{this._abLong=true;this.setState({abHeld:false,about:true});},2000);}
   // the finger lifting off the title after the hold can land on the backdrop as a click: ignore a click within 500 ms of that lift
@@ -167,7 +170,7 @@ class Component extends DCLogic {
       this.mpClear();this.setState({mine:list,mp:null});this.toast(mp.id?'Puzzle saved':'Puzzle added');}
     catch(e){this.setState({mp:Object.assign({},this.S().mp||mp,{busy:false,err:'Not enough room on this '+DEVNAME+' to keep that picture.'})});}}
   // ---- Sliders (0.2.50). Progress: st.sprog[id][level]; level picked per picture: st.ssel; board in progress: st.sboard['id|level'] = {start, cells, moves}.
-  // cells[i] = the tile (its home index) now in cell i; N*N-1 is the empty square. Play state of the open board: st.sl (not saved).
+  // cells[i] = the tile (its home index) now in cell i; C*R-1 is the empty square (bottom right). Board is C columns by R rows. Play state of the open board: st.sl (not saved).
   sdone(id,d){const p=(this.S().sprog||{})[id];return !!(p&&p[d]);}
   sdiffOpen(id,d,st){if(d==='easy')return true;if(d==='star')return this.sdone(id,'hard');if(d==='nova')return false;return st.allUnlocked||this.sdone(id,'easy');}
   easyCountS(sprog){let n=(this.S().sbank||0);Object.keys(sprog||{}).forEach(k=>{if(k.indexOf('mine:')!==0&&sprog[k].easy)n++;});return n;}// My Puzzles solves don't open packs
@@ -179,16 +182,16 @@ class Component extends DCLogic {
   slLater(ms,f){const id=this._slId;this._slT=this._slT||[];this._slT.push(setTimeout(()=>{if(id===this._slId&&this.S().screen==='slider'&&this.S().sl)f();},ms));}
   // functional updates: two changes in one tap (move, then solved) must not read a stale board
   slSet(patch){this.setState(prev=>prev.sl?{sl:Object.assign({},prev.sl,patch)}:{});}
-  smix(N,steps){const a=[...Array(N*N).keys()];let g=N*N-1,last=-1;for(let k=0;k<steps||this.sisDone(a);k++){const r=Math.floor(g/N),c=g%N,nb=[];if(r>0)nb.push(g-N);if(r<N-1)nb.push(g+N);if(c>0)nb.push(g-1);if(c<N-1)nb.push(g+1);const ch=nb.filter(x=>x!==last);const t=ch[Math.floor(Math.random()*ch.length)];a[g]=a[t];a[t]=N*N-1;last=g;g=t;}return a;}
+  smix(C,R,steps){const L=C*R;const a=[...Array(L).keys()];let g=L-1,last=-1;for(let k=0;k<steps||this.sisDone(a);k++){const r=Math.floor(g/C),c=g%C,nb=[];if(r>0)nb.push(g-C);if(r<R-1)nb.push(g+C);if(c>0)nb.push(g-1);if(c<C-1)nb.push(g+1);const ch=nb.filter(x=>x!==last);const t=ch[Math.floor(Math.random()*ch.length)];a[g]=a[t];a[t]=L-1;last=g;g=t;}return a;}
   sisDone(a){for(let i=0;i<a.length;i++)if(a[i]!==i)return false;return true;}
   ssave(patch){const k=this.skey();this.setState(prev=>{const sb=Object.assign({},prev.sboard);sb[k]=Object.assign({},sb[k]||{},patch);return {sboard:sb};});}
   // how: 'enter' (carry on with a saved board, else a new mix-up), 'again' (Start Over: same mix-up), 'fresh' (new mix-up)
   // A new board: the solved picture shows, the bottom-right tile pops away, then a half turn mixes it up (Ross 12-15).
-  sbegin(how){this.slStop();this._nn=0;const st=this.S();const k=this.skey();const d=this.scurD();const N=SL[d].n;const sv=(st.sboard||{})[k];const ok=sv&&sv.start&&sv.start.length===N*N;
-    if(how==='enter'&&ok&&sv.cells&&sv.moves>0&&!this.sisDone(sv.cells)){this.setState({sl:{N:N,phase:'play',cells:sv.cells.slice(),start:sv.start,hist:[],moves:sv.moves,popped:true,merge:false,solved:false,nudge:null,peek:0}});this.slLater(500,()=>this.snudge());this.sidle();return;}
-    const start=(how!=='fresh'&&ok)?sv.start.slice():this.smix(N,SL[d].mix);const quick=how==='again';
+  sbegin(how){this.slStop();this._nn=0;const st=this.S();const k=this.skey();const d=this.scurD();const C=SL[d].c,R=SL[d].r,L=C*R;const sv=(st.sboard||{})[k];const ok=sv&&sv.start&&sv.start.length===L;
+    if(how==='enter'&&ok&&sv.cells&&sv.moves>0&&!this.sisDone(sv.cells)){this.setState({sl:{C:C,R:R,phase:'play',cells:sv.cells.slice(),start:sv.start,hist:[],moves:sv.moves,popped:true,merge:false,solved:false,nudge:null,peek:0}});this.slLater(500,()=>this.snudge());this.sidle();return;}
+    const start=(how!=='fresh'&&ok)?sv.start.slice():this.smix(C,R,SL[d].mix);const quick=how==='again';
     this.ssave({start:start,cells:start,moves:0});
-    this.setState({sl:{N:N,phase:'show',cells:[...Array(N*N).keys()],start:start,hist:[],moves:0,popped:false,merge:false,solved:false,nudge:null,peek:0}});
+    this.setState({sl:{C:C,R:R,phase:'show',cells:[...Array(L).keys()],start:start,hist:[],moves:0,popped:false,merge:false,solved:false,nudge:null,peek:0}});
     this.slLater(quick?300:1600,()=>{this.slSet({popped:true});this.sfx('pop');});
     this.slLater(quick?900:2200,()=>this.sspin(start));}
   // Half turn on X or Y (grown-up setting; Random picks each time). Moves the board with a transform, not a re-render.
@@ -201,17 +204,17 @@ class Component extends DCLogic {
     this._slR=requestAnimationFrame(step);}
   // Nudge hint (Ross 12-15): a tile next to the empty square slides halfway in and back, twice. With Slide a Whole Row on,
   // every other nudge moves a line of 2+ tiles together. Repeats after 7 s without a move. Off in Settings > Play.
-  snudge(){const st=this.S();const sl=st.sl;if(!sl||sl.phase!=='play'||sl.solved||!st.slideNudge)return;const N=sl.N;const g=sl.cells.indexOf(N*N-1),r=Math.floor(g/N),c=g%N;const nb=[];
-    if(r>0)nb.push([g-N,0,1,r]);if(r<N-1)nb.push([g+N,0,-1,N-1-r]);if(c>0)nb.push([g-1,1,0,c]);if(c<N-1)nb.push([g+1,-1,0,N-1-c]);
+  snudge(){const st=this.S();const sl=st.sl;if(!sl||sl.phase!=='play'||sl.solved||!st.slideNudge)return;const C=sl.C,R=sl.R;const g=sl.cells.indexOf(C*R-1),r=Math.floor(g/C),c=g%C;const nb=[];
+    if(r>0)nb.push([g-C,0,1,r]);if(r<R-1)nb.push([g+C,0,-1,R-1-r]);if(c>0)nb.push([g-1,1,0,c]);if(c<C-1)nb.push([g+1,-1,0,C-1-c]);
     this._nn=(this._nn||0)+1;const lines=nb.filter(x=>x[3]>=2);const batch=st.slideLine&&lines.length&&this._nn%2===0;const pool=batch?lines:nb;const pk=pool[Math.floor(Math.random()*pool.length)];
-    const n=batch?Math.min(pk[3],2+Math.floor(Math.random()*(pk[3]-1))):1;const hs=[];for(let k=0;k<n;k++)hs.push(sl.cells[pk[0]-pk[1]*k-pk[2]*N*k]);
+    const n=batch?Math.min(pk[3],2+Math.floor(Math.random()*(pk[3]-1))):1;const hs=[];for(let k=0;k<n;k++)hs.push(sl.cells[pk[0]-pk[1]*k-pk[2]*C*k]);
     const nk=(sl.nk||0)+1;this.slSet({nudge:{hs:hs,dx:pk[1],dy:pk[2]},nk:nk});this.slLater(2300,()=>{const s2=this.S().sl;if(s2&&s2.nk===nk)this.slSet({nudge:null});});}
   sidle(){clearTimeout(this._slIdle);if(!this.S().slideNudge)return;const id=this._slId;this._slIdle=setTimeout(()=>{if(id!==this._slId||this.S().screen!=='slider')return;this.snudge();this.sidle();},7000);}
-  stap(h){const st=this.S();const sl=st.sl;if(!sl||sl.phase!=='play'||sl.solved)return;const N=sl.N;const a=sl.cells.slice();const gi=a.indexOf(N*N-1),ti=a.indexOf(h);
-    const gr=Math.floor(gi/N),gc=gi%N,tr=Math.floor(ti/N),tc=ti%N;let steps=0;
+  stap(h){const st=this.S();const sl=st.sl;if(!sl||sl.phase!=='play'||sl.solved)return;const C=sl.C,L=sl.C*sl.R;const a=sl.cells.slice();const gi=a.indexOf(L-1),ti=a.indexOf(h);
+    const gr=Math.floor(gi/C),gc=gi%C,tr=Math.floor(ti/C),tc=ti%C;let steps=0;
     if(Math.abs(gr-tr)+Math.abs(gc-tc)===1)steps=1;else if(st.slideLine&&(gr===tr||gc===tc))steps=Math.abs(gr-tr)+Math.abs(gc-tc);
     if(!steps){this.sfx('nope');return;}
-    const dr=Math.sign(tr-gr),dc=Math.sign(tc-gc);let g=gi;for(let k=0;k<steps;k++){const n=g+dr*N+dc;a[g]=a[n];a[n]=N*N-1;g=n;}
+    const dr=Math.sign(tr-gr),dc=Math.sign(tc-gc);let g=gi;for(let k=0;k<steps;k++){const n=g+dr*C+dc;a[g]=a[n];a[n]=L-1;g=n;}
     const done=this.sisDone(a);this.sfx('slide');this.slSet({cells:a,hist:sl.hist.concat([sl.cells]),moves:sl.moves+1,nudge:null});this.ssave({cells:a,moves:sl.moves+1});
     if(!done){this.sidle();return;}
     // Solved: the gaps close and the corner tile comes back so the picture is one piece, a shine sweeps across, then the finish screen.
@@ -220,11 +223,11 @@ class Component extends DCLogic {
     this.slLater(1650,()=>this.ssolve());}
   // Drag Tiles (Ross 12-15, off by default): drag a tile (or, with Slide a Whole Row, a line of tiles) toward the empty square.
   // Moves the tiles with a transform while the finger is down; past about a third of a square it slides on release, otherwise it springs back.
-  sdragStart(e,h){const st=this.S(),sl=st.sl;if(!sl||sl.phase!=='play'||sl.solved||!e.isPrimary)return;const N=sl.N,a=sl.cells,gi=a.indexOf(N*N-1),ti=a.indexOf(h);
-    const gr=Math.floor(gi/N),gc=gi%N,tr=Math.floor(ti/N),tc=ti%N;const steps=Math.abs(gr-tr)+Math.abs(gc-tc);
+  sdragStart(e,h){const st=this.S(),sl=st.sl;if(!sl||sl.phase!=='play'||sl.solved||!e.isPrimary)return;const C=sl.C,a=sl.cells,gi=a.indexOf(C*sl.R-1),ti=a.indexOf(h);
+    const gr=Math.floor(gi/C),gc=gi%C,tr=Math.floor(ti/C),tc=ti%C;const steps=Math.abs(gr-tr)+Math.abs(gc-tc);
     if(!(steps===1||(st.slideLine&&(gr===tr||gc===tc))))return;const dr=Math.sign(gr-tr),dc=Math.sign(gc-tc);
-    const hs=[];let k=ti;while(k!==gi){hs.push(a[k]);k+=dr*N+dc;}const el=e.currentTarget,board=el.parentElement;const els=hs.map(x=>board.querySelector('[data-h="'+x+'"]')).filter(Boolean);
-    const sc=el.getBoundingClientRect().width/el.offsetWidth||1;const t=SLB/N*sc;const x0=e.clientX,y0=e.clientY;let d=0;
+    const hs=[];let k=ti;while(k!==gi){hs.push(a[k]);k+=dr*C+dc;}const el=e.currentTarget,board=el.parentElement;const els=hs.map(x=>board.querySelector('[data-h="'+x+'"]')).filter(Boolean);
+    const sc=el.getBoundingClientRect().width/el.offsetWidth||1;const t=SLB/sl.R*sc;const x0=e.clientX,y0=e.clientY;let d=0;
     try{el.setPointerCapture(e.pointerId);}catch(x){}clearTimeout(this._slIdle);
     const mv=(ev)=>{const p=(ev.clientX-x0)*dc+(ev.clientY-y0)*dr;d=Math.max(0,Math.min(t,p));if(Math.abs(ev.clientX-x0)+Math.abs(ev.clientY-y0)>8)this._slDragged=true;
       const tx=(d/sc)*dc,ty=(d/sc)*dr;els.forEach(x=>{x.style.transition='none';x.style.transform='translate('+tx+'px,'+ty+'px)';});};
@@ -428,30 +431,30 @@ class Component extends DCLogic {
     v.fl=dp?{cls:art,tf:'translate3d('+(pt.x-dp.w/2)+'px,'+(pt.y-dp.h/2)+'px,0) rotate('+(TURNS(d)?this.rotOf(dp.id):0)+'deg)',w:dp.w+'px',h:dp.h+'px',bp:(-dp.x)+'px '+(-dp.y)+'px',dl:dp.dl,rot:TURNS(d)?this.rotOf(dp.id)+'deg':'0deg'}:{cls:'',l:'0px',t:'0px',w:'0px',h:'0px',bp:'0px 0px',dl:'',rot:'0deg'};
     v.leftLabel=(tot-placed)+' left';
     // slider
-    if(sc==='slider'&&st.sl){const sl=st.sl,N=sl.N,t=SLB/N,gp=N<=3?6:N<=4?5:N<=5?4:3,rad=N<=3?14:N<=4?11:N<=5?9:7,last=N*N-1;const SP=this.pz(id);const sd=this.scurD();
+    if(sc==='slider'&&st.sl){const sl=st.sl,C=sl.C,Rw=sl.R,L=C*Rw,t=SLB/Rw,gp=Rw<=3?6:Rw<=4?5:4,rad=Rw<=3?14:Rw<=4?11:9,last=L-1,BW=C*t,ox=(SLB*4/3-BW)/2;const SP=this.pz(id);const sd=this.scurD();
       const pos={};sl.cells.forEach((h,i)=>{pos[h]=i;});const nu=sl.phase==='play'&&!sl.solved?sl.nudge:null;const bs=(SLB*4/3).toFixed(1)+'px '+SLB+'px';
-      v.slArt=SP.art;v.slTint=SP.tint;v.slBs=bs;v.slName=SP.name;v.slSub=DIFFS[sd].long+' · '+N+' × '+N+' slider'+(sl.moves?' · '+sl.moves+(sl.moves===1?' move':' moves'):'');
-      v.slTiles=[...Array(N*N).keys()].map(h=>{const i=pos[h],r=Math.floor(i/N),c=i%N,hr=Math.floor(h/N),hc=h%N;const gap=h===last;const nd=!!(nu&&nu.hs.indexOf(h)>=0);
-        if(sl.merge)return {h:h,x:(c*t).toFixed(2)+'px',y:(r*t).toFixed(2)+'px',w:(t+0.6).toFixed(2)+'px',r:'0px',bp:(-(SLB/6+hc*t)).toFixed(1)+'px '+(-(hr*t)).toFixed(1)+'px',sh:'0 0 0 rgba(0,0,0,0), 0 0 0 rgba(0,0,0,0)',op:1,tf:'none',nx:'0px',ny:'0px',anim:'none',z:1,n:h+1,pe:'none',tap:null,aria:'Tile '+(h+1)};
+      v.slArt=SP.art;v.slTint=SP.tint;v.slBs=bs;v.slName=SP.name;v.slW=BW.toFixed(1)+'px';v.slSq=C===Rw;v.slSub=DIFFS[sd].long+' · '+C+' × '+Rw+' slider'+(sl.moves?' · '+sl.moves+(sl.moves===1?' move':' moves'):'');
+      v.slTiles=[...Array(L).keys()].map(h=>{const i=pos[h],r=Math.floor(i/C),c=i%C,hr=Math.floor(h/C),hc=h%C;const gap=h===last;const nd=!!(nu&&nu.hs.indexOf(h)>=0);
+        if(sl.merge)return {h:h,x:(c*t).toFixed(2)+'px',y:(r*t).toFixed(2)+'px',w:(t+0.6).toFixed(2)+'px',r:'0px',bp:(-(ox+hc*t)).toFixed(1)+'px '+(-(hr*t)).toFixed(1)+'px',sh:'0 0 0 rgba(0,0,0,0), 0 0 0 rgba(0,0,0,0)',op:1,tf:'none',nx:'0px',ny:'0px',anim:'none',z:1,n:h+1,pe:'none',tap:null,aria:'Tile '+(h+1)};
         const hide=gap&&(sl.popped||sl.phase!=='show');
-        return {h:h,x:Math.round(c*t+gp/2)+'px',y:Math.round(r*t+gp/2)+'px',w:Math.round(t-gp)+'px',r:rad+'px',bp:(-(SLB/6+hc*t+gp/2)).toFixed(1)+'px '+(-(hr*t+gp/2)).toFixed(1)+'px',sh:'0 3px 0 rgba(0,0,0,.18), 0 6px 12px rgba(0,0,0,.12)',
+        return {h:h,x:Math.round(c*t+gp/2)+'px',y:Math.round(r*t+gp/2)+'px',w:Math.round(t-gp)+'px',r:rad+'px',bp:(-(ox+hc*t+gp/2)).toFixed(1)+'px '+(-(hr*t+gp/2)).toFixed(1)+'px',sh:'0 3px 0 rgba(0,0,0,.18), 0 6px 12px rgba(0,0,0,.12)',
           op:hide?0:1,tf:gap&&sl.popped&&sl.phase==='show'?'translateY(-30px) scale(1.2)':'none',nx:nd?(nu.dx*t*0.5).toFixed(0)+'px':'0px',ny:nd?(nu.dy*t*0.5).toFixed(0)+'px':'0px',anim:nd?'slnudge 1s cubic-bezier(.45,0,.3,1) 2':'none',z:nd?3:1,n:h+1,pe:gap?'none':'auto',tap:()=>{if(this._slDragged){this._slDragged=false;return;}this.stap(h);},pd:st.slideDrag&&!gap?(e)=>this.sdragStart(e,h):null,aria:'Tile '+(h+1)};});v.slTa=st.slideDrag?'none':'manipulation';
       v.slTr=sl.merge?'left .5s cubic-bezier(.2,.8,.2,1), top .5s cubic-bezier(.2,.8,.2,1), width .5s cubic-bezier(.2,.8,.2,1), height .5s cubic-bezier(.2,.8,.2,1), border-radius .5s ease, box-shadow .4s ease, background-position .5s cubic-bezier(.2,.8,.2,1), opacity .5s ease .15s':sl.phase==='spin'||sl.noTr?'none':(sl.phase==='play'?'left 140ms ease-out, top 140ms ease-out, ':'')+'opacity .35s ease, transform .35s cubic-bezier(.3,1.5,.6,1)';
       v.slBackOn=sl.phase==='show'||sl.phase==='spin';const bpos={};sl.start.forEach((h,i)=>{bpos[h]=i;});
-      v.slBack=v.slBackOn?[...Array(N*N).keys()].filter(h=>h!==last).map(h=>{const i=bpos[h],r=Math.floor(i/N),c=i%N,hr=Math.floor(h/N),hc=h%N;return {h:h,x:Math.round(c*t+gp/2)+'px',y:Math.round(r*t+gp/2)+'px',w:Math.round(t-gp)+'px',r:rad+'px',bp:(-(SLB/6+hc*t+gp/2)).toFixed(1)+'px '+(-(hr*t+gp/2)).toFixed(1)+'px'};}):[];
+      v.slBack=v.slBackOn?[...Array(L).keys()].filter(h=>h!==last).map(h=>{const i=bpos[h],r=Math.floor(i/C),c=i%C,hr=Math.floor(h/C),hc=h%C;return {h:h,x:Math.round(c*t+gp/2)+'px',y:Math.round(r*t+gp/2)+'px',w:Math.round(t-gp)+'px',r:rad+'px',bp:(-(ox+hc*t+gp/2)).toFixed(1)+'px '+(-(hr*t+gp/2)).toFixed(1)+'px'};}):[];
       v.slBackTf=sl.ax==='X'?'rotateX(180deg)':'rotateY(180deg)';v.slMerge=!!sl.merge;v.slFaceOv=sl.merge?'hidden':'visible';
-      v.slNums=!!st.slNums;v.slNumFs=Math.round(t*(N<=4?0.48:0.4))+'px';
-      v.slPeek=!!sl.peek;v.slPeekKey=String(sl.peek);v.slPeekBp=(-SLB/6).toFixed(1)+'px 0px';
-      v.slMoves=sl.moves+(sl.moves===1?' move':' moves');v.slGapSz=(190/N).toFixed(1)+'px';
+      v.slNums=!!st.slNums;v.slNumFs=Math.round(t*(Rw<=4?0.48:0.4))+'px';
+      v.slPeek=!!sl.peek;v.slPeekKey=String(sl.peek);v.slPeekBp=(-ox).toFixed(1)+'px 0px';
+      v.slMoves=sl.moves+(sl.moves===1?' move':' moves');{const gw=C===Rw?190:228,gh=C===Rw?190:171;v.slGoalW=gw+'px';v.slGoalH=gh+'px';v.slGoalBs=(gh*4/3).toFixed(1)+'px '+gh+'px';v.slGoalBp=(-(gh*4/3-gw)/2).toFixed(1)+'px 0px';v.slGapW=(gw/C).toFixed(1)+'px';v.slGapH=(gh/Rw).toFixed(1)+'px';}
       {const on=sl.hist.length&&!sl.solved;v.slUndoBg=on?'#F0588A':(dk?'#5A3A55':'#F6C3D4');v.slUndoInk=on||!dk?'#FFFFFF':'rgba(255,255,255,0.55)';v.slUndoSh=on?'#B83A66':(dk?'#3E2840':'#E3A2B9');}v.slUndo=()=>this.sundo();v.slAgain=()=>{if(this.S().sl&&this.S().sl.solved)return;this.sbegin('again');};
       v.slNumsBg=on(st.slNums);v.slNumsStr=st.slNums?'true':'false';v.slToggleNums=()=>this.setState({slNums:!this.S().slNums});v.slPeekTap=()=>this.speek();
       v.slLeave=()=>{this.slStop();this.setState({screen:'pack',sl:null});};}
     // finish
     const f=st.fin||{star:false,rewards:[],d:'easy',conf:[]};
-    const SLD=f.kind==='slider';const dn=(x,y)=>SLD?this.sdone(x,y):this.done(x,y);
-    // slider finish: square picture; the jigsaw keeps its 4:3 one
-    v.finW=SLD?'470px':'600px';v.finH=SLD?'470px':'450px';v.finBs=SLD?'626.7px 470px':'100% 100%';v.finBp=SLD?'-78.3px 0px':'0px 0px';
-    v.starNote=SLD?'A secret level for '+P.name+'. A 6 × 6 slider!':'A secret level for '+P.name+'. 35 pieces!';
+    const SLD=f.kind==='slider';const SQ=SLD&&SL[f.d]&&SL[f.d].c===SL[f.d].r;const dn=(x,y)=>SLD?this.sdone(x,y):this.done(x,y);
+    // slider finish: square picture on square levels; the jigsaw and 4:3 slider levels show the whole 4:3 picture
+    v.finW=SQ?'470px':'600px';v.finH=SQ?'470px':'450px';v.finBs=SQ?'626.7px 470px':'100% 100%';v.finBp=SQ?'-78.3px 0px':'0px 0px';
+    v.starNote=SLD?'A secret level for '+P.name+'. A '+SL.star.c+' × '+SL.star.r+' slider!':'A secret level for '+P.name+'. 35 pieces!';
     v.finSub=DIFFS[f.d].long+(SLD?' slider solved · '+(f.moves||0)+((f.moves||0)===1?' move':' moves'):' solved');v.finStar=dn(id,'star');v.finPlain=!v.finStar;v.medal=f.d==='star'&&!!f.sp&&!f.medalSeen;v.sparkles=f.sp||[];v.burstP=f.bp||[];v.medalDone=()=>{const F=this.S().fin;if(F)this.setState({fin:Object.assign({},F,{medalSeen:true})});};
     [['sE','easy'],['sM','med'],['sH','hard']].forEach(a=>{const g=dn(id,a[1]);v[a[0]+'f']=g?'#F2B632':'var(--line)';v[a[0]+'k']=g?'#A87A14':'var(--faint)';v[a[0]+'c']=g&&a[1]===f.d?'pop':'';});
     v.starsAria=['easy','med','hard'].filter(x=>dn(id,x)).map(x=>DIFFS[x].long).join(', ')+' solved';const isStar=f.d==='star';v.confetti=isStar?[]:f.conf;v.starConf=isStar?f.conf.map(c=>Object.assign({},c,{l:(parseFloat(c.l)+(f.ox||24)).toFixed(0)+'px',tp:(parseFloat(c.tp)+(f.oy||98)).toFixed(0)+'px'})):[];v.starReward=!!f.star;v.plainReward=!f.star;v.rewards=f.rewards;
@@ -542,7 +545,7 @@ class Component extends DCLogic {
 
 // Saved on this iPad between launches.
 Component.persistKey = 'app';
-Component.persist = ["mode", "prog", "sel", "placed", "rot", "extra", "allUnlocked", "snap", "hold", "guideDef", "outlineDef", "hardFade", "musicDef", "sfx", "track", "vol", "pack", "font", "pinCode", "pickup", "wowName","game","plain","mine","lv","bank", "sbank", "sl3","sprog","ssel","sboard","slideAxis","slideNudge","slideLine", "slideDrag"];
+Component.persist = ["mode", "prog", "sel", "placed", "rot", "extra", "allUnlocked", "snap", "hold", "guideDef", "outlineDef", "hardFade", "musicDef", "sfx", "track", "vol", "pack", "font", "pinCode", "pickup", "wowName","game","plain","mine","lv","bank", "sbank", "sl3", "sl5","sprog","ssel","sboard","slideAxis","slideNudge","slideLine", "slideDrag"];
 Component.tpl = (v) => html`<div ref=${v.rootRef} data-font=${v.fontId} class=${v.skinCls} style="--go: ${v.tv?.go}; --goEdge: ${v.tv?.goEdge}; --goSh: ${v.tv?.goSh}; --badge: ${v.tv?.badge}; --pill: ${v.tv?.pill}; --hBack: ${v.tv?.hBack}; --hMusic: ${v.tv?.hMusic}; --hDark: ${v.tv?.hDark}; --hHelp: ${v.tv?.hHelp}; --hGear: ${v.tv?.hGear}; --hRing: ${v.tv?.hRing}; --bg: ${v.tv?.bg}; --bgFlat: ${v.tv?.bgFlat}; --page: ${v.tv?.page}; --card: ${v.tv?.card}; --ink: ${v.tv?.ink}; --muted: ${v.tv?.muted}; --faint: ${v.tv?.faint}; --track: ${v.tv?.track}; --toggle: ${v.tv?.toggle}; --tray: ${v.tv?.tray}; --trayIn: ${v.tv?.trayIn}; --ribbon: ${v.tv?.ribbon || v.tv?.tray}; --ribbonLine: ${v.tv?.ribbonLine || v.tv?.line}; --line: ${v.tv?.line}; --soft: ${v.tv?.soft}; --chip: ${v.tv?.chip}; --chipInk: ${v.tv?.chipInk}; --sh: ${v.tv?.sh}; --csh: ${v.tv?.csh}; --grid: ${v.tv?.grid}; --veil: ${v.tv?.veil}; --boardBg: ${v.tv?.boardBg}; --redSoft: ${v.tv?.redSoft}; --redInk: ${v.tv?.redInk}; --farm: ${v.tv?.farm}; --farme: ${v.tv?.farme}; --pets: ${v.tv?.pets}; --petse: ${v.tv?.petse}; --sea: ${v.tv?.sea}; --seae: ${v.tv?.seae}; --dogs: ${v.tv?.dogs}; --dogse: ${v.tv?.dogse}; --mine: ${v.tv?.mine}; --minee: ${v.tv?.minee}; --good: ${v.tv?.good}; width: 1133px; height: 744px; position: relative; box-sizing: border-box; padding: 20px 24px 24px; display: flex; flex-direction: column; background: var(--bg); font-family: ${v.kidFont}; color: var(--ink); color-scheme: ${v.scheme}; isolation: isolate; overflow: visible">
 ${v.deco ? html`<div class="deco" aria-hidden="true" dangerouslySetInnerHTML=${{__html: v.deco}}></div>` : null}${v.isStart ? html`<div class="pk-fade kid" style="flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 14px"><div class="hdr" style="height: 64px; flex: none; display: flex; align-items: center; gap: 12px; padding: 0 4px"><div style="flex: 1"></div><button onClick=${v.toggleMusic} aria-label="Music" aria-pressed=${v.musicOnStr} style="width: 56px; height: 56px; flex: none; border-radius: var(--radius-xl); display: flex; align-items: center; justify-content: center; color: var(--ink); background: ${v.musicBg}">${v.musicOn ? html`<svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l11-2v12" style="fill: none; stroke: currentColor; stroke-width: 2.2px; stroke-linejoin: round"></path><circle cx="6.5" cy="18" r="2.6" style="fill: currentColor"></circle><circle cx="17.5" cy="16" r="2.6" style="fill: currentColor"></circle></svg>` : null}${v.musicOff ? html`<svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l11-2v12" style="fill: none; stroke: currentColor; stroke-width: 2.2px; stroke-linejoin: round"></path><circle cx="6.5" cy="18" r="2.6" style="fill: currentColor"></circle><circle cx="17.5" cy="16" r="2.6" style="fill: currentColor"></circle><path d="M3 3l18 18" style="fill: none; stroke: var(--faint); stroke-width: 2.4px; stroke-linecap: round"></path></svg>` : null}</button><button onClick=${v.toggleTheme} role="switch" aria-checked=${v.darkStr} aria-label="Dark theme" style="width: 56px; height: 56px; flex: none; border-radius: var(--radius-xl); display: flex; align-items: center; justify-content: center; color: var(--ink); background: var(--toggle); position: relative"><span style="position: absolute; opacity: ${v.sunOp}; transform: rotate(${v.sunRot}) scale(${v.sunSc}); transition: opacity .3s ease, transform .3s ease; display: flex"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" style="fill: #F2B632; stroke: #B07D0A; stroke-width: 2px"></circle><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4" style="fill: none; stroke: #B07D0A; stroke-width: 2px; stroke-linecap: round"></path></svg></span><span style="position: absolute; opacity: ${v.moonOp}; transform: rotate(${v.moonRot}) scale(${v.moonSc}); transition: opacity .3s ease, transform .3s ease; display: flex"><svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z" style="fill: #FFE08A; stroke: #FFE08A; stroke-width: 2px; stroke-linejoin: round"></path></svg></span></button><button onPointerDown=${v.gearDown} onPointerUp=${v.gearUp} onPointerLeave=${v.gearUp} onPointerCancel=${v.gearUp} aria-label="Grown-up settings, press and hold" style="width: 56px; height: 56px; flex: none; border-radius: var(--radius-xl); display: flex; align-items: center; justify-content: center; color: var(--ink); background: var(--toggle); position: relative; touch-action: none; user-select: none; -webkit-user-select: none"><svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true" style="position: absolute; left: 0; top: 0"><circle cx="28" cy="28" r="25.5" style="fill: none; stroke: #3D6B4C; stroke-width: 4px; stroke-linecap: round; stroke-dasharray: 160.2; stroke-dashoffset: ${v.gearOffset}; transform: rotate(-90deg); transform-origin: 28px 28px"></circle></svg><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" style="fill: none; stroke: var(--muted); stroke-width: 2px; stroke-linecap: round; stroke-linejoin: round"></path><circle cx="12" cy="12" r="3" style="fill: none; stroke: var(--muted); stroke-width: 2px"></circle></svg></button></div>
 
@@ -615,7 +618,7 @@ ${v.isSlider ? html`<div class="pk-fade kid" style="flex: 1; min-height: 0; disp
 
 <div style="flex: 1; min-height: 0; display: flex; gap: 18px">
 <div style="width: 800px; flex: none; border-radius: var(--radius-xl); background: var(--page); box-shadow: var(--sh); display: flex; align-items: center; justify-content: center">
-<div style="width: 560px; height: 560px; position: relative; perspective: 1100px">
+<div style="width: ${v.slW}; height: 560px; position: relative; perspective: 1100px">
 <div ref=${v.slFaceRef} style="position: absolute; inset: 0; transform-style: preserve-3d">
 <div style="position: absolute; inset: 0; border-radius: 22px; overflow: ${v.slFaceOv}; background: color-mix(in srgb, var(--ink) 10%, transparent); box-shadow: inset 0 3px 8px rgba(0,0,0,0.18); backface-visibility: hidden; -webkit-backface-visibility: hidden">
 ${(v.slTiles || []).map((x) => html`<button key=${x?.h} class=${v.slArt} onClick=${x?.tap} onPointerDown=${x?.pd} data-h=${x?.h} aria-label=${x?.aria} style="position: absolute; left: ${x?.x}; top: ${x?.y}; width: ${x?.w}; height: ${x?.w}; border-radius: ${x?.r}; background-color: ${v.slTint}; background-size: ${v.slBs}; background-position: ${x?.bp}; box-shadow: ${x?.sh}; opacity: ${x?.op}; transform: ${x?.tf}; transition: ${v.slTr}; --nx: ${x?.nx}; --ny: ${x?.ny}; animation: ${x?.anim}; z-index: ${x?.z}; pointer-events: ${x?.pe}; touch-action: ${v.slTa}; -webkit-tap-highlight-color: transparent; -webkit-backface-visibility: hidden; backface-visibility: hidden">${v.slNums ? html`<span aria-hidden="true" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: ${v.slNumFs}; font-weight: 700; line-height: 1; color: rgba(255,255,255,0.92); text-shadow: 0 0 2px rgba(30,25,60,0.55), 0 0 8px rgba(30,25,60,0.45), 0 2px 4px rgba(0,0,0,0.35); pointer-events: none">${x?.n}</span>` : null}</button>`)}
@@ -628,7 +631,7 @@ ${v.slPeek ? html`<div key=${v.slPeekKey} class="${v.slArt} slpeek" aria-hidden=
 </div>
 <div style="flex: 1; min-width: 0; box-sizing: border-box; padding: 18px; border-radius: 32px; background: var(--tray); box-shadow: var(--trayIn); display: flex; flex-direction: column; align-items: center; gap: 12px">
 <span style="font-size: 15px; font-weight: 600; color: var(--muted)">${v.slMoves}</span>
-<div class=${v.slArt} role="img" aria-label="Make this picture" style="width: 190px; height: 190px; flex: none; position: relative; overflow: hidden; border-radius: 18px; background-color: ${v.slTint}; background-size: 253.3px 190px; background-position: -31.7px 0px; box-shadow: 0 0 0 5px var(--card), 0 8px 18px rgba(0,0,0,0.18)"><div style="position: absolute; right: 0; bottom: 0; width: ${v.slGapSz}; height: ${v.slGapSz}; background: rgba(30,28,26,0.55); box-shadow: inset 0 0 0 2px rgba(255,255,255,0.7)"></div></div>
+<div class=${v.slArt} role="img" aria-label="Make this picture" style="width: ${v.slGoalW}; height: ${v.slGoalH}; flex: none; position: relative; overflow: hidden; border-radius: 18px; background-color: ${v.slTint}; background-size: ${v.slGoalBs}; background-position: ${v.slGoalBp}; box-shadow: 0 0 0 5px var(--card), 0 8px 18px rgba(0,0,0,0.18)"><div style="position: absolute; right: 0; bottom: 0; width: ${v.slGapW}; height: ${v.slGapH}; background: rgba(30,28,26,0.55); box-shadow: inset 0 0 0 2px rgba(255,255,255,0.7)"></div></div>
 <span style="font-size: 14px; font-weight: 700; color: var(--muted)">Make this picture</span>
 <div style="flex: 1"></div>
 <button onClick=${v.slUndo} aria-label="Undo" style="width: 100%; height: 88px; flex: none; border-radius: 44px; background: ${v.slUndoBg}; color: ${v.slUndoInk}; box-shadow: 0 6px 0 ${v.slUndoSh}; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 26px; font-weight: 700"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5" style="fill: none; stroke: currentColor; stroke-width: 2.8px; stroke-linecap: round; stroke-linejoin: round"></path><path d="M4 9h10a6 6 0 010 12h-3" style="fill: none; stroke: currentColor; stroke-width: 2.8px; stroke-linecap: round"></path></svg>Undo</button>
