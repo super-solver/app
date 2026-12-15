@@ -21,6 +21,7 @@ button:active{transform:scale(.96)}
 @keyframes cfall{0%{opacity:0;transform:translate(0,0);animation-timing-function:cubic-bezier(.05,.85,.3,1)}1%{opacity:1}8%{transform:translate(var(--dx),calc(var(--up) * -1));animation-timing-function:cubic-bezier(.3,.12,.7,.95)}100%{transform:translate(var(--fx),var(--fy))}}.cfall{animation-name:cfall;animation-fill-mode:both;display:block}@keyframes csway{from{transform:translateX(calc(var(--sw) * -1)) rotate(calc(var(--sa) * -1))}to{transform:translateX(var(--sw)) rotate(var(--sa))}}.csway{animation-name:csway;animation-direction:alternate;animation-timing-function:ease-in-out;animation-fill-mode:both;display:block}@keyframes ctumble{from{transform:rotate(0) rotateX(0)}to{transform:rotate(var(--r)) rotateX(var(--fl))}}.ctumble{animation-name:ctumble;animation-timing-function:cubic-bezier(.25,.5,.5,1);animation-fill-mode:both;display:block}
 @keyframes spin{from{transform:rotate(-20deg) scale(.4);opacity:0}to{transform:none;opacity:1}}.spin{animation:spin .8s cubic-bezier(.2,.8,.2,1) both}
 @keyframes nudge{0%,100%{transform:translate(0,0)}30%,50%{transform:translate(var(--nx),var(--ny))}}
+@keyframes peekFlash{0%{opacity:0;transform:translateZ(4px) scale(.97)}10%{opacity:1;transform:translateZ(4px) scale(1)}85%{opacity:1;transform:translateZ(4px)}100%{opacity:0;transform:translateZ(4px)}}
 @keyframes gapPulse{0%{opacity:0;transform:scale(4)}8%{opacity:.9}32%{opacity:1;transform:scale(1);animation-timing-function:ease-in-out}44%{transform:scale(1.1)}56%{transform:scale(1)}68%{transform:scale(1.1)}80%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
 </style>
 </helmet>
@@ -41,7 +42,7 @@ button:active{transform:scale(.96)}
 <button onClick="{{toggleHint}}" aria-label="Start hint" style="height: 52px; padding: 0 12px; border-radius: 26px; background: #FFFDF7; box-shadow: 0 3px 0 rgba(0,0,0,.12); font-size: 14px; font-weight: 700; color: #2D2A27; display: flex; flex-direction: column; justify-content: center; line-height: 1.1"><span>Hint</span><span style="font-size: 12px; font-weight: 600; color: #6B625A">{{hintLabel}}</span></button>
 <button onClick="{{nextPic}}" aria-label="Next picture" style="width: 52px; height: 52px; border-radius: 26px; background: #FFFDF7; box-shadow: 0 3px 0 rgba(0,0,0,.12); display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" style="fill: none; stroke: #2D2A27; stroke-width: 2px"></rect><path d="M6 16l4-4 3 3 2-2 3 3" style="fill: none; stroke: #2D2A27; stroke-width: 2px; stroke-linejoin: round"></path><circle cx="16" cy="9" r="1.6" style="fill: #2D2A27"></circle></svg></button>
 <button onClick="{{toggleNums}}" aria-label="Number helper" aria-pressed="{{numsStr}}" style="width: 52px; height: 52px; border-radius: 26px; background: {{numsBg}}; box-shadow: 0 3px 0 rgba(0,0,0,.12); font-size: 18px; font-weight: 700; color: #2D2A27">12</button>
-<button onClick="{{togglePeek}}" aria-label="Peek at the picture" aria-pressed="{{peekStr}}" style="width: 52px; height: 52px; border-radius: 26px; background: {{peekBg}}; box-shadow: 0 3px 0 rgba(0,0,0,.12); display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" style="fill: none; stroke: #2D2A27; stroke-width: 2px"></path><circle cx="12" cy="12" r="3" style="fill: #2D2A27"></circle></svg></button>
+<button onClick="{{togglePeek}}" aria-label="Peek at the picture" style="width: 52px; height: 52px; border-radius: 26px; background: {{peekBg}}; box-shadow: 0 3px 0 rgba(0,0,0,.12); display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" style="fill: none; stroke: #2D2A27; stroke-width: 2px"></path><circle cx="12" cy="12" r="3" style="fill: #2D2A27"></circle></svg></button>
 <button onClick="{{toggleLine}}" aria-label="Line slide (grown-up setting)" aria-pressed="{{lineStr}}" style="height: 52px; padding: 0 14px; border-radius: 26px; background: {{lineBg}}; box-shadow: 0 3px 0 rgba(0,0,0,.12); font-size: 14px; font-weight: 700; color: #2D2A27; display: flex; flex-direction: column; justify-content: center; line-height: 1.1"><span>Line slide</span><span style="font-size: 12px; font-weight: 600; color: #6B625A">{{lineLabel}}</span></button>
 </div>
 <sc-if value="{{playing}}">
@@ -52,7 +53,7 @@ button:active{transform:scale(.96)}
 <div style="position: absolute; inset: 0; border-radius: 22px; overflow: {{faceOv}}; background: #E7E3DC; box-shadow: inset 0 3px 8px rgba(0,0,0,.18); backface-visibility: hidden; -webkit-backface-visibility: hidden">
 <sc-for list="{{tiles}}" as="t" hint-placeholder-count="9">
 <button onClick="{{t.tap}}" aria-label="{{t.aria}}" style="position: absolute; left: {{t.x}}px; top: {{t.y}}px; width: {{t.w}}px; height: {{t.w}}px; border-radius: {{t.r}}px; background-image: url({{img}}); background-size: {{bgSize}}; background-position: {{t.bp}}; box-shadow: {{t.sh}}; opacity: {{t.op}}; transform: {{t.tf}}; transition: {{tileTr}}; --nx: {{t.nx}}; --ny: {{t.ny}}; animation: {{t.anim}}; z-index: {{t.z}}; display: block">
-<sc-if value="{{nums}}"><span style="position: absolute; left: 6px; top: 5px; min-width: {{numSz}}px; height: {{numSz}}px; border-radius: 99px; background: rgba(255,255,255,.88); color: #2A2350; font-size: {{numFs}}px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{t.n}}</span></sc-if>
+<sc-if value="{{nums}}"><span aria-hidden="true" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: {{numFs}}px; font-weight: 700; line-height: 1; color: rgba(255,255,255,.72); -webkit-text-stroke: {{numStroke}}px rgba(42,35,80,.35); text-shadow: 0 2px 6px rgba(0,0,0,.25); pointer-events: none">{{t.n}}</span></sc-if>
 </button>
 </sc-for>
 <sc-if value="{{merge}}"><div style="position: absolute; inset: 0; border-radius: 22px; box-shadow: 0 0 0 0 rgba(255,255,255,0); pointer-events: none; overflow: hidden"><div style="position: absolute; top: -10%; bottom: -10%; left: 0; width: 45%; background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.75), rgba(255,255,255,0)); animation: shineSweep 1s ease-in-out .45s both"></div></div></sc-if>
@@ -63,7 +64,7 @@ button:active{transform:scale(.96)}
 <div style="position: absolute; left: {{b.x}}px; top: {{b.y}}px; width: {{b.w}}px; height: {{b.w}}px; border-radius: {{b.r}}px; background-image: url({{img}}); background-size: {{bgSize}}; background-position: {{b.bp}}; box-shadow: 0 3px 0 rgba(0,0,0,.18), 0 6px 12px rgba(0,0,0,.12); opacity: {{b.op}}"></div>
 </sc-for>
 </div>
-<sc-if value="{{peek}}"><div style="position: absolute; inset: 0; border-radius: 22px; background-image: url({{img}}); background-size: {{bgSize}}; background-position: {{peekPos}}; box-shadow: 0 0 0 6px #FFFFFF, 0 12px 30px rgba(0,0,0,.25); pointer-events: none"></div></sc-if>
+<sc-if value="{{peek}}"><div style="position: absolute; inset: 0; border-radius: 22px; background-image: url({{img}}); background-size: {{bgSize}}; background-position: {{peekPos}}; box-shadow: 0 0 0 6px #FFFFFF, 0 12px 30px rgba(0,0,0,.25); animation: peekFlash 2.8s ease both; pointer-events: none"></div></sc-if>
 </div>
 </div>
 </div>
@@ -112,7 +113,7 @@ const S=580;
 // slider pack unlocks count Easy slider solves (same tiers as jigsaw, kept separately)
 const PACKS=[['Domestic Pets',3],['Sea Creatures',6],['Dogs',9]];
 class Component extends DCLogic {
-  S(){return Object.assign({lv:0,pic:0,axis:'Y',flash:false,nums:false,peek:false,line:true,cells:null,start:null,hist:[],moves:0,phase:'show',tf:'none',ms:0,popped:false,solved:false,merge:false,fin:false,conf:[],won:{},hint:'Nudge',nudge:null,nk:0},this.state||{});}
+  S(){return Object.assign({lv:0,pic:0,axis:'Random',flash:false,nums:false,peek:false,line:true,cells:null,start:null,hist:[],moves:0,phase:'show',tf:'none',ms:0,popped:false,solved:false,merge:false,fin:false,conf:[],won:{},hint:'Nudge',nudge:null,nk:0},this.state||{});}
   componentDidMount(){this.begin(true);}
   componentWillUnmount(){clearTimeout(this._idle);(this._t||[]).forEach(clearTimeout);cancelAnimationFrame(this._raf);}
   later(ms,f){this._t=this._t||[];this._t.push(setTimeout(f,ms));}
@@ -126,8 +127,8 @@ class Component extends DCLogic {
     this.later(fresh?1600:300,()=>{this.setState({popped:true});this.sfx('pop');});
     this.later(fresh?2200:900,()=>{this.spin(start);});}
   // half turn (about 0.8 s, Ross 12-15): front face solved, back face mixed; at the end the front takes the mix and the board resets to 0
-  spin(start){this.sfx('whoosh');this.setState({phase:'spin'});const t0=performance.now(),D=800;const ease=(p)=>p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
-    const step=(now)=>{const p=Math.min(1,(now-t0)/D),e=ease(p),a=180*e,w=Math.sin(Math.PI*p);const Y=this.S().axis==='Y';
+  spin(start){const ax=this.S().axis;this._ax=ax==='Random'?(Math.random()<.5?'Y':'X'):ax;this.setState({backAx:this._ax});this.sfx('whoosh');this.setState({phase:'spin'});const t0=performance.now(),D=800;const ease=(p)=>p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
+    const step=(now)=>{const p=Math.min(1,(now-t0)/D),e=ease(p),a=180*e,w=Math.sin(Math.PI*p);const Y=this._ax==='Y';
       const tf=Y?'rotateY('+a.toFixed(1)+'deg) rotateX('+(8*w).toFixed(1)+'deg) rotateZ('+(3*w).toFixed(1)+'deg) scale('+(1-.1*w).toFixed(3)+')':'rotateX('+a.toFixed(1)+'deg) rotateY('+(8*w).toFixed(1)+'deg) rotateZ('+(-3*w).toFixed(1)+'deg) scale('+(1-.1*w).toFixed(3)+')';
       if(p<1){this.setState({tf:tf});this._raf=requestAnimationFrame(step);}else{this.setState({cells:start.slice(),tf:'none'});requestAnimationFrame(()=>requestAnimationFrame(()=>{const ring=this.S().hint==='Ring';this.setState({phase:'play',flash:ring});this.sfx('pop');if(ring)this.later(2500,()=>this.setState({flash:false}));else this.later(350,()=>this.doNudge());this.idle();}));}};
     this._swapped=false;cancelAnimationFrame(this._raf);this._raf=requestAnimationFrame(step);}
@@ -180,17 +181,17 @@ class Component extends DCLogic {
     const sc=st.start||cells;const bpos={};sc.forEach((h,i)=>{bpos[h]=i;});const back=[...Array(N*N).keys()].map(h=>{const i=bpos[h],r=Math.floor(i/N),c=i%N,hr=Math.floor(h/N),hc=h%N;return {x:Math.round(c*t+gp/2),y:Math.round(r*t+gp/2),w:Math.round(t-gp),r:rad,bp:(-(S/6+hc*t+gp/2)).toFixed(1)+'px '+(-(hr*t+gp/2)).toFixed(1)+'px',op:h===last?0:1};});
     const gi=cells.indexOf(last),ggr=Math.floor(gi/N),ggc=gi%N;
     const lvls=LV.map((l,i)=>({label:l[1]+'×'+l[1],on:i===st.lv?'true':'false',bg:i===st.lv?'#7A4A24':'transparent',fg:i===st.lv?'#FFFFFF':'#2D2A27',pick:()=>{this.setState({lv:i,start:null},()=>this.begin(true));}}));
-    return {name:PICS[st.pic][0],img:PICS[st.pic][1],sub:st.fin?LV[st.lv][0]+' slider solved · '+st.moves+' moves':LV[st.lv][0]+' · '+N+' × '+N+' slider'+(st.phase==='play'&&!st.solved?' · tap a tile next to the gap':''),merge:st.merge,faceOv:st.merge?'hidden':'visible',fin:st.fin,playing:!st.fin,conf:st.conf,
+    return {name:PICS[st.pic][0],img:PICS[st.pic][1],sub:st.fin?LV[st.lv][0]+' slider solved · '+st.moves+' moves':LV[st.lv][0]+' · '+N+' × '+N+' slider',merge:st.merge,faceOv:st.merge?'hidden':'visible',fin:st.fin,playing:!st.fin,conf:st.conf,
       stars:[[0,56],[2,76],[1,56]].map(a=>{const g=!!st.won[st.pic+':'+a[0]];return {z:a[1],f:g?'#F2B632':'#E3D9C6',k:g?'#A87A14':'#B8AC97',cls:g&&a[0]===st.lv?'pop':''};}),starsAria:['Easy','Medium','Hard'].filter((_,i)=>st.won[st.pic+':'+i]).join(', ')+' solved',
       rewards:st.rewards||[],starReward:!!st.starRw,plainReward:!st.starRw,tryStar:()=>{this.setState({lv:3,start:null},()=>this.begin(true));},
       nextDiff:LV[st.lv][0],againDiff:LV[[1,2,2,3,4][st.lv]][0],
       nextPuzzle:()=>{this.setState({pic:(st.pic+1)%PICS.length,start:null},()=>this.begin(true));},
-      playAgain:()=>{this.setState({lv:[1,2,2,3,4][st.lv],start:null},()=>this.begin(true));},flash:st.flash,gx:Math.round(ggc*t+gp/2),gy:Math.round(ggr*t+gp/2),gw:Math.round(t-gp),gr:rad,levels:lvls,tiles:tiles,back:back,backTf:st.axis==='Y'?'rotateY(180deg)':'rotateX(180deg)',gapSz:(190/N).toFixed(1),
+      playAgain:()=>{this.setState({lv:[1,2,2,3,4][st.lv],start:null},()=>this.begin(true));},flash:st.flash,gx:Math.round(ggc*t+gp/2),gy:Math.round(ggr*t+gp/2),gw:Math.round(t-gp),gr:rad,levels:lvls,tiles:tiles,back:back,backTf:(st.backAx||'Y')==='Y'?'rotateY(180deg)':'rotateX(180deg)',gapSz:(190/N).toFixed(1),
       bgSize:(S*4/3).toFixed(1)+'px '+S+'px',peekPos:(-S/6).toFixed(1)+'px 0px',boardTf:st.tf,boardMs:st.ms,slideMs:st.phase==='play'?140:0,tileTr:st.merge?'left .5s cubic-bezier(.2,.8,.2,1), top .5s cubic-bezier(.2,.8,.2,1), width .5s cubic-bezier(.2,.8,.2,1), height .5s cubic-bezier(.2,.8,.2,1), border-radius .5s ease, box-shadow .4s ease, background-position .5s cubic-bezier(.2,.8,.2,1), opacity .5s ease .15s':st.phase==='spin'?'none':'left '+(st.phase==='play'?140:0)+'ms ease-out, top '+(st.phase==='play'?140:0)+'ms ease-out, opacity .35s ease, transform .35s cubic-bezier(.3,1.5,.6,1)',
-      nums:st.nums,numSz:N<=3?30:N<=5?22:18,numFs:N<=3?17:N<=5?13:11,numsStr:st.nums?'true':'false',numsBg:st.nums?'#FFD45C':'#FFFDF7',
-      peek:st.peek,peekStr:st.peek?'true':'false',peekBg:st.peek?'#FFD45C':'#FFFDF7',line:st.line,lineStr:st.line?'true':'false',lineBg:st.line?'#BFE8C9':'#FFFDF7',lineLabel:st.line?'ON (testing)':'OFF (release)',axisLabel:st.axis+' axis',hintLabel:st.hint==='Nudge'?'Nudge':'Ring',toggleHint:()=>{this.setState({hint:st.hint==='Nudge'?'Ring':'Nudge'},()=>this.begin(false));},toggleAxis:()=>{this.setState({axis:st.axis==='Y'?'X':'Y'},()=>this.begin(false));},
+      nums:st.nums,numFs:Math.round(t*(N<=4?0.48:0.4)),numStroke:N<=4?2:1.5,numsStr:st.nums?'true':'false',numsBg:st.nums?'#FFD45C':'#FFFDF7',
+      peek:st.peek,peekStr:st.peek?'true':'false',peekBg:st.peek?'#FFD45C':'#FFFDF7',line:st.line,lineStr:st.line?'true':'false',lineBg:st.line?'#BFE8C9':'#FFFDF7',lineLabel:st.line?'ON (testing)':'OFF (release)',axisLabel:st.axis==='Random'?'Random'+(st.backAx?' ('+st.backAx+')':''):st.axis+' axis',hintLabel:st.hint==='Nudge'?'Nudge ON':'OFF',toggleHint:()=>{this.setState({hint:st.hint==='Nudge'?'Off':'Nudge'},()=>this.begin(false));},toggleAxis:()=>{this.setState({axis:{Random:'Y',Y:'X',X:'Random'}[st.axis]},()=>this.begin(false));},
       moves:st.moves,solved:st.solved,undoOp:st.hist.length&&!st.solved?1:0.45,
-      toggleNums:()=>this.setState({nums:!st.nums}),togglePeek:()=>this.setState({peek:!st.peek}),toggleLine:()=>this.setState({line:!st.line}),
+      toggleNums:()=>this.setState({nums:!st.nums}),togglePeek:()=>{const s2=this.S();if(s2.phase!=='play'||s2.solved)return;clearTimeout(this._pk);this.setState({peek:false},()=>requestAnimationFrame(()=>{this.setState({peek:true});this.sfx('pop');this._pk=setTimeout(()=>this.setState({peek:false}),2800);}));},toggleLine:()=>this.setState({line:!st.line}),
       nextPic:()=>{this.setState({pic:(st.pic+1)%PICS.length,start:null},()=>this.begin(true));},
       undo:()=>{const s=this.S();if(!s.hist.length||s.solved||s.phase!=='play')return;const h=s.hist.slice();const prev=h.pop();this.sfx('slide');this.setState({cells:prev,hist:h,moves:s.moves+1});},
       startOver:()=>this.begin(false),newMix:()=>this.begin(true)};}
