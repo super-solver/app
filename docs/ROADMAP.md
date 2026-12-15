@@ -41,6 +41,7 @@ Updated 15-Dec-2026. Ross sets the order; one step at a time, each one shown wit
 - Peck & Say uses the same stage fit code that cut off on iPhone in 0.1.20; it may need the 0.1.21 fix.
 
 ## Parked
+- Slider spin on iPad (Ross 15-Dec, later): Top to Bottom spin shows the picture upside down, then snaps upright (Side to Side likely mirrored). Likely Safari not hiding the front tiles past halfway; fix = -webkit-backface-visibility: hidden on each tile, check on iPad.
 - Mocked 12-14, not approved for build: SuperNova picker on the puzzle card (E M H, star, SuperNova coin; subtle orbit when solved). Falling star moved to Polish pass.
 - SuperNova: rules, unlock and screens (it unlocks only once Superstar is reached in both Jigsaw and Sliders).
 - Secret 7th puzzle.
