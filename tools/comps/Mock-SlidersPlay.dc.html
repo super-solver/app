@@ -91,12 +91,11 @@ class Component extends DCLogic {
     this.setState({cells:this.solvedCells(N),start:start,hist:[],moves:0,phase:'show',popped:false,solved:false,peek:false,tf:'none',ms:0});
     this.later(fresh?1600:300,()=>{this.setState({popped:true});this.sfx('pop');});
     this.later(fresh?2200:900,()=>{this.spin(start);});}
-  // one full turn (about 1 s): front face solved, back face mixed; past three quarters the front shows the mix too
-  spin(start){this.sfx('whoosh');this.setState({phase:'spin'});const t0=performance.now(),D=1000;const ease=(p)=>p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
-    const step=(now)=>{const p=Math.min(1,(now-t0)/D),e=ease(p),a=360*e,w=Math.sin(Math.PI*p);const Y=this.S().axis==='Y';
+  // half turn (about 0.8 s, Ross 12-15): front face solved, back face mixed; at the end the front takes the mix and the board resets to 0
+  spin(start){this.sfx('whoosh');this.setState({phase:'spin'});const t0=performance.now(),D=800;const ease=(p)=>p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
+    const step=(now)=>{const p=Math.min(1,(now-t0)/D),e=ease(p),a=180*e,w=Math.sin(Math.PI*p);const Y=this.S().axis==='Y';
       const tf=Y?'rotateY('+a.toFixed(1)+'deg) rotateX('+(8*w).toFixed(1)+'deg) rotateZ('+(3*w).toFixed(1)+'deg) scale('+(1-.1*w).toFixed(3)+')':'rotateX('+a.toFixed(1)+'deg) rotateY('+(8*w).toFixed(1)+'deg) rotateZ('+(-3*w).toFixed(1)+'deg) scale('+(1-.1*w).toFixed(3)+')';
-      const patch={tf:tf};if(a>=270&&!this._swapped){this._swapped=true;patch.cells=start.slice();}
-      this.setState(patch);if(p<1)this._raf=requestAnimationFrame(step);else{this.setState({phase:'play',tf:'none'});this.sfx('pop');}};
+      if(p<1){this.setState({tf:tf});this._raf=requestAnimationFrame(step);}else{this.setState({cells:start.slice(),phase:'play',tf:'none'});this.sfx('pop');}};
     this._swapped=false;cancelAnimationFrame(this._raf);this._raf=requestAnimationFrame(step);}
 
   ac(){if(!this._ac){try{this._ac=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}if(this._ac&&this._ac.state!=='running')this._ac.resume();return this._ac;}
