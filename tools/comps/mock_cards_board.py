@@ -14,16 +14,18 @@ note = ('<div style="font-size:13px;color:#2D2A27;line-height:1.45;background:#F
         'Ross 12-16: the Curious Bird on the card backs should be <b>huge and cropped by the card</b>, and the cards should look <b>more like playing cards</b>. '
         'All options: white card border (soft white in dark), the bird about twice as big and cut off by the inner panel, and the picture side gets the same white border, so both sides read as one card. Two cards are turned up in each shot. '
         '<b>A</b> square card (same size and layout as today), plain inner panel. <b>B</b> portrait playing card (3:4, 128 × 172), striped frame like a real card back; the picture side is cropped to portrait too (approximated here, face crop not re-centred). '
+        '<b>D</b> (Ross 12-16, the mix): B\'s striped back on a SQUARE card, running to the edges with no white border; the bird is about three times today\'s size and cut off by the card edge. Picture side keeps the white border. '
         '<b>C</b> square card, classic navy diamond-lattice back with a pale bird. Same in light and dark. Mock only: the app is unchanged until your go.</div>')
-body = (G2(cell('Today (live 0.3.10)', img('cards-now-light', 532)), cell('A · square, white border, huge cropped bird', img('cards-A-light', 532))) +
+body = (G2(cell('D · Ross mix: B stripes, square, full bleed (no white border), bird fills the card', img('cards-D-light', 532)), cell('D · dark', img('cards-D-dark', 532))) +
+        G2(cell('Today (live 0.3.10)', img('cards-now-light', 532)), cell('A · square, white border, huge cropped bird', img('cards-A-light', 532))) +
         G2(cell('B · portrait playing card, striped frame', img('cards-B-light', 532)), cell('C · classic lattice back', img('cards-C-light', 532))) +
         G2(cell('Today · dark', img('cards-now-dark', 532)), cell('A · dark', img('cards-A-dark', 532))) +
         G2(cell('B · dark', img('cards-B-dark', 532)), cell('C · dark', img('cards-C-dark', 532))) + note)
-h = 1760
+h = 2180
 open(f'{OUT}/Mock-MatchCards.dc.html', 'w').write(f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>Proposal · Match card backs</title><script src="./support.js"></script></head>
 <body><x-dc><div style="width:1133px;height:{h}px;box-sizing:border-box;padding:22px 26px;background:#EDEAE5;font-family:Jost,system-ui,sans-serif;color:#2D2A27;display:flex;flex-direction:column;gap:12px;overflow:hidden">
-<div style="display:flex;gap:14px;align-items:baseline"><div style="font-size:26px;font-weight:700;white-space:nowrap">Proposal · Match card backs</div><div style="font-size:13px;color:#615C56;line-height:1.4">Ross 12-16 · mock only, awaiting go · pick A, B or C</div></div>
+<div style="display:flex;gap:14px;align-items:baseline"><div style="font-size:26px;font-weight:700;white-space:nowrap">Proposal · Match card backs</div><div style="font-size:13px;color:#615C56;line-height:1.4">Ross 12-16 · mock only, awaiting go · D added, Ross\'s mix of B</div></div>
 {body}</div></x-dc>
 <script type="text/x-dc" data-dc-script data-props='{{"$preview":{{"width":1133,"height":{h}}}}}'>
 class Component extends DCLogic {{ renderVals() {{ return {{}}; }} }}
