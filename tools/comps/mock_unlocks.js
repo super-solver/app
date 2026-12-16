@@ -49,7 +49,7 @@ for(const dark of [false,true]){const t=dark?'dark':'light';
  await holdGear(p);await pin(p);
  await p.locator('.ss-set nav').getByText('Unlocks',{exact:true}).first().click();await p.waitForTimeout(400);
  if(!dark)await p.screenshot({path:`${OUT}/unlocks-0-before-${t}.png`});
- const states=dark?[['1-overview',{}]]:[['1-overview',{}],['2-ask',{ask:'dogs|jig'}],['3-done',{done:'dogs|jig'}],['4-bottom',{scroll:true,extra:true}]];
+ const states=dark?[['1-overview',{}]]:[['1-overview',{}],['2-ask',{ask:'dogs|jig'}],['3-done',{done:'dogs|jig'}],['4-bottom',{scroll:true,extra:true}],['5-switch-on',{sw:true}]];
  for(const [tag,o] of states){
   await p.evaluate((o)=>{
    const main=document.querySelector('.ss-set main');
@@ -81,12 +81,34 @@ for(const dark of [false,true]){const t=dark?'dark':'light';
      return `<div style="display:flex;align-items:center;gap:12px;min-height:44px"><span style="width:96px;flex:none;display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600"><span style="width:10px;height:10px;border-radius:5px;background:${dot}"></span>${lab}</span><span style="flex:1;min-width:0;font-size:13px;line-height:1.4;color:var(--muted)">${note}</span>${act}</div>`;};
    const rows=packs.map(([k,name,at,sum])=>`<div style="display:flex;flex-direction:column;gap:6px;padding-top:10px;margin-top:4px;border-top:1px solid var(--line)"><span style="font-size:16px;font-weight:600">${name}</span>${line(k,name,at,'jig',sum.jig)}${line(k,name,at,'sl',sum.sl)}</div>`).join('');
    const big=(t,primary)=>`<button style="height:56px;padding:0 24px;border-radius:var(--radius-xl);font-size:17px;font-weight:${primary?700:600};background:${primary?G:'var(--soft)'};color:${primary?'#FFFFFF':'var(--ink)'}">${t}</button>`;
+   const sw=(on)=>`<div role="switch" aria-checked="${on}" style="min-height:64px;flex:none;border-radius:var(--radius-md);background:var(--card);display:flex;align-items:center;gap:16px;padding:10px 18px;text-align:left"><span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-size:17px;font-weight:600">Offer Play Again</span><span style="font-size:14px;color:var(--muted2)">On: a solved screen also offers the same puzzle one level up. Off: only Next Puzzle, which goes to the next puzzle not yet solved on Easy. Harder levels stay on the puzzle cards.</span></span><span style="width:56px;height:32px;flex:none;border-radius:var(--radius-sm);background:${on?'#3D6B4C':'var(--line)'};display:flex;align-items:center;padding:3px;box-sizing:border-box;justify-content:${on?'flex-end':'flex-start'}"><span style="width:26px;height:26px;border-radius:13px;background:#FFFFFF;box-shadow:0 1px 3px var(--s20)"></span></span></div>`;
+   const relock=`<div style="padding:16px 18px;border-radius:var(--radius-md);background:var(--card);display:flex;align-items:center;gap:12px;flex:none"><span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><span style="font-size:16px;font-weight:600">Relock Packs</span><span style="font-size:13px;line-height:1.4;color:var(--muted)">Locks again every pack opened with an Unlock button. Packs earned by solving stay open. No progress is lost.</span></span>${btn('Relock Packs')}</div>`;
    main.innerHTML=`<h2 style="margin:0;font-size:26px;font-weight:700">Unlocks</h2>
     <p style="margin:0;font-size:15px;line-height:1.45;color:var(--muted)">Medium and Hard open when Easy is solved. Jigsaws and sliders open packs on their own: each next pack opens after 3 more Easy solves of that kind.</p>
+    ${sw(!!o.sw)}
     <div style="padding:16px 18px;border-radius:var(--radius-md);background:var(--card);display:flex;flex-direction:column;gap:6px;flex:none"><span style="font-size:17px;font-weight:600">Jigsaw · ${J} Easy solves · Sliders · ${S} Easy solves</span>${rows}</div>
-    <div style="display:flex;flex-wrap:wrap;gap:12px;flex:none">${big('Unlock All Packs',true)}${big('Unlock All Jigsaw Packs')}${big('Unlock All Slider Packs')}${o.extra?big('Back to Normal Unlocks'):''}</div>`;
-   if(o.scroll)main.scrollTop=main.scrollHeight;
+    <div style="display:flex;flex-wrap:wrap;gap:12px;flex:none">${big('Unlock All Packs',true)}${big('Unlock All Jigsaw Packs')}${big('Unlock All Slider Packs')}</div>${o.extra?relock:''}`;
+   main.scrollTop=o.scroll?main.scrollHeight:0;
   },o);
   await p.waitForTimeout(250);await p.screenshot({path:`${OUT}/unlocks-${tag}-${t}.png`});}
+ // Finish screen: today (Next Puzzle + Play Again) and with Offer Play Again off (Next Puzzle only)
+ for(const kind of ['jigsaw']){ // sliders use the same finish buttons (no dev solve on the slider screen)
+  await p.goto('http://localhost:8766/?nosw&dev');
+  await p.evaluate(([d,pr,sp,kind])=>{localStorage.setItem('supersolver.app',JSON.stringify({lv:2,sl5:1,sl6:1,hd2:1,mu2:1,mode:d?'dark':'light',prog:pr,sprog:sp,game:kind==='slider'?'sliders':'jigsaw',musicDef:false,sfx:false}));},[dark,prog,sprog,kind]);
+  await p.reload();await p.waitForTimeout(1200);{const tp=p.getByText('Tap to Play');if(await tp.count()){await tp.first().click();await p.waitForTimeout(900);}}
+  await p.locator('button[aria-label="Farm Animals"]').click();await p.waitForTimeout(900);
+  await p.getByRole('button',{name:/^Play Easy/}).nth(2).click();await p.waitForTimeout(kind==='slider'?4500:1500);
+  await p.locator('button',{hasText:'Solve puzzle'}).first().click();await p.waitForTimeout(3500);
+  await p.evaluate(()=>document.querySelectorAll('div[style*="z-index: 40"][style*="DEV"],div').forEach(e=>{if(e.textContent.startsWith('DEV')&&e.style.zIndex==='40')e.style.display='none';}));
+  await p.screenshot({path:`${OUT}/finish-${kind}-before-${t}.png`});
+  await p.evaluate(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent.startsWith('Play Again'));if(b)b.remove();
+   // Next Puzzle skips puzzles already solved on Easy: after Sheep it goes to Duck (Horse and Chicken are solved), at Easy
+   const n=[...document.querySelectorAll('button')].find(x=>x.textContent.startsWith('Next Puzzle'));if(n){const sp=n.querySelector('span');if(sp)sp.textContent='Duck · Easy';
+    // Ross 12-16: small square face close-up of the next puzzle (same crop as Match: FACEPT farm[5] = .50,.40,.32)
+    const D=60,cx=.50,cy=.40,fw=.32,W=D/fw,H=W*.75;
+    const col=document.createElement('span');col.style.cssText='display:flex;flex-direction:column;align-items:flex-start;line-height:1.1';while(n.firstChild)col.appendChild(n.firstChild);
+    const th=document.createElement('span');th.style.cssText=`width:${D}px;height:${D}px;flex:none;border-radius:16px;box-shadow:0 0 0 3px #FFFFFF;background:url(art/duck.jpg) ${(-(cx*W-D/2)).toFixed(1)}px ${(-(cy*H-D/2)).toFixed(1)}px/${W.toFixed(1)}px ${H.toFixed(1)}px no-repeat`;
+    n.style.flexDirection='row';n.style.justifyContent='center';n.style.gap='18px';n.appendChild(th);n.appendChild(col);}});
+  await p.waitForTimeout(200);await p.screenshot({path:`${OUT}/finish-${kind}-one-${t}.png`});}
  await ctx.close();}
 console.log('errs',errs);await b.close();})().catch(e=>{console.error(String(e).slice(0,800));process.exit(1)});
