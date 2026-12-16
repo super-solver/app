@@ -19,7 +19,7 @@ const OPTS={
  D:`/* D (Ross 12-16): B's striped back on a SQUARE card, full bleed to the edges (no white border), huge bird cut by the card edge */
   .G button .mface:nth-child(2){overflow:hidden;background:repeating-linear-gradient(45deg,var(--panel) 0 7px,var(--panel2) 7px 14px)!important;box-shadow:0 6px 14px rgba(0,0,0,.18)!important}
   .G button .mface:nth-child(2)::before{content:'';position:absolute;inset:12px;border-radius:14px;background:var(--panel);box-shadow:0 0 0 2px var(--panel2)}
-  .G button .mface:nth-child(2)>span{position:absolute!important;z-index:1;width:310px!important;height:310px!important;left:-64px;top:-84px;opacity:.5!important}
+  .G button .mface:nth-child(2)>span{position:absolute!important;z-index:1;width:310px!important;height:310px!important;left:-64px;top:-84px;opacity:.5!important;clip-path:inset(96px 98px 78px 76px round 14px)}
   .G button .mface:nth-child(1){box-shadow:inset 0 0 0 8px var(--cardEdge),0 6px 14px rgba(0,0,0,.18)!important}`,
  C:`/* C: classic patterned back (diamond lattice), white border, huge white bird silhouette */
   .G button .mface:nth-child(2){background:var(--cardEdge)!important;box-shadow:0 6px 14px rgba(0,0,0,.18),inset 0 0 0 1px rgba(0,0,0,.08)!important}
