@@ -15,7 +15,7 @@ for(const [dev,[w,h]] of Object.entries(sizes))for(const mode of ['light','dark'
   const hit=await p.evaluate(([w,h])=>[[2,h/2],[w-3,h/2],[2,2],[w-3,h-3]].map(([x,y])=>{const e=document.elementFromPoint(x,y);return e?(e.id||e.tagName)+'.'+(e.getAttribute('role')||'')+'.'+(e.className||''):'none';}),[w,h]);
   const f=`${OUT}/${name}-${dev}-${mode}.png`;await p.screenshot({path:f});console.log(name,dev,mode,hit.join(' | '),errs.length?'ERR '+errs[0]:'');if(errs.length)bad++;await ctx.close();return hit;};
  const home=async(p,tap)=>{await tap(p.getByText('Tap to Play'));};
- const gear=async(p,tap)=>{await home(p,tap);await tap(p.locator('[aria-label*="ettings"][aria-label*="hold"]').first(),1300);};
+ const gear=async(p,tap)=>{await home(p,tap);await tap(p.locator('[aria-label*="ettings"][aria-label*="hold"]').first(),2300);};
  const h1=await run('pin',{},gear);if(h1.some(x=>/^(HTML|BODY|bg)\./.test(x))){bad++;console.log('  FAIL pin edges not covered');}
  await run('settings',{},async(p,tap)=>{await gear(p,tap);for(const k of '1234')await tap(p.getByRole('button',{name:k,exact:true}).first());});
  const st={};SHAPES['farm:1'].star.slice(0,-1).forEach(x=>st[x.id]=1);

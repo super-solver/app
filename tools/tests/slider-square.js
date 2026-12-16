@@ -9,7 +9,7 @@ const cdp=await ctx.newCDPSession(p);const touch=async(t,x,y)=>cdp.send('Input.d
 const tap=async(l,ms=60,w=700)=>{const bb=await l.boundingBox();await touch('touchStart',bb.x+bb.width/2,bb.y+bb.height/2);await p.waitForTimeout(ms);await touch('touchEnd');await p.waitForTimeout(w);};
 const st=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('supersolver.app')));
 await p.goto('http://localhost:8765/?nosw');await p.evaluate(m=>{localStorage.clear();indexedDB.deleteDatabase('supersolver');localStorage.setItem('supersolver.app',JSON.stringify({lv:2,sl5:1,sl6:1,mode:m}));},mode);await p.reload();await p.waitForTimeout(1500);
-await tap(p.getByText('Tap to Play'));await tap(p.locator('[aria-label*="ettings"][aria-label*="hold"]').first(),1300);for(const k of '1234')await tap(p.getByRole('button',{name:k,exact:true}).first());await p.waitForTimeout(800);
+await tap(p.getByText('Tap to Play'));await tap(p.locator('[aria-label*="ettings"][aria-label*="hold"]').first(),2300);for(const k of '1234')await tap(p.getByRole('button',{name:k,exact:true}).first());await p.waitForTimeout(800);
 await tap(p.locator('.ss-set').getByRole('button',{name:'My Puzzles',exact:true}).first());await tap(p.getByText('+ Add a Puzzle'));
 await p.locator('input[type=file][accept="image/*"]').first().setInputFiles('/tmp/mp/photo.jpg');await p.waitForTimeout(1200);await p.locator('#mp-name').fill('Backyard');
 await p.screenshot({path:OUT+'1-jigsaw-view-'+mode+'.png'});

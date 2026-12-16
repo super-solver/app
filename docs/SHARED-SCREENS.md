@@ -4,6 +4,7 @@ Super Solver copies these Peck & Say screens exactly: PIN pad, rotate prompt, Se
 Every Super Solver change to them is listed here, newest first, so Peck & Say can follow (or say why not). Peck & Say keeps its own log in its docs/SHARED-SCREENS.md; read it before every Super Solver release.
 
 ## 0.3.8 (next release)
+- Settings › Grown-Up Lock: the hold time defaults to 2 seconds (was 1), the same as Peck & Say. Saved settings still on the old 1 second default move to 2 once. Peck & Say: no change needed.
 - House style (Ross 12-16): level names are the real words "Superstar" and "Supernova" (never SuperStar, Super Star, SuperNova or Super Nova). Applies to app text, docs and mocks in both apps. Peck & Say should follow wherever it names levels.
 
 ## 0.3.7 (16-Dec-2026)

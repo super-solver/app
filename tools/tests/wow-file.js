@@ -3,7 +3,7 @@ const {chromium}=require('/opt/node-tools/node_modules/playwright-core');
 const ctx=await b.newContext({viewport:{width:1133,height:744},deviceScaleFactor:2,hasTouch:true,acceptDownloads:true});const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
 const cdp=await ctx.newCDPSession(p);const touch=async(type,x,y)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:type==='touchEnd'?[]:[{x,y}]});
 const tap=async(l,ms=60)=>{const bb=await l.boundingBox();await touch('touchStart',bb.x+bb.width/2,bb.y+bb.height/2);await p.waitForTimeout(ms);await touch('touchEnd');await p.waitForTimeout(500);};
-const openSet=async()=>{await tap(p.getByText('Tap to Play'));await tap(p.locator('[aria-label="Grown-up settings, press and hold"]').first(),1400);for(const k of '1234')await tap(p.getByRole('button',{name:k,exact:true}).first());await p.waitForTimeout(500);};
+const openSet=async()=>{await tap(p.getByText('Tap to Play'));await tap(p.locator('[aria-label="Grown-up settings, press and hold"]').first(),2300);for(const k of '1234')await tap(p.getByRole('button',{name:k,exact:true}).first());await p.waitForTimeout(500);};
 await p.goto('http://localhost:8765/?nosw');await p.waitForTimeout(1000);await openSet();
 const inp=p.locator('input[type=file]').first();console.log('accept attr',await inp.getAttribute('accept'));
 await inp.setInputFiles('/tmp/s4/notes.txt');await p.waitForTimeout(1200);console.log('txt toast',await p.evaluate(()=>document.body.innerText.includes('could not be played')));
