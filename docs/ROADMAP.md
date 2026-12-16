@@ -48,6 +48,7 @@ Updated 16-Dec-2026. Ross sets the order; one step at a time, each one shown wit
 
 ## Notes for later
 - Choose or add background music loops, possibly tied to each pack's background pictures (Ross 14-Dec).
+- Music picks (Ross 16-Dec): the "Cozy" and "Magic" puzzle loops from MintoDog's "For Puzzle Game" set on OpenGameArt (opengameart.org/content/for-puzzle-game-mintodogs-music) as the first real tracks in place of Track 1 to 3. Before building: check the licence and credit it in About and the README, convert to a small file iOS plays (OGG does not play in Safari on older iPads, so likely M4A/MP3), and check the loop joins without a gap. Not started.
 - Peck & Say uses the same stage fit code that cut off on iPhone in 0.1.20; it may need the 0.1.21 fix.
 
 ## Parked
