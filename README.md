@@ -50,3 +50,7 @@ Plain HTML, CSS and JavaScript with no build step, served by GitHub Pages from `
 - Music: "Cozy Puzzle In-Game 1" and "Magic Puzzle In-Game 1" by MintoDog, OpenGameArt (CC0). See sounds/music.txt.
 - Preact and htm: MIT License (see `js/vendor/`).
 - Graykit Layered Theme: github.com/peck-and-say/graykit.
+
+## Licence
+
+Copyright (c) 2026 Ross A. Reyman. All rights reserved. See [LICENSE](LICENSE). Bundled third-party material keeps its own licence (see Credits).

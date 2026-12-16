@@ -1,0 +1,14 @@
+Copyright (c) 2026 Ross A. Reyman. All rights reserved.
+
+Super Solver (the app's code, design, puzzle pictures, text and other original
+material in this repository) is the copyrighted work of Ross A. Reyman.
+
+No permission is granted to copy, modify, publish, distribute, sublicense or
+sell any part of it, in whole or in part, without prior written permission
+from the copyright holder. The code is visible here only because the app is
+served from this repository; being able to read it does not grant any rights.
+
+Third-party material bundled with the app (fonts, the Wow sound, the music
+loops, Preact and htm) remains under its own licence. See the Credits section
+of README.md and the licence files in graykit/licenses/, js/vendor/ and
+sounds/ for details.
