@@ -1,0 +1,23 @@
+# Shared screens change log
+
+Super Solver copies these Peck & Say screens exactly: PIN pad, rotate prompt, Settings (layout, rows, Backup page), Check for Updates button, version footer, About layout.
+Every Super Solver change to them is listed here, newest first, so Peck & Say can follow (or say why not). Peck & Say keeps its own log in its docs/SHARED-SCREENS.md; read it before every Super Solver release.
+
+## 0.3.6 (16-Dec-2026)
+- Settings nav: Play is split into three sections (Ross 12-16): **Jigsaw** (Snap Sensitivity, Pick Up Pieces, guide, outlines, Hard Mode Fades Helpers), **Sliders** (Slider Spin, Slider Hints, Slide a Whole Row, Drag Tiles) and **Sound** (Background Music and Sound Effects switches, Music Track, Music Volume, “Wow” Sound). Nav order: Jigsaw, Sliders, Sound, Appearance, Unlocks, My Puzzles, Grown-Up Lock, Backup. Row look unchanged. Super Solver only: Peck & Say has no jigsaw or sliders; a separate Sound section may still suit it.
+- The track picker's label reads "Music Track" (it repeated "Background Music", the switch above it).
+
+## 0.3.4 (15-Dec-2026)
+- Status bar setup copied exactly from Peck & Say 0.3.4: black-translucent, theme-color and manifest #1F2A42, page colour set live, no top strip. Peck & Say: nothing to do.
+
+## 0.3.0 (15-Dec-2026)
+- About credits: new line "Wow sound: “Anime WOW - Sound Effect” by ejah_music, Pixabay (Pixabay Content License)". Peck & Say followed in its 0.3.3.
+- Settings, “Wow” Sound row: the app ships its own Wow (sounds/wow.mp3); a "Use App’s Wow" button replaces a chosen file with it again.
+
+## 0.2.51 (15-Dec-2026)
+- Grown-Ups Only hold gate (Peck & Say's add-card gate) before Add a Puzzle from the My Puzzles ghost card. Copied from Peck & Say; nothing to do there.
+
+## 0.2.7 (15-Dec-2026)
+- Device-aware wording ("this iPad" / "this iPhone" / "this device") in all grown-up text, same test as the rotate prompt. Peck & Say followed in its 0.3.2 (notes/pns-device-wording.md).
+
+Earlier changes (0.1.x to 0.2.6) were copies from Peck & Say, logged in Peck & Say's own SHARED-SCREENS.md.

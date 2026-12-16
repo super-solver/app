@@ -7,7 +7,7 @@ const ctx=await b.newContext({viewport:{width:1133,height:744},deviceScaleFactor
 const cdp=await ctx.newCDPSession(p);const touch=async(t,x,y)=>cdp.send('Input.dispatchTouchEvent',{type:t,touchPoints:t==='touchEnd'?[]:[{x,y}]});
 const tap=async(l,w=600)=>{const bb=await l.boundingBox();await touch('touchStart',bb.x+bb.width/2,bb.y+bb.height/2);await p.waitForTimeout(60);await touch('touchEnd');await p.waitForTimeout(w);};
 const st=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('supersolver.app')));
-await p.goto('http://localhost:8765/?nosw');await p.evaluate(()=>localStorage.clear());await p.reload();await p.waitForTimeout(800);console.log(mode,'default off',(await st()||{}).slideDrag!==true);
+await p.goto('http://localhost:8765/?nosw');await p.evaluate(()=>localStorage.setItem('supersolver.app',JSON.stringify({lv:2,sl3:1,sl5:1,slideDrag:false,slideLine:false})));await p.reload();await p.waitForTimeout(800);await tap(p.getByText('Tap to Play'));{const o=await st()||{};console.log(mode,'0.3.6 turns Drag Tiles and Slide a Whole Row on once',o.slideDrag===true&&o.slideLine===true&&o.sl6===1);}
 await p.evaluate(m=>localStorage.setItem('supersolver.app',JSON.stringify({lv:2,sl3:1,mode:m,game:'sliders',slideDrag:true,slideNudge:false})),mode);await p.reload();await p.waitForTimeout(1200);
 await tap(p.getByText('Tap to Play'));await tap(p.getByText('Farm Animals').first());await tap(p.getByRole('button',{name:'Play Easy'}).first(),4200);
 // find a tile next to the gap

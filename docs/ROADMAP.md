@@ -1,8 +1,8 @@
 # Super Solver roadmap
 
-Updated 15-Dec-2026. Ross sets the order; one step at a time, each one shown with screenshots before it ships.
+Updated 16-Dec-2026. Ross sets the order; one step at a time, each one shown with screenshots before it ships.
 
-## Shipped (live up to 0.3.5)
+## Shipped (live up to 0.3.6)
 - 0.1.0 to 0.1.10: jigsaw app on GitHub Pages: 4 packs × 6 puzzles, Easy/Medium/Hard, snap, guide, music, light/dark, grown-up PIN and Settings copied from Peck & Say, Jigsaw/Sliders toggle (Sliders "Coming soon").
 - 0.1.11 to 0.1.13: Graykit base colours; playful skins (Crayon + Farm/Pets/Sea/Dogs, light and dark), Playful/Plain look.
 - 0.1.14: My Puzzles (own photos, on the device only).
@@ -28,10 +28,13 @@ Updated 15-Dec-2026. Ross sets the order; one step at a time, each one shown wit
 - 0.3.3: slider flip shows only the facing side (back = the mix-up); Settings › Play › Drag Tiles (off by default).
 - 0.3.4: status bar copied exactly from Peck & Say 0.3.4 (black-translucent, theme-color and manifest #1F2A42, page colour switched live, no top strip). Re-add the icon.
 - 0.3.5: easier slider ladder (Ross 12-15): Easy 3×3, Medium 4×3, Hard 4×4, Superstar 5×4, SuperNova 5×5 (hidden). 4:3 levels use the whole picture; saved boards above Easy restart once, stars and unlocks kept.
+- 0.3.6: Settings split into Jigsaw, Sliders and Sound sections (Ross 12-16); Slide a Whole Row and Drag Tiles on by default; README for parents, shared-screens log, release commit wording.
 
 ## Next, in order
-1. Ross tests 0.3.0 on the iPad (status bar after re-adding the icon, sliders in every pack); fix what he finds.
-2. Peck & Say process audit: report only.
+1. My Puzzles slider crop: a square guide in the Add a Puzzle crop frame so each photo gets its own slider crop (mock first, Ross 12-16).
+2. Art expansion (Ross 12-16, starting 17-Dec): more puzzles per pack with much more variety in the backgrounds (same locked Draw Things style; new prompt set).
+3. Long-term goal: 24 puzzles per pack (Ross 12-16).
+4. Bonus puzzle per pack (Ross 12-16): once everything in a pack is unlocked, a bonus puzzle opens that shows all of the pack's subjects together in one picture.
 
 ## Polish pass (parked by Ross 15-Dec, build later)
 - Idle shimmer: pack tiles and puzzle thumbnails now and then shimmer with a wipe (like the Superstar medal) to invite a tap. Long interval, only one shimmer on screen at a time.
@@ -42,13 +45,12 @@ Updated 15-Dec-2026. Ross sets the order; one step at a time, each one shown wit
 
 ## Notes for later
 - Choose or add background music loops, possibly tied to each pack's background pictures (Ross 14-Dec).
-- Sliders: show a square guide in the Add a Puzzle crop frame for the slider crop (Ross 14-Dec).
 - Peck & Say uses the same stage fit code that cut off on iPhone in 0.1.20; it may need the 0.1.21 fix.
 
 ## Parked
 - Mocked 12-14, not approved for build: SuperNova picker on the puzzle card (E M H, star, SuperNova coin; subtle orbit when solved). Falling star moved to Polish pass.
 - SuperNova: rules, unlock and screens (it unlocks only once Superstar is reached in both Jigsaw and Sliders).
-- Secret 7th puzzle.
+- Secret 7th puzzle (now the bonus puzzle in Next, item 4).
 - Pack "New Game+" reset.
 - Swipeable Home for more packs.
 - Graykit suggestions (notes/graykit-suggestions.md): the Light / Dark / Follow System wording and the iPad status-bar strip (#topfill). The stage backdrop and scaled-stage guidance landed in Graykit 0.1.6.
