@@ -3,7 +3,7 @@
 # For each puzzle in tools/puzzles.txt (id, slug, art hash) and each level in jigsaw_geom.LEVELS:
 #   [{id:'r0c0', x, y, w, h, dl}]  box in board units (760 x 570, tabs included), dl = SVG path local to the box
 # Seeded by '<slug>-<level>': the same slug and level always give the same shapes.
-# Hard reuses the old Medium (6x4) cut and SuperNova the old Hard (8x6) cut: their seeds keep the old level names.
+# Hard reuses the old Medium (6x4) cut and Supernova the old Hard (8x6) cut: their seeds keep the old level names.
 import os, sys, json, re
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)

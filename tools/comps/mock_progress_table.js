@@ -1,9 +1,9 @@
-// Progress table, option A (Ross 12-16): one scrolling column, sticky level header, room for a SuperNova column,
+// Progress table, option A (Ross 12-16): one scrolling column, sticky level header, room for a Supernova column,
 // with and without thumbnails, at iPad and iPhone sizes. Mock only. Usage: node mock_progress_table.js OUTDIR (app on :8766)
 const {chromium}=require('/opt/node-tools/node_modules/playwright-core');const OUT=process.argv[2];
 const C={easy:'#3D9B5A',med:'#3B7DD8',hard:'#8B5CF6',star:'#F2B01E',nova:'#E5484D'};
 const names=['Cow','Pig','Sheep','Chicken','Horse','Duck','Goat','Donkey','Rooster','Turkey','Llama','Goose','Highland Cow','Water Buffalo','Guinea Fowl','Yak','Peacock','Camel','Reindeer','Pony','Ostrich','Barn Owl','Field Mouse','Frog'];
-// highest level per puzzle; nova = SuperNova solved, novaOpen = unlocked (Superstar in jigsaw and slider) but not solved
+// highest level per puzzle; nova = Supernova solved, novaOpen = unlocked (Superstar in jigsaw and slider) but not solved
 const top=['nova','novaOpen','hard','med','easy','easy','star','star','med','easy','easy','easy','med','','','easy','','','','','easy','','',''];
 (async()=>{const b=await chromium.launch({executablePath:'/opt/pw-browsers/chromium-1243/chrome-linux64/chrome'});
 for(const [dev,vp] of [['ipad',{width:1133,height:744}],['iphone',{width:844,height:390}]]) for(const mode of ['light','dark']){
@@ -15,7 +15,7 @@ await p.evaluate(([C,names,top,dark,thumbs])=>{
   document.querySelectorAll('.mockm').forEach(e=>e.remove());
   const order=['easy','med','hard','star','nova'];
   const lv=top.map(t=>{if(!t)return {s:[],nova:false};if(t==='novaOpen')return {s:order.slice(0,4),nova:true};const n=order.indexOf(t);return {s:order.slice(0,n+1),nova:t==='nova'};});
-  const cols=[['easy','Easy'],['med','Medium'],['hard','Hard'],['star','Superstar'],['nova','SuperNova']];
+  const cols=[['easy','Easy'],['med','Medium'],['hard','Hard'],['star','Superstar'],['nova','Supernova']];
   const ring=dark?'rgba(238,241,246,.4)':'rgba(45,42,39,.35)',sz=24;
   const check='<svg width="13" height="13" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const star='<svg width="15" height="15" viewBox="0 0 24 24"><path d="M12 2.8l2.7 5.9 6.4.7-4.8 4.3 1.4 6.3L12 16.8 6.3 20l1.4-6.3-4.8-4.3 6.4-.7z" fill="#fff"/></svg>';

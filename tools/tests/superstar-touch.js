@@ -1,5 +1,5 @@
 const {chromium}=require('/opt/node-tools/node_modules/playwright-core');
-// 0.1.15: turning moved from Superstar to the hidden SuperNova level (8x6), so this test opens SuperNova through the saved pick.
+// 0.1.15: turning moved from Superstar to the hidden Supernova level (8x6), so this test opens Supernova through the saved pick.
 const SH='/mnt/project-files/super-solver/screens/';
 (async()=>{const b=await chromium.launch({executablePath:'/opt/pw-browsers/chromium-1243/chrome-linux64/chrome'});
 const ctx=await b.newContext({viewport:{width:1133,height:744},deviceScaleFactor:2,hasTouch:true});

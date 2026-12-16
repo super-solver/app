@@ -1,9 +1,9 @@
-// Mock only (Ross 12-14): the puzzle card's level picker once SuperNova is available, plus Farm dark skin shifted to dark blue.
+// Mock only (Ross 12-14): the puzzle card's level picker once Supernova is available, plus Farm dark skin shifted to dark blue.
 // Takes the live app (served on :8765), restyles a copy of a real puzzle card in the page, and screenshots it. Nothing here ships.
 // Usage: node tools/comps/mock_nova.js OUTDIR
 const {chromium}=require('playwright');const OUT=process.argv[2];
 
-// SuperNova icon: a violet star-burst with a hot white-pink core and a cyan ring (reads as "beyond a star").
+// Supernova icon: a violet star-burst with a hot white-pink core and a cyan ring (reads as "beyond a star").
 const NOVA=(s)=>`<svg width="${s}" height="${s}" viewBox="0 0 32 32" aria-hidden="true"><defs><radialGradient id="nvc${s}" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".38" stop-color="#FFC9F1"/><stop offset=".75" stop-color="#B07CFF"/><stop offset="1" stop-color="#7C4DFF" stop-opacity="0"/></radialGradient></defs>
 <path d="M16 0.5 L18.2 13.8 L31.5 16 L18.2 18.2 L16 31.5 L13.8 18.2 L0.5 16 L13.8 13.8 Z" fill="#8F6BFF"/>
 <path d="M16 5 L17.4 14.6 L27 16 L17.4 17.4 L16 27 L14.6 17.4 L5 16 L14.6 14.6 Z" transform="rotate(45 16 16)" fill="#5FE1FF"/>
@@ -28,17 +28,17 @@ for(const dark of [false,true]){
    const pb=[...c.querySelectorAll('button')].find(x=>/Play/.test(x.textContent));pb.style.fontSize='19px';pb.style.height='52px';
    c.querySelector('[role=img]')?.style;const h=c.querySelector('h2,h3,div[style*="font-size: 26px"]');
    if(state!=='live'){
-    // compact letters: E M H, then the star coin, then SuperNova
+    // compact letters: E M H, then the star coin, then Supernova
     [['Easy','E'],['Med','M'],['Hard','H']].forEach(([a,l],i)=>{const sp=bs[i].querySelector('span');if(sp&&sp.firstChild)sp.firstChild.textContent=l;bs[i].style.fontSize='18px';bs[i].style.fontWeight='700';});
-    const sb=bs[3];const nb=sb.cloneNode(true);nb.setAttribute('aria-label','SuperNova');nb.innerHTML=nova(30);
+    const sb=bs[3];const nb=sb.cloneNode(true);nb.setAttribute('aria-label','Supernova');nb.innerHTML=nova(30);
     const sel=state!=='available';const imp=(e,k,v)=>e.style.setProperty(k,v,'important');
     if(sel){sb.setAttribute('aria-checked','false');imp(sb,'background','transparent');nb.setAttribute('aria-checked','true');imp(nb,'background','linear-gradient(135deg,#3B2397,#7C4DFF)');imp(nb,'box-shadow','0 0 0 2px #5FE1FF inset, 0 0 14px rgba(140,100,255,.65)');}
     else{nb.setAttribute('aria-checked','false');imp(nb,'background','transparent');imp(nb,'box-shadow','inset 0 0 0 2px rgba(143,107,255,.55)');}
     g.appendChild(nb);
-    if(sel){pb.lastChild.textContent=' Play SuperNova';pb.style.background='linear-gradient(135deg,#5B3FD9,#B04BFF)';pb.style.boxShadow='0 6px 0 #2E1C7A';pb.style.color='#fff';}
+    if(sel){pb.lastChild.textContent=' Play Supernova';pb.style.background='linear-gradient(135deg,#5B3FD9,#B04BFF)';pb.style.boxShadow='0 6px 0 #2E1C7A';pb.style.color='#fff';}
     else{pb.lastChild.textContent=' Play Superstar';}
     if(state==='done'){
-     // SuperNova medal over the old gold medal + sparkles and fireflies orbiting the card
+     // Supernova medal over the old gold medal + sparkles and fireflies orbiting the card
      const art=c.querySelector('[role=img]');const med=document.createElement('div');
      med.style.cssText='position:absolute;left:62px;top:14px;width:42px;height:42px;border-radius:21px;background:radial-gradient(circle,#3B2397 55%,#24165E);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 3px #5FE1FF,0 0 18px rgba(160,110,255,.9);z-index:3';med.innerHTML=nova(34);art.appendChild(med);
      const orb=document.createElement('div');orb.style.cssText='position:absolute;inset:-22px;pointer-events:none;z-index:4;border-radius:46px';
@@ -55,7 +55,7 @@ for(const dark of [false,true]){
    const w=document.createElement('div');w.style.cssText='display:flex;flex-direction:column;align-items:center;gap:10px';
    const cap=document.createElement('div');cap.textContent=title;cap.style.cssText='font:700 14px Jost,system-ui;color:var(--ink);background:var(--card);padding:4px 12px;border-radius:12px;opacity:.95';
    w.appendChild(cap);w.appendChild(c);host.appendChild(w);};
-  mk('Today (live)','live');mk('SuperNova available','available');mk('SuperNova picked','picked');mk('SuperNova solved','done');
+  mk('Today (live)','live');mk('Supernova available','available');mk('Supernova picked','picked');mk('Supernova solved','done');
  },{NOVA:NOVA.toString(),GLINT:GLINT.toString(),dark});
  await p.waitForTimeout(400);
  await p.screenshot({path:OUT+'/nova-card-'+(dark?'dark':'light')+'.png'});await p.close();}

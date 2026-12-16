@@ -2,7 +2,7 @@
 import random
 
 BW, BH = 760, 570                      # board size in the app (4:3)
-# Easy 12, Medium 20, Hard 24, Superstar 35, SuperNova 48 (hidden for now; the only level with turning)
+# Easy 12, Medium 20, Hard 24, Superstar 35, Supernova 48 (hidden for now; the only level with turning)
 LEVELS = {'easy': (4, 3), 'med': (5, 4), 'hard': (6, 4), 'star': (7, 5), 'nova': (8, 6)}
 # one tab, along an edge from u=0 to u=1, v = height off the edge (scaled by the piece's short side)
 K = [(.37, 0), (.42, 0), (.44, .04), (.40, .09), (.34, .17), (.40, .24), (.50, .24), (.60, .24), (.66, .17), (.60, .09), (.56, .04), (.58, 0), (.63, 0)]

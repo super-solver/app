@@ -14,14 +14,14 @@ def dot(c, star=False):
             '<path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>')
     return f'<span style="width:20px;height:20px;border-radius:10px;background:{c};display:inline-flex;align-items:center;justify-content:center"><svg width="12" height="12" viewBox="0 0 24 24">{mark}</svg></span>'
 leg = ''.join(f'<span style="display:inline-flex;align-items:center;gap:6px;margin-right:16px">{dot(c, s)}{l}</span>' for l, c, s in
-              [('Easy', '#3D9B5A', 0), ('Medium', '#3B7DD8', 0), ('Hard', '#8B5CF6', 0), ('Superstar', '#F2B01E', 1), ('SuperNova', '#E5484D', 1)])
+              [('Easy', '#3D9B5A', 0), ('Medium', '#3B7DD8', 0), ('Hard', '#8B5CF6', 0), ('Superstar', '#F2B01E', 1), ('Supernova', '#E5484D', 1)])
 leg += '<span style="display:inline-flex;align-items:center;gap:6px">Last spot left empty: the only clue to the super-secret bonus</span>'
 note = ('<div style="font-size:13px;color:#2D2A27;line-height:1.45;background:#FFF6DC;border-left:5px solid #FFB224;border-radius:8px;padding:8px 12px">'
         f'<div style="display:flex;flex-wrap:wrap;align-items:center;margin-bottom:6px">{leg}</div>'
         '<b>Rules:</b> one circle per puzzle, in picture order, 5 per row. Colour = the highest level solved for that puzzle <b>in the chosen mode</b>. Face picture sits higher on the card. '
         '<b>Mode tab on Home</b> (Ross 12-16, option 1): the same Jigsaw / Sliders switch as the pack screen, centred in the Home header; one shared choice, so the pack screen opens in the mode picked on Home. '
-        '<b>Tap the circles</b>: opens a progress table in the About-style window (same scrim, red X, tap outside closes): colour key and each puzzle by level for the chosen mode. The bonus puzzle is never mentioned (super secret, Ross 12-16); only the empty last spot on the card hints at it. Superstar shows only for puzzles where it is unlocked; SuperNova never shows. Tapping the rest of the card still opens the pack. '
-        'Secrets (Ross 12-16): a Superstar or SuperNova cell shows only for a puzzle where that level is unlocked; otherwise it is blank. The column and key entry appear only once one is unlocked in that pack. At 24 puzzles: <b>A</b> one column that scrolls inside the window with a sticky level header, or <b>B</b> a wider window with two columns of 12 and smaller rows, no scrolling. Grey thumbnails = pictures not made yet. SuperNova solves show as a Superstar star (SuperNova is never shown). '
+        '<b>Tap the circles</b>: opens a progress table in the About-style window (same scrim, red X, tap outside closes): colour key and each puzzle by level for the chosen mode. The bonus puzzle is never mentioned (super secret, Ross 12-16); only the empty last spot on the card hints at it. Superstar shows only for puzzles where it is unlocked; Supernova never shows. Tapping the rest of the card still opens the pack. '
+        'Secrets (Ross 12-16): a Superstar or Supernova cell shows only for a puzzle where that level is unlocked; otherwise it is blank. The column and key entry appear only once one is unlocked in that pack. At 24 puzzles: <b>A</b> one column that scrolls inside the window with a sticky level header, or <b>B</b> a wider window with two columns of 12 and smaller rows, no scrolling. Grey thumbnails = pictures not made yet. Supernova solves show as a Superstar star (Supernova is never shown). '
         '<b>Today</b> (6 puzzles): circles 7 to 24 are faded until the new pictures arrive. <b>24 puzzles</b> uses example progress. '
         '</div>')
 G2 = lambda *c: f'<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px 16px">{"".join(c)}</div>'
@@ -42,13 +42,13 @@ class Component extends DCLogic {{ renderVals() {{ return {{}}; }} }}
 </script></body></html>''')
 print('ok')
 
-# P14: progress table option A (Ross picked 12-16): SuperNova room, thumbnails vs names only, iPad + iPhone
+# P14: progress table option A (Ross picked 12-16): Supernova room, thumbnails vs names only, iPad + iPhone
 body2 = (G2(cell('iPad · with faces', img('table-ipad-faces-light', 532)), cell('iPad · names only', img('table-ipad-names-light', 532))) +
          G2(cell('iPhone · with faces', img('table-iphone-faces-light', 532)), cell('iPhone · names only', img('table-iphone-names-light', 532))) +
          G2(cell('iPad · dark, with faces', img('table-ipad-faces-dark', 532)), cell('iPhone · dark, names only', img('table-iphone-names-dark', 532))) +
          '<div style="font-size:13px;color:#2D2A27;line-height:1.45;background:#FFF6DC;border-left:5px solid #FFB224;border-radius:8px;padding:8px 12px">'
          '<b>Option A</b> (Ross 12-16): one column that scrolls inside the window; the level header stays pinned. Room for five level columns. '
-         '<b>SuperNova is shown here only to prove it fits</b>: in the app its key entry, column and cells stay hidden until a SuperNova is unlocked (Cow solved, Pig unlocked). Superstar cells show only where unlocked. '
+         '<b>Supernova is shown here only to prove it fits</b>: in the app its key entry, column and cells stay hidden until a Supernova is unlocked (Cow solved, Pig unlocked). Superstar cells show only where unlocked. '
          '<b>Faces</b> (Ross 12-16): each row shows a small square close-up of the animal\'s face (square to save space, Ross 12-16), so a 5-year-old can find it without reading. Built pack faces are cropped once by a script (face position saved per picture, checked by eye); My Puzzles uses the centre of the picture, or a face spot set in the Add a Puzzle sheet. Grey squares = pictures not made yet. '
          'iPhone fits about 3 rows at a time.</div>')
 h2 = 1300

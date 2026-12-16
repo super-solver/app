@@ -26,15 +26,15 @@ BOTH a jigsaw puzzle and a slider puzzle. Nothing is jigsaw-only by design.
 | Medium | 20 | 5x4 | Easy solved | stay |
 | Hard | 24 | 6x4 | Easy solved | outlines fade 5-11 placed, then guide picture 8-14, then off |
 | Superstar | 35 | 7x5 | secret: Hard solved | outlines fade 4-11 placed, then guide picture 7-16, then off; no turning |
-| SuperNova | 48 | 8x6 | hidden, not offered yet | turning pieces (only level with turning); rules later |
+| Supernova | 48 | 8x6 | hidden, not offered yet | turning pieces (only level with turning); rules later |
 
-SuperNova plan: super-secret, opens only once Superstar is reached in both Jigsaw and Sliders. UI and rules later.
-Hard keeps the old Medium cut and SuperNova the old Hard cut (same seeds), so those shapes did not change.
+Supernova plan: super-secret, opens only once Superstar is reached in both Jigsaw and Sliders. UI and rules later.
+Hard keeps the old Medium cut and Supernova the old Hard cut (same seeds), so those shapes did not change.
 
 Saved progress from before 0.1.15 moves once on launch (or on restoring an old backup):
 - Solved: Easy stays; old Medium (24) or old Hard (48) -> Medium + Hard solved (Superstar opens);
-  old Superstar (48 with turning) -> Superstar + SuperNova solved.
-- Boards in progress: Easy stays; old Medium -> Hard (same pieces); old Superstar -> SuperNova; old Hard (48) boards dropped.
+  old Superstar (48 with turning) -> Superstar + Supernova solved.
+- Boards in progress: Easy stays; old Medium -> Hard (same pieces); old Superstar -> Supernova; old Hard (48) boards dropped.
 - Picked level: Medium or Hard -> Hard.
 
 ## Status

@@ -6,7 +6,7 @@ Updated 16-Dec-2026. Ross sets the order; one step at a time, each one shown wit
 - 0.1.0 to 0.1.10: jigsaw app on GitHub Pages: 4 packs × 6 puzzles, Easy/Medium/Hard, snap, guide, music, light/dark, grown-up PIN and Settings copied from Peck & Say, Jigsaw/Sliders toggle (Sliders "Coming soon").
 - 0.1.11 to 0.1.13: Graykit base colours; playful skins (Crayon + Farm/Pets/Sea/Dogs, light and dark), Playful/Plain look.
 - 0.1.14: My Puzzles (own photos, on the device only).
-- 0.1.15 to 0.1.17: levels 12/20/24, secret Superstar 35, hidden SuperNova 48; helpers fade; About screen.
+- 0.1.15 to 0.1.17: levels 12/20/24, secret Superstar 35, hidden Supernova 48; helpers fade; About screen.
 - 0.1.18 to 0.1.19: Graykit 0.1.2 and 0.1.4 (shared About parts, icon-bg); Light / Dark / Follow System.
 - 0.1.20: Graykit 0.1.6 stage backdrop; Crayon rainbow logotype + Curious bird (tap = balloon + chirp, hold 2 s = About); deep gold sticker app icon.
 - 0.1.21: iPhone fit fix (stage measured against the real screen height); larger Home logotype and bird.
@@ -20,14 +20,14 @@ Updated 16-Dec-2026. Ross sets the order; one step at a time, each one shown wit
 - 0.2.7: grown-up text names the device it runs on ("this iPad", "this iPhone", "this device"), like the rotate prompt; Peck & Say note in notes/pns-device-wording.md.
 - 0.2.8: Settings › Unlocks "Reset Pack…" (asks inline; clears that pack's checkmarks and boards in progress; its Easy solves stay counted so open packs stay open); Settings › My Puzzles up/down re-order; Home bird balloon hangs below the bird (above it was cut off by the top edge).
 - 0.2.9: Crayon dark in a neutral grey-blue instead of green, so the doodles stand out (Ross 15-Dec).
-- 0.2.50: Sliders for Farm Animals and My Puzzles (Ross 15-Dec, after testing the canvas prototype P10): Easy 3×3, Medium 4×4, Hard 5×5, secret Superstar 6×6 (SuperNova 7×7 defined, not offered). Solved picture shows, the corner tile pops away, a half turn mixes it up (Random / Side to Side / Top to Bottom in Settings). Nudge hint (a tile, or a whole row, half-slides toward the gap; again after 7 s idle; Settings switch). Ghosted numbers (12 button), tap-to-peek picture, Undo, Start Over (same mix-up), tap a tile further along the row to slide the whole row (Settings switch, ON while testing). Boards in progress are saved. Solve: the picture closes up and shines, then the jigsaw finish screen (stars, unlock prompts, confetti, Superstar unlocked, medal). Slider progress is kept apart from jigsaw; Easy slider solves open packs on the same tiers as jigsaw (either count opens a pack).
+- 0.2.50: Sliders for Farm Animals and My Puzzles (Ross 15-Dec, after testing the canvas prototype P10): Easy 3×3, Medium 4×4, Hard 5×5, secret Superstar 6×6 (Supernova 7×7 defined, not offered). Solved picture shows, the corner tile pops away, a half turn mixes it up (Random / Side to Side / Top to Bottom in Settings). Nudge hint (a tile, or a whole row, half-slides toward the gap; again after 7 s idle; Settings switch). Ghosted numbers (12 button), tap-to-peek picture, Undo, Start Over (same mix-up), tap a tile further along the row to slide the whole row (Settings switch, ON while testing). Boards in progress are saved. Solve: the picture closes up and shines, then the jigsaw finish screen (stars, unlock prompts, confetti, Superstar unlocked, medal). Slider progress is kept apart from jigsaw; Easy slider solves open packs on the same tiers as jigsaw (either count opens a pack).
 - 0.2.51: iPad status bar uses the standard style with a solid top strip (no frosted band; re-add the icon), picker moves up one level after a solve, Grown-Ups Only hold gate before Add a Puzzle, slider numbers solid white with glow, solid Undo when off, Superstar line says 35 pieces.
 - 0.3.0: sliders in every pack; pack order Farm, Dogs, Pets, Sea (Start screen too); pack reset asks Jigsaw / Sliders / Both; Slide a Whole Row off by default; the app ships its own Wow (Pixabay, ejah_music), Settings can replace it.
 - 0.3.1: status bar, second try: the saved theme colour is painted before anything else loads, and the manifest no longer sets a fixed light theme colour (re-add the icon).
 - 0.3.2: slider spin on iPad: tiles hide when turned away, so the picture no longer shows reversed (Ross 12-15).
 - 0.3.3: slider flip shows only the facing side (back = the mix-up); Settings › Play › Drag Tiles (off by default).
 - 0.3.4: status bar copied exactly from Peck & Say 0.3.4 (black-translucent, theme-color and manifest #1F2A42, page colour switched live, no top strip). Re-add the icon.
-- 0.3.5: easier slider ladder (Ross 12-15): Easy 3×3, Medium 4×3, Hard 4×4, Superstar 5×4, SuperNova 5×5 (hidden). 4:3 levels use the whole picture; saved boards above Easy restart once, stars and unlocks kept.
+- 0.3.5: easier slider ladder (Ross 12-15): Easy 3×3, Medium 4×3, Hard 4×4, Superstar 5×4, Supernova 5×5 (hidden). 4:3 levels use the whole picture; saved boards above Easy restart once, stars and unlocks kept.
 - 0.3.6: Settings split into Jigsaw, Sliders and Sound sections (Ross 12-16); Slide a Whole Row and Drag Tiles on by default; README for parents, shared-screens log, release commit wording.
 - 0.3.7: My Puzzles slider square: Add a Puzzle sheet has a Jigsaw / Slider Square switch; the square slides left or right inside the jigsaw box and the square sliders (3 × 3, 4 × 4, 5 × 5) use it (Ross 12-16); "Keep Them in the App" (gender-neutral) and "Slider Nudge" (was Slider Hints).
 - 0.3.8: bird balloon hides fully after it fades (iPhone left a piece of it beside the bird).
@@ -53,8 +53,8 @@ Updated 16-Dec-2026. Ross sets the order; one step at a time, each one shown wit
 - Peck & Say uses the same stage fit code that cut off on iPhone in 0.1.20; it may need the 0.1.21 fix.
 
 ## Parked
-- Mocked 12-14, not approved for build: SuperNova picker on the puzzle card (E M H, star, SuperNova coin; subtle orbit when solved). Falling star moved to Polish pass.
-- SuperNova: rules, unlock and screens (it unlocks only once Superstar is reached in both Jigsaw and Sliders).
+- Mocked 12-14, not approved for build: Supernova picker on the puzzle card (E M H, star, Supernova coin; subtle orbit when solved). Falling star moved to Polish pass.
+- Supernova: rules, unlock and screens (it unlocks only once Superstar is reached in both Jigsaw and Sliders).
 - Secret 7th puzzle (now the bonus puzzle in Next, item 4).
 - Pack "New Game+" reset.
 - Swipeable Home for more packs.

@@ -19,11 +19,11 @@ const PACKS=[
  {k:'dogs',name:'Dogs',at:3,items:['Puppy','Beagle','Poodle','Dalmatian','Corgi','Retriever'],tints:['#D8EDCF','#F2E3CF','#F1E0EE','#ECECEC','#FBE3C6','#F6E7C4']},
  {k:'pets',name:'Domestic Pets',at:6,items:['Cat','Rabbit','Hamster','Goldfish','Parrot','Turtle'],tints:['#F8D9E2','#EFE3D6','#FBE6C9','#FFE0C7','#DDF2D2','#D9EEDF']},
  {k:'sea',name:'Sea Creatures',at:9,items:['Octopus','Whale','Dolphin','Crab','Sea Turtle','Clownfish'],tints:['#CFE6F8','#D6E2F5','#D3EEF5','#FADAD2','#D5F0E6','#FFE2C8']}];
-// Levels (0.1.15): Easy 12, Medium 20, Hard 24, Superstar 35 (secret, opens after Hard), SuperNova 48 with turning (hidden, not offered yet).
+// Levels (0.1.15): Easy 12, Medium 20, Hard 24, Superstar 35 (secret, opens after Hard), Supernova 48 with turning (hidden, not offered yet).
 // fade: Hard Mode Fades Helpers. Outlines (o) fade first, then the guide picture (g) (Ross 12-14): each starts fading at *0 of the pieces placed and is off for good at *1.
-const DIFFS={easy:{c:4,r:3,label:'Easy',long:'Easy'},med:{c:5,r:4,label:'Med',long:'Medium'},hard:{c:6,r:4,label:'Hard',long:'Hard',fade:{o0:.2,o1:.45,g0:.33,g1:.58}},star:{c:7,r:5,label:'',long:'Superstar',fade:{o0:.1,o1:.3,g0:.2,g1:.45}},nova:{c:8,r:6,label:'',long:'SuperNova',turn:true}};
+const DIFFS={easy:{c:4,r:3,label:'Easy',long:'Easy'},med:{c:5,r:4,label:'Med',long:'Medium'},hard:{c:6,r:4,label:'Hard',long:'Hard',fade:{o0:.2,o1:.45,g0:.33,g1:.58}},star:{c:7,r:5,label:'',long:'Superstar',fade:{o0:.1,o1:.3,g0:.2,g1:.45}},nova:{c:8,r:6,label:'',long:'Supernova',turn:true}};
 // Sliders (0.2.50, Ross 12-15): same keys and names as the jigsaw levels. Easy 3x3, Medium 4x4, Hard 5x5, Superstar 6x6 (secret, after Hard),
-// SuperNova 7x7 (super secret, not offered yet). mix = random legal moves from the solved picture (never undoing the last one).
+// Supernova 7x7 (super secret, not offered yet). mix = random legal moves from the solved picture (never undoing the last one).
 // Grids (Ross 12-15, 0.3.5: easier ladder): c columns x r rows. Square levels use the centre square of the picture, 4:3 levels the whole picture.
 const SL={easy:{c:3,r:3,mix:40},med:{c:4,r:3,mix:70},hard:{c:4,r:4,mix:90},star:{c:5,r:4,mix:120},nova:{c:5,r:5,mix:160}};
 // Packs with sliders in this build (Ross 12-15: Farm Animals first, plus My Puzzles; every pack in 0.3.0)
@@ -32,9 +32,9 @@ const SLB=560;// slider board size (square)
 // After a solve the picture's picker moves one level up (Ross 12-15). Hard -> Superstar (it opens then); Superstar stays.
 const UPNEXT={easy:'med',med:'hard',hard:'star',star:'star',nova:'nova'};
 const TURNS=d=>!!(DIFFS[d]&&DIFFS[d].turn);
-// Saved progress from before 0.1.15 (lv missing): old Medium 24 = new Hard (same cut), old Hard 48 = new SuperNova cut without turning, old Superstar 48 + turning = SuperNova.
-// Solved: old Medium -> Medium + Hard; old Hard -> Medium + Hard (Superstar opens); old Superstar -> Superstar + SuperNova.
-// Boards in progress: old Medium -> Hard, old Superstar -> SuperNova (with its turns); old Hard boards are dropped (no 48 without turning now).
+// Saved progress from before 0.1.15 (lv missing): old Medium 24 = new Hard (same cut), old Hard 48 = new Supernova cut without turning, old Superstar 48 + turning = Supernova.
+// Solved: old Medium -> Medium + Hard; old Hard -> Medium + Hard (Superstar opens); old Superstar -> Superstar + Supernova.
+// Boards in progress: old Medium -> Hard, old Superstar -> Supernova (with its turns); old Hard boards are dropped (no 48 without turning now).
 function migrateLevels(s){if(s.lv>=2)return s;const o=Object.assign({},s,{lv:2});
   const P={};Object.keys(s.prog||{}).forEach(id=>{const a=s.prog[id]||{},b={};if(a.easy)b.easy=true;if(a.med||a.hard){b.med=true;b.hard=true;}if(a.star){b.star=true;b.nova=true;}P[id]=b;});o.prog=P;
   const mv={med:'hard',star:'nova'};const re=(m)=>{const r={};Object.keys(m||{}).forEach(k=>{const i=k.lastIndexOf('|'),id=k.slice(0,i),d=k.slice(i+1);if(d==='easy')r[k]=m[k];else if(mv[d])r[id+'|'+mv[d]]=m[k];});return r;};

@@ -1,4 +1,4 @@
-# Proposal boards (mock only, Ross 12-14): SuperNova picker, Farm dark in blue + falling star, My Puzzles ghost card.
+# Proposal boards (mock only, Ross 12-14): Supernova picker, Farm dark in blue + falling star, My Puzzles ghost card.
 # Reads the PNGs written by mock_nova.js and mock_ghost.js and writes <Name>.dc.html boards (JPEG data URLs).
 # Usage: python3 -I proposals.py NOVA_DIR GHOST_DIR OUT_DIR
 import sys, io, base64
@@ -24,12 +24,12 @@ class Component extends DCLogic {{ renderVals() {{ return {{}}; }} }}
 </script></body></html>'''
     open(f'{OUT}/{name}.dc.html', 'w').write(html)
 G = lambda a, b: f'<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px 20px">{a}{b}</div>'
-# 1 SuperNova picker
-board('Mock-Nova', 'Proposal · SuperNova on the puzzle card',
-  'Ross 12-14. Mock only, not built. Once SuperNova is open, the picker compacts to E M H, star coin, SuperNova coin. Cards: today, available, picked, solved.',
+# 1 Supernova picker
+board('Mock-Nova', 'Proposal · Supernova on the puzzle card',
+  'Ross 12-14. Mock only, not built. Once Supernova is open, the picker compacts to E M H, star coin, Supernova coin. Cards: today, available, picked, solved.',
   cell('Light', img(f'{NOVA}/nova-card-light.png', 1080, (0, 300, 2266, 1240))) +
   cell('Dark', img(f'{NOVA}/nova-card-dark.png', 1080, (0, 300, 2266, 1240))) +
-  note('<b>Motion (not shown):</b> on a SuperNova-solved card, about 12 tiny glints drift around the card edge in one slow loop (about 12 s), and 3 or 4 soft fireflies pulse in and out (2 to 3 s each), kept faint so the ribbon does not get busy (Ross: subtle). They stop with Reduce Motion. The SuperNova medal sits beside the Superstar medal on the picture.'), h=1180)
+  note('<b>Motion (not shown):</b> on a Supernova-solved card, about 12 tiny glints drift around the card edge in one slow loop (about 12 s), and 3 or 4 soft fireflies pulse in and out (2 to 3 s each), kept faint so the ribbon does not get busy (Ross: subtle). They stop with Reduce Motion. The Supernova medal sits beside the Superstar medal on the picture.'), h=1180)
 # 2 Farm dark blue + falling star
 board('Mock-FarmDark', 'Proposal · Farm dark in night blue',
   'Ross 12-14: Farm dark skews brown; move it to dark blue. Mock only, not built. Left: live 0.2.5. Right: proposal (page #1A2442, cards #22305A, tray and ribbon in navy; pills stay amber).',

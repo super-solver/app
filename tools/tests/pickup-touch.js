@@ -30,8 +30,8 @@ const far=[tx<board.x+380?board.x+700:board.x+40, ty<board.y+285?board.y+540:boa
 await tapXY(tx,ty,50,700);console.log('right board tap',await left());
 // single tap on a piece in Easy does nothing visible
 await tray.evaluate(e=>e.scrollTop=0);await p.waitForTimeout(300);bb=await pieces.nth(0).boundingBox();await tapXY(bb.x+bb.width/2,bb.y+bb.height/2,50,600);await tapXY(board.x+380,board.y+285,50,500);console.log('single tap + board tap (should not place)',await left());
-// 4. SuperNova (hidden, only level with turning; picked through saved sel): single tap selects + turn buttons; double tap keeps selected
-await open({'farm:1':{easy:true,med:true,hard:true}},/Play SuperNova/,'Standard');
+// 4. Supernova (hidden, only level with turning; picked through saved sel): single tap selects + turn buttons; double tap keeps selected
+await open({'farm:1':{easy:true,med:true,hard:true}},/Play Supernova/,'Standard');
 bb=await pieces.nth(0).boundingBox();await tapXY(bb.x+bb.width/2,bb.y+bb.height/2,50,600);console.log('star single tap -> turn btns',await p.locator('[aria-label="Turn clockwise"]').count());
 bb=await pieces.nth(0).boundingBox();await tapXY(bb.x+bb.width/2,bb.y+bb.height/2);await tapXY(bb.x+bb.width/2,bb.y+bb.height/2,50,600);console.log('star double tap -> still selected',await p.locator('[aria-label="Turn clockwise"]').count());
 const deg=async()=>{const t=await pieces.nth(0).evaluate(e=>{for(let n=e;n;n=n.firstElementChild){const t=n.style.transform;if(t&&t.includes('rotate'))return t;}return '';});const m=t.match(/-?\d+/);return m?((+m[0])%360+360)%360:0;};

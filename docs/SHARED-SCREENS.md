@@ -3,6 +3,9 @@
 Super Solver copies these Peck & Say screens exactly: PIN pad, rotate prompt, Settings (layout, rows, Backup page), Check for Updates button, version footer, About layout.
 Every Super Solver change to them is listed here, newest first, so Peck & Say can follow (or say why not). Peck & Say keeps its own log in its docs/SHARED-SCREENS.md; read it before every Super Solver release.
 
+## 0.3.8 (next release)
+- House style (Ross 12-16): level names are the real words "Superstar" and "Supernova" (never SuperStar, Super Star, SuperNova or Super Nova). Applies to app text, docs and mocks in both apps. Peck & Say should follow wherever it names levels.
+
 ## 0.3.7 (16-Dec-2026)
 - Settings › Grown-Up Lock: the row title reads "Keep Them in the App" (was "Keep Him in the App"). Ross 12-16: app wording stays gender-neutral. Peck & Say should follow.
 - Settings › Sliders: "Slider Hints" is now "Slider Nudge" (it nudges how to move, it doesn't help solve). Super Solver only.
