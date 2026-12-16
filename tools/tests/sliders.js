@@ -8,7 +8,7 @@ const cdp=await ctx.newCDPSession(p);const touch=async(t,x,y)=>cdp.send('Input.d
 const tap=async(l,w=700)=>{const bb=await l.boundingBox();await touch('touchStart',bb.x+bb.width/2,bb.y+bb.height/2);await p.waitForTimeout(60);await touch('touchEnd');await p.waitForTimeout(w);};
 const shot=async(n)=>p.screenshot({path:OUT+n+'-'+mode+'.png'});
 const st=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('supersolver.app')));
-await p.goto('http://localhost:8765/?nosw');await p.evaluate(m=>localStorage.setItem('supersolver.app',JSON.stringify({lv:2,sl5:1,mode:m,game:'sliders'})),mode);await p.reload();await p.waitForTimeout(1200);
+await p.goto('http://localhost:8765/?nosw');await p.evaluate(m=>localStorage.setItem('supersolver.app',JSON.stringify({lv:2,sl5:1,mode:m,game:'sliders',playAgain:true})),mode);await p.reload();await p.waitForTimeout(1200);
 await tap(p.getByText('Tap to Play'));await tap(p.getByText('Farm Animals').first());await shot('01-ribbon');
 console.log(mode,'slider cards',await p.locator('[role=img][aria-label$=" slider"]').count());
 await tap(p.getByRole('button',{name:'Play Easy'}).first(),300);await shot('02-show');await p.waitForTimeout(1500);await shot('03-popped');await p.waitForTimeout(700);await shot('04-spin');await p.waitForTimeout(900);await shot('05-play');

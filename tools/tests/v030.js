@@ -14,20 +14,6 @@ await seed({slideLine:true,allUnlocked:true,game:'sliders'});console.log(mode,'l
 for(const pk of ['Dogs','Domestic Pets','Sea Creatures']){await tap(p.getByText(pk).first(),900);console.log(mode,pk,'slider cards',await p.locator('[role=img][aria-label$=" slider"]').count(),'soon',await p.getByText('Sliders are on the way!').count());
  if(pk==='Dogs'){await p.screenshot({path:OUT+'1-dogs-sliders-'+mode+'.png'});await tap(p.getByRole('button',{name:'Play Easy'}).first(),3800);await p.screenshot({path:OUT+'2-dogs-board-'+mode+'.png'});await tap(p.getByRole('button',{name:'Back',exact:true}),900);}
  await tap(p.getByRole('button',{name:'Back',exact:true}),900);}
-// pack reset choice
-const prog={'farm:0':{easy:true,med:true},'farm:1':{easy:true},'farm:2':{easy:true},'dogs:0':{easy:true}};const sprog={'farm:0':{easy:true},'farm:3':{easy:true,med:true}};
-await seed({prog,sprog,sboard:{'farm:1|easy':{start:[0,1,2,3,4,5,6,8,7],cells:[0,1,2,3,4,5,6,8,7],moves:3}},ssel:{'farm:3':'hard'}});
-await tap(p.locator('[aria-label="Grown-up settings, press and hold"]').first(),2300,1400);await pin('1234');await tap(p.getByText('Unlocks',{exact:true}).first(),700);await p.screenshot({path:OUT+'3-unlocks-'+mode+'.png'});
-await tap(p.getByRole('button',{name:'Reset Pack…'}).first(),600);await p.screenshot({path:OUT+'4-reset-choice-'+mode+'.png'});
-console.log(mode,'choices',await p.getByRole('main').getByRole('button',{name:'Jigsaw',exact:true}).count(),await p.getByRole('main').getByRole('button',{name:'Sliders',exact:true}).count(),await p.getByRole('main').getByRole('button',{name:'Both',exact:true}).count());
-await tap(p.getByRole('main').getByRole('button',{name:'Sliders',exact:true}),700);let s=await st();
-console.log(mode,'sliders reset: sprog farm gone',!Object.keys(s.sprog).some(k=>k.startsWith('farm:')),'sboard gone',Object.keys(s.sboard).length===0,'ssel gone',!s.ssel['farm:3'],'sbank',s.sbank,'jigsaw kept',!!s.prog['farm:0'].med);
-await p.screenshot({path:OUT+'5-after-sliders-'+mode+'.png'});
-await tap(p.getByRole('button',{name:'Reset Pack…'}).first(),600);console.log(mode,'jigsaw only now',await p.getByRole('main').getByRole('button',{name:'Jigsaw',exact:true}).count(),await p.getByRole('main').getByRole('button',{name:'Sliders',exact:true}).count(),await p.getByRole('main').getByRole('button',{name:'Both',exact:true}).count());
-await tap(p.getByRole('main').getByRole('button',{name:'Jigsaw',exact:true}),700);s=await st();console.log(mode,'jigsaw reset: farm gone',!Object.keys(s.prog).some(k=>k.startsWith('farm:')),'bank',s.bank,'dogs kept',!!s.prog['dogs:0']);
-// Both
-await seed({prog,sprog});await tap(p.locator('[aria-label="Grown-up settings, press and hold"]').first(),2300,1400);await pin('1234');await tap(p.getByText('Unlocks',{exact:true}).first(),700);
-await tap(p.getByRole('button',{name:'Reset Pack…'}).first(),600);await tap(p.getByRole('main').getByRole('button',{name:'Both',exact:true}),700);s=await st();
-console.log(mode,'both reset',!Object.keys(s.prog).some(k=>k.startsWith('farm:')),!Object.keys(s.sprog).some(k=>k.startsWith('farm:')),'banks',s.bank,s.sbank);
+// Pack reset moved to per-mode lines in 0.3.10 (Ross 12-16): see tools/tests/unlocks-mode.js.
 console.log(mode,'errs',errs);await ctx.close();}
 await b.close();})();
