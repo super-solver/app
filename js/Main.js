@@ -101,7 +101,9 @@ class Component extends DCLogic {
     // 0.3.8 (Ross 12-16): grown-up hold is 2 seconds by default, same as Peck & Say; move the old 1 second default over once (marker hd2).
     // 0.3.8 (Ross 12-16): real music loops Cozy and Magic replace the three placeholder tracks, and background music is on by default (marker mu2).
     if(!this.state.mu2)this.state=Object.assign({},this.state,{track:this.state.track==='Track 2'?'Magic':(TRACKS[this.state.track]?this.state.track:'Cozy'),musicDef:true,mu2:1});
-    if(!this.state.hd2)this.state=Object.assign({},this.state,{hold:this.state.hold==='1 Second'?'2 Seconds':this.state.hold,hd2:1});
+    if(!this.state.hd2)this.state=Object.assign({},this.state,{hd2:1},this.state.hold==='1 Second'?{hold:'2 Seconds'}:{});
+    // 0.3.11 (Ross 12-16): a missing or unknown hold time (the 0.3.8 move could leave it empty) is shown and used as 2 seconds.
+    if(!HOLD[this.state.hold])this.state=Object.assign({},this.state,{hold:'2 Seconds'});
     // 0.3.5 (Ross 12-15): new grids from Medium up, so saved slider boards above Easy restart once (marker sl5). Stars and unlocks stay.
     // 0.3.10 (Ross 12-16): packs open per mode (jigsaw Easy solves open jigsaw packs, slider solves slider packs). A pack open today stays open in both
     // modes: where its own count hasn't reached it yet, it is kept open as a grown-up unlock (extraJ / extraS). Marker um1.
@@ -426,7 +428,7 @@ class Component extends DCLogic {
   // My Puzzles order (Settings > My Puzzles up/down); the ribbon follows st.mine
   moveMine(i,dir){const mine=(this.S().mine||[]).slice();const j=i+dir;if(j<0||j>=mine.length)return;const t=mine[i];mine[i]=mine[j];mine[j]=t;this.setState({mine:mine},()=>mineCss(mine));}
   reset(){this.setState({prog:{},sel:{},placed:{},rot:{},bank:0,sbank:0,sprog:{},ssel:{},sboard:{},extra:{},allUnlocked:false,extraJ:{},extraS:{},allJ:false,allS:false,newPack:null,fin:null});}
-  gearDown(e){if(e&&e.preventDefault)e.preventDefault();clearInterval(this._gt);const ms=HOLD[this.S().hold]||1000;const t0=Date.now();
+  gearDown(e){if(e&&e.preventDefault)e.preventDefault();clearInterval(this._gt);const ms=HOLD[this.S().hold]||2000;const t0=Date.now();
     this._gt=setInterval(()=>{const p=Math.min(1,(Date.now()-t0)/ms);if(p>=1){clearInterval(this._gt);this._gt=null;this.setState({gearP:0,pinOpen:true,pin:'',pinBad:false,pinNext:null});}else this.setState({gearP:p});},30);}
   gearUp(){if(this._gt){clearInterval(this._gt);this._gt=null;}if(this.S().gearP)this.setState({gearP:0});}
   pinTap(v){const st=this.S();if(v==='del'){this.setState({pin:st.pin.slice(0,-1),pinBad:false});return;}const p=(st.pin+v).slice(0,4);
@@ -596,7 +598,7 @@ class Component extends DCLogic {
     v.segSnap=this.seg(['Low','Medium','High'],st.snap,(x)=>this.setState({snap:x}));v.segPick=this.seg(['Standard','Double-Tap','Left Drag'],st.pickup,(x)=>this.setState({pickup:x}));v.pickNote=PICK_NOTE[st.pickup];
     v.segTheme=this.seg(['Light','Dark','Follow System'],{light:'Light',dark:'Dark',auto:'Follow System'}[st.mode],(x)=>this.setMode({Light:'light',Dark:'dark','Follow System':'auto'}[x]));
     v.segSpin=this.seg(['Random','Side to Side','Top to Bottom'],st.slideAxis||'Random',(x)=>this.setState({slideAxis:x}));
-    v.segHold=this.seg(['1 Second','2 Seconds','3 Seconds'],st.hold,(x)=>this.setState({hold:x}));
+    v.segHold=this.seg(['1 Second','2 Seconds','3 Seconds'],HOLD[st.hold]?st.hold:'2 Seconds',(x)=>this.setState({hold:x}));
     const SW=[['guideDef','Show Guide Picture','Dimmed picture behind the pieces'],['outlineDef','Show Piece Outlines','Shapes on the board where pieces go'],
       ['hardFade','Hard Mode Fades Helpers','Outlines fade first, then the guide picture'],['playAgain','Offer Play Again','On: a solved puzzle also offers the same puzzle one level up. Off: only Next Puzzle, which goes to the next puzzle not yet solved on Easy. Harder levels stay on the puzzle cards'],
       ['slideNudge','Slider Nudge','A tile wiggles toward the empty square at the start, and again after 7 seconds without a move'],['slideLine','Slide a Whole Row','Tap a tile further along the row or column of the empty square to slide them all at once. Off: only tiles next to it move'],['slideDrag','Drag Tiles','Drag a tile toward the empty square to slide it. Tapping still works.'],['musicDef','Background Music','Plays after Tap to Play'],['sfx','Sound Effects','Snaps and cheers']];
@@ -636,9 +638,9 @@ class Component extends DCLogic {
     v.mineEmpty=(st.mine||[]).length===0;v.addPuzzle=()=>this.openEditor(null);
     v.ghost=st.pack==='mine';v.ghostAdd=()=>this.setState({gate:true,gateP:0});
     // Grown-Ups Only (Peck & Say add-card gate): hold the lock (Grown-Up Lock timing), then the PIN. A tap anywhere else closes it.
-    v.gateOpen=!!st.gate;v.gateSecs=(HOLD[st.hold]||1000)/1000;v.gateText='Press and hold the lock for '+(v.gateSecs===1?'1 second':v.gateSecs+' seconds')+'. A quick tap does nothing, so little fingers can’t get in.';
+    v.gateOpen=!!st.gate;v.gateSecs=(HOLD[st.hold]||2000)/1000;v.gateText='Press and hold the lock for '+(v.gateSecs===1?'1 second':v.gateSecs+' seconds')+'. A quick tap does nothing, so little fingers can’t get in.';
     v.gateRing=(364.4*(1-(st.gateP||0))).toFixed(1);v.gateClose=()=>{clearInterval(this._gh);this.setState({gate:false,gateP:0});};v.gateBack=(e)=>{if(e.target===e.currentTarget)v.gateClose();};
-    v.gateDown=(e)=>{if(e&&e.preventDefault)e.preventDefault();clearInterval(this._gh);const t0=Date.now(),ms=HOLD[this.S().hold]||1000;this._gh=setInterval(()=>{const q=Math.min(1,(Date.now()-t0)/ms);if(q>=1){clearInterval(this._gh);this.setState({gate:false,gateP:0,pinOpen:true,pin:'',pinBad:false,pinStep:null,pinNext:'add'});}else this.setState({gateP:q});},30);};
+    v.gateDown=(e)=>{if(e&&e.preventDefault)e.preventDefault();clearInterval(this._gh);const t0=Date.now(),ms=HOLD[this.S().hold]||2000;this._gh=setInterval(()=>{const q=Math.min(1,(Date.now()-t0)/ms);if(q>=1){clearInterval(this._gh);this.setState({gate:false,gateP:0,pinOpen:true,pin:'',pinBad:false,pinStep:null,pinNext:'add'});}else this.setState({gateP:q});},30);};
     v.gateUp=()=>{clearInterval(this._gh);if(this.S().gate)this.setState({gateP:0});};
     {const mp=st.mp;v.mpOpen=!!mp;if(mp){const g=this.mpGeom();v.mpTitle=mp.id?'Edit Puzzle':'Add a Puzzle';v.mpHas=!!g;v.mpNone=!g;v.mpErr=mp.err||'';v.mpName=mp.name;v.mpBusy=mp.busy;
       v.mpImg=g?{src:this._mpU,l:g.ox.toFixed(1)+'px',t:g.oy.toFixed(1)+'px',w:g.W.toFixed(1)+'px',h:g.H.toFixed(1)+'px'}:null;v.mpZ=g?this._mv.z.toFixed(2):'1';
