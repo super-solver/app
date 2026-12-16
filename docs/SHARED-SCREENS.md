@@ -3,8 +3,12 @@
 Super Solver copies these Peck & Say screens exactly: PIN pad, rotate prompt, Settings (layout, rows, Backup page), Check for Updates button, version footer, About layout.
 Every Super Solver change to them is listed here, newest first, so Peck & Say can follow (or say why not). Peck & Say keeps its own log in its docs/SHARED-SCREENS.md; read it before every Super Solver release.
 
+## 0.3.7 (16-Dec-2026)
+- Settings › Grown-Up Lock: the row title reads "Keep Them in the App" (was "Keep Him in the App"). Ross 12-16: app wording stays gender-neutral. Peck & Say should follow.
+- Settings › Sliders: "Slider Hints" is now "Slider Nudge" (it nudges how to move, it doesn't help solve). Super Solver only.
+
 ## 0.3.6 (16-Dec-2026)
-- Settings nav: Play is split into three sections (Ross 12-16): **Jigsaw** (Snap Sensitivity, Pick Up Pieces, guide, outlines, Hard Mode Fades Helpers), **Sliders** (Slider Spin, Slider Hints, Slide a Whole Row, Drag Tiles) and **Sound** (Background Music and Sound Effects switches, Music Track, Music Volume, “Wow” Sound). Nav order: Jigsaw, Sliders, Sound, Appearance, Unlocks, My Puzzles, Grown-Up Lock, Backup. Row look unchanged. Super Solver only: Peck & Say has no jigsaw or sliders; a separate Sound section may still suit it.
+- Settings nav: Play is split into three sections (Ross 12-16): **Jigsaw** (Snap Sensitivity, Pick Up Pieces, guide, outlines, Hard Mode Fades Helpers), **Sliders** (Slider Spin, Slider Nudge, Slide a Whole Row, Drag Tiles) and **Sound** (Background Music and Sound Effects switches, Music Track, Music Volume, “Wow” Sound). Nav order: Jigsaw, Sliders, Sound, Appearance, Unlocks, My Puzzles, Grown-Up Lock, Backup. Row look unchanged. Super Solver only: Peck & Say has no jigsaw or sliders; a separate Sound section may still suit it.
 - The track picker's label reads "Music Track" (it repeated "Background Music", the switch above it).
 
 ## 0.3.4 (15-Dec-2026)
