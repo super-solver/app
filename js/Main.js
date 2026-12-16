@@ -331,7 +331,9 @@ class Component extends DCLogic {
     for(let k=1;k<PACKS.length;k++){const pk=PACKS[(at+k)%PACKS.length];if(this.packOpenM(pk,st,m)){const t=scan(pk,-1);if(t)return t;}}return null;}
   diffOpen(id,d,st){if(d==='easy')return true;if(d==='star')return this.done(id,'hard');return st.allUnlocked||this.done(id,'easy');}
   enter(id,d){const st=this.S();if(st.drag||st.rsel)this.setState({drag:null,rsel:null});const sel=Object.assign({},st.sel);if(d)sel[id]=d;this.setState({screen:'puzzle',pid:id,sel:sel,guide:st.guideDef,outline:st.outlineDef,fin:null});}
-  ribEnds(){const r=this._rib;if(!r)return;const max=r.scrollWidth-r.clientWidth;const e=max<=2?'none':r.scrollLeft<=8?'start':r.scrollLeft>=max-8?'end':'mid';if(e!==this.S().ribEnd)this.setState({ribEnd:e});if(r.scrollLeft>max)r.scrollLeft=max;}
+  // Ross 12-16 (0.3.11): while the finger scrolls, never move the ribbon here. On iPad the rubber-band past the last card goes beyond max, and
+  // pulling it back every scroll event fought the bounce and the snap (flashing past Duck). Clamp only after a layout change (fromScroll false).
+  ribEnds(fromScroll){const r=this._rib;if(!r)return;const max=r.scrollWidth-r.clientWidth;const e=max<=2?'none':r.scrollLeft<=8?'start':r.scrollLeft>=max-8?'end':'mid';if(e!==this.S().ribEnd)this.setState({ribEnd:e});if(!fromScroll&&r.scrollLeft>max)r.scrollLeft=max;}
   curDiff(){const st=this.S();return st.sel[st.pid]||'easy';}
   key(){return this.S().pid+'|'+this.curDiff();}
   place(){const st=this.S();const k=this.key();const got=st.placed[k]||{};const sh=shp(st.pid,this.curDiff());const o=this.sess(k,sh.length).order;for(let i=0;i<o.length;i++){if(!got[sh[o[i]].id]){this.placeId(sh[o[i]].id);return;}}}
@@ -498,7 +500,7 @@ class Component extends DCLogic {
       if(v.isSlide&&ready)solvedN=sN;}
     v.packSub=v.isMatchPick?'Find the pairs!':pk.items.length?solvedN+' of '+pk.items.length+(v.isSlide&&!v.slideSoon?' sliders':'')+' solved on Easy':'No puzzles yet';
     const ribGo=(dir)=>{const r=this._rib;if(!r)return;const max=Math.max(0,r.scrollWidth-r.clientWidth);const at=Math.round(r.scrollLeft/352)*352;const t=Math.max(0,Math.min(max,at+dir*704));r.scrollTo({left:t,behavior:'smooth'});};
-    v.ribbonBack=()=>ribGo(-1);v.ribbonNext=()=>ribGo(1);v.ribScroll=()=>this.ribEnds();const re=st.ribEnd||'start';v.ribAtStart=re==='start'||re==='none';v.ribAtEnd=re==='end'||re==='none';v.ribBackOp=v.ribAtStart?0.35:1;v.ribNextOp=v.ribAtEnd?0.35:1;
+    v.ribbonBack=()=>ribGo(-1);v.ribbonNext=()=>ribGo(1);v.ribScroll=()=>this.ribEnds(true);const re=st.ribEnd||'start';v.ribAtStart=re==='start'||re==='none';v.ribAtEnd=re==='end'||re==='none';v.ribBackOp=v.ribAtStart?0.35:1;v.ribNextOp=v.ribAtEnd?0.35:1;
     // puzzle
     const id=st.pid||'farm:0';const P=this.pz(id);const d=st.sel[id]||'easy';const D=DIFFS[d];const SHp=shp(id,d);const tot=SHp.length;const got=st.placed[id+'|'+d]||{};const placed=Object.keys(got).length;
     const F=st.hardFade&&D.fade;const fadeOn=!!F;const fk=(a,b)=>{const A=Math.round(tot*a),B=Math.max(A+1,Math.round(tot*b));return {at:B,k:Math.min(1,Math.max(0,(B-placed)/(B-A)))};};const fg=F?fk(F.g0,F.g1):null,fo=F?fk(F.o0,F.o1):null;const gL=fadeOn&&placed>=fg.at,oL=fadeOn&&placed>=fo.at;const gK=fadeOn?fg.k:1,oK=fadeOn?fo.k:1;const g=st.guide&&!gL,o=st.outline&&!oL;
