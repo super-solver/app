@@ -1,0 +1,36 @@
+# Proposal board (mock only, Ross 12-16): pack card 5x5 progress grid in gacha colours.
+# Reads PNGs from mock_progress.js and writes Mock-Progress.dc.html. Usage: python3 -I mock_progress_board.py SHOTS_DIR OUT_DIR
+import sys, io, base64
+from PIL import Image
+S, OUT = sys.argv[1:3]
+def img(name, w, q=82):
+    im = Image.open(f'{S}/{name}.png').convert('RGB')
+    h = round(im.height * w / im.width); im = im.resize((w * 2, h * 2), Image.LANCZOS)
+    b = io.BytesIO(); im.save(b, 'JPEG', quality=q)
+    return f'<img src="data:image/jpeg;base64,{base64.b64encode(b.getvalue()).decode()}" style="width:{w}px;border-radius:10px;display:block"/>'
+def cell(label, html): return f'<div style="display:flex;flex-direction:column;gap:6px"><div style="font:600 13px Jost,system-ui;color:#615C56">{label}</div>{html}</div>'
+def dot(c, star=False):
+    mark = ('<path d="M12 2.8l2.7 5.9 6.4.7-4.8 4.3 1.4 6.3L12 16.8 6.3 20l1.4-6.3-4.8-4.3 6.4-.7z" fill="#fff"/>' if star else
+            '<path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>')
+    return f'<span style="width:20px;height:20px;border-radius:10px;background:{c};display:inline-flex;align-items:center;justify-content:center"><svg width="12" height="12" viewBox="0 0 24 24">{mark}</svg></span>'
+leg = ''.join(f'<span style="display:inline-flex;align-items:center;gap:6px;margin-right:16px">{dot(c, s)}{l}</span>' for l, c, s in
+              [('Easy', '#3D9B5A', 0), ('Medium', '#3B7DD8', 0), ('Hard', '#8B5CF6', 0), ('Superstar', '#F2B01E', 1), ('SuperNova', '#E5484D', 1)])
+leg += '<span style="display:inline-flex;align-items:center;gap:6px"><span style="width:20px;height:20px;box-sizing:border-box;border-radius:10px;border:2px dashed #8A847C"></span>Bonus (last circle, blank for now)</span>'
+note = ('<div style="font-size:13px;color:#2D2A27;line-height:1.45;background:#FFF6DC;border-left:5px solid #FFB224;border-radius:8px;padding:8px 12px">'
+        f'<div style="display:flex;flex-wrap:wrap;align-items:center;margin-bottom:6px">{leg}</div>'
+        '<b>Rules:</b> one circle per puzzle, in picture order, 5 per row. Colour = the highest level solved for that puzzle (jigsaw). Face picture sits higher on the card. '
+        '<b>Today</b> (6 puzzles): circles 7 to 24 are faded until the new pictures arrive. <b>24 puzzles</b> uses example progress. '
+        'Open question: should slider solves also count (e.g. highest of jigsaw or slider)?</div>')
+G2 = lambda *c: f'<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px 16px">{"".join(c)}</div>'
+body = (G2(cell('Today · 6 puzzles', img('prog-1-today-light', 532)), cell('24 puzzles · example progress', img('prog-2-full-light', 532))) +
+        G2(cell('Today · dark', img('prog-1-today-dark', 532)), cell('24 puzzles · dark', img('prog-2-full-dark', 532))) + note)
+h = 900
+open(f'{OUT}/Mock-Progress.dc.html', 'w').write(f'''<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Proposal · Pack progress grid</title><script src="./support.js"></script></head>
+<body><x-dc><div style="width:1133px;height:{h}px;box-sizing:border-box;padding:22px 26px;background:#EDEAE5;font-family:Jost,system-ui,sans-serif;color:#2D2A27;display:flex;flex-direction:column;gap:12px;overflow:hidden">
+<div style="display:flex;gap:14px;align-items:baseline"><div style="font-size:26px;font-weight:700;white-space:nowrap">Proposal · Pack progress grid</div><div style="font-size:13px;color:#615C56;line-height:1.4">Ross 12-16. Mock only, not built. Grid injected into real Home screenshots (iPad mini). Before: a row of 6 circles.</div></div>
+{body}</div></x-dc>
+<script type="text/x-dc" data-dc-script data-props='{{"$preview":{{"width":1133,"height":{h}}}}}'>
+class Component extends DCLogic {{ renderVals() {{ return {{}}; }} }}
+</script></body></html>''')
+print('ok')
