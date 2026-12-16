@@ -45,6 +45,7 @@ Updated 16-Dec-2026. Ross sets the order; one step at a time, each one shown wit
 - Falling-star easter egg in Farm dark (mocked 12-14, canvas P3).
 - Other small easter eggs.
 - Superstar medal shimmer: the wipe should travel fully off the medal (today it stops at the right edge, then vanishes abruptly) (Ross 15-Dec).
+- "New Best Record!": a cheerful notice when the player beats their best (fewest moves for each slider puzzle and level, fewest turns for each Match size and pack); the best is saved (Ross 16-Dec).
 - Home with more than 4 packs needs the swipeable Home first (Home is a fixed 4-tile grid today).
 
 ## Notes for later
