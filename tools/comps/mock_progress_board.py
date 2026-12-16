@@ -21,15 +21,17 @@ note = ('<div style="font-size:13px;color:#2D2A27;line-height:1.45;background:#F
         '<b>Rules:</b> one circle per puzzle, in picture order, 5 per row. Colour = the highest level solved for that puzzle <b>in the chosen mode</b>. Face picture sits higher on the card. '
         '<b>Mode tab on Home</b> (Ross 12-16, option 1): the same Jigsaw / Sliders switch as the pack screen, centred in the Home header; one shared choice, so the pack screen opens in the mode picked on Home. '
         '<b>Tap the circles</b>: opens a progress table in the About-style window (same scrim, red X, tap outside closes): colour key and each puzzle by level for the chosen mode. The bonus puzzle is never mentioned (super secret, Ross 12-16); only the empty last spot on the card hints at it. Superstar shows only for puzzles where it is unlocked; SuperNova never shows. Tapping the rest of the card still opens the pack. '
-        'Secrets (Ross 12-16): a Superstar or SuperNova cell shows only for a puzzle where that level is unlocked; otherwise it is blank. The column and key entry appear only once one is unlocked in that pack. At 24 puzzles the table scrolls inside the window with a sticky level header (Easy, Medium, Hard, Superstar stay on top). '
+        'Secrets (Ross 12-16): a Superstar or SuperNova cell shows only for a puzzle where that level is unlocked; otherwise it is blank. The column and key entry appear only once one is unlocked in that pack. At 24 puzzles: <b>A</b> one column that scrolls inside the window with a sticky level header, or <b>B</b> a wider window with two columns of 12 and smaller rows, no scrolling. Grey thumbnails = pictures not made yet. SuperNova solves show as a Superstar star (SuperNova is never shown). '
         '<b>Today</b> (6 puzzles): circles 7 to 24 are faded until the new pictures arrive. <b>24 puzzles</b> uses example progress. '
         '</div>')
 G2 = lambda *c: f'<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px 16px">{"".join(c)}</div>'
 body = (G2(cell('Jigsaw chosen · today, 6 puzzles', img('prog-1-today-light', 532)), cell('Sliders chosen · slider progress', img('prog-2-sliders-light', 532))) +
         G2(cell('Jigsaw · dark', img('prog-1-today-dark', 532)), cell('Sliders · dark', img('prog-2-sliders-dark', 532))) +
         G2(cell('24 puzzles · example progress', img('prog-3-full-light', 532)), cell('24 puzzles · dark', img('prog-3-full-dark', 532))) +
-        G2(cell('Tap the circles · progress table', img('prog-4-modal-light', 532)), cell('Progress table · dark', img('prog-4-modal-dark', 532))) + note)
-h = 1680
+        G2(cell('Tap the circles · progress table', img('prog-4-modal-light', 532)), cell('Progress table · dark', img('prog-4-modal-dark', 532))) +
+        G2(cell('24 puzzles · A: one column, scrolls (sticky header)', img('prog-5-table24-one-light', 532)), cell('24 puzzles · B: two columns of 12, no scroll', img('prog-5-table24-two-light', 532))) +
+        G2(cell('A · dark', img('prog-5-table24-one-dark', 532)), cell('B · dark', img('prog-5-table24-two-dark', 532))) + note)
+h = 2470
 open(f'{OUT}/Mock-Progress.dc.html', 'w').write(f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>Proposal · Pack progress grid</title><script src="./support.js"></script></head>
 <body><x-dc><div style="width:1133px;height:{h}px;box-sizing:border-box;padding:22px 26px;background:#EDEAE5;font-family:Jost,system-ui,sans-serif;color:#2D2A27;display:flex;flex-direction:column;gap:12px;overflow:hidden">
