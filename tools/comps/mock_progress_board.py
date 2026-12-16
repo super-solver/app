@@ -41,3 +41,23 @@ open(f'{OUT}/Mock-Progress.dc.html', 'w').write(f'''<!doctype html>
 class Component extends DCLogic {{ renderVals() {{ return {{}}; }} }}
 </script></body></html>''')
 print('ok')
+
+# P14: progress table option A (Ross picked 12-16): SuperNova room, thumbnails vs names only, iPad + iPhone
+body2 = (G2(cell('iPad · with thumbnails', img('table-ipad-thumbs-light', 532)), cell('iPad · names only', img('table-ipad-names-light', 532))) +
+         G2(cell('iPhone · with thumbnails', img('table-iphone-thumbs-light', 532)), cell('iPhone · names only', img('table-iphone-names-light', 532))) +
+         G2(cell('iPad · dark, with thumbnails', img('table-ipad-thumbs-dark', 532)), cell('iPhone · dark, names only', img('table-iphone-names-dark', 532))) +
+         '<div style="font-size:13px;color:#2D2A27;line-height:1.45;background:#FFF6DC;border-left:5px solid #FFB224;border-radius:8px;padding:8px 12px">'
+         '<b>Option A</b> (Ross 12-16): one column that scrolls inside the window; the level header stays pinned. Room for five level columns. '
+         '<b>SuperNova is shown here only to prove it fits</b>: in the app its key entry, column and cells stay hidden until a SuperNova is unlocked (Cow solved, Pig unlocked). Superstar cells show only where unlocked. '
+         '<b>Thumbnails</b>: a 5-year-old can find a puzzle by its picture before reading the name; without them rows are shorter (about 1 more row fits). Grey tiles = pictures not made yet. '
+         'iPhone fits about 3 rows at a time.</div>')
+h2 = 1300
+open(f'{OUT}/Mock-ProgressTable.dc.html', 'w').write(f'''<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Proposal · Progress table</title><script src="./support.js"></script></head>
+<body><x-dc><div style="width:1133px;height:{h2}px;box-sizing:border-box;padding:22px 26px;background:#EDEAE5;font-family:Jost,system-ui,sans-serif;color:#2D2A27;display:flex;flex-direction:column;gap:12px;overflow:hidden">
+<div style="display:flex;gap:14px;align-items:baseline"><div style="font-size:26px;font-weight:700;white-space:nowrap">Proposal · Progress table, 24 puzzles</div><div style="font-size:13px;color:#615C56;line-height:1.4">Ross 12-16. Mock only, not built. Opens when the circle grid on a pack card is tapped. Thumbnails or names only?</div></div>
+{body2}</div></x-dc>
+<script type="text/x-dc" data-dc-script data-props='{{"$preview":{{"width":1133,"height":{h2}}}}}'>
+class Component extends DCLogic {{ renderVals() {{ return {{}}; }} }}
+</script></body></html>''')
+print('ok2')
