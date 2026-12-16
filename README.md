@@ -10,6 +10,7 @@ A puzzle app for iPad, made for one five-year-old. Pick a pack, pick a picture, 
 
 - Four packs (Farm Animals, Dogs, Domestic Pets, Sea Creatures) with six pictures each. Farm Animals is open at the start; the next pack opens after every three Easy solves.
 - Jigsaw: Easy 12, Medium 20 and Hard 24 pieces, plus a secret Superstar level (35 pieces) once Hard is solved. Dimmed guide picture and piece outlines help; on Hard and Superstar they fade as the puzzle fills in.
+- Match: a memory game with the animals' faces in every pack. Turn over two cards to find a pair. Small (6 pairs) now, bigger boards when more pictures arrive.
 - Sliders: the same pictures as sliding puzzles. Easy 3 × 3, Medium 4 × 3, Hard 4 × 4, secret Superstar 5 × 4. Number helper, a quick peek at the picture, Undo and Start Over.
 - My Puzzles: a grown-up adds the family's own photos (Photos or Files), crops them, and the app cuts them into puzzles on the iPad.
 - Light and dark themes, playful pack themes or a plain look, three lettering styles, music and sounds.

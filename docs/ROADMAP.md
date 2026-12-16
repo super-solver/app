@@ -2,7 +2,7 @@
 
 Updated 16-Dec-2026. Ross sets the order; one step at a time, each one shown with screenshots before it ships.
 
-## Shipped (live up to 0.3.8)
+## Shipped (live up to 0.3.9)
 - 0.1.0 to 0.1.10: jigsaw app on GitHub Pages: 4 packs × 6 puzzles, Easy/Medium/Hard, snap, guide, music, light/dark, grown-up PIN and Settings copied from Peck & Say, Jigsaw/Sliders toggle (Sliders "Coming soon").
 - 0.1.11 to 0.1.13: Graykit base colours; playful skins (Crayon + Farm/Pets/Sea/Dogs, light and dark), Playful/Plain look.
 - 0.1.14: My Puzzles (own photos, on the device only).
@@ -31,6 +31,7 @@ Updated 16-Dec-2026. Ross sets the order; one step at a time, each one shown wit
 - 0.3.6: Settings split into Jigsaw, Sliders and Sound sections (Ross 12-16); Slide a Whole Row and Drag Tiles on by default; README for parents, shared-screens log, release commit wording.
 - 0.3.7: My Puzzles slider square: Add a Puzzle sheet has a Jigsaw / Slider Square switch; the square slides left or right inside the jigsaw box and the square sliders (3 × 3, 4 × 4, 5 × 5) use it (Ross 12-16); "Keep Them in the App" (gender-neutral) and "Slider Nudge" (was Slider Hints).
 - 0.3.8: bird balloon hides fully after it fades (iPhone left a piece of it beside the bird); grown-up hold is 2 seconds by default like Peck & Say (old 1 second default moved once); level names spelled Superstar and Supernova; real background music: MintoDog's Cozy and Magic puzzle loops (CC0) replace the placeholder tracks, music on by default.
+- 0.3.9: Match, a memory game in every pack (not My Puzzles): a third Match tab on the pack screen. Small 4 × 3 (6 pairs) plays now; Medium 5 × 4 and Big 6 × 6 wait for more pictures. Cards show face up for a few seconds, then flip to the grey Curious Bird; pairs found and turns in the side panel; confetti and fanfare at the end. No unlocks, nothing saved. Also an "All rights reserved" LICENSE.
 
 ## Next, in order
 1. Art expansion (Ross 12-16, starting 17-Dec): more puzzles per pack with much more variety in the backgrounds (same locked Draw Things style; new prompt set).
@@ -39,6 +40,10 @@ Updated 16-Dec-2026. Ross sets the order; one step at a time, each one shown wit
 
 ## Ideas to mock (Ross 12-16)
 - Slider Hint button: plays 5 to 7 solver moves for the child (the next tile or row into place), on every level except Easy (Medium included). At most two hints per puzzle, so it can't replace solving; to explore in the mock: a press-and-hold Grown-Ups Only gate that gives more hints for a frustrated child. Mock first; not started.
+
+## Match, later (Ross 16-Dec)
+- Match opens in a pack after 4 puzzles in that pack are solved (jigsaw and slider solves both count). Not a hard lock: "the more you play, the more delightful surprises start happening."
+- Medium 5 × 4 and Big 6 × 6 once the new pictures are in.
 
 ## Polish pass (parked by Ross 15-Dec, build later)
 - Idle shimmer: pack tiles and puzzle thumbnails now and then shimmer with a wipe (like the Superstar medal) to invite a tap. Long interval, only one shimmer on screen at a time.
