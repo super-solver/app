@@ -2,7 +2,7 @@
 
 Updated 16-Dec-2026. Ross sets the order; one step at a time, each one shown with screenshots before it ships.
 
-## Shipped (live up to 0.3.7)
+## Shipped (live up to 0.3.8)
 - 0.1.0 to 0.1.10: jigsaw app on GitHub Pages: 4 packs × 6 puzzles, Easy/Medium/Hard, snap, guide, music, light/dark, grown-up PIN and Settings copied from Peck & Say, Jigsaw/Sliders toggle (Sliders "Coming soon").
 - 0.1.11 to 0.1.13: Graykit base colours; playful skins (Crayon + Farm/Pets/Sea/Dogs, light and dark), Playful/Plain look.
 - 0.1.14: My Puzzles (own photos, on the device only).
@@ -30,6 +30,7 @@ Updated 16-Dec-2026. Ross sets the order; one step at a time, each one shown wit
 - 0.3.5: easier slider ladder (Ross 12-15): Easy 3×3, Medium 4×3, Hard 4×4, Superstar 5×4, SuperNova 5×5 (hidden). 4:3 levels use the whole picture; saved boards above Easy restart once, stars and unlocks kept.
 - 0.3.6: Settings split into Jigsaw, Sliders and Sound sections (Ross 12-16); Slide a Whole Row and Drag Tiles on by default; README for parents, shared-screens log, release commit wording.
 - 0.3.7: My Puzzles slider square: Add a Puzzle sheet has a Jigsaw / Slider Square switch; the square slides left or right inside the jigsaw box and the square sliders (3 × 3, 4 × 4, 5 × 5) use it (Ross 12-16); "Keep Them in the App" (gender-neutral) and "Slider Nudge" (was Slider Hints).
+- 0.3.8: bird balloon hides fully after it fades (iPhone left a piece of it beside the bird).
 
 ## Next, in order
 1. Art expansion (Ross 12-16, starting 17-Dec): more puzzles per pack with much more variety in the backgrounds (same locked Draw Things style; new prompt set).
