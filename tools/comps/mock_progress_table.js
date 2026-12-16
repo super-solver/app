@@ -25,7 +25,11 @@ await p.evaluate(([C,names,top,dark,thumbs])=>{
   const key=cols.map(([l,n])=>`<span style="display:inline-flex;align-items:center;gap:6px">${dot(l,20)}${n}</span>`).join('');
   const sticky='position:sticky;top:0;background:var(--sheet);z-index:1;';
   const thead=`<thead><tr><th style="${sticky}"></th>${cols.map(([,n])=>`<th style="${sticky}font-weight:600;font-size:13px;color:var(--muted);padding:0 0 6px;width:76px">${n}</th>`).join('')}</tr></thead>`;
-  const row=i=>`<tr style="border-top:1px solid var(--line)"><td style="padding:${thumbs?'6px':'10px'} 0;text-align:left"><span style="display:flex;align-items:center;gap:12px">${thumbs?`<span style="width:52px;height:39px;border-radius:8px;flex:none;background:${i<6?`url(art/${['cow','pig','sheep','chicken','horse','duck'][i]}.jpg) center/cover`:(dark?'rgba(255,255,255,.12)':'rgba(45,42,39,.10)')}"></span>`:''}<span style="font-size:18px;font-weight:600;white-space:nowrap">${names[i]}</span></span></td>`+cols.map(([l])=>`<td style="text-align:center">${cell(i,l)}</td>`).join('')+'</tr>';
+  const row=i=>`<tr style="border-top:1px solid var(--line)"><td style="padding:${thumbs?'6px':'10px'} 0;text-align:left"><span style="display:flex;align-items:center;gap:12px">${thumbs?face(i):''}<span style="font-size:18px;font-weight:600;white-space:nowrap">${names[i]}</span></span></td>`+cols.map(([l])=>`<td style="text-align:center">${cell(i,l)}</td>`).join('')+'</tr>';
+  // face close-ups: centre x,y and face size as fractions of the picture width (hand-picked for the mock)
+  const F=[[.475,.38,.30],[.64,.38,.30],[.52,.43,.28],[.46,.33,.28],[.50,.32,.30],[.50,.40,.32]],D=40;
+  const face=i=>{if(i>=6)return `<span style="width:${D}px;height:${D}px;border-radius:8px;flex:none;background:${dark?'rgba(255,255,255,.12)':'rgba(45,42,39,.10)'}"></span>`;
+    const [cx,cy,f]=F[i],W=D/f,H=W*.75;return `<span style="width:${D}px;height:${D}px;border-radius:8px;flex:none;background:url(art/${['cow','pig','sheep','chicken','horse','duck'][i]}.jpg) ${-(cx*W-D/2)}px ${-(cy*H-D/2)}px/${W}px ${H}px no-repeat"></span>`;};
   const solved=lv.filter(x=>x.s.length).length;
   const sc=document.createElement('div');sc.className='gk-scrim gk-scrim--stage mockm';sc.setAttribute('data-theme',dark?'dark':'light');
   sc.innerHTML=`<div class="gk-about" role="dialog" style="width:700px;max-width:calc(100% - 32px);max-height:calc(100% - 40px);gap:12px;padding:26px 32px 18px"><button class="gk-close" aria-label="Close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"></path></svg></button>
@@ -34,6 +38,6 @@ await p.evaluate(([C,names,top,dark,thumbs])=>{
    <div class="mscroll" style="width:100%;min-height:0;flex:1;overflow:auto">${'<table style="width:100%;border-collapse:collapse">'+thead+'<tbody>'+names.map((_,i)=>row(i)).join('')+'</tbody></table>'}</div></div>`;
   document.body.appendChild(sc);
 },[C,names,top,mode==='dark',thumbs]);
-await p.waitForTimeout(300);await p.screenshot({path:`${OUT}/table-${dev}-${thumbs?'thumbs':'names'}-${mode}.png`});}
+await p.waitForTimeout(300);await p.screenshot({path:`${OUT}/table-${dev}-${thumbs?'faces':'names'}-${mode}.png`});}
 console.log(dev,mode,errs);await ctx.close();}
 await b.close();})();
