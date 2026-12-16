@@ -30,7 +30,7 @@ Updated 16-Dec-2026. Ross sets the order; one step at a time, each one shown wit
 - 0.3.5: easier slider ladder (Ross 12-15): Easy 3×3, Medium 4×3, Hard 4×4, Superstar 5×4, Supernova 5×5 (hidden). 4:3 levels use the whole picture; saved boards above Easy restart once, stars and unlocks kept.
 - 0.3.6: Settings split into Jigsaw, Sliders and Sound sections (Ross 12-16); Slide a Whole Row and Drag Tiles on by default; README for parents, shared-screens log, release commit wording.
 - 0.3.7: My Puzzles slider square: Add a Puzzle sheet has a Jigsaw / Slider Square switch; the square slides left or right inside the jigsaw box and the square sliders (3 × 3, 4 × 4, 5 × 5) use it (Ross 12-16); "Keep Them in the App" (gender-neutral) and "Slider Nudge" (was Slider Hints).
-- 0.3.8: bird balloon hides fully after it fades (iPhone left a piece of it beside the bird); grown-up hold is 2 seconds by default like Peck & Say (old 1 second default moved once); level names spelled Superstar and Supernova.
+- 0.3.8: bird balloon hides fully after it fades (iPhone left a piece of it beside the bird); grown-up hold is 2 seconds by default like Peck & Say (old 1 second default moved once); level names spelled Superstar and Supernova; real background music: MintoDog's Cozy and Magic puzzle loops (CC0) replace the placeholder tracks, music on by default.
 
 ## Next, in order
 1. Art expansion (Ross 12-16, starting 17-Dec): more puzzles per pack with much more variety in the backgrounds (same locked Draw Things style; new prompt set).
@@ -49,7 +49,7 @@ Updated 16-Dec-2026. Ross sets the order; one step at a time, each one shown wit
 
 ## Notes for later
 - Choose or add background music loops, possibly tied to each pack's background pictures (Ross 14-Dec).
-- Music picks (Ross 16-Dec): the "Cozy" and "Magic" puzzle loops from MintoDog's "For Puzzle Game" set on OpenGameArt (opengameart.org/content/for-puzzle-game-mintodogs-music) as the first real tracks in place of Track 1 to 3. Before building: check the licence and credit it in About and the README, convert to a small file iOS plays (OGG does not play in Safari on older iPads, so likely M4A/MP3), and check the loop joins without a gap. Not started.
+- Music (Ross 16-Dec): Cozy and Magic In-Game 1 loops shipped in 0.3.8 (CC0, M4A, gapless buffer loop). The set has more loops (Title, In-Game 2 and 3, Stage Select) if more tracks are wanted later.
 - Peck & Say uses the same stage fit code that cut off on iPhone in 0.1.20; it may need the 0.1.21 fix.
 
 ## Parked

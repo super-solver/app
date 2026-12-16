@@ -1,7 +1,7 @@
 // Super Solver service worker: keeps the whole app on the iPad so it works offline.
 // A new version installs in the background and waits until a grown-up taps "update ready" in settings.
 // Written by tools/stamp.py.
-const VERSION = 'e426088e33';
+const VERSION = '88f3e67004';
 const CACHE = 'supersolver-' + VERSION;
 const FILES = [
  "art/beagle.jpg",
@@ -67,6 +67,8 @@ const FILES = [
  "js/vendor/preact.module.js",
  "js/version.js",
  "manifest.webmanifest",
+ "sounds/cozy.m4a",
+ "sounds/magic.m4a",
  "sounds/wow.mp3"
 ];
 self.addEventListener('install', (e) => {

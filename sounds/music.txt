@@ -1,0 +1,3 @@
+cozy.m4a = "Cozy Puzzle In-Game 1" (bpm 118) and magic.m4a = "Magic Puzzle In-Game 1" (bpm 110) by MintoDog,
+from the collection "For Puzzle Game (MintoDog's Music)" on OpenGameArt: https://opengameart.org/content/for-puzzle-game-mintodogs-music
+Licence: CC0 (public domain). Credited in About anyway. Converted from the OGG originals to AAC 128 kbps (ffmpeg); loop length 64 bars / 56 bars.
