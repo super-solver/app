@@ -56,7 +56,7 @@ if(tag==='today'){await p.evaluate(([C,dark])=>{
   const star='<svg width="15" height="15" viewBox="0 0 24 24"><path d="M12 2.8l2.7 5.9 6.4.7-4.8 4.3 1.4 6.3L12 16.8 6.3 20l1.4-6.3-4.8-4.3 6.4-.7z" fill="#fff"/></svg>';
   const dot=(l,sz=24)=>`<span style="width:${sz}px;height:${sz}px;border-radius:${sz/2}px;background:${C[l]};display:inline-flex;align-items:center;justify-content:center;flex:none">${l==='star'||l==='nova'?star:check}</span>`;
   const empty=(sz=24,dash)=>`<span style="width:${sz}px;height:${sz}px;box-sizing:border-box;border-radius:${sz/2}px;border:2px ${dash?'dashed':'solid'} ${ring};display:inline-block;flex:none"></span>`;
-  const key=[['easy','Easy'],['med','Medium'],['hard','Hard'],['star','Superstar']].map(([l,n])=>`<span style="display:inline-flex;align-items:center;gap:6px">${dot(l,20)}${n}</span>`).join('')+`<span style="display:inline-flex;align-items:center;gap:6px">${empty(20,true)}Bonus</span>`;
+  const key=[['easy','Easy'],['med','Medium'],['hard','Hard'],['star','Superstar']].map(([l,n])=>`<span style="display:inline-flex;align-items:center;gap:6px">${dot(l,20)}${n}</span>`).join('');
   const th=cols.map(([,n])=>`<th style="font-weight:600;font-size:14px;color:var(--muted);padding:0 0 6px;width:84px">${n}</th>`).join('');
   const rows=names.map((n,i)=>`<tr style="border-top:1px solid var(--line)"><td style="padding:6px 0;text-align:left"><span style="display:flex;align-items:center;gap:12px"><span style="width:52px;height:39px;border-radius:8px;background:url(art/${files[i]}.jpg) center/cover;flex:none"></span><span style="font-size:18px;font-weight:600">${n}</span></span></td>`+
     cols.map(([l])=>`<td style="text-align:center">${lv[i].includes(l)?dot(l):(l==='star'&&!lv[i].includes('hard')?'':empty())}</td>`).join('')+'</tr>').join('');
@@ -64,8 +64,7 @@ if(tag==='today'){await p.evaluate(([C,dark])=>{
   sc.innerHTML=`<div class="gk-about" role="dialog" style="width:640px;gap:14px;padding:30px 36px 26px"><button class="gk-close" aria-label="Close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"></path></svg></button>
    <div style="display:flex;align-items:center;gap:14px"><span style="width:56px;height:56px;border-radius:28px;background:url(art/face-farm.jpg) center/cover;box-shadow:0 0 0 3px #fff"></span><div style="text-align:left"><div style="font-size:28px;font-weight:700;line-height:1.1">Farm Animals</div><div style="font-size:16px;color:var(--muted)">Jigsaw · 5 of 6 solved</div></div></div>
    <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px;font-size:14px;font-weight:600">${key}</div>
-   <table style="width:100%;border-collapse:collapse"><thead><tr><th></th>${th}</tr></thead><tbody>${rows}
-   <tr style="border-top:1px solid var(--line)"><td style="padding:8px 0;text-align:left"><span style="display:flex;align-items:center;gap:12px">${empty(28,true)}<span style="font-size:18px;font-weight:600">Bonus puzzle</span></span></td><td colspan="4" style="text-align:left;font-size:14px;color:var(--muted);padding-left:12px">Solve every puzzle to find it!</td></tr></tbody></table></div>`;
+   <table style="width:100%;border-collapse:collapse"><thead><tr><th></th>${th}</tr></thead><tbody>${rows}</tbody></table></div>`;
   document.querySelector('#app,body').appendChild(sc);
 },[C,mode==='dark']);await p.waitForTimeout(300);await p.screenshot({path:OUT+'/prog-4-modal-'+mode+'.png'});await p.evaluate(()=>document.querySelectorAll('.mockm').forEach(e=>e.remove()));}
 const card=p.locator('button[aria-label="Farm Animals"]');await card.screenshot({path:OUT+'/prog-card-'+tag+'-'+mode+'.png'});}
