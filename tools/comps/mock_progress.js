@@ -39,7 +39,7 @@ await p.evaluate(([C,FUT,prog,future,seqSrc,dark,tog,game])=>{const seq=eval(seq
     const star='<svg width="12" height="12" viewBox="0 0 24 24"><path d="M12 2.8l2.7 5.9 6.4.7-4.8 4.3 1.4 6.3L12 16.8 6.3 20l1.4-6.3-4.8-4.3 6.4-.7z" fill="#fff"/></svg>';
     for(let i=0;i<25;i++){const s=document.createElement('span');const l=lv[i]||'';const live=future||i<6;
       let css='width:18px;height:18px;box-sizing:border-box;border-radius:9px;display:flex;align-items:center;justify-content:center;';
-      if(i===24)css+='border:2px dashed '+ring+';opacity:.7';
+      if(i===24)css+='visibility:hidden';
       else if(l)css+='background:'+C[l]+';box-shadow:0 0 0 2px var(--card)';
       else css+='border:2px solid '+ring+';'+(live?'':'opacity:.3');
       s.style.cssText=css;if(l&&i<24)s.innerHTML=(l==='star'||l==='nova')?star:check;g.appendChild(s);}

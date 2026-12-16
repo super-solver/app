@@ -15,12 +15,12 @@ def dot(c, star=False):
     return f'<span style="width:20px;height:20px;border-radius:10px;background:{c};display:inline-flex;align-items:center;justify-content:center"><svg width="12" height="12" viewBox="0 0 24 24">{mark}</svg></span>'
 leg = ''.join(f'<span style="display:inline-flex;align-items:center;gap:6px;margin-right:16px">{dot(c, s)}{l}</span>' for l, c, s in
               [('Easy', '#3D9B5A', 0), ('Medium', '#3B7DD8', 0), ('Hard', '#8B5CF6', 0), ('Superstar', '#F2B01E', 1), ('SuperNova', '#E5484D', 1)])
-leg += '<span style="display:inline-flex;align-items:center;gap:6px"><span style="width:20px;height:20px;box-sizing:border-box;border-radius:10px;border:2px dashed #8A847C"></span>Bonus (last circle, blank for now)</span>'
+leg += '<span style="display:inline-flex;align-items:center;gap:6px">Last spot left empty: the only clue to the super-secret bonus</span>'
 note = ('<div style="font-size:13px;color:#2D2A27;line-height:1.45;background:#FFF6DC;border-left:5px solid #FFB224;border-radius:8px;padding:8px 12px">'
         f'<div style="display:flex;flex-wrap:wrap;align-items:center;margin-bottom:6px">{leg}</div>'
         '<b>Rules:</b> one circle per puzzle, in picture order, 5 per row. Colour = the highest level solved for that puzzle <b>in the chosen mode</b>. Face picture sits higher on the card. '
         '<b>Mode tab on Home</b> (Ross 12-16, option 1): the same Jigsaw / Sliders switch as the pack screen, centred in the Home header; one shared choice, so the pack screen opens in the mode picked on Home. '
-        '<b>Tap the circles</b>: opens a progress table in the About-style window (same scrim, red X, tap outside closes): colour key and each puzzle by level for the chosen mode. The bonus puzzle is never mentioned (super secret, Ross 12-16); only the blank last circle on the card hints at it. Tapping the rest of the card still opens the pack. '
+        '<b>Tap the circles</b>: opens a progress table in the About-style window (same scrim, red X, tap outside closes): colour key and each puzzle by level for the chosen mode. The bonus puzzle is never mentioned (super secret, Ross 12-16); only the empty last spot on the card hints at it. Superstar shows only for puzzles where it is unlocked; SuperNova never shows. Tapping the rest of the card still opens the pack. '
         'Secrets (Ross 12-16): a Superstar or SuperNova cell shows only for a puzzle where that level is unlocked; otherwise it is blank. The column and key entry appear only once one is unlocked in that pack. At 24 puzzles the table scrolls. '
         '<b>Today</b> (6 puzzles): circles 7 to 24 are faded until the new pictures arrive. <b>24 puzzles</b> uses example progress. '
         '</div>')
