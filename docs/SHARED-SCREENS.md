@@ -3,6 +3,11 @@
 Super Solver copies these Peck & Say screens exactly: PIN pad, rotate prompt, Settings (layout, rows, Backup page), Check for Updates button, version footer, About layout.
 Every Super Solver change to them is listed here, newest first, so Peck & Say can follow (or say why not). Peck & Say keeps its own log in its docs/SHARED-SCREENS.md; read it before every Super Solver release.
 
+## 0.3.11 (16-Dec-2026)
+- Settings › Grown-Up Lock: the hold time row always lights the time in use. The 0.3.8 move to 2 s could leave the value empty (no button lit, 1 s used); empty or unknown now means 2 Seconds. Peck & Say: check its own default move for the same gap.
+- Settings › Unlocks (Super Solver only): new Quick Solve switch (testing aid; on for now, off before public release).
+- New confirm dialog (Super Solver): holding Back 3 s on a puzzle asks "Start This Puzzle Over?" with Cancel / Yes, Start Over, in the PIN/gate dialog style. Ross 12-16: every secret clear or reset gets a confirm. Peck & Say should follow for its secret resets.
+
 ## 0.3.10 (16-Dec-2026)
 - Settings › Unlocks (Super Solver only): one Jigsaw and one Sliders line per pack, each with one button (Unlock Jigsaw / Unlock Sliders, Reset Jigsaw Progress… / Reset Sliders Progress… with the inline Start Fresh confirm, or Open ✓); Unlock All Packs / Unlock All Jigsaw Packs / Unlock All Slider Packs; a Relock Packs row (was Back to Normal Unlocks); Offer Play Again switch. Row look unchanged. Peck & Say: nothing to do.
 - Settings never names secret levels (Ross 12-16): the Hard Mode Fades Helpers hint no longer mentions Superstar. Peck & Say should follow if it ever adds secret content.

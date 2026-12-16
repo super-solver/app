@@ -2,7 +2,7 @@
 
 Updated 16-Dec-2026. Ross sets the order; one step at a time, each one shown with screenshots before it ships.
 
-## Shipped (live up to 0.3.10)
+## Shipped (live up to 0.3.11)
 - 0.1.0 to 0.1.10: jigsaw app on GitHub Pages: 4 packs × 6 puzzles, Easy/Medium/Hard, snap, guide, music, light/dark, grown-up PIN and Settings copied from Peck & Say, Jigsaw/Sliders toggle (Sliders "Coming soon").
 - 0.1.11 to 0.1.13: Graykit base colours; playful skins (Crayon + Farm/Pets/Sea/Dogs, light and dark), Playful/Plain look.
 - 0.1.14: My Puzzles (own photos, on the device only).
@@ -33,9 +33,10 @@ Updated 16-Dec-2026. Ross sets the order; one step at a time, each one shown wit
 - 0.3.8: bird balloon hides fully after it fades (iPhone left a piece of it beside the bird); grown-up hold is 2 seconds by default like Peck & Say (old 1 second default moved once); level names spelled Superstar and Supernova; real background music: MintoDog's Cozy and Magic puzzle loops (CC0) replace the placeholder tracks, music on by default.
 - 0.3.9: Match, a memory game in every pack (not My Puzzles): a third Match tab on the pack screen. Small 4 × 3 (6 pairs) plays now; Medium 5 × 4 and Big 6 × 6 wait for more pictures. Cards show face up for a few seconds, then flip to the grey Curious Bird; pairs found and turns in the side panel; confetti and fanfare at the end. No unlocks, nothing saved. Also an "All rights reserved" LICENSE.
 - 0.3.10: packs open per mode (jigsaw Easy solves open jigsaw packs, slider solves slider packs; Match follows jigsaw; packs open before stay open in both); Home Jigsaw / Sliders tab and a 5 × 5 circle grid per pack in level colours; lock card on the pack screen for a mode not open yet; Settings › Unlocks with a Jigsaw and a Sliders line per pack (Unlock, Reset … Progress, Open), Unlock All Packs / Jigsaw / Slider Packs, Relock Packs, Offer Play Again (off: only Next Puzzle); Next goes to the next puzzle still needing Easy, then the lowest level still needed, with the puzzle's face in a circle; Solved chip in the highest level's colour; placed-piece pop-in plays on the right piece.
+- 0.3.11: ribbon no longer flashes when pulled past the last card; Settings always shows the hold time in use (empty = 2 Seconds); Quick Solve (hold the puzzle name 5 s, then the PIN; Settings › Unlocks switch, on while testing); holding Back 3 s asks "Start This Puzzle Over?"; In Progress chip moves right under the Superstar medal; Match card backs: square, stripes to the edge, huge Curious Bird inside the border (P17 D); Match flip has no blank frame; Match finish uses the jigsaw confetti burst.
 
 ## Next, in order
-1. **0.4.0** = the new expansion puzzles (Ross 12-16: Draw Things is rendering them now). Art expansion (Ross 12-16, starting 17-Dec): more puzzles per pack with much more variety in the backgrounds (same locked Draw Things style; new prompt set).
+1. **Expansion art in 0.3.x** (Ross 12-16): partial drops (Farm and Dogs first, 18 new each) ship as 0.3.x releases; **0.4.0** waits until all four packs have their new puzzles. Farm/Dogs renders reviewed 12-16: 5 re-roll, 2 inpaint (screens/expansion-review/). Art expansion (Ross 12-16, starting 17-Dec): more puzzles per pack with much more variety in the backgrounds (same locked Draw Things style; new prompt set).
 2. Long-term goal: 24 puzzles per pack (Ross 12-16). With it, explore with mockups a more compact progress marker: today each pack shows one ring per puzzle (6); at 24 that needs a denser marked display, not a plain "4 of 24" count (Ross 12-16). Do it just before the 24-per-pack expansion. Ideas from Ross: (a) numbers 1 to 4, each a batch of 6 markers; tapping 1 shows the first 6, 2 the next 6, and each number lights up or dims when its whole batch is done; (b) rethink the whole puzzle card, since it gets busy with levels, secret levels and bonus puzzles.
 3. Bonus puzzle per pack (Ross 12-16): once everything in a pack is unlocked, a bonus puzzle opens that shows all of the pack's subjects together in one picture.
 
