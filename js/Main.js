@@ -475,7 +475,7 @@ class Component extends DCLogic {
     v.toggleOutline=()=>{if(!oL)this.setState({outline:!st.outline});};v.outlineLocked=oL;v.outlineOnStr=o?'true':'false';v.outlineBg=on(o);v.outlineBtnOp=oL?0.4:1;v.outlineOn=o;v.outlineOff=!o;v.outlineOp=o?+oK.toFixed(3):0;
     v.toggleGuide=()=>{if(!gL)this.setState({guide:!st.guide});};v.guideLocked=gL;v.guideOnStr=g?'true':'false';v.guideBg=on(g);v.guideBtnOp=gL?0.4:1;v.guideOn=g;v.guideOff=!g;v.guideOp=g?+(0.28*gK).toFixed(3):0;
     const art=P.art;v.outlineD=SHp.map(p=>p.d).join(' ');
-    v.onBoard=SHp.filter(p=>got[p.id]).map(p=>({cls:P.art?P.art+' cellin':'cellin',l:p.x+'px',t:p.y+'px',w:p.w+'px',h:p.h+'px',bp:(-p.x)+'px '+(-p.y)+'px',dl:p.dl}));
+    v.onBoard=SHp.filter(p=>got[p.id]).map(p=>({key:p.id,cls:P.art?P.art+' cellin':'cellin',l:p.x+'px',t:p.y+'px',w:p.w+'px',h:p.h+'px',bp:(-p.x)+'px '+(-p.y)+'px',dl:p.dl}));
     v.fadeNote='';if(oL||gL)v.pzSub+=' · '+(oL&&gL?'Helpers faded away. You can do it!':(oL?'Outlines faded away':'Guide picture faded away'));
     const dr=st.drag;const order=this.sess(id+'|'+d,tot).order;v.tray=[];for(let i=0;i<tot;i++){const p=SHp[order[i]];if(got[p.id])continue;const s=Math.min(1,150/p.w);
       v.tray.push({cls:art,s:s,bw:(p.w*s).toFixed(1)+'px',bh:(p.h*s).toFixed(1)+'px',w:p.w+'px',h:p.h+'px',bp:(-p.x)+'px '+(-p.y)+'px',dl:p.dl,aria:'Puzzle piece',
@@ -669,7 +669,7 @@ ${v.isPuzzle ? html`<div class="pk-fade kid" style="flex: 1; min-height: 0; disp
 <div ref=${v.boardRef} onClick=${v.boardTap} style="width: 760px; height: 570px; position: relative; border-radius: 6px; background: var(--boardBg); overflow: hidden">
 <div class=${v.pzArt} aria-hidden="true" style="position: absolute; inset: 0; background-color: ${v.pzTint}; opacity: ${v.guideOp}; transition: opacity .6s ease"></div>
 <svg aria-hidden="true" width="760" height="570" viewBox="0 0 760 570" style="position: absolute; left: 0; top: 0; opacity: ${v.outlineOp}; transition: opacity .6s ease"><path d=${v.outlineD} style="fill: none; stroke: var(--grid); stroke-width: 2px; stroke-linejoin: round"></path></svg>
-${(v.onBoard || []).map((x) => html`<div class=${x?.cls} aria-hidden="true" style="position: absolute; left: ${x?.l}; top: ${x?.t}; width: ${x?.w}; height: ${x?.h}; background-color: ${v.pzTint}; background-size: 760px 570px; background-position: ${x?.bp}; clip-path: path('${x?.dl}'); -webkit-clip-path: path('${x?.dl}')"></div>`)}
+${(v.onBoard || []).map((x) => html`<div key=${x?.key} class=${x?.cls} aria-hidden="true" style="position: absolute; left: ${x?.l}; top: ${x?.t}; width: ${x?.w}; height: ${x?.h}; background-color: ${v.pzTint}; background-size: 760px 570px; background-position: ${x?.bp}; clip-path: path('${x?.dl}'); -webkit-clip-path: path('${x?.dl}')"></div>`)}
 <div aria-hidden="true" style="position: absolute; inset: 0; border-radius: 6px; box-shadow: inset 0 0 0 2px var(--grid); pointer-events: none"></div>
 </div>
 </div>
