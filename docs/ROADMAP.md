@@ -41,7 +41,7 @@ Updated 16-Dec-2026. Ross sets the order; one step at a time, each one shown wit
 
 ## Ideas to mock (Ross 12-16)
 - Supernova (Ross 12-16, replaces "Superstar in both modes"): opens on every puzzle of a pack once Superstar is solved on all of that pack's puzzles, counted separately for Jigsaw and Sliders.
-- Developer auto-solve on the puzzle and slider screens (hold the puzzle name 5 s, then the grown-up PIN), and a confirm dialog before every secret clear (including the 3 s Back hold).
+- Quick Solve BUILT in 0.3.11 (hold the puzzle name 5 s, PIN; Settings › Unlocks switch). It is ON for testing: switch the default to OFF before the public release (Ross 16-Dec). Back 3 s hold now asks "Start This Puzzle Over?" first.
 - Progress table when the Home circles are tapped (canvas P14, option A, face close-ups).
 - Slider Hint button: plays 5 to 7 solver moves for the child (the next tile or row into place), on every level except Easy (Medium included). At most two hints per puzzle, so it can't replace solving; to explore in the mock: a press-and-hold Grown-Ups Only gate that gives more hints for a frustrated child. Mock first; not started.
 
@@ -53,6 +53,7 @@ Updated 16-Dec-2026. Ross sets the order; one step at a time, each one shown wit
 - Idle shimmer: pack tiles and puzzle thumbnails now and then shimmer with a wipe (like the Superstar medal) to invite a tap. Long interval, only one shimmer on screen at a time.
 - Falling-star easter egg in Farm dark (mocked 12-14, canvas P3).
 - Other small easter eggs.
+- Smoother transitions everywhere, better fades on the slider win (Ross 16-Dec).
 - Superstar medal shimmer: the wipe should travel fully off the medal (today it stops at the right edge, then vanishes abruptly) (Ross 15-Dec).
 - "New Best Record!": a cheerful notice when the player beats their best (fewest moves for each slider puzzle and level, fewest turns for each Match size and pack); the best is saved (Ross 16-Dec).
 - Home with more than 4 packs needs the swipeable Home first (Home is a fixed 4-tile grid today).
