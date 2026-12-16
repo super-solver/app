@@ -10,11 +10,20 @@ const seq=s=>{const a=s.split(' ');while(a.length<24)a.push('');return a.slice(0
 for(const mode of ['light','dark']){
 const ctx=await b.newContext({viewport:{width:1133,height:744},deviceScaleFactor:2});const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
 const prog={'farm:0':{easy:1,med:1,hard:1,star:1},'farm:1':{easy:1,med:1,hard:1},'farm:2':{easy:1,med:1},'farm:3':{easy:1},'farm:4':{easy:1},'dogs:0':{easy:1},'dogs:1':{easy:1,med:1},'pets:0':{easy:1},'sea:0':{easy:1}};
-await p.goto('http://localhost:8766/?nosw');await p.evaluate(([m,prog])=>{localStorage.setItem('supersolver.app',JSON.stringify({lv:2,sl5:1,sl6:1,mode:m,prog,bank:9,screen:'home'}));},[mode,prog]);await p.reload();await p.waitForTimeout(1500);
+const sprog={'farm:0':{easy:1,med:1,hard:1},'farm:1':{easy:1,med:1},'farm:2':{easy:1},'dogs:0':{easy:1}};
+await p.goto('http://localhost:8766/?nosw');await p.evaluate(([m,prog,sprog])=>{localStorage.setItem('supersolver.app',JSON.stringify({lv:2,sl5:1,sl6:1,mode:m,prog,sprog,bank:9,screen:'home'}));},[mode,prog,sprog]);await p.reload();await p.waitForTimeout(1500);
 const t=p.getByText('Tap to Play');if(await t.count()){await t.first().click();await p.waitForTimeout(900);}
 await p.screenshot({path:OUT+'/prog-0-now-'+mode+'.png'});
-for(const [tag,future] of [['today',false],['full',true]]){
-await p.evaluate(([C,FUT,prog,future,seqSrc,dark])=>{const seq=eval(seqSrc);
+await p.locator('button[aria-label="Farm Animals"]').click();await p.waitForTimeout(900);
+const tog=await p.locator('[role=radiogroup][aria-label="Puzzle kind"]').evaluate(e=>e.outerHTML);
+await p.getByRole('button',{name:'Back',exact:true}).first().click();await p.waitForTimeout(900);
+for(const [tag,future,game] of [['today',false,'jigsaw'],['sliders',false,'sliders'],['full',true,'jigsaw']]){
+await p.evaluate(([C,FUT,prog,future,seqSrc,dark,tog,game])=>{const seq=eval(seqSrc);
+  document.querySelectorAll('.mockt').forEach(e=>e.remove());
+  const hdr=document.querySelector('.hdr');const sp=[...hdr.children].find(e=>e.style.flex==='1 1 0%'||e.style.flex==='1');
+  const w=document.createElement('div');w.className='mockt';w.style.cssText='flex:1;display:flex;justify-content:center';w.innerHTML=tog;
+  w.querySelectorAll('[role=radio]').forEach(b=>{const on=(b.textContent.trim()==='Sliders')===(game==='sliders');b.setAttribute('aria-checked',on);b.style.background=on?'var(--ink)':'transparent';b.style.color=on?(dark?'#1F2A42':'#FFFFFF'):'var(--ink)';});
+  if(sp){sp.style.display='none';sp.after(w);}
   const keys=['farm','dogs','pets','sea'];
   const cards=[...document.querySelectorAll('button')].filter(b=>/^(Farm Animals|Dogs|Domestic Pets|Sea Creatures)$/.test(b.getAttribute('aria-label')||''));
   cards.forEach((card,ci)=>{const k=keys[ci];
@@ -35,8 +44,8 @@ await p.evaluate(([C,FUT,prog,future,seqSrc,dark])=>{const seq=eval(seqSrc);
       else css+='border:2px solid '+ring+';'+(live?'':'opacity:.3');
       s.style.cssText=css;if(l&&i<24)s.innerHTML=(l==='star'||l==='nova')?star:check;g.appendChild(s);}
     card.appendChild(g);});
-},[C,FUT,prog,future,seq.toString(),mode==='dark']);
-await p.waitForTimeout(200);await p.screenshot({path:OUT+'/prog-'+(future?2:1)+'-'+tag+'-'+mode+'.png'});
+},[C,FUT,game==='sliders'?sprog:prog,future,seq.toString(),mode==='dark',tog,game]);
+await p.waitForTimeout(200);await p.screenshot({path:OUT+'/prog-'+({today:1,sliders:2,full:3})[tag]+'-'+tag+'-'+mode+'.png'});
 const card=p.locator('button[aria-label="Farm Animals"]');await card.screenshot({path:OUT+'/prog-card-'+tag+'-'+mode+'.png'});}
 console.log(mode,errs);await ctx.close();}
 await b.close();})();
