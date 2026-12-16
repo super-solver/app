@@ -3,7 +3,7 @@
 // "Unlock All" buttons. Mock only: the live app is screenshotted and the new parts are injected; the app is not changed.
 // Usage: node tools/comps/mock_unlocks.js OUTDIR   (app served on :8766)
 const {chromium}=require('playwright');const OUT=process.argv[2];require('fs').mkdirSync(OUT,{recursive:true});
-const C={easy:'#3D9B5A',med:'#3B7DD8',hard:'#8B5CF6',star:'#F2B01E'};
+const C={easy:'#3D9B5A',med:'#3B7DD8',hard:'#8B5CF6',star:'#F2B01E'};// P13 level colours
 const pin=async(p)=>{for(const d of '1234'){const k=p.getByRole('button',{name:d,exact:true});const kb=await k.boundingBox();await p.mouse.move(kb.x+10,kb.y+10);await p.mouse.down();await p.mouse.up();await p.waitForTimeout(100);}await p.waitForTimeout(600);};
 const holdGear=async(p)=>{const g=p.getByRole('button',{name:/Grown-up/}).first();const bb=await g.boundingBox();await p.mouse.move(bb.x+20,bb.y+20);await p.mouse.down();await p.waitForTimeout(2400);await p.mouse.up();await p.waitForTimeout(500);};
 // Jigsaw: Farm 5 Easy (3 Medium, 2 Hard), Dogs 2 Easy -> 7 jigsaw Easy solves: Dogs and Domestic Pets open, Sea Creatures at 9.
@@ -91,6 +91,18 @@ for(const dark of [false,true]){const t=dark?'dark':'light';
    main.scrollTop=o.scroll?main.scrollHeight:0;
   },o);
   await p.waitForTimeout(250);await p.screenshot({path:`${OUT}/unlocks-${tag}-${t}.png`});}
+ // Pack ribbon: Solved chip takes the colour of the highest level solved (P13 colours). Superstar keeps its gold medal.
+ {const rp={'farm:0':{easy:1,med:1,hard:1,star:1},'farm:1':{easy:1,med:1,hard:1},'farm:2':{easy:1,med:1},'farm:3':{easy:1},'farm:4':{easy:1,med:1}};
+  await p.goto('http://localhost:8766/?nosw');
+  await p.evaluate(([d,pr])=>{localStorage.setItem('supersolver.app',JSON.stringify({lv:2,sl5:1,sl6:1,hd2:1,mu2:1,mode:d?'dark':'light',prog:pr,game:'jigsaw',musicDef:false,sel:{'farm:0':'star','farm:1':'star','farm:2':'hard','farm:3':'med','farm:4':'hard'}}));},[dark,rp]);
+  await p.reload();await p.waitForTimeout(1200);{const tp=p.getByText('Tap to Play');if(await tp.count()){await tp.first().click();await p.waitForTimeout(900);}}
+  await p.locator('button[aria-label="Farm Animals"]').click();await p.waitForTimeout(1000);
+  await p.screenshot({path:`${OUT}/chip-before-${t}.png`});
+  await p.evaluate(([C,rp])=>{const names=['Cow','Pig','Sheep','Chicken','Horse','Duck'];
+   [...document.querySelectorAll('span')].filter(x=>x.textContent==='Solved'&&x.style.position==='absolute').forEach(ch=>{
+    let card=ch;for(let k=0;k<8&&card;k++){card=card.parentElement;const nm=names.findIndex(n=>card&&[...card.querySelectorAll('*')].some(e=>e.children.length===0&&e.textContent.trim()===n));if(nm>=0){const q=rp['farm:'+nm]||{};const l=q.hard?'hard':q.med?'med':'easy';ch.style.background=C[l];break;}}});},[C,rp]);
+  await p.waitForTimeout(150);await p.screenshot({path:`${OUT}/chip-after-${t}.png`});
+  if(!dark){await p.evaluate(()=>{const r=document.querySelector('.noscroll');r.style.scrollBehavior='auto';r.scrollLeft=r.scrollWidth;});await p.waitForTimeout(400);await p.screenshot({path:`${OUT}/chip-after-end-${t}.png`});}}
  // Finish screen: today (Next Puzzle + Play Again) and with Offer Play Again off (Next Puzzle only)
  for(const kind of ['jigsaw']){ // sliders use the same finish buttons (no dev solve on the slider screen)
   await p.goto('http://localhost:8766/?nosw&dev');
@@ -103,11 +115,12 @@ for(const dark of [false,true]){const t=dark?'dark':'light';
   await p.screenshot({path:`${OUT}/finish-${kind}-before-${t}.png`});
   await p.evaluate(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent.startsWith('Play Again'));if(b)b.remove();
    // Next Puzzle skips puzzles already solved on Easy: after Sheep it goes to Duck (Horse and Chicken are solved), at Easy
+   [...document.querySelectorAll('span,div')].filter(x=>x.children.length<=1&&x.textContent.trim()==='Solved').forEach(x=>{if(x.getBoundingClientRect().height<60&&getComputedStyle(x).backgroundColor!=='rgba(0, 0, 0, 0)')x.style.background='#3B7DD8';});
    const n=[...document.querySelectorAll('button')].find(x=>x.textContent.startsWith('Next Puzzle'));if(n){const sp=n.querySelector('span');if(sp)sp.textContent='Duck · Easy';
     // Ross 12-16: small square face close-up of the next puzzle (same crop as Match: FACEPT farm[5] = .50,.40,.32)
     const D=60,cx=.50,cy=.40,fw=.32,W=D/fw,H=W*.75;
     const col=document.createElement('span');col.style.cssText='display:flex;flex-direction:column;align-items:flex-start;line-height:1.1';while(n.firstChild)col.appendChild(n.firstChild);
-    const th=document.createElement('span');th.style.cssText=`width:${D}px;height:${D}px;flex:none;border-radius:16px;box-shadow:0 0 0 3px #FFFFFF;background:url(art/duck.jpg) ${(-(cx*W-D/2)).toFixed(1)}px ${(-(cy*H-D/2)).toFixed(1)}px/${W.toFixed(1)}px ${H.toFixed(1)}px no-repeat`;
+    const th=document.createElement('span');th.style.cssText=`width:${D}px;height:${D}px;flex:none;border-radius:50%;box-shadow:0 0 0 3px #FFFFFF;background:url(art/duck.jpg) ${(-(cx*W-D/2)).toFixed(1)}px ${(-(cy*H-D/2)).toFixed(1)}px/${W.toFixed(1)}px ${H.toFixed(1)}px no-repeat`;
     n.style.flexDirection='row';n.style.justifyContent='center';n.style.gap='18px';n.appendChild(th);n.appendChild(col);}});
   await p.waitForTimeout(200);await p.screenshot({path:`${OUT}/finish-${kind}-one-${t}.png`});}
  await ctx.close();}

@@ -15,16 +15,19 @@ note = ('<div style="font-size:13px;color:#2D2A27;line-height:1.45;background:#F
         '<b>Settings &gt; Unlocks</b>: each pack gets a Jigsaw line and a Sliders line with one button each: <b>Unlock Jigsaw / Unlock Sliders</b> while locked, <b>Reset Jigsaw Progress… / Reset Sliders Progress…</b> once it has progress (inline Cancel / Yes, Reset, then Done ✓), or Open ✓. Bottom: Unlock All Packs, Unlock All Jigsaw Packs, Unlock All Slider Packs. '
         '<b>Relock Packs</b> (was "Back to Normal Unlocks", Ross 12-16: confusing): a row that appears only after a hand unlock. It locks again every pack opened with an Unlock button; packs earned by solving stay open; no progress is lost. '
         '<b>Offer Play Again</b> (new switch, Unlocks section, default <b>Off</b>, Ross 12-16): Off = the solved screen shows only Next Puzzle, which goes to the next puzzle in the pack not yet solved on Easy (then the next open pack, then back to the pack). Harder levels stay on the puzzle cards, which already pre-select the next level of a solved puzzle. On = today\'s Next Puzzle + Play Again one level up. Applies to jigsaws and sliders (same finish buttons); Match keeps its own Play Again. Try Superstar still appears when it unlocks. '
-        '<b>Next button</b> shows the next puzzle\'s square face close-up (same crop as Match) and its name. Secret levels are never named in Settings. A pack open today stays open in both modes after the update.</div>')
+        '<b>Next button</b> shows the next puzzle\'s face close-up (Match crop) cut to a circle (Ross 12-16), plus its name. '
+        '<b>Solved chip</b> (Ross 12-16) on puzzle cards and the solved picture takes the colour of the highest level solved: green Easy, blue Medium, purple Hard (P13 colours). Superstar keeps its gold medal, shown only once earned; Supernova never shows. Same on slider cards, using slider progress. Secret levels are never named in Settings. A pack open today stays open in both modes after the update.</div>')
 body = (G2(cell('Home · Jigsaw chosen · Dogs and Domestic Pets open', img('home-jigsaw-light', 532)), cell('Home · Sliders chosen · only Farm open', img('home-sliders-light', 532))) +
         G2(cell('Home · Jigsaw · dark', img('home-jigsaw-dark', 532)), cell('Home · Sliders · dark', img('home-sliders-dark', 532))) +
-        G2(cell('Solved · today (Next Puzzle + Play Again)', img('finish-jigsaw-before-light', 532)), cell('Solved · Offer Play Again off: one choice, next unsolved Easy, face thumbnail', img('finish-jigsaw-one-light', 532))) +
+        G2(cell('Solved · today (Next Puzzle + Play Again)', img('finish-jigsaw-before-light', 532)), cell('Solved · Offer Play Again off (default): one choice, next unsolved Easy, round face, chip in Medium blue', img('finish-jigsaw-one-light', 532))) +
         G2(cell('Solved · today · dark', img('finish-jigsaw-before-dark', 532)), cell('Solved · one choice · dark', img('finish-jigsaw-one-dark', 532))) +
+        G2(cell('Pack · Solved chip today (always green)', img('chip-before-light', 532)), cell('Pack · Solved chip in the highest level colour (Pig Hard purple, Sheep Medium blue)', img('chip-after-light', 532))) +
+        G2(cell('Pack · scrolled: Chicken Easy green, Horse Medium blue', img('chip-after-end-light', 532)), cell('Pack · new chip colours · dark', img('chip-after-dark', 532))) +
         G2(cell('Unlocks · before (live 0.3.9)', img('unlocks-0-before-light', 532)), cell('Unlocks · new, per pack and per mode (Offer Play Again off)', img('unlocks-1-overview-light', 532))) +
         G2(cell('Reset Jigsaw Progress… asks inline', img('unlocks-2-ask-light', 532)), cell('After Yes, Reset', img('unlocks-3-done-light', 532))) +
         G2(cell('Scrolled down · after Unlock All Slider Packs: Relock Packs row', img('unlocks-4-bottom-light', 532)), cell('Offer Play Again switched on', img('unlocks-5-switch-on-light', 532))) +
         G2(cell('Unlocks · dark', img('unlocks-1-overview-dark', 532)), '<div></div>') + note)
-h = 3390
+h = 4230
 open(f'{OUT}/Mock-UnlocksByMode.dc.html', 'w').write(f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>Proposal · Unlocks by mode</title><script src="./support.js"></script></head>
 <body><x-dc><div style="width:1133px;height:{h}px;box-sizing:border-box;padding:22px 26px;background:#EDEAE5;font-family:Jost,system-ui,sans-serif;color:#2D2A27;display:flex;flex-direction:column;gap:12px;overflow:hidden">
