@@ -46,12 +46,14 @@ FACE = {'farm':[[.475,.38,.30],[.64,.38,.30],[.52,.43,.28],[.46,.33,.28],[.50,.3
  'dogs':[[.50,.44,.30],[.52,.47,.26],[.49,.40,.28],[.50,.40,.26],[.50,.44,.28],[.49,.40,.28]],
  'pets':[[.50,.32,.25],[.49,.35,.26],[.49,.38,.30],[.50,.50,.22],[.50,.38,.22],[.61,.42,.25]],
  'sea':[[.51,.38,.30],[.41,.46,.30],[.37,.40,.28],[.50,.50,.32],[.40,.42,.22],[.49,.46,.28]]}
-def boxes(k, i, src):
+FACES = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pack_faces.json')))
+def boxes(k, i, src, name):
     sq = f'<div style="position:absolute;left:{TW/8}px;top:0;width:{TH}px;height:{TH}px;box-sizing:border-box;border:2px dashed rgba(255,255,255,.9);box-shadow:0 0 0 400px rgba(20,16,12,.38)"></div>'
-    fc = ''
-    if src and src.startswith('art:'):
-        cx, cy, w = FACE[k][(i - 1) // 4]; s = w * TW
-        fc = f'<div style="position:absolute;left:{cx*TW-s/2:.1f}px;top:{cy*TH-s/2:.1f}px;width:{s:.1f}px;height:{s:.1f}px;box-sizing:border-box;border:2.5px solid #F2B01E;border-radius:4px"></div>'
+    pt = FACES.get(k, {}).get(name)
+    if not pt and src and src.startswith('art:'): pt = FACE[k][(i - 1) // 4]
+    cx, cy, w = pt or [.5, .36, .32]; s = w * TW
+    # gold solid = face set; gold dashed = default spot, drag it onto the face
+    fc = f'<div style="position:absolute;left:{cx*TW-s/2:.1f}px;top:{cy*TH-s/2:.1f}px;width:{s:.1f}px;height:{s:.1f}px;box-sizing:border-box;border:2.5px {"solid" if pt else "dashed"} #F2B01E;border-radius:4px"></div>'
     return sq + fc
 def thumb(path):
     im = Image.open(path).convert('RGB').resize((TW * 2, TH * 2), Image.LANCZOS)
@@ -74,7 +76,7 @@ for k, (title, items) in P.items():
             ext = os.path.splitext(path)[1]
             dst = f'{SAVE}/{k}/{i:02d}-{slug}{ext}'
             if not os.path.exists(dst): shutil.copyfile(path, dst)
-            img = f'<div style="position:relative;overflow:hidden;width:{TW}px;height:{TH}px;border-radius:10px;background:url({thumb(path)}) center/cover;box-shadow:0 1px 0 rgba(40,30,20,.06),0 4px 10px rgba(40,30,20,.08)">{boxes(k, i, src)}</div>'
+            img = f'<div style="position:relative;overflow:hidden;width:{TW}px;height:{TH}px;border-radius:10px;background:url({thumb(path)}) center/cover;box-shadow:0 1px 0 rgba(40,30,20,.06),0 4px 10px rgba(40,30,20,.08)">{boxes(k, i, src, name)}</div>'
         else:
             img = (f'<div style="width:{TW}px;height:{TH}px;box-sizing:border-box;border-radius:10px;border:2px dashed #B9B2A8;background:#F3F1ED;'
                    f'display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#8B867F">'
@@ -88,8 +90,8 @@ for k, (title, items) in P.items():
     body = ''.join(cells)
     open(f'{OUT}/Art-{k}.dc.html', 'w').write(f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>{title} pictures</title><script src="./support.js"></script></head>
-<body style="margin:0"><x-dc><div style="width:1133px;height:{h}px;box-sizing:border-box;padding:24px 28px;background:#EDEAE5;font-family:Jost,system-ui,sans-serif;color:#2D2A27;overflow:hidden">
-<div style="display:flex;gap:14px;align-items:baseline;margin-bottom:14px"><div style="font-size:28px;font-weight:700">{title}</div><div style="font-size:14px;color:#615C56">{done} of 24 ready · in play order · the 6 originals start each row · dashed = slider square · gold = face close-up (originals only for now)</div></div>
+<body style="margin:0"><x-dc><div data-pack="{k}" style="width:1133px;height:{h}px;box-sizing:border-box;padding:24px 28px;background:#EDEAE5;font-family:Jost,system-ui,sans-serif;color:#2D2A27;overflow:hidden">
+<div style="display:flex;gap:14px;align-items:baseline;margin-bottom:14px"><div style="font-size:28px;font-weight:700">{title}</div><div style="font-size:14px;color:#615C56">{done} of 24 ready · in play order · the 6 originals start each row · dashed = slider square · gold = face close-up (dashed gold = not set yet, drag onto the face)</div></div>
 <div style="display:grid;grid-template-columns:repeat(4,{TW}px);gap:16px 18px">{body}</div></div></x-dc>
 <script type="text/x-dc" data-dc-script data-props='{{"$preview":{{"width":1133,"height":{h}}}}}'>
 class Component extends DCLogic {{ renderVals() {{ return {{}}; }} }}
