@@ -37,9 +37,9 @@ There are four packs: **Farm**, **Dogs**, **Domestic Pets** and **Sea Creatures*
 - Jigsaw and Sliders count separately. Solving Easy jigsaws opens jigsaw packs. Solving Easy sliders opens slider packs.
 - A locked pack card says how many more Easy solves it needs.
 
-**Progress on Home.** Each pack card shows a grid of circles, one per puzzle. A circle fills in when its puzzle is solved. Its colour shows the highest level solved:
+**Progress on Home.** Each pack card shows a grid of circles, one per puzzle. A circle fills in when its puzzle is solved. Its color shows the highest level solved:
 
-| Colour | Level |
+| Color | Level |
 | --- | --- |
 | Green | Easy |
 | Blue | Medium |
@@ -133,7 +133,7 @@ My Puzzles plays as Jigsaw and Sliders. It has no Match game. All My Puzzles ope
 | Grown-Up Lock | Hold time (1, 2 or 3 seconds), Change PIN, Keep Them in the App |
 | Backup | Save Backup, Restore from Backup, resets |
 
-**Playful or Plain.** Playful gives each pack its own scenery and colours. Plain uses one calm look everywhere, for fewer distractions.
+**Playful or Plain.** Playful gives each pack its own scenery and colors. Plain uses one calm look everywhere, for fewer distractions.
 
 **Keep Them in the App.** Settings explains how to turn on Apple's **Guided Access**, which keeps a child inside the app until a grown-up ends it.
 
@@ -189,7 +189,7 @@ Under **Settings › Unlocks**:
 
 **About**
 
-Press and hold the **Super Solver** title for 2 seconds to see the version, credits and licences.
+Press and hold the **Super Solver** title for 2 seconds to see the version, credits and licenses.
 
 ---
 

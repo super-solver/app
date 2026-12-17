@@ -31,7 +31,7 @@ A new version downloads quietly in the background. It is applied only when a gro
 
 ## How it's built
 
-Plain HTML, CSS and JavaScript with no build step, served by GitHub Pages from `main` / root. [Preact](https://preactjs.com) and [htm](https://github.com/developit/htm) are vendored in `js/vendor/`. A service worker keeps the app offline. Base colours and type come from the Graykit Layered Theme (`graykit/`).
+Plain HTML, CSS and JavaScript with no build step, served by GitHub Pages from `main` / root. [Preact](https://preactjs.com) and [htm](https://github.com/developit/htm) are vendored in `js/vendor/`. A service worker keeps the app offline. Base colors and type come from the Graykit Layered Theme (`graykit/`).
 
 - `index.html` → `js/app.js` → `js/Main.js` (screens), `js/dc.js` (helpers), `js/theme.js` and `js/skins.js` (theme layers)
 - `data/shapes.json` piece shapes, `art/*.jpg` puzzle pictures, `css/` styles, `icons/`, `sounds/`, `sw.js` offline cache
@@ -52,6 +52,6 @@ Plain HTML, CSS and JavaScript with no build step, served by GitHub Pages from `
 - Preact and htm: MIT License (see `js/vendor/`).
 - Graykit Layered Theme: github.com/peck-and-say/graykit.
 
-## Licence
+## License
 
-Copyright (c) 2026 Ross A. Reyman. All rights reserved. See [LICENSE](LICENSE). Bundled third-party material keeps its own licence (see Credits).
+Copyright (c) 2026 Ross A. Reyman. All rights reserved. See [LICENSE](LICENSE). Bundled third-party material keeps its own license (see Credits).
