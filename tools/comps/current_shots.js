@@ -1,0 +1,60 @@
+// Canvas "Current" page (Ross 12-17, Trial Time pattern): screenshots of the live build, one per screen, light and dark.
+// Needs the app served on :8766 at the live commit. Usage: node tools/comps/current_shots.js OUTDIR
+const {chromium}=require('playwright');const fs=require('fs');const OUT=process.argv[2];fs.mkdirSync(OUT,{recursive:true});
+const APP='/home/user/app';
+const prog={};['farm:0','farm:1','farm:2','farm:3','farm:4','farm:5','dogs:0','dogs:1','dogs:2'].forEach(k=>prog[k]={easy:true});
+prog['farm:0']={easy:true,med:true,hard:true,star:true};prog['farm:1']={easy:true,med:true};prog['farm:2']={easy:true,med:true,hard:true};
+const sprog={'farm:0':{easy:true,med:true},'farm:1':{easy:true},'farm:2':{easy:true}};
+const BASE={lv:2,sl5:1,sl6:1,hd2:1,mu2:1,um1:1,musicDef:false,sfx:false,prog,sprog};
+const HIDE='div[style*="ui-monospace"]{display:none !important}';
+(async()=>{const b=await chromium.launch();
+const open=async(mode,extra,dev)=>{const ctx=await b.newContext({viewport:{width:1133,height:744},deviceScaleFactor:2});const p=await ctx.newPage();
+ await p.goto('http://localhost:8766/?nosw'+(dev?'&dev':''));await p.evaluate(s=>{localStorage.clear();localStorage.setItem('supersolver.app',JSON.stringify(s));},Object.assign({},BASE,{mode},extra||{}));
+ await p.reload();await p.waitForTimeout(1200);await p.addStyleTag({content:HIDE});p.ctx=ctx;return p;};
+const shot=async(p,n,w=500)=>{await p.waitForTimeout(w);await p.screenshot({path:`${OUT}/${n}.png`});console.log(n);};
+const go=async(p,l,w=800)=>{await l.first().click();await p.waitForTimeout(w);};
+const home=async p=>{await go(p,p.getByText('Tap to Play'),900);};
+const pack=async(p,name)=>{await home(p);await go(p,p.locator(`button[aria-label="${name}"]`),1100);};
+const hold=async(p,loc,ms)=>{const bb=await loc.first().boundingBox();await p.mouse.move(bb.x+bb.width/2,bb.y+bb.height/2);await p.mouse.down();await p.waitForTimeout(ms);await p.mouse.up();await p.waitForTimeout(500);};
+const pin=async p=>{for(const d of '1234'){await p.getByRole('button',{name:d,exact:true}).first().click();await p.waitForTimeout(90);}await p.waitForTimeout(800);};
+const devClick=async(p,t,n=1)=>{for(let i=0;i<n;i++){await p.evaluate(t=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent===t);b&&b.click();},t);await p.waitForTimeout(160);}};
+const settings=async p=>{await home(p);await hold(p,p.locator('button[aria-label="Grown-up settings, press and hold"]'),2400);await pin(p);};
+for(const [M,mode] of [['L','light'],['D','dark']]){
+ let p=await open(mode);await shot(p,`Start-${M}`,300);await home(p);await shot(p,`Home-${M}`);
+ await go(p,p.getByRole('radio',{name:'Sliders'}),700);await shot(p,`Home-Sliders-${M}`);await p.ctx.close();
+ for(const [k,name] of [['Farm','Farm Animals'],['Dogs','Dogs'],['Pets','Domestic Pets'],['Sea','Sea Creatures']]){
+  if(M==='D'&&k!=='Farm')continue;p=await open(mode,{allJ:true,allS:true});await pack(p,name);await shot(p,`Pack-${k}-${M}`);
+  if(k==='Farm'){await go(p,p.getByRole('radio',{name:'Sliders'}),800);await shot(p,`Pack-Farm-Sliders-${M}`);await go(p,p.getByRole('radio',{name:'Match'}),800);await shot(p,`Pack-Farm-Match-${M}`);}
+  await p.ctx.close();}
+ // jigsaw: Pig Easy with a few pieces placed, then solved
+ p=await open(mode,{prog:Object.assign({},prog,{'farm:1':undefined})},true);await pack(p,'Farm Animals');await go(p,p.getByRole('button',{name:/^Play Easy/}),1500);
+ await devClick(p,'+1 piece',4);await shot(p,`Puzzle-${M}`,600);await devClick(p,'Solve puzzle');await shot(p,`Solved-${M}`,3400);await p.ctx.close();
+ // Superstar (Sheep has Hard solved, so Superstar is open)
+ p=await open(mode,{sel:{'farm:2':'star'}},true);await pack(p,'Farm Animals');await go(p,p.getByRole('button',{name:/^Play Superstar/}),1500);
+ await devClick(p,'+1 piece',3);await shot(p,`Puzzle-Superstar-${M}`,600);await devClick(p,'Solve puzzle');await shot(p,`Solved-Superstar-${M}`,3800);await p.ctx.close();
+ // slider Medium, Number helper on, then Quick Solve
+ p=await open(mode,{game:'sliders',ssel:{'farm:1':'med'},sprog:Object.assign({},sprog,{'farm:1':{easy:true}}),slNums:true,slideNudge:false});await pack(p,'Farm Animals');
+ await go(p,p.getByRole('button',{name:/^Play Medium/}),4800);await shot(p,`Slider-${M}`,300);
+ await hold(p,p.locator('.hdr h1'),5400);await pin(p);await shot(p,`Slider-Solved-${M}`,3200);await p.ctx.close();
+ // Match Small
+ p=await open(mode);await pack(p,'Farm Animals');await go(p,p.getByRole('radio',{name:'Match'}),700);await go(p,p.locator('button[aria-label^="Small"]'),700);await shot(p,`Match-${M}`,300);
+ const cards=p.locator('[role=grid] > button');const n=await cards.count();const lab=[];for(let i=0;i<n;i++)lab.push(await cards.nth(i).getAttribute('aria-label'));await p.waitForTimeout(3400);
+ const pos={};lab.forEach((l,i)=>{const key=l;(pos[key]=pos[key]||[]).push(i);});
+ const keys=Object.keys(pos);for(const kk of keys.slice(0,3)){await cards.nth(pos[kk][0]).click();await p.waitForTimeout(150);await cards.nth(pos[kk][1]).click();await p.waitForTimeout(500);}
+ await shot(p,`Match-Play-${M}`,700);for(const kk of keys.slice(3)){await cards.nth(pos[kk][0]).click();await p.waitForTimeout(150);await cards.nth(pos[kk][1]).click();await p.waitForTimeout(500);}
+ await shot(p,`Match-Finish-${M}`,1400);await p.ctx.close();
+ if(M==='D')continue;
+ // light only: start-over confirm, gate, PIN, every Settings section, Add a Puzzle sheet, About
+ p=await open(mode,{},true);await pack(p,'Farm Animals');await go(p,p.getByRole('button',{name:/^Play Easy/}),1500);await devClick(p,'+1 piece',3);
+ await hold(p,p.locator('button[aria-label="Back"]'),3400);await shot(p,'Confirm-StartOver-L');await p.ctx.close();
+ p=await open(mode);await home(p);await go(p,p.getByRole('button',{name:/^My Puzzles/}),900);await shot(p,'Pack-Mine-L');
+ await go(p,p.getByRole('button',{name:/Add a Puzzle/}),600);await shot(p,'Gate-L');await p.ctx.close();
+ p=await open(mode);await home(p);await hold(p,p.locator('button[aria-label="Grown-up settings, press and hold"]'),2400);
+ await p.getByRole('button',{name:'1',exact:true}).first().click();await p.waitForTimeout(90);await p.getByRole('button',{name:'2',exact:true}).first().click();await shot(p,'Pin-L');await p.ctx.close();
+ p=await open(mode);await settings(p);
+ for(const s of ['Jigsaw','Sliders','Sound','Appearance','Unlocks','My Puzzles','Grown-Up Lock','Backup']){await go(p,p.locator('[aria-label="Settings sections"]').getByText(s,{exact:true}),600);await shot(p,'Settings-'+s.replace(/\W+/g,'')+'-L',200);}
+ await go(p,p.locator('[aria-label="Settings sections"]').getByText('My Puzzles',{exact:true}),500);await go(p,p.getByText('+ Add a Puzzle'),600);
+ await p.locator('input[type=file][accept="image/*"]').first().setInputFiles(APP+'/art/golden-retriever.jpg');await p.waitForTimeout(1300);await p.locator('#mp-name').fill('Our Dog');await shot(p,'AddPuzzle-L');await p.ctx.close();
+ p=await open(mode);await home(p);await hold(p,p.locator('[aria-label="Super Solver. Press and hold for About."]'),2400);await shot(p,'About-L');await p.ctx.close();
+}
+await b.close();})().catch(e=>{console.error(String(e).slice(0,900));process.exit(1)});
