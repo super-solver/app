@@ -10,7 +10,18 @@
   "Snail": 0.5,
   "Goldfish": 0.5,
   "Parrot": 0.5,
-  "Turtle": 0.5
+  "Turtle": 0.5,
+  "Budgie": 0.5,
+  "Ferret": 0.5,
+  "Mouse": 0.5,
+  "Tree Frog": 0.5,
+  "Chinchilla": 0.5,
+  "Bearded Dragon": 0.5,
+  "Hermit Crab": 0.5,
+  "Sugar Glider": 0.5,
+  "Axolotl": 0.5,
+  "Cockatoo": 0.5,
+  "Fennec Fox": 0.5
  },
  "dogs": {
   "Puppy": 0.5,
@@ -60,7 +71,9 @@
   "Peacock": 0.5,
   "Duck": 0.5,
   "Camel": 0.5,
-  "Reindeer": 0.5
+  "Reindeer": 0.5,
+  "Rooster": 0.5,
+  "Ostrich": 0.5
  },
  "sea": {
   "Octopus": 0.5,
@@ -81,6 +94,11 @@
   "Sea Turtle": 0.5,
   "Manatee": 0.5,
   "Nudibranch": 0.5,
-  "Clownfish": 0.5
+  "Clownfish": 0.5,
+  "Hammerhead": 0.5,
+  "Lobster": 0.5,
+  "Flying Fish": 0.5,
+  "Mantis Shrimp": 0.5,
+  "Anglerfish": 0.5
  }
 }
