@@ -24,13 +24,13 @@ P = {
    ('Poodle','art:poodle'),('Shiba Inu, Autumn','232045201'),('Bernese','4278900223'),('Border Collie','2552064009'),
    ('Dalmatian','art:dalmatian'),('French Bulldog','4122519075'),('Basset Hound','204918680'),('Chihuahua','2998125214'),
    ('Corgi','art:corgi'),('Dalmatian, Dog Show','1290402374'),('Samoyed','2399156982'),('Shih Tzu','2493071620'),
-   ('Retriever','art:golden-retriever'),('Shiba Inu Puppy','3704428712'),('Whippet','3092560380'),('Dalmatian, Campsite','2023039450')]),
- 'pets': ('Domestic Pets', [('Cat','art:cat'),('Guinea Pig','3238411830'),('Budgie','912952290'),('Hedgehog','609474351'),
+   ('Retriever','art:golden-retriever'),('Saint Bernard or Cocker Spaniel',None),('Whippet','3092560380'),('Dalmatian, Campsite','2023039450')]),
+ 'pets': ('Domestic Pets', [('Cat','art:cat'),('Kitten',None),('Budgie','912952290'),('Hedgehog','609474351'),
    ('Rabbit','art:rabbit'),('Ferret','2036478828'),('Canary','519611675'),('Mouse','100911415'),
    ('Hamster','art:hamster'),('Koi','562514196'),('Snail','3019343068'),('Tree Frog','2799681856'),
    ('Goldfish','art:goldfish'),('Chinchilla','230282934'),('Bearded Dragon','1580179043'),('Hermit Crab','3459416470'),
    ('Parrot','art:parrot'),('Sugar Glider','3778885223'),('Axolotl','3124103615'),('Cockatoo','3560022193'),
-   ('Turtle','art:turtle'),('Leopard Gecko',None),('Capybara',None),('Fennec Fox','3536234159')]),
+   ('Turtle','art:turtle'),('Tortoise',None),('Capybara',None),('Fennec Fox','3536234159')]),
  'sea': ('Sea Creatures', [('Octopus','art:octopus'),('Seahorse','1548742397'),('Sea Otter','1680540667'),('Pufferfish','2629848129'),
    ('Whale','art:whale'),('Starfish','4228933420'),('Penguin','4006724474'),('Jellyfish','2071905664'),
    ('Dolphin','art:dolphin'),('Harbor Seal','1497681496'),('Manta Ray','3667122061'),('Pelican','1474398305'),
@@ -92,7 +92,7 @@ for k, (title, items) in P.items():
         else:
             img = (f'<div style="width:{TW}px;height:{TH}px;box-sizing:border-box;border-radius:10px;border:2px dashed #B9B2A8;background:#F3F1ED;'
                    f'display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#8B867F">'
-                   f'<div style="font-size:20px;font-weight:600">{name}</div><div style="font-size:13px">Waiting for the next batch</div></div>')
+                   f'<div style="font-size:20px;font-weight:600">{name}</div><div style="font-size:13px">In the next batch</div></div>')
         chip = f'<span style="font-size:11px;font-weight:600;color:#fff;background:{tag[1]};border-radius:6px;padding:1px 6px">{tag[0]}</span>' if tag else ''
         if src in NOTE: chip += f'<span style="font-size:11px;font-weight:600;color:#B4431F">{NOTE[src]}</span>'
         cells.append(f'<div style="display:flex;flex-direction:column;gap:5px">{img}<div style="display:flex;gap:6px;align-items:center;font-size:15px;font-weight:600;color:#2D2A27"><span style="color:#8B867F">{i}</span>{name}{chip}</div></div>')
