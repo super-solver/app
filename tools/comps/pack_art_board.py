@@ -13,32 +13,38 @@ for d in DIRS:
         if m: SRC.setdefault(m.group(1), f)
 # (name, source): 'art:<file>' = original in the app, a seed = Draw Things render, None = waiting for re-roll round 2
 P = {
- 'farm': ('Farm Animals', [('Cow','art:cow'),('Rooster',None),('Goat','3135759814'),('Donkey','4006658131'),
+ 'farm': ('Farm Animals', [('Cow','art:cow'),('Rooster','3115336305'),('Goat','3135759814'),('Donkey','4006658131'),
    ('Pig','art:pig'),('Turkey','1939210652'),('Goose','2921808127'),('Pony','1615124829'),
    ('Sheep','art:sheep'),('Field Mouse','2331232212'),('Frog','4061977391'),('Barn Owl','2314482790'),
    ('Chicken','art:chicken'),('Llama','4075468831'),('Highland Cow','3371352308'),('Guinea Fowl','1229786017'),
    ('Horse','art:horse'),('Water Buffalo','2596915948'),('Yak','1075420175'),('Peacock','2756417436'),
-   ('Duck','art:duck'),('Camel','1755547242'),('Ostrich',None),('Reindeer','295415903')]),
+   ('Duck','art:duck'),('Camel','1755547242'),('Ostrich','1810274780'),('Reindeer','295415903')]),
  'dogs': ('Dogs', [('Puppy','art:puppy'),('Shiba Inu','1130307841'),('Dalmatian Puppy','943030362'),('Husky','1857223620'),
    ('Beagle','art:beagle'),('Dachshund','3345315833'),('Pug','1272823414'),('Labrador','3528162211'),
    ('Poodle','art:poodle'),('Shiba Inu, Autumn','232045201'),('Bernese','4278900223'),('Border Collie','2552064009'),
    ('Dalmatian','art:dalmatian'),('French Bulldog','4122519075'),('Basset Hound','204918680'),('Chihuahua','2998125214'),
    ('Corgi','art:corgi'),('Dalmatian, Dog Show','1290402374'),('Samoyed','2399156982'),('Shih Tzu','2493071620'),
    ('Retriever','art:golden-retriever'),('Shiba Inu Puppy','3704428712'),('Whippet','3092560380'),('Dalmatian, Campsite','2023039450')]),
- 'pets': ('Domestic Pets', [('Cat','art:cat'),('Guinea Pig','3238411830'),('Budgie',None),('Hedgehog','609474351'),
-   ('Rabbit','art:rabbit'),('Ferret',None),('Canary','519611675'),('Mouse',None),
-   ('Hamster','art:hamster'),('Koi','562514196'),('Snail','3019343068'),('Tree Frog',None),
-   ('Goldfish','art:goldfish'),('Chinchilla',None),('Bearded Dragon',None),('Hermit Crab',None),
-   ('Parrot','art:parrot'),('Sugar Glider',None),('Axolotl',None),('Cockatoo',None),
-   ('Turtle','art:turtle'),('Leopard Gecko',None),('Capybara',None),('Fennec Fox',None)]),
+ 'pets': ('Domestic Pets', [('Cat','art:cat'),('Guinea Pig','3238411830'),('Budgie','912952290'),('Hedgehog','609474351'),
+   ('Rabbit','art:rabbit'),('Ferret','2036478828'),('Canary','519611675'),('Mouse','100911415'),
+   ('Hamster','art:hamster'),('Koi','562514196'),('Snail','3019343068'),('Tree Frog','2799681856'),
+   ('Goldfish','art:goldfish'),('Chinchilla','230282934'),('Bearded Dragon','1580179043'),('Hermit Crab','3459416470'),
+   ('Parrot','art:parrot'),('Sugar Glider','3778885223'),('Axolotl','3124103615'),('Cockatoo','3560022193'),
+   ('Turtle','art:turtle'),('Leopard Gecko',None),('Capybara',None),('Fennec Fox','3536234159')]),
  'sea': ('Sea Creatures', [('Octopus','art:octopus'),('Seahorse','1548742397'),('Sea Otter','1680540667'),('Pufferfish','2629848129'),
    ('Whale','art:whale'),('Starfish','4228933420'),('Penguin','4006724474'),('Jellyfish','2071905664'),
    ('Dolphin','art:dolphin'),('Harbor Seal','1497681496'),('Manta Ray','3667122061'),('Pelican','1474398305'),
-   ('Crab','art:crab'),('Narwhal','2294383917'),('Stingray','927403442'),('Hammerhead',None),
-   ('Sea Turtle','art:sea-turtle'),('Lobster',None),('Manatee','1072388220'),('Nudibranch','832778882'),
-   ('Clownfish','art:clownfish'),('Flying Fish',None),('Mantis Shrimp',None),('Anglerfish',None)]),
+   ('Crab','art:crab'),('Narwhal','2294383917'),('Stingray','927403442'),('Hammerhead','3441318034'),
+   ('Sea Turtle','art:sea-turtle'),('Lobster','3884591695'),('Manatee','1072388220'),('Nudibranch','832778882'),
+   ('Clownfish','art:clownfish'),('Flying Fish','986527802'),('Mantis Shrimp','1970032853'),('Anglerfish','565320265')]),
 }
 PICKS = {'1857223620','3345315833','1272823414','1290402374','2552064009','2493071620'}  # re-roll batch 1 picks
+# Re-roll 2 (Ross 12-18): APPROVED = picks Ross approved; PROPOSED = my picks, waiting for Ross
+APPROVED = {'3536234159','565320265','3441318034','3884591695','986527802','1970032853'}
+PROPOSED = {'3115336305','1810274780','912952290','2036478828','100911415','2799681856','230282934','1580179043',
+            '3459416470','3778885223','3124103615','3560022193'}
+NOTE = {'3441318034': 'no hammer', '3884591695': 'crab-like', '3778885223': 'dark', '565320265': 'dark',
+        '986527802': 'plain sky'}
 SAVE = '/mnt/project-files/super-solver/pack-art'
 TW, TH = 252, 189
 # face points of the 6 originals = FACEPT in js/Main.js [cx, cy, width] (fractions of the 4:3 picture)
@@ -69,19 +75,26 @@ for k, (title, items) in P.items():
         if src and src.startswith('art:'):
             path = f'{APP}/art/{src[4:]}.jpg'; tag = ('Original', '#3B7DD8')
         elif src:
-            path = SRC[src]; tag = ('Re-roll pick', '#8B5CF6') if src in PICKS else None
+            # renders not in RENDER_DIRS any more: use the copy already saved in pack-art
+            path = SRC.get(src) or (glob.glob(f'{SAVE}/{k}/{i:02d}-{slug}.*') or [None])[0]
+            if not path: sys.exit(f'missing render {src} for {k} {name}')
+            tag = (('Re-roll pick', '#8B5CF6') if src in PICKS else ('Approved', '#2E9E5B') if src in APPROVED
+                   else ('Proposed', '#D9822B') if src in PROPOSED else None)
         else:
             path = None
         if path:
             ext = os.path.splitext(path)[1]
             dst = f'{SAVE}/{k}/{i:02d}-{slug}{ext}'
-            if not os.path.exists(dst): shutil.copyfile(path, dst)
+            for old in glob.glob(f'{SAVE}/{k}/{i:02d}-*'):
+                if old != dst: os.remove(old)  # slot changed name or file type
+            if not os.path.exists(dst) or os.path.getsize(dst) != os.path.getsize(path): shutil.copyfile(path, dst)
             img = f'<div style="position:relative;overflow:hidden;width:{TW}px;height:{TH}px;border-radius:10px;background:url({thumb(path)}) center/cover;box-shadow:0 1px 0 rgba(40,30,20,.06),0 4px 10px rgba(40,30,20,.08)">{boxes(k, i, src, name)}</div>'
         else:
             img = (f'<div style="width:{TW}px;height:{TH}px;box-sizing:border-box;border-radius:10px;border:2px dashed #B9B2A8;background:#F3F1ED;'
                    f'display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#8B867F">'
-                   f'<div style="font-size:20px;font-weight:600">{name}</div><div style="font-size:13px">Waiting for re-roll round 2</div></div>')
+                   f'<div style="font-size:20px;font-weight:600">{name}</div><div style="font-size:13px">Waiting for the next batch</div></div>')
         chip = f'<span style="font-size:11px;font-weight:600;color:#fff;background:{tag[1]};border-radius:6px;padding:1px 6px">{tag[0]}</span>' if tag else ''
+        if src in NOTE: chip += f'<span style="font-size:11px;font-weight:600;color:#B4431F">{NOTE[src]}</span>'
         cells.append(f'<div style="display:flex;flex-direction:column;gap:5px">{img}<div style="display:flex;gap:6px;align-items:center;font-size:15px;font-weight:600;color:#2D2A27"><span style="color:#8B867F">{i}</span>{name}{chip}</div></div>')
         man.append({'slot': i, 'name': name, 'source': src or 'pending', 'file': f'{k}/{i:02d}-{slug}{os.path.splitext(path)[1]}' if path else None})
     manifest[k] = man
