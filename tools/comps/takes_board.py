@@ -12,7 +12,7 @@ for d in DIRS:
 # (pack, slot, name, [(seed, verdict)], note); verdict: A = approved, P = proposed pick, X = re-roll, '' = not picked
 ROWS = [  # next batch (super-solver-next-batch.js), prompts checked against the PNG metadata
  ('Dogs', 4, 'Husky', [('1149252276', ''), ('3228695980', 'P'), ('3725199150', '')], 'Take 2: big and clear, mittens, footprints. All three have plain snow.'),
- ('Dogs', 22, 'Saint Bernard', [('3420060164', 'P')], 'Barrel on the collar, busy village. Takes 2 and 3 to come.'),
+ ('Dogs', 22, 'Saint Bernard', [('3420060164', ''), ('3744628401', 'P'), ('320496833', '')], 'All three have the barrel. Take 2: biggest dog, skiers and sleds.'),
 ]
 OLD = None
 CH = {'A': ('Approved', '#2E9E5B'), 'P': ('Pick', '#D9822B'), 'X': ('Re-roll', '#C0392B')}
@@ -39,7 +39,7 @@ H = 24 + 60 + rows * (TH + 84) + (rows - 1) * 22 + 40
 open(f'{OUT}/Art-takes-1218.dc.html', 'w').write(f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>Every take, 12-18 batch</title><script src="./support.js"></script></head>
 <body style="margin:0"><x-dc><div style="width:{W}px;height:{H}px;box-sizing:border-box;padding:24px 28px;background:#EDEAE5;font-family:Jost,system-ui,sans-serif;color:#2D2A27;overflow:hidden">
-<div style="display:flex;gap:14px;align-items:baseline;margin-bottom:16px"><div style="font-size:28px;font-weight:700">Every take · next batch (4 of 84 so far)</div><div style="font-size:14px;color:#615C56">orange = proposed pick · red = failed · faded = not picked</div></div>
+<div style="display:flex;gap:14px;align-items:baseline;margin-bottom:16px"><div style="font-size:28px;font-weight:700">Every take · next batch (6 of 84 so far)</div><div style="font-size:14px;color:#615C56">orange = proposed pick · red = failed · faded = not picked</div></div>
 <div style="display:grid;grid-template-columns:repeat(3,{3*TW+24}px);gap:22px 36px">{''.join(cells)}</div>
 </div></x-dc>
 <script type="text/x-dc" data-dc-script data-props='{{"$preview":{{"width":{W},"height":{H}}}}}'>
