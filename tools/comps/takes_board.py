@@ -10,31 +10,29 @@ for d in DIRS:
         m = re.search(r'(\d{5,})(?: copy)?\.png$', f)
         if m: SRC.setdefault(m.group(1), f)
 # (pack, slot, name, [(seed, verdict)], note); verdict: A = approved, P = proposed pick, X = re-roll, '' = not picked
-ROWS = [
- ('Farm', 2, 'Rooster', [('3115336305', 'P'), ('1140345351', '')], 'Take 1: one big rooster. Take 2: smaller, extra hens.'),
- ('Farm', 23, 'Ostrich', [('3600116270', ''), ('1810274780', 'P')], 'Take 2: more going on, fuller savanna.'),
- ('Pets', 3, 'Budgie', [('875224240', ''), ('912952290', 'P')], 'Take 1 has a plain sky corner.'),
- ('Pets', 6, 'Ferret', [('2031925482', ''), ('2036478828', 'P')], 'Take 2: long ferret body. Take 1 is small, in a hole.'),
- ('Pets', 8, 'Mouse', [('2333303604', ''), ('100911415', 'P')], 'Take 1 has a dog-like snout.'),
- ('Pets', 12, 'Tree Frog', [('2799681856', 'P'), ('4182746108', '')], 'Both good. Take 1 has more detail.'),
- ('Pets', 14, 'Chinchilla', [('2710353809', ''), ('230282934', 'P')], 'Take 2: rounder, more chinchilla-like.'),
- ('Pets', 15, 'Bearded Dragon', [('1580179043', 'P'), ('932530235', '')], 'Take 1 has the spiky beard. Take 2 has cactus.'),
- ('Pets', 16, 'Hermit Crab', [('3459416470', 'P'), ('2854836277', '')], 'Both shells look like scallops, not spiral shells.'),
- ('Pets', 18, 'Sugar Glider', [('4168313072', ''), ('3778885223', 'P')], 'Both are dark night scenes.'),
- ('Pets', 19, 'Axolotl', [('3124103615', 'P'), ('1221916921', '')], 'Take 2 looks like a hedgehog.'),
- ('Pets', 20, 'Cockatoo', [('1691624217', ''), ('3560022193', 'P')], 'Take 1 has a plain sky.'),
- ('Pets', 22, 'Leopard Gecko', [('1729966433', 'X'), ('2894878794', 'X')], 'Both read as a spotted cat. Re-roll.'),
- ('Pets', 23, 'Capybara', [('3430475004', 'X'), ('2742858279', 'X')], 'Both read as a bear. Re-roll.'),
- ('Pets', 24, 'Fennec Fox', [('3536234159', 'A'), ('531696634', '')], 'Take 2 neck too long.'),
- ('Sea', 16, 'Hammerhead', [('1383149244', ''), ('3441318034', 'A')], 'Neither has a hammer head. Take 2 is busier.'),
- ('Sea', 18, 'Lobster', [('3884591695', 'A'), ('3727692484', '')], 'Both read as a crab (no long tail). Take 2 has four eyes.'),
- ('Sea', 22, 'Flying Fish', [('986527802', 'A'), ('1770424930', '')], 'Take 2 odd fins. Both have a lot of plain sky.'),
- ('Sea', 23, 'Mantis Shrimp', [('1970032853', 'A'), ('325418256', '')], 'Take 2: no claws, spider legs, scribble.'),
- ('Sea', 24, 'Anglerfish', [('565320265', 'A'), ('3126822708', '')], 'Both dark and low contrast.'),
+ROWS = [  # 12-18 evening: Ross ran super-solver-reroll-2.js again (not next-batch), 38 of 40 takes
+ ('Farm', 2, 'Rooster', [('4202763979', ''), ('452878133', '')], 'Both fine. Current pick stays.'),
+ ('Farm', 23, 'Ostrich', [('3123562353', ''), ('841707401', '')], 'Both fine. Current pick stays.'),
+ ('Pets', 3, 'Budgie', [('1677544045', ''), ('1739701724', '')], 'Plain grass and sky. Current pick stays.'),
+ ('Pets', 6, 'Ferret', [('1023775799', ''), ('3271128206', '')], 'Raccoon-banded tail / tiny ferret.'),
+ ('Pets', 8, 'Mouse', [('533019983', ''), ('578475314', '')], 'Same as current. Current pick stays.'),
+ ('Pets', 12, 'Tree Frog', [('2166275121', ''), ('2420163312', '')], 'Good, like the current pick.'),
+ ('Pets', 14, 'Chinchilla', [('1614877755', ''), ('3647348653', '')], 'Plain sky again.'),
+ ('Pets', 15, 'Bearded Dragon', [('1874740095', ''), ('4060523254', '')], 'Take 1 lost the beard. Take 2 plain sky.'),
+ ('Pets', 16, 'Hermit Crab', [('1041910646', ''), ('3615944335', 'P')], 'Take 2 has a spiral conch shell. Better than current.'),
+ ('Pets', 18, 'Sugar Glider', [('2303458499', ''), ('251127209', '')], 'Night again, no gliding flaps.'),
+ ('Pets', 19, 'Axolotl', [('1533579638', 'P'), ('3262319228', '')], 'Take 1 has real frilly gills. Better than current.'),
+ ('Pets', 20, 'Cockatoo', [('1696021577', ''), ('4208103922', '')], 'Same as current. Current pick stays.'),
+ ('Pets', 22, 'Leopard Gecko', [('3650139293', 'X'), ('3802539863', 'X')], 'Removed from the pack (Tortoise instead).'),
+ ('Pets', 23, 'Capybara', [('2065646590', 'X'), ('3475080442', 'X')], 'Bear and beaver again.'),
+ ('Pets', 24, 'Fennec Fox', [('1431488186', ''), ('114718716', '')], 'Plain sand. Current pick stays.'),
+ ('Sea', 16, 'Hammerhead', [('2899009533', 'X'), ('3237621528', 'X')], 'Still no hammer head.'),
+ ('Sea', 18, 'Lobster', [('2319649443', 'X'), ('3736665320', 'X')], 'Still crabs.'),
+ ('Sea', 22, 'Flying Fish', [('1780000051', ''), ('676462308', '')], 'Same look as current.'),
+ ('Sea', 24, 'Anglerfish', [('2516087549', ''), ('2559168038', '')], 'Still dark.'),
 ]
-OLD = ('Sent again: the 12-17 takes you already turned down', ['201440017', '2479104578', '3029524052', '1739981455',
-       '1737080254', '963771058', '3720753160', '815372055'])
-CH = {'A': ('Approved', '#2E9E5B'), 'P': ('Proposed', '#D9822B'), 'X': ('Re-roll', '#C0392B')}
+OLD = None
+CH = {'A': ('Approved', '#2E9E5B'), 'P': ('Better', '#D9822B'), 'X': ('Re-roll', '#C0392B')}
 TW, TH = 252, 189
 def thumb(path):
     im = Image.open(path).convert('RGB').resize((TW * 2, TH * 2), Image.LANCZOS)
@@ -51,17 +49,16 @@ for pack, slot, name, takes, note in ROWS:
                    + '</div></div>' for t, (s, v) in enumerate(takes, 1))
     cells.append(f'<div style="display:flex;flex-direction:column;gap:6px;width:{2*TW+12}px"><div style="font-size:16px;font-weight:700">{name} <span style="font-weight:500;color:#8B867F">{pack} {slot}</span></div>'
                  f'<div style="display:flex;gap:12px">{pics}</div><div style="font-size:13px;color:#2D2A27">{note}</div></div>')
-old = ''.join(f'<div style="display:flex;flex-direction:column;gap:4px">{img(s, "", True)}<div style="font-size:12px;color:#8B867F">{s}</div></div>' for s in OLD[1])
+
 W = 4 * (2 * TW + 12) + 3 * 36 + 56
 rows = (len(ROWS) + 3) // 4
-H = 24 + 60 + rows * (TH + 84) + (rows - 1) * 22 + 40 + 30 + TH + 24 + 30 - 120
+H = 24 + 60 + rows * (TH + 84) + (rows - 1) * 22 + 40
 open(f'{OUT}/Art-takes-1218.dc.html', 'w').write(f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>Every take, 12-18 batch</title><script src="./support.js"></script></head>
 <body style="margin:0"><x-dc><div style="width:{W}px;height:{H}px;box-sizing:border-box;padding:24px 28px;background:#EDEAE5;font-family:Jost,system-ui,sans-serif;color:#2D2A27;overflow:hidden">
-<div style="display:flex;gap:14px;align-items:baseline;margin-bottom:16px"><div style="font-size:28px;font-weight:700">Every take · 12-18 batch (40 pictures)</div><div style="font-size:14px;color:#615C56">green = approved by Ross · orange = proposed, waiting for Ross · red = re-roll · faded = not picked</div></div>
+<div style="display:flex;gap:14px;align-items:baseline;margin-bottom:16px"><div style="font-size:28px;font-weight:700">Every take · 12-18 evening (38 pictures, re-roll 2 script run again)</div><div style="font-size:14px;color:#615C56">orange = better than the current pick · red = failed again · faded = not better than the current pick</div></div>
 <div style="display:grid;grid-template-columns:repeat(4,{2*TW+12}px);gap:22px 36px">{''.join(cells)}</div>
-<div style="font-size:18px;font-weight:700;margin:30px 0 10px">{OLD[0]} <span style="font-weight:500;font-size:14px;color:#8B867F">Mantis Shrimp, Flying Fish, Hammerhead, Anglerfish, two takes each</span></div>
-<div style="display:flex;gap:12px">{old}</div></div></x-dc>
+</div></x-dc>
 <script type="text/x-dc" data-dc-script data-props='{{"$preview":{{"width":{W},"height":{H}}}}}'>
 class Component extends DCLogic {{ renderVals() {{ return {{}}; }} }}
 </script></body></html>''')
