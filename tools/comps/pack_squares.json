@@ -21,7 +21,9 @@
   "Sugar Glider": 0.5,
   "Axolotl": 0.5,
   "Cockatoo": 0.5,
-  "Fennec Fox": 0.5
+  "Fennec Fox": 0.5,
+  "Kitten": 0.5,
+  "Tortoise": 0.5
  },
  "dogs": {
   "Puppy": 0.5,
@@ -47,7 +49,8 @@
   "Retriever": 0.5,
   "Shiba Inu Puppy": 0.5,
   "Whippet": 0.5,
-  "Dalmatian, Campsite": 0.5
+  "Dalmatian, Campsite": 0.5,
+  "Cocker Spaniel": 0.5
  },
  "farm": {
   "Cow": 0.5,
