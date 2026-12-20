@@ -19,18 +19,18 @@ P = {
    ('Chicken','art:chicken'),('Llama','4075468831'),('Highland Cow','3371352308'),('Guinea Fowl','1229786017'),
    ('Horse','art:horse'),('Water Buffalo','2596915948'),('Yak','1075420175'),('Peacock','2756417436'),
    ('Duck','art:duck'),('Camel','1755547242'),('Ostrich','1810274780'),('Reindeer','295415903')]),
- 'dogs': ('Dogs', [('Puppy','art:puppy'),('Shiba Inu','1130307841'),('Dalmatian Puppy','943030362'),('Husky','1857223620'),
+ 'dogs': ('Dogs', [('Puppy','art:puppy'),('Shiba Inu','1130307841'),('Dalmatian Puppy','943030362'),('Husky','3228695980'),
    ('Beagle','art:beagle'),('Dachshund','3345315833'),('Pug','1272823414'),('Labrador','3528162211'),
    ('Poodle','art:poodle'),('Shiba Inu, Autumn','232045201'),('Bernese','4278900223'),('Border Collie','2552064009'),
    ('Dalmatian','art:dalmatian'),('French Bulldog','4122519075'),('Basset Hound','204918680'),('Chihuahua','2998125214'),
    ('Corgi','art:corgi'),('Dalmatian, Dog Show','1290402374'),('Samoyed','2399156982'),('Shih Tzu','2493071620'),
-   ('Retriever','art:golden-retriever'),('Saint Bernard or Cocker Spaniel',None),('Whippet','3092560380'),('Dalmatian, Campsite','2023039450')]),
- 'pets': ('Domestic Pets', [('Cat','art:cat'),('Kitten',None),('Budgie','912952290'),('Hedgehog','609474351'),
-   ('Rabbit','art:rabbit'),('Ferret','2036478828'),('Canary','519611675'),('Mouse','100911415'),
-   ('Hamster','art:hamster'),('Koi','562514196'),('Snail','3019343068'),('Tree Frog','2799681856'),
-   ('Goldfish','art:goldfish'),('Chinchilla','230282934'),('Bearded Dragon','1580179043'),('Hermit Crab','3459416470'),
-   ('Parrot','art:parrot'),('Sugar Glider','3778885223'),('Axolotl','3124103615'),('Cockatoo','3560022193'),
-   ('Turtle','art:turtle'),('Tortoise',None),('Capybara',None),('Fennec Fox','3536234159')]),
+   ('Retriever','art:golden-retriever'),('Cocker Spaniel','1438037506'),('Whippet','3092560380'),('Dalmatian, Campsite','2023039450')]),
+ 'pets': ('Domestic Pets', [('Cat','art:cat'),('Kitten','211695594'),('Budgie','912952290'),('Hedgehog','609474351'),
+   ('Rabbit','art:rabbit'),('Ferret','2036478828'),('Canary','4183861187'),('Mouse','100911415'),
+   ('Hamster','846203869'),('Koi','562514196'),('Snail','3019343068'),('Tree Frog','2799681856'),
+   ('Goldfish','art:goldfish'),('Chinchilla','2255087874'),('Bearded Dragon','1471429119'),('Hermit Crab','2294008802'),
+   ('Parrot','art:parrot'),('Sugar Glider','1240678612'),('Axolotl','4044300340'),('Cockatoo','3560022193'),
+   ('Turtle','art:turtle'),('Tortoise','1451881139'),('Capybara',None),('Fennec Fox','3536234159')]),
  'sea': ('Sea Creatures', [('Octopus','art:octopus'),('Seahorse','1548742397'),('Sea Otter','1680540667'),('Pufferfish','2629848129'),
    ('Whale','art:whale'),('Starfish','4228933420'),('Penguin','4006724474'),('Jellyfish','2071905664'),
    ('Dolphin','art:dolphin'),('Harbor Seal','1497681496'),('Manta Ray','3667122061'),('Pelican','1474398305'),
@@ -40,10 +40,10 @@ P = {
 }
 PICKS = {'1857223620','3345315833','1272823414','1290402374','2552064009','2493071620'}  # re-roll batch 1 picks
 # Re-roll 2 (Ross 12-18): APPROVED = picks Ross approved; PROPOSED = my picks, waiting for Ross
-APPROVED = {'3536234159','565320265','3441318034','3884591695','986527802','1970032853'}
+APPROVED = {'3228695980','1438037506','211695594','4183861187','846203869','2255087874','1471429119','2294008802','1240678612','4044300340','1451881139','3536234159','565320265','3441318034','3884591695','986527802','1970032853'}
 PROPOSED = {'3115336305','1810274780','912952290','2036478828','100911415','2799681856','230282934','1580179043',
             '3459416470','3778885223','3124103615','3560022193'}
-NOTE = {'3441318034': 'no hammer', '3884591695': 'crab-like', '3778885223': 'dark', '565320265': 'dark',
+NOTE = {'846203869': 'too big, re-roll', '1240678612': 'no flaps', '3441318034': 'no hammer', '3884591695': 'crab-like', '3778885223': 'dark', '565320265': 'dark',
         '986527802': 'plain sky'}
 SAVE = '/mnt/project-files/super-solver/pack-art'
 TW, TH = 252, 189
