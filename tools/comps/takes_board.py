@@ -23,6 +23,22 @@ ROWS = [  # next batch (super-solver-next-batch.js), prompts checked against the
  ('Pets', 18, 'Sugar Glider', [('3103937855', 'X'), ('1240678612', 'A'), ('834161023', 'X')], 'Takes 1 and 3 have bat wings. Take 2 has no wings, but no gliding flaps either.'),
  ('Pets', 19, 'Axolotl', [('1161081029', ''), ('439751491', ''), ('4044300340', 'A')], 'Take 3: frilly gills, no fangs, lily pads and boat.'),
  ('Pets', 22, 'Tortoise', [('1518343013', ''), ('1451881139', 'A'), ('1549880828', '')], 'Take 2: domed shell, stumpy legs. Takes 1 and 3 look like turtles.'),
+ ('Pets', 23, 'Capybara', [('3312602522', 'X'), ('4014240067', 'X'), ('4177367711', 'X')], 'All three are bears or beavers again (one has a beaver tail). Fourth fail.'),
+ ('Pets', 24, 'Fennec Fox', [('965998769', ''), ('2121286691', ''), ('3104124936', 'P')], 'Take 3: biggest ears, tents, camel, balloon. Busier than the approved one.'),
+ ('Sea', 3, 'Sea Otter', [('2124578386', ''), ('2962246201', 'P'), ('3948622789', '')], 'Take 2: floating on its back, lighthouse, boats. Take 1 sits up.'),
+ ('Sea', 4, 'Pufferfish', [('1392356624', ''), ('1662908044', 'P'), ('3117539334', '')], 'Take 2 has a few spikes. None is fully puffed into a spiky ball.'),
+ ('Sea', 5, 'Whale', [('338458427', 'P'), ('922315623', ''), ('3975348880', '')], 'Take 1: long white flipper, spout, island and boats. Reads as a humpback.'),
+ ('Sea', 7, 'Penguin', [('365064808', ''), ('1303527044', 'P'), ('2377327116', '')], 'Take 2: big and clear, whale tail, fish, other penguins.'),
+ ('Sea', 11, 'Manta Ray', [('76258249', 'P'), ('2635830129', ''), ('2688031190', '')], 'No teeth in any. Take 1: best wing shape, reef, turtle.'),
+ ('Sea', 14, 'Narwhal', [('2028259613', 'P'), ('4081210205', ''), ('4235861704', '')], 'Take 1: tusk from the mouth, daytime. Take 3 has a unicorn horn. Water is a bit plain.'),
+ ('Sea', 15, 'Stingray', [('417593536', 'X'), ('2620160384', ''), ('4185592318', 'P')], 'Take 3: diamond body seen from above. Take 1 is a starfish.'),
+ ('Sea', 16, 'Hammerhead', [('557655948', 'X'), ('1744794466', 'X'), ('2358079262', 'X')], 'No hammer head in any of the three.'),
+ ('Sea', 18, 'Lobster', [('1391614362', ''), ('1410043986', ''), ('3701355317', 'P')], 'Take 3: long segmented tail with a fan, big claws. Finally a lobster.'),
+ ('Sea', 19, 'Manatee', [('2967500171', 'P'), ('3129940707', ''), ('3457743654', 'X')], 'Take 1: paddle tail, cypress roots, turtle. Take 3 is a seal.'),
+ ('Sea', 20, 'Nudibranch', [('402461644', ''), ('1367418063', 'P'), ('2218910846', '')], 'Take 2: frilly orange back, moon blurry through the water.'),
+ ('Sea', 22, 'Flying Fish', [('492528544', 'P'), ('2727405912', ''), ('3035129713', '')], 'Take 1: wing fins spread, gliding over waves.'),
+ ('Sea', 23, 'Mantis Shrimp', [('1409933520', 'P'), ('1892017064', ''), ('3959495191', 'X')], 'Take 1: rainbow body, folded claws, but insect-like legs. Take 3 is a praying mantis.'),
+ ('Sea', 24, 'Anglerfish', [('973461066', ''), ('2596311184', 'P'), ('4270823903', '')], 'Take 2: round lure on a stalk, lighter than the approved one.'),
 ]
 OLD = None
 CH = {'A': ('Approved', '#2E9E5B'), 'P': ('Pick', '#D9822B'), 'X': ('Re-roll', '#C0392B')}
@@ -49,7 +65,7 @@ H = 24 + 60 + rows * (TH + 84) + (rows - 1) * 22 + 40
 open(f'{OUT}/Art-takes-1218.dc.html', 'w').write(f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>Every take, 12-18 batch</title><script src="./support.js"></script></head>
 <body style="margin:0"><x-dc><div style="width:{W}px;height:{H}px;box-sizing:border-box;padding:24px 28px;background:#EDEAE5;font-family:Jost,system-ui,sans-serif;color:#2D2A27;overflow:hidden">
-<div style="display:flex;gap:14px;align-items:baseline;margin-bottom:16px"><div style="font-size:28px;font-weight:700">Every take · next batch (36 of 84 so far)</div><div style="font-size:14px;color:#615C56">green = approved · red = failed · faded = not picked</div></div>
+<div style="display:flex;gap:14px;align-items:baseline;margin-bottom:16px"><div style="font-size:28px;font-weight:700">Every take · next batch (all 84)</div><div style="font-size:14px;color:#615C56">green = approved · orange = proposed pick · red = failed · faded = not picked</div></div>
 <div style="display:grid;grid-template-columns:repeat(3,{3*TW+24}px);gap:22px 36px">{''.join(cells)}</div>
 </div></x-dc>
 <script type="text/x-dc" data-dc-script data-props='{{"$preview":{{"width":{W},"height":{H}}}}}'>

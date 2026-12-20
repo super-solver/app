@@ -30,20 +30,20 @@ P = {
    ('Hamster','846203869'),('Koi','562514196'),('Snail','3019343068'),('Tree Frog','2799681856'),
    ('Goldfish','art:goldfish'),('Chinchilla','2255087874'),('Bearded Dragon','1471429119'),('Hermit Crab','2294008802'),
    ('Parrot','art:parrot'),('Sugar Glider','1240678612'),('Axolotl','4044300340'),('Cockatoo','3560022193'),
-   ('Turtle','art:turtle'),('Tortoise','1451881139'),('Capybara',None),('Fennec Fox','3536234159')]),
- 'sea': ('Sea Creatures', [('Octopus','art:octopus'),('Seahorse','1548742397'),('Sea Otter','1680540667'),('Pufferfish','2629848129'),
-   ('Whale','art:whale'),('Starfish','4228933420'),('Penguin','4006724474'),('Jellyfish','2071905664'),
-   ('Dolphin','art:dolphin'),('Harbor Seal','1497681496'),('Manta Ray','3667122061'),('Pelican','1474398305'),
-   ('Crab','art:crab'),('Narwhal','2294383917'),('Stingray','927403442'),('Hammerhead','3441318034'),
-   ('Sea Turtle','art:sea-turtle'),('Lobster','3884591695'),('Manatee','1072388220'),('Nudibranch','832778882'),
-   ('Clownfish','art:clownfish'),('Flying Fish','986527802'),('Mantis Shrimp','1970032853'),('Anglerfish','565320265')]),
+   ('Turtle','art:turtle'),('Tortoise','1451881139'),('Capybara',None),('Fennec Fox','3104124936')]),
+ 'sea': ('Sea Creatures', [('Octopus','art:octopus'),('Seahorse','1548742397'),('Sea Otter','2962246201'),('Pufferfish','1662908044'),
+   ('Whale','338458427'),('Starfish','4228933420'),('Penguin','1303527044'),('Jellyfish','2071905664'),
+   ('Dolphin','art:dolphin'),('Harbor Seal','1497681496'),('Manta Ray','76258249'),('Pelican','1474398305'),
+   ('Crab','art:crab'),('Narwhal','2028259613'),('Stingray','4185592318'),('Hammerhead','3441318034'),
+   ('Sea Turtle','art:sea-turtle'),('Lobster','3701355317'),('Manatee','2967500171'),('Nudibranch','1367418063'),
+   ('Clownfish','art:clownfish'),('Flying Fish','492528544'),('Mantis Shrimp','1409933520'),('Anglerfish','2596311184')]),
 }
 PICKS = {'1857223620','3345315833','1272823414','1290402374','2552064009','2493071620'}  # re-roll batch 1 picks
 # Re-roll 2 (Ross 12-18): APPROVED = picks Ross approved; PROPOSED = my picks, waiting for Ross
 APPROVED = {'3228695980','1438037506','211695594','4183861187','846203869','2255087874','1471429119','2294008802','1240678612','4044300340','1451881139','3536234159','565320265','3441318034','3884591695','986527802','1970032853'}
-PROPOSED = {'3115336305','1810274780','912952290','2036478828','100911415','2799681856','230282934','1580179043',
+PROPOSED = {'2962246201','1662908044','338458427','1303527044','76258249','2028259613','4185592318','3701355317','2967500171','1367418063','492528544','1409933520','2596311184','3104124936','3115336305','1810274780','912952290','2036478828','100911415','2799681856','230282934','1580179043',
             '3459416470','3778885223','3124103615','3560022193'}
-NOTE = {'846203869': 'too big, re-roll', '1240678612': 'no flaps', '3441318034': 'no hammer', '3884591695': 'crab-like', '3778885223': 'dark', '565320265': 'dark',
+NOTE = {'1662908044': 'few spikes', '2028259613': 'plain water', '1409933520': 'insect legs', '846203869': 'too big, re-roll', '1240678612': 'no flaps', '3441318034': 'no hammer', '3884591695': 'crab-like', '3778885223': 'dark', '565320265': 'dark',
         '986527802': 'plain sky'}
 SAVE = '/mnt/project-files/super-solver/pack-art'
 TW, TH = 252, 189
