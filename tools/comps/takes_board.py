@@ -10,18 +10,13 @@ for d in DIRS:
         m = re.search(r'(\d{5,})(?: copy)?\.png$', f)
         if m: SRC.setdefault(m.group(1), f)
 # (pack, slot, name, [(seed, verdict)], note); verdict: A = approved, P = proposed pick, X = re-roll, '' = not picked
-ROWS = [  # 12-20 test batch (super-solver-current.js, 1 take each; ran the first 106-word version); last item = picture in that slot now
- ('Pets', 23, 'Gerbil', [('1549719191', 'X')], 'Fail: kangaroo pose with long legs, thin bare tail, giant strawberries.', None),
- ('Sea', 14, 'Shark', [('1278567391', 'A')], 'Pass, but the rows of teeth may be scary. Replaces Narwhal.', 'placed'),
- ('Sea', 15, 'Walrus', [('3356957806', 'A')], 'Pass: tusks, whiskers, flippers. Lots of plain ice. Replaces Stingray.', 'placed'),
- ('Sea', 19, 'Seagull', [('149175183', 'A')], 'Pass: harbor, lighthouse, sandcastles. Replaces Manatee.', 'placed'),
- ('Sea', 20, 'Polar Bear', [('393900887', 'A')], 'Pass: cub, seals, icebergs. Lots of plain ice. Replaces Nudibranch.', 'placed'),
- ('Sea', 22, 'Puffin', [('3640335864', 'A')], 'Pass: true puffin beak, cliffs, lighthouse. Replaces Flying Fish.', 'placed'),
- ('Sea', 23, 'Blue Tang', [('4085197825', 'X')], 'Fail: looks like Dory, with Nemo-style clownfish (one has two tails).', 'sea/23-mantis-shrimp.png'),
- ('Sea', 24, 'Swordfish', [('367155516', 'X')], 'Fail: dolphin tail and gill marks.', 'sea/24-anglerfish.png'),
+ROWS = [  # 12-20 last 3 slots (super-solver-current.js, 3 takes; Gerbil take 1 not sent); last item = picture in that slot now
+ ('Pets', 23, 'Gerbil', [('1790369113', 'P'), ('4102573771', '')], 'Pick take 1: compact gerbil, strawberries, daisies. Both have a thin bare tail and a soft blurry background.', None),
+ ('Sea', 23, 'Parrotfish', [('191195110', ''), ('3325497234', ''), ('3412202889', 'P')], 'Pick take 3: beak mouth, green scales, busy reef. Replaces Blue Tang.', 'sea/23-mantis-shrimp.png'),
+ ('Sea', 24, 'Swordfish', [('2405299911', ''), ('2697312935', 'P'), ('997098275', 'X')], 'Pick take 2: half-moon tail, sword bill, boat and island. Take 3 still has a whale tail.', 'sea/24-anglerfish.png'),
 ]
 OLD = None
-CH = {'A': ('Approved', '#2E9E5B'), 'P': ('Pass', '#2E9E5B'), 'F': ('Flag', '#D9822B'), 'X': ('Failed', '#C0392B')}
+CH = {'A': ('Approved', '#2E9E5B'), 'P': ('Pick', '#D9822B'), 'F': ('Flag', '#D9822B'), 'X': ('Failed', '#C0392B')}
 TW, TH = 252, 189
 def thumb(path):
     im = Image.open(path).convert('RGB').resize((TW * 2, TH * 2), Image.LANCZOS)
@@ -35,7 +30,7 @@ def img(seed, v, dim=False):
     return f'<div style="width:{TW}px;height:{TH}px;border-radius:8px;{ring}{op}background:url({thumb(SRC[seed])}) center/cover"></div>'
 cells = []
 for pack, slot, name, takes, note, cur in ROWS:
-    curpic = (f'<div style="display:flex;flex-direction:column;gap:4px"><div style="width:{TW}px;height:{TH}px;border-radius:8px;outline:4px solid #2D2A27;outline-offset:2px;background:url({thumbf(PA + cur)}) center/cover"></div><div style="font-size:12px;font-weight:600;color:#2D2A27">In the slot now (rejected)</div></div>' if cur and cur != 'placed' else f'<div style="width:{TW}px;height:{TH}px;border-radius:8px;border:2px dashed #B5AFA8;display:flex;align-items:center;justify-content:center;color:#8B867F;font-size:13px">{'Placed in the Sea pack' if cur == 'placed' else 'Empty slot'}</div>')
+    curpic = (f'<div style="display:flex;flex-direction:column;gap:4px"><div style="width:{TW}px;height:{TH}px;border-radius:8px;outline:4px solid #2D2A27;outline-offset:2px;background:url({thumbf(PA + cur)}) center/cover"></div><div style="font-size:12px;font-weight:600;color:#2D2A27">In the slot now (rejected)</div></div>' if cur and cur != 'placed' else f'<div style="width:{TW}px;height:{TH}px;border-radius:8px;border:2px dashed #B5AFA8;display:flex;align-items:center;justify-content:center;color:#8B867F;font-size:13px">{'Placed in the pack' if cur == 'placed' else 'Empty slot'}</div>')
     pics = curpic + ''.join(f'<div style="display:flex;flex-direction:column;gap:4px">{img(s, v)}<div style="font-size:12px;color:#615C56">Take {t} · {s}'
                    + (f' <span style="font-weight:600;color:#fff;background:{CH[v][1]};border-radius:5px;padding:0 5px">{CH[v][0]}</span>' if v in CH else '')
                    + '</div></div>' for t, (s, v) in enumerate(takes, 1))
@@ -46,9 +41,9 @@ W = 3 * (4 * TW + 36) + 2 * 36 + 56
 rows = (len(ROWS) + 2) // 3
 H = 24 + 60 + rows * (TH + 84) + (rows - 1) * 22 + 40
 open(f'{OUT}/Art-takes-1218.dc.html', 'w').write(f'''<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>Test batch, 12-20</title><script src="./support.js"></script></head>
+<html lang="en"><head><meta charset="utf-8"><title>Last 3 slots, 12-20</title><script src="./support.js"></script></head>
 <body style="margin:0"><x-dc><div style="width:{W}px;height:{H}px;box-sizing:border-box;padding:24px 28px;background:#EDEAE5;font-family:Jost,system-ui,sans-serif;color:#2D2A27;overflow:hidden">
-<div style="display:flex;gap:14px;align-items:baseline;margin-bottom:16px"><div style="font-size:28px;font-weight:700">Test batch · 12-20 (8 new animals) · picture in the slot now, then the test</div><div style="font-size:14px;color:#615C56">green = approved by Ross · red = fail</div></div>
+<div style="display:flex;gap:14px;align-items:baseline;margin-bottom:16px"><div style="font-size:28px;font-weight:700">Last 3 slots · 12-20 · picture in the slot now, then the takes</div><div style="font-size:14px;color:#615C56">orange = pick, waiting for Ross · red = fail · faded = not picked</div></div>
 <div style="display:grid;grid-template-columns:repeat(3,{4*TW+36}px);gap:22px 36px">{''.join(cells)}</div>
 </div></x-dc>
 <script type="text/x-dc" data-dc-script data-props='{{"$preview":{{"width":{W},"height":{H}}}}}'>
