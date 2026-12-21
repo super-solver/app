@@ -19,10 +19,10 @@ P = {
    ('Chicken','art:chicken'),('Llama','4075468831'),('Highland Cow','3371352308'),('Guinea Fowl','1229786017'),
    ('Horse','art:horse'),('Water Buffalo','2596915948'),('Yak','1075420175'),('Peacock','2756417436'),
    ('Duck','art:duck'),('Camel','1755547242'),('Ostrich','1810274780'),('Reindeer','295415903')]),
- 'dogs': ('Dogs', [('Puppy','art:puppy'),('Shiba Inu','1688537381'),('Dalmatian Puppy','943030362'),('Husky','3228695980'),
+ 'dogs': ('Dogs', [('Puppy','art:puppy'),('Chihuahua','2998125214'),('Dalmatian Puppy','943030362'),('Husky','3228695980'),
    ('Beagle','art:beagle'),('Dachshund','3345315833'),('Pug','1272823414'),('Labrador','3528162211'),
    ('Poodle','art:poodle'),('Shiba Inu, Autumn','232045201'),('Bernese','4278900223'),('Border Collie','2552064009'),
-   ('Dalmatian','art:dalmatian'),('French Bulldog','4122519075'),('Basset Hound','204918680'),('Chihuahua','2998125214'),
+   ('Dalmatian','art:dalmatian'),('French Bulldog','4122519075'),('Basset Hound','204918680'),('Shiba Inu','1688537381'),
    ('Corgi','art:corgi'),('Dalmatian, Dog Show','1290402374'),('Samoyed','2399156982'),('Shih Tzu','2493071620'),
    ('Retriever','art:golden-retriever'),('Cocker Spaniel','1438037506'),('Whippet','3092560380'),('Dalmatian, Campsite','2023039450')]),
  'pets': ('Domestic Pets', [('Cat','art:cat'),('Kitten','211695594'),('Budgie','912952290'),('Hedgehog','609474351'),
@@ -32,7 +32,7 @@ P = {
    ('Parrot','art:parrot'),('Sugar Glider','1240678612'),('Axolotl','4044300340'),('Cockatoo','3560022193'),
    ('Turtle','art:turtle'),('Tortoise','1451881139'),('Gerbil','1790369113'),('Fennec Fox','3104124936')]),
  'sea': ('Sea Creatures', [('Octopus','art:octopus'),('Seahorse','1548742397'),('Sea Otter','2962246201'),('Pufferfish','1662908044'),
-   ('Whale','338458427'),('Starfish','4228933420'),('Penguin','1303527044'),('Jellyfish','2071905664'),
+   ('Penguin','1303527044'),('Starfish','4228933420'),('Whale','338458427'),('Jellyfish','2071905664'),
    ('Dolphin','art:dolphin'),('Harbor Seal','1497681496'),('Manta Ray','76258249'),('Pelican','1474398305'),
    ('Crab','art:crab'),('Shark','1278567391'),('Walrus','3356957806'),('Orca','2192770163'),
    ('Sea Turtle','art:sea-turtle'),('Lobster','844492260'),('Seagull','149175183'),('Polar Bear','393900887'),
@@ -40,9 +40,9 @@ P = {
 }
 PICKS = {'1857223620','3345315833','1272823414','1290402374','2552064009','2493071620'}  # re-roll batch 1 picks
 # Re-roll 2 (Ross 12-18): APPROVED = picks Ross approved; PROPOSED = my picks, waiting for Ross
-APPROVED = {'3115336305','1810274780','1790369113','3412202889','2697312935','1278567391','3356957806','149175183','393900887','3640335864','1688537381','2962246201','76258249','2192770163','844492260','3228695980','1438037506','211695594','4183861187','846203869','2255087874','1471429119','2294008802','1240678612','4044300340','1451881139','3536234159','565320265','3441318034','3884591695','986527802','1970032853'}
+APPROVED = {'912952290','2036478828','100911415','3787358028','2799681856','3560022193','3104124936','1662908044','338458427','1303527044','3115336305','1810274780','1790369113','3412202889','2697312935','1278567391','3356957806','149175183','393900887','3640335864','1688537381','2962246201','76258249','2192770163','844492260','3228695980','1438037506','211695594','4183861187','846203869','2255087874','1471429119','2294008802','1240678612','4044300340','1451881139','3536234159','565320265','3441318034','3884591695','986527802','1970032853'}
 PROPOSED = {'1688537381','3787358028','2192770163','2962246201','1662908044','338458427','1303527044','76258249','3701355317','3104124936','3115336305','1810274780','912952290','2036478828','100911415','2799681856','230282934','1580179043','3459416470','3778885223','3124103615','3560022193'}
-NOTE = {'2028259613': 'REJECTED: tusk not from the lip', '4185592318': 'REJECTED: on the surface, looks weird', '2967500171': 'REJECTED: floating, wrong setting', '1367418063': 'REJECTED: looks weird', '2596311184': 'REJECTED: looks wrong', '1409933520': 'REJECTED: terrifying', '492528544': 'REJECTED: whale tail', '1303527044': 'floating fish on the water?', '844492260': 'buck teeth?', '1662908044': 'few spikes', '846203869': 'too big, re-roll', '1240678612': 'no flaps', '3441318034': 'no hammer', '3884591695': 'crab-like', '3778885223': 'dark', '565320265': 'dark', '986527802': 'plain sky'}
+NOTE = {'2028259613': 'REJECTED: tusk not from the lip', '4185592318': 'REJECTED: on the surface, looks weird', '2967500171': 'REJECTED: floating, wrong setting', '1367418063': 'REJECTED: looks weird', '2596311184': 'REJECTED: looks wrong', '1409933520': 'REJECTED: terrifying', '492528544': 'REJECTED: whale tail', '3778885223': 'dark'}
 SAVE = '/mnt/project-files/super-solver/pack-art'
 TW, TH = 252, 189
 # face points of the 6 originals = FACEPT in js/Main.js [cx, cy, width] (fractions of the 4:3 picture)

@@ -23,7 +23,8 @@
   "Cockatoo": 0.5,
   "Fennec Fox": 0.5,
   "Kitten": 0.5,
-  "Tortoise": 0.5
+  "Tortoise": 0.5,
+  "Gerbil": 0.5
  },
  "dogs": {
   "Puppy": 0.5,
@@ -108,6 +109,8 @@
   "Walrus": 0.5,
   "Seagull": 0.5,
   "Polar Bear": 0.5,
-  "Puffin": 0.5
+  "Puffin": 0.5,
+  "Parrotfish": 0.5,
+  "Swordfish": 0.5
  }
 }
