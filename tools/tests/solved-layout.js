@@ -6,7 +6,7 @@ const go=async(vw,vh,state,fn)=>{const ctx=await b.newContext({viewport:{width:v
  const cdp=await ctx.newCDPSession(p);const touch=async(t,x,y)=>cdp.send('Input.dispatchTouchEvent',{type:t,touchPoints:t==='touchEnd'?[]:[{x,y}]});
  const tap=async(l)=>{const bb=await l.boundingBox();await touch('touchStart',bb.x+bb.width/2,bb.y+bb.height/2);await p.waitForTimeout(60);await touch('touchEnd');await p.waitForTimeout(600);};
  const drag=async(sx,sy,tx,ty)=>{await touch('touchStart',sx,sy);await p.waitForTimeout(300);for(let k=1;k<=12;k++){await touch('touchMove',sx+(tx-sx)*k/12,sy+(ty-sy)*k/12);await p.waitForTimeout(20);}await touch('touchEnd');await p.waitForTimeout(500);};
- await p.goto('http://localhost:8765/?nosw');await p.evaluate(s=>localStorage.setItem('supersolver.app',JSON.stringify(Object.assign({lv:2},s))),state);await p.reload();await p.waitForTimeout(1200);
+ await p.goto('http://localhost:8765/?nosw');await p.evaluate(s=>localStorage.setItem('supersolver.app',JSON.stringify(Object.assign({lv:2,p24:1},s))),state);await p.reload();await p.waitForTimeout(1200);
  await tap(p.getByText('Tap to Play'));await tap(p.getByText('Farm Animals').first());
  const place=async()=>{const pc=p.locator('button[aria-label="Puzzle piece"]').first();const board=await p.locator('div[style*="width: 760px; height: 570px"]').first().boundingBox();const bb=await pc.boundingBox();
   const bp=await pc.locator('span').first().evaluate(e=>[e.style.backgroundPosition,e.style.width,e.style.height]);const [px,py]=bp[0].split(' ').map(v=>-parseFloat(v));const sc=board.width/760;
@@ -15,7 +15,7 @@ const go=async(vw,vh,state,fn)=>{const ctx=await b.newContext({viewport:{width:v
 const easyIds=SHAPES['farm:1'].easy.map(x=>x.id);const pl={};easyIds.slice(0,-1).forEach(i=>pl[i]=1);
 const st={prog:{'farm:0':{easy:true},'farm:2':{easy:true}},sel:{},placed:{'farm:1|easy':pl},font:'friendly',mode:'dark',pickup:'Standard'};
 for(const [dev,vw,vh] of [['ipad',1133,744],['iphone',852,393]])
- await go(vw,vh,st,async(p,tap,place)=>{await tap(p.locator('[role=img][aria-label="Pig puzzle"]'));await p.waitForTimeout(800);await place();await p.waitForTimeout(3000);await p.screenshot({path:`${SH}solved-layout-${dev}.png`});});
+ await go(vw,vh,st,async(p,tap,place)=>{await tap(p.locator('[role=img][aria-label="Rooster puzzle"]'));await p.waitForTimeout(800);await place();await p.waitForTimeout(3000);await p.screenshot({path:`${SH}solved-layout-${dev}.png`});});
 if(process.argv[2]==='layout'){await b.close();return;}
 // Hard fade steps
 await go(1133,744,{prog:{'farm:0':{easy:true,med:true}},sel:{'farm:0':'hard'},pickup:'Standard'},async(p,tap,place)=>{await tap(p.locator('[role=img][aria-label="Cow puzzle"]'));await p.waitForTimeout(900);

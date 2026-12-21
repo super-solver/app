@@ -3,6 +3,9 @@
 Super Solver copies these Peck & Say screens exactly: PIN pad, rotate prompt, Settings (layout, rows, Backup page), Check for Updates button, version footer, About layout.
 Every Super Solver change to them is listed here, newest first, so Peck & Say can follow (or say why not). Peck & Say keeps its own log in its docs/SHARED-SCREENS.md; read it before every Super Solver release.
 
+## 0.4.0 (21-Dec-2026)
+- No shared-screen changes. Peck & Say 0.3.5 to 0.3.8 checked: its changes are the sentence strip and Board settings (Peck & Say only) and gender-neutral wording Super Solver already has, so nothing to copy.
+
 ## 0.3.11 (16-Dec-2026)
 - Settings › Grown-Up Lock: the hold time row always lights the time in use. The 0.3.8 move to 2 s could leave the value empty (no button lit, 1 s used); empty or unknown now means 2 Seconds. Peck & Say: check its own default move for the same gap.
 - Settings › Unlocks (Super Solver only): new Quick Solve switch (testing aid; on for now, off before public release).

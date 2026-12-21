@@ -28,10 +28,12 @@ def level(slug, lev):
             out.append({'id': f'r{r}c{c}', 'x': round(bx, 2), 'y': round(by, 2), 'w': round(cw + 2 * T, 2), 'h': round(ch + 2 * T, 2), 'dl': dl})
     return out
 
+# Supernova (hidden, not offered yet) is cut only for the 24 original pictures (0.4.0: keeps shapes.json small).
+ORIG = {l.split()[1] for l in open(os.path.join(HERE, 'puzzles-0.3.txt')) if l.strip()}
 data = {}
 for line in open(os.path.join(HERE, 'puzzles.txt')):
     if not line.strip(): continue
     pid, slug = line.split()[:2]
-    data[pid] = {lev: level(slug, lev) for lev in LEVELS}
+    data[pid] = {lev: level(slug, lev) for lev in LEVELS if lev != 'nova' or slug in ORIG}
 json.dump(data, open(os.path.join(HERE, '..', 'data', 'shapes.json'), 'w'), separators=(',', ':'))
 print(len(data), {l: c * r for l, (c, r) in LEVELS.items()})

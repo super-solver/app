@@ -6,7 +6,7 @@ const PHOTO=fs.readFileSync('/tmp/mp/photo.jpg').toString('base64');
 const ctx=await b.newContext({viewport:{width:1133,height:744},deviceScaleFactor:2,hasTouch:true});const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
 const cdp=await ctx.newCDPSession(p);const touch=async(t,x,y)=>cdp.send('Input.dispatchTouchEvent',{type:t,touchPoints:t==='touchEnd'?[]:[{x,y}]});
 const tap=async(l,w=700)=>{const bb=await l.boundingBox();await touch('touchStart',bb.x+bb.width/2,bb.y+bb.height/2);await p.waitForTimeout(60);await touch('touchEnd');await p.waitForTimeout(w);};
-const seed=async(o)=>{await p.evaluate(o=>localStorage.setItem('supersolver.app',JSON.stringify(Object.assign({lv:2,sl5:1,mode:'light',game:'sliders'},o))),o);await p.reload();await p.waitForTimeout(1200);await tap(p.getByText('Tap to Play'));};
+const seed=async(o)=>{await p.evaluate(o=>localStorage.setItem('supersolver.app',JSON.stringify(Object.assign({lv:2,p24:1,sl5:1,mode:'light',game:'sliders'},o))),o);await p.reload();await p.waitForTimeout(1200);await tap(p.getByText('Tap to Play'));};
 await p.goto('http://localhost:8765/?nosw');
 await p.evaluate(async(b64)=>{const bin=atob(b64);const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);const blob=new Blob([u],{type:'image/jpeg'});
   await new Promise((res,rej)=>{const r=indexedDB.open('supersolver',1);r.onupgradeneeded=()=>r.result.createObjectStore('audio');r.onsuccess=()=>{const t=r.result.transaction('audio','readwrite');t.objectStore('audio').put(blob,'pic:mt');t.oncomplete=res;t.onerror=rej;};});},PHOTO);

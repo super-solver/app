@@ -5,7 +5,7 @@ const {chromium}=require('playwright');const fs=require('fs');const SH='/mnt/pro
 (async()=>{const b=await chromium.launch();const errs=[];
 for(const dark of [false,true]){const t=dark?'dark':'light';
 const ctx=await b.newContext({viewport:{width:1133,height:744},deviceScaleFactor:2,hasTouch:true});const p=await ctx.newPage();p.on('pageerror',e=>errs.push(e.message));
-const hold=async()=>{const lk=p.getByRole('button',{name:'Press and hold to unlock'});const lb=await lk.boundingBox();await p.mouse.move(lb.x+66,lb.y+66);await p.mouse.down();await p.waitForTimeout(1300);await p.mouse.up();await p.waitForTimeout(400);};
+const hold=async()=>{const lk=p.getByRole('button',{name:'Press and hold to unlock'});const lb=await lk.boundingBox();await p.mouse.move(lb.x+66,lb.y+66);await p.mouse.down();await p.waitForTimeout(2300);await p.mouse.up();await p.waitForTimeout(400);};
 const key=async(d)=>{const k=p.getByRole('button',{name:d,exact:true});const kb=await k.boundingBox();await p.mouse.move(kb.x+10,kb.y+10);await p.mouse.down();await p.mouse.up();await p.waitForTimeout(100);};
 await p.goto('http://localhost:8765/?nosw');await p.evaluate(()=>{localStorage.clear();indexedDB.deleteDatabase('supersolver');});
 await p.evaluate(d=>localStorage.setItem('supersolver.app',JSON.stringify({lv:2,mode:d?'dark':'light'})),dark);await p.reload();await p.waitForTimeout(1000);
@@ -24,7 +24,7 @@ const card=p.locator('[role=img][aria-label="Our Garden puzzle"]').locator('..')
 console.log(t,'card h',Math.round(cb.height),'ghost h',Math.round(gb.height),'ghost after card',gb.x>cb.x);
 await p.screenshot({path:SH+`ghost-ribbon-${t}.png`});
 // gear hold still opens Settings (no leftover add route)
-const gear=p.getByRole('button',{name:/Grown-up/}).first();const bb=await gear.boundingBox();await p.mouse.move(bb.x+20,bb.y+20);await p.mouse.down();await p.waitForTimeout(1300);await p.mouse.up();await p.waitForTimeout(500);
+const gear=p.getByRole('button',{name:/Grown-up/}).first();const bb=await gear.boundingBox();await p.mouse.move(bb.x+20,bb.y+20);await p.mouse.down();await p.waitForTimeout(2300);await p.mouse.up();await p.waitForTimeout(500);
 for(const d of '1234')await key(d);await p.waitForTimeout(600);console.log(t,'gear PIN opens Settings',await p.locator('.ss-set nav').count()>0);
 await ctx.close();}
 console.log('errs',errs);await b.close();})().catch(e=>{console.error(String(e).slice(0,800));process.exit(1)});

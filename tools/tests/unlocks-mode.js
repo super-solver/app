@@ -46,21 +46,22 @@ await main.getByRole('button',{name:'Relock Packs'}).click();await p.waitForTime
 // 3. migration: a pack open today (slider solves only) stays open in jigsaw too
 await load({prog:{},sprog:{'farm:0':{easy:1},'farm:1':{easy:1},'farm:2':{easy:1}}});s=await saved();
 ok(s.um1===1&&s.extraJ&&s.extraJ.dogs===1&&!(s.extraS||{}).dogs,'migration keeps Dogs open for jigsaws');
+// (0.4.0: saves below carry p24, so ids are the 24-picture ids.)
 // 4. Next after an Easy solve skips puzzles already solved; Play Again hidden; chip colour
-await load({um1:1,prog:{'farm:0':{easy:1},'farm:1':{easy:1},'farm:3':{easy:1},'farm:4':{easy:1},'farm:2':{med:1}},game:'jigsaw'},'&dev');
+await load({um1:1,p24:1,prog:{'farm:0':{easy:1},'farm:1':{easy:1},'farm:3':{easy:1},'farm:4':{easy:1},'farm:2':{med:1}},game:'jigsaw'},'&dev');
 await p.locator('button[aria-label="Farm Animals"]').click();await p.waitForTimeout(700);await p.getByRole('button',{name:/^Play Easy/}).nth(2).click();await p.waitForTimeout(1200);
 await p.locator('button',{hasText:'Solve puzzle'}).first().click();await p.waitForTimeout(2600);
-let nxt=await p.locator('button',{hasText:'Next Puzzle'}).first().innerText();ok(/Duck · Easy/.test(nxt),'Next after Sheep Easy: Duck · Easy ('+nxt.replace(/\n/g,' ')+')');
+let nxt=await p.locator('button',{hasText:'Next Puzzle'}).first().innerText();ok(/Turkey · Easy/.test(nxt),'Next after Goat Easy: Turkey · Easy ('+nxt.replace(/\n/g,' ')+')');
 ok(await p.locator('button',{hasText:'Play Again'}).count()===0,'Play Again hidden by default');
 const chipBg=await p.evaluate(()=>{const x=[...document.querySelectorAll('span')].find(e=>e.textContent==='Solved');return x&&getComputedStyle(x).backgroundColor;});ok(chipBg==='rgb(59, 125, 216)','finish chip Medium blue ('+chipBg+')');
 await p.evaluate(()=>{const d=[...document.querySelectorAll('div')].find(e=>e.textContent.startsWith('DEV')&&e.style.zIndex==='40');if(d)d.style.display='none';});await shot('finish');
 // 5. after Superstar: next puzzle at the lowest level it still needs
-const all={};for(let i=0;i<6;i++)all['farm:'+i]={easy:1,med:1,hard:1};all['farm:1']={easy:1};
-await load({um1:1,prog:all,game:'jigsaw',sel:{'farm:0':'star'}},'&dev');
+const all={};for(let i=0;i<24;i++)all['farm:'+i]={easy:1,med:1,hard:1};all['farm:1']={easy:1};
+await load({um1:1,p24:1,prog:all,game:'jigsaw',sel:{'farm:0':'star'}},'&dev');
 await p.locator('button[aria-label="Farm Animals"]').click();await p.waitForTimeout(700);await p.getByRole('button',{name:/^Play Superstar/}).first().click();await p.waitForTimeout(1200);
 await p.locator('button',{hasText:'Solve puzzle'}).first().click();await p.waitForTimeout(2600);
 const md=p.locator('[aria-label="Superstar solved"]');if(await md.count()){await p.mouse.click(30,700);await p.waitForTimeout(600);}
-nxt=await p.locator('button',{hasText:'Next Puzzle'}).first().innerText().catch(()=>'');ok(/Pig · Medium/.test(nxt),'Next after Cow Superstar: Pig · Medium ('+nxt.replace(/\n/g,' ')+')');
+nxt=await p.locator('button',{hasText:'Next Puzzle'}).first().innerText().catch(()=>'');ok(/Rooster · Medium/.test(nxt),'Next after Cow Superstar: Rooster · Medium ('+nxt.replace(/\n/g,' ')+')');
 // 6. Offer Play Again on shows it again
 await load({um1:1,prog:{},game:'jigsaw',playAgain:true},'&dev');
 await p.locator('button[aria-label="Farm Animals"]').click();await p.waitForTimeout(700);await p.getByRole('button',{name:/^Play Easy/}).first().click();await p.waitForTimeout(1200);

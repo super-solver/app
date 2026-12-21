@@ -1,4 +1,4 @@
-// Match (0.3.9): Match tab on the pack screen, size picker (Small only), peek, a miss flips back, pairs stay up, finish.
+// Match (0.3.9): Match tab on the pack screen, size picker (all three open since 0.4.0), peek, a miss flips back, pairs stay up, finish.
 // My Puzzles has no Match tab. Usage: node tools/tests/match.js [OUTDIR]   (needs the app on :8765)
 const {chromium}=require('/opt/node-tools/node_modules/playwright-core');const OUT=(process.argv[2]||'/mnt/project-files/super-solver/screens/match-build')+'/';
 require('fs').mkdirSync(OUT,{recursive:true});
@@ -13,7 +13,7 @@ await p.goto('http://localhost:8765/?nosw');await p.evaluate(m=>localStorage.set
 await tap(p.getByText('Tap to Play'),900);await tap(p.locator('button[aria-label="'+name+'"]'),900);
 await tap(p.getByRole('radio',{name:'Match'}),700);await shot('1-pick');
 const small=p.locator('button[aria-label^="Small"]'),med=p.locator('button[aria-label^="Medium"]');
-const pickOk=(await small.isEnabled())&&!(await med.isEnabled());
+const pickOk=(await small.isEnabled())&&(await med.isEnabled())&&(await p.locator('button[aria-label^="Big"]').isEnabled());
 await tap(small,600);await shot('2-peek');
 const cards=p.locator('[role=grid] > button');const n=await cards.count();
 const labels=[];for(let i=0;i<n;i++)labels.push(await cards.nth(i).getAttribute('aria-label'));
