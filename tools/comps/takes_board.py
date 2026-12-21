@@ -11,9 +11,9 @@ for d in DIRS:
         if m: SRC.setdefault(m.group(1), f)
 # (pack, slot, name, [(seed, verdict)], note); verdict: A = approved, P = proposed pick, X = re-roll, '' = not picked
 ROWS = [  # 12-20 last 3 slots (super-solver-current.js, 3 takes; Gerbil take 1 not sent); last item = picture in that slot now
- ('Pets', 23, 'Gerbil', [('1790369113', 'P'), ('4102573771', '')], 'Pick take 1: compact gerbil, strawberries, daisies. Both have a thin bare tail and a soft blurry background.', None),
- ('Sea', 23, 'Parrotfish', [('191195110', ''), ('3325497234', ''), ('3412202889', 'P')], 'Pick take 3: beak mouth, green scales, busy reef. Replaces Blue Tang.', 'sea/23-mantis-shrimp.png'),
- ('Sea', 24, 'Swordfish', [('2405299911', ''), ('2697312935', 'P'), ('997098275', 'X')], 'Pick take 2: half-moon tail, sword bill, boat and island. Take 3 still has a whale tail.', 'sea/24-anglerfish.png'),
+ ('Pets', 23, 'Gerbil', [('1790369113', 'A'), ('4102573771', '')], 'Pick take 1: compact gerbil, strawberries, daisies. Both have a thin bare tail and a soft blurry background.', None),
+ ('Sea', 23, 'Parrotfish', [('191195110', ''), ('3325497234', ''), ('3412202889', 'A')], 'Pick take 3: beak mouth, green scales, busy reef. Replaces Blue Tang.', 'placed'),
+ ('Sea', 24, 'Swordfish', [('2405299911', ''), ('2697312935', 'A'), ('997098275', 'X')], 'Pick take 2: half-moon tail, sword bill, boat and island. Take 3 still has a whale tail.', 'placed'),
 ]
 OLD = None
 CH = {'A': ('Approved', '#2E9E5B'), 'P': ('Pick', '#D9822B'), 'F': ('Flag', '#D9822B'), 'X': ('Failed', '#C0392B')}
@@ -43,7 +43,7 @@ H = 24 + 60 + rows * (TH + 84) + (rows - 1) * 22 + 40
 open(f'{OUT}/Art-takes-1218.dc.html', 'w').write(f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>Last 3 slots, 12-20</title><script src="./support.js"></script></head>
 <body style="margin:0"><x-dc><div style="width:{W}px;height:{H}px;box-sizing:border-box;padding:24px 28px;background:#EDEAE5;font-family:Jost,system-ui,sans-serif;color:#2D2A27;overflow:hidden">
-<div style="display:flex;gap:14px;align-items:baseline;margin-bottom:16px"><div style="font-size:28px;font-weight:700">Last 3 slots · 12-20 · picture in the slot now, then the takes</div><div style="font-size:14px;color:#615C56">orange = pick, waiting for Ross · red = fail · faded = not picked</div></div>
+<div style="display:flex;gap:14px;align-items:baseline;margin-bottom:16px"><div style="font-size:28px;font-weight:700">Last 3 slots · 12-20 · picture in the slot now, then the takes</div><div style="font-size:14px;color:#615C56">green = approved by Ross · red = fail · faded = not picked</div></div>
 <div style="display:grid;grid-template-columns:repeat(3,{4*TW+36}px);gap:22px 36px">{''.join(cells)}</div>
 </div></x-dc>
 <script type="text/x-dc" data-dc-script data-props='{{"$preview":{{"width":{W},"height":{H}}}}}'>
