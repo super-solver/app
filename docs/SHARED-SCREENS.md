@@ -3,9 +3,10 @@
 Super Solver copies these Peck & Say screens exactly: PIN pad, rotate prompt, Settings (layout, rows, Backup page), Check for Updates button, version footer, About layout.
 Every Super Solver change to them is listed here, newest first, so Peck & Say can follow (or say why not). Peck & Say keeps its own log in its docs/SHARED-SCREENS.md; read it before every Super Solver release.
 
-## 0.4.3 (not released yet)
+## 0.4.3 (23-Dec-2026)
 - Settings › Sliders: new "Limit Hints" switch. Super Solver only.
 - Grown-Ups Only: also opened by More Hints on a slider, with its own sentence, then the PIN. Same look. Peck & Say: nothing to do.
+- Peck & Say 0.3.10 checked: nothing new to copy.
 
 ## 0.4.2 (23-Dec-2026)
 - Dark mode only: the tint behind every window (PIN, Grown-Ups Only, Add a Puzzle, About, Start This Puzzle Over?, progress table) is navy `rgba(16,22,36,.45)`, the "Please wait" navy, in place of Graykit's brown `rgba(40,34,28,.45)`. One rule in css/app.css; the Graykit files are unchanged. Light is unchanged.
