@@ -1,0 +1,44 @@
+// Slider Hint (Ross 12-16, 12-23): the solver on every grid, then the button in the app: moves and the +2, dots, dimming, locks while it plays,
+// Start Over, More Hints behind the hold and the PIN, Limit Hints off, no button on Easy, a hint that finishes the picture.
+// Usage: node tools/tests/slider-hint.js [SHOTDIR]   (app on :8766). Prints ok / FAIL lines; exit 1 on any FAIL.
+const {chromium}=require('playwright');const OUT=process.argv[2];if(OUT)require('fs').mkdirSync(OUT,{recursive:true});
+let bad=0;const ok=(n,c,x)=>{if(!c)bad++;console.log((c?'ok   ':'FAIL ')+n+(c||x===undefined?'':' -> '+JSON.stringify(x)));};
+const L4={easy:true,med:true,hard:true,star:true};const BASE={mode:'light',lv:2,p24:1,um1:1,sl3:1,sl5:1,sl6:1,hd2:1,mu2:1,musicDef:false,sfx:false,slideNudge:false,game:'sliders',sprog:{'farm:0':L4}};
+// a 4 x 4 board, and one that is 3 slides from solved
+const HARD=[1,5,2,3,0,15,6,7,4,9,10,11,8,12,13,14];const NEAR=[0,1,2,3,4,5,6,7,8,9,10,11,15,12,13,14];
+(async()=>{const b=await chromium.launch();
+const open=async(lvl,cells,o={},save={})=>{const ctx=await b.newContext({viewport:{width:1133,height:744},deviceScaleFactor:OUT?2:1});const p=await ctx.newPage();p.setDefaultTimeout(8000);p.on('pageerror',e=>ok('no page error',false,e.message));
+ await p.goto('http://localhost:8766/?nosw');await p.evaluate(s=>localStorage.setItem('supersolver.app',JSON.stringify(s)),Object.assign({},BASE,{ssel:{'farm:0':lvl},sboard:{['farm:0|'+lvl]:Object.assign({start:cells,cells,moves:14},o)}},save));
+ await p.reload();await p.waitForTimeout(900);await p.getByText('Tap to Play').click();await p.waitForTimeout(500);await p.locator('button[aria-label="Farm Animals"]').click();await p.waitForTimeout(800);await p.getByRole('button',{name:/^(Play|Resume|Continue|Keep)/}).first().click();await p.waitForTimeout(900);return p;};
+const board=(p,l='hard')=>p.evaluate(l=>JSON.parse(localStorage.getItem('supersolver.app')).sboard['farm:0|'+l],l);
+const h=p=>p.locator('button[aria-label^="Hint"], button[aria-label^="More hints"]');const label=async p=>await h(p).count()?h(p).getAttribute('aria-label'):null;
+const idle=async p=>{await p.waitForFunction(()=>!/Watch!/.test(document.body.innerText),null,{timeout:9000});await p.waitForTimeout(150);};
+const shot=async(p,n)=>{if(OUT)await p.screenshot({path:OUT+'/'+n+'.png'});};
+await Promise.all([
+async()=>{const p=await (await b.newContext()).newPage();await p.goto('http://localhost:8766/?nosw');
+ const r=await p.evaluate(async()=>{const {hint,slide}=await import('/js/slidehint.js');const out=[];for(const [C,R] of [[4,3],[4,4],[5,4],[5,5]]){const L=C*R;let max=0,wrong=0,un=0,len=0;for(let k=0;k<60;k++){let a=[...Array(L).keys()],g=L-1;for(let i=0;i<200;i++){const n=[g-C,g+C,g%C?g-1:-1,g%C<C-1?g+1:-1].filter(x=>x>=0&&x<L);const t=n[Math.floor(Math.random()*n.length)];a[g]=a[t];a[t]=L-1;g=t;}
+   let i=0;for(;i<150&&a.some((x,j)=>x!==j);i++){const t0=performance.now();const q=hint(a,C,R);max=Math.max(max,performance.now()-t0);len=Math.max(len,q.slides.length);let c=a;for(const s of q.slides){const e=c.indexOf(L-1);if(Math.abs(e%C-s%C)+Math.abs(Math.floor(e/C)-Math.floor(s/C))!==1)wrong++;c=slide(c,s,L);}if(q.landed.some(t=>c[t]!==t))wrong++;a=c;}if(i>=150)un++;}out.push({g:C+'x'+R,max:+max.toFixed(1),wrong,un,len});}return out;});
+ for(const x of r)ok('solver '+x.g+': every board solved, legal moves, 7 or fewer a hint, slowest '+x.max+' ms',!x.wrong&&!x.un&&x.len<=7&&x.max<200,x);await p.context().close();},
+async()=>{const p=await open('hard',HARD);ok('2 hints to start',await label(p)==='Hint, 2 left',await label(p));
+ const box=await p.evaluate(()=>['Hint','Undo'].map(n=>document.querySelector('button[aria-label^="'+n+'"]')).concat([...document.querySelectorAll('button')].find(x=>/^Start Over/.test(x.textContent))).map(e=>{const r=e.getBoundingClientRect();return [r.top,r.bottom,r.height];}));
+ ok('three buttons, same height, same gap',box.every(x=>Math.abs(x[2]-box[0][2])<.5)&&Math.abs((box[1][0]-box[0][1])-(box[2][0]-box[1][1]))<.5&&box[1][0]-box[0][1]>12,box);await shot(p,'ready');
+ await h(p).click();await p.waitForTimeout(700);const look=()=>p.evaluate(()=>{const t=[...document.querySelectorAll('[data-h]')].map(e=>[+e.dataset.h,+getComputedStyle(e).opacity]).filter(x=>x[0]!==15);return {full:t.filter(x=>x[1]>.95).length,dim:t.filter(x=>x[1]<.65).length,text:document.body.innerText};});let mid;for(let i=0;i<30;i++){mid=await look();if(mid.full===1&&mid.dim===14)break;await p.waitForTimeout(30);}
+ ok('one tile bright, the other 14 dimmed',mid.full===1&&mid.dim===14,[mid.full,mid.dim]);ok('says Watch! and +2',/Watch!/.test(mid.text)&&/\+2 for the hint/.test(mid.text));await shot(p,'playing');
+ const b0=await board(p);await p.evaluate(()=>{document.querySelector('button[aria-label="Undo"]').click();document.querySelectorAll('[data-h]').forEach(e=>e.click());[...document.querySelectorAll('button')].find(x=>/^Start Over/.test(x.textContent)).click();});
+ await idle(p);let s=await board(p);const n=s.moves-14-2;ok('5 to 7 moves plus 2, taps ignored while it plays',n>=5&&n<=7&&s.hints===1,s);ok('no tile left dimmed',await p.evaluate(()=>[...document.querySelectorAll('[data-h]')].filter(e=>e.dataset.h!=='15').every(e=>getComputedStyle(e).opacity==='1')));
+ ok('1 left',await label(p)==='Hint, 1 left',await label(p));await p.locator('button[aria-label="Undo"]').click();await p.waitForTimeout(200);ok('Undo takes back one move',(await board(p)).moves===s.moves+1);
+ await p.getByText('Start Over').click();await p.waitForTimeout(3000);s=await board(p);ok('Start Over: moves back to 0, hint stays used',s.moves===0&&s.hints===1&&await label(p)==='Hint, 1 left',s);
+ await h(p).click();await p.waitForTimeout(500);await idle(p);ok('none left: More Hints',await label(p)==='More hints, ask a grown-up',await label(p));await shot(p,'more');
+ const m0=(await board(p)).moves;await h(p).click();await p.waitForTimeout(500);ok('opens Grown-Ups Only',await p.getByText('Grown-Ups Only').count()===1&&/2 more hints/.test(await p.evaluate(()=>document.body.innerText)));await shot(p,'gate');
+ const q=await p.getByRole('button',{name:'Press and hold to unlock'}).boundingBox();const press=async ms=>{await p.mouse.move(q.x+60,q.y+60);await p.mouse.down();await p.waitForTimeout(ms);await p.mouse.up();await p.waitForTimeout(400);};
+ await press(300);ok('a tap does nothing',await p.getByText('Enter Your PIN').count()===0);await press(2300);ok('the hold asks for the PIN',await p.getByText('Enter Your PIN').count()===1);ok('no hints from the hold alone',!(await board(p)).more);
+ const pin=async t=>{for(const d of t){await p.getByRole('button',{name:d,exact:true}).first().click();await p.waitForTimeout(80);}await p.waitForTimeout(700);};await pin('9999');ok('wrong PIN gives nothing',!(await board(p)).more&&await p.getByText('Try Again').count()===1);
+ await pin('1234');ok('right PIN: 2 more, still on the puzzle',(await board(p)).more===2&&await label(p)==='Hint, 2 left'&&(await board(p)).moves===m0,await label(p));ok('Settings did not open',await p.locator('[aria-label="Settings sections"]').count()===0);
+ await p.locator('button[aria-label="Back"]').click();await p.waitForTimeout(800);await p.getByRole('button',{name:/^(Play|Resume|Continue|Keep)/}).first().click();await p.waitForTimeout(900);ok('hints are kept when you leave and come back',await label(p)==='Hint, 2 left',await label(p));await p.context().close();},
+async()=>{let p=await open('hard',NEAR,{hints:1});await h(p).click();await p.waitForTimeout(4500);const s=await p.evaluate(()=>JSON.parse(localStorage.getItem('supersolver.app')));ok('a hint can finish the picture',!!s.sprog['farm:0'].hard&&!s.sboard['farm:0|hard']&&/Hard slider solved · 19 moves/.test(await p.evaluate(()=>document.body.innerText)),s.sboard);await p.context().close();
+ p=await open('hard',HARD,{hints:9},{hintLimit:false});ok('Limit Hints off: no dots, no limit',await label(p)==='Hint',await label(p));await h(p).click();await p.waitForTimeout(600);await idle(p);ok('still counts moves and +2',(await board(p)).moves>=21);await p.context().close();
+ p=await open('easy',[0,1,2,3,4,8,6,7,5]);ok('no Hint on Easy',await label(p)===null);await p.context().close();
+ p=await open('hard',HARD);await h(p).click();await p.waitForTimeout(1300);await p.locator('button[aria-label="Back"]').click();await p.waitForTimeout(2500);const q=await board(p);ok('leaving during a hint stops it and keeps the board',q.hints===1&&q.moves>=16&&q.moves<21,q);await p.context().close();
+ p=await open('med',[1,5,2,3,0,11,6,7,4,8,9,10]);ok('Hint on Medium',await label(p)==='Hint, 2 left');await p.context().close();}
+].map(f=>f().catch(e=>ok('run',false,String(e.message).slice(0,300)))));
+await b.close();console.log(bad?bad+' FAIL':'all ok');process.exit(bad?1:0);})();

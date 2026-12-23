@@ -58,6 +58,8 @@ const packJob=([k,name])=>async()=>{
  p=await open({allS:true,game:'sliders',sprog:{...sprog,[k+':0']:L3},ssel:{[k+':0']:'med'},slNums:true,sboard:{[k+':0|med']:{start:[0,1,2,3,4,5,6,11,8,9,10,7],cells:[0,1,2,3,4,5,6,11,8,9,10,7],moves:5}}});
  await click(p,p.locator(`button[aria-label="${name}"]`),1000);await click(p,btn(p,/^(Play|Resume|Continue|Keep)/),900);await measure(p,k+' slider, Undo off');
  await click(p,p.locator('[aria-label="Tile 7"]'),300);await measure(p,k+' slider, Undo on');await click(p,btn(p,/^Peek/),900);await measure(p,k+' slider, peek');await p.context().close();
+ { const cells=[10,3,1,2,6,4,11,8,0,5,9,7];p=await open({allS:true,game:'sliders',slideNudge:false,sprog:{...sprog,[k+':0']:L3},ssel:{[k+':0']:'med'},sboard:{[k+':0|med']:{start:cells,cells,moves:5}}});await click(p,p.locator(`button[aria-label="${name}"]`),1000);await click(p,btn(p,/^(Play|Resume|Continue|Keep)/),900);
+ await click(p,btn(p,/^Hint/),1000);await measure(p,k+' slider, hint playing');await p.waitForTimeout(4500);await click(p,btn(p,/^Hint/),6000);await measure(p,k+' slider, More Hints');await click(p,btn(p,/^More hints/),500);await measure(p,k+' slider, Grown-Ups Only');await click(p,btn(p,'Close'),400);await p.context().close(); }
  // every slider ends on the same solved screen: put the last tile in
  p=await open({allS:true,game:'sliders',ssel:{[k+':0']:'easy'},sboard:{[k+':0|easy']:{start:[0,1,2,3,4,5,6,8,7],cells:[0,1,2,3,4,5,6,8,7],moves:5}}});await click(p,p.locator(`button[aria-label="${name}"]`),1000);await click(p,btn(p,/^(Play|Resume|Continue|Keep)/),900);
  await click(p,p.locator('[aria-label="Tile 8"]'),800);await measure(p,k+' slider, shine');await p.waitForTimeout(3200);await measure(p,k+' slider, solved');await p.context().close();};

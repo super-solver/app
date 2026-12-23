@@ -87,7 +87,9 @@ The same pictures, cut into square tiles with one gap. Slide tiles into the gap 
 - **Undo** steps back one move. **Start Over** returns to the same mix-up.
 - The **eye** button (Peek) shows the finished picture for a moment.
 - The **number** button shows big ghosted numbers on each tile.
-- **Slider Nudge**: after a pause, a tile that can move wiggles toward the gap as a hint.
+- **Hint** (every level except Easy) plays the next 5 to 7 moves while the other tiles dim. The dots on the button show the hints left. The moves count, and each hint adds 2 more. Start Over does not give hints back.
+- When both hints are used, the button says **More Hints**. A grown-up holds the lock and enters the PIN to add 2 more.
+- **Slider Nudge**: after a pause, a tile that can move wiggles toward the gap.
 - The tray counts moves.
 
 ---
@@ -127,7 +129,7 @@ My Puzzles plays as Jigsaw and Sliders. It has no Match game. All My Puzzles ope
 | Section | What's there |
 | --- | --- |
 | Jigsaw | Pick Up Pieces (Standard, Double-Tap, Left Drag), Snap Sensitivity (Low, Medium, High) |
-| Sliders | Slider Start Flip, Slider Nudge, Slide a Whole Row, Drag Tiles |
+| Sliders | Slider Start Flip, Slider Nudge, Limit Hints, Slide a Whole Row, Drag Tiles |
 | Sound | Music on/off, Music Track (Cozy or Magic), volume, the Wow sound for solved puzzles |
 | Appearance | Light, Dark or Follow System; Playful or Plain theme; Lettering |
 | Unlocks | Pack controls and switches (see Section 9) |
