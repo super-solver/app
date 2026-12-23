@@ -5,7 +5,7 @@ const {chromium}=require('playwright');const OUT=process.argv[2];require('fs').m
 const PACKS=[['farm','Farm Animals'],['pets','Domestic Pets'],['sea','Sea Creatures'],['dogs','Dogs']];
 const hideDev=async p=>p.evaluate(()=>{const b=[...document.querySelectorAll('button')].find(x=>/^(Solve puzzle|\+3 Easy solves|\+1 piece|Reset all)$/.test(x.textContent));if(b)b.parentElement.style.display='none';});
 const pin=async(p)=>{for(const d of '1234'){const k=p.getByRole('button',{name:d,exact:true});const kb=await k.boundingBox();await p.mouse.move(kb.x+10,kb.y+10);await p.mouse.down();await p.mouse.up();await p.waitForTimeout(100);}await p.waitForTimeout(600);};
-const holdGear=async(p)=>{const g=p.getByRole('button',{name:/Grown-up/}).first();const bb=await g.boundingBox();await p.mouse.move(bb.x+20,bb.y+20);await p.mouse.down();await p.waitForTimeout(1300);await p.mouse.up();await p.waitForTimeout(500);};
+const holdGear=async(p)=>{const g=p.getByRole('button',{name:/Grown-Up/}).first();const bb=await g.boundingBox();await p.mouse.move(bb.x+20,bb.y+20);await p.mouse.down();await p.waitForTimeout(1300);await p.mouse.up();await p.waitForTimeout(500);};
 const shot=async(p,n)=>{await hideDev(p);await p.waitForTimeout(250);await p.screenshot({path:`${OUT}/${n}.png`,type:'png'});await p.evaluate(()=>document.querySelectorAll('button').forEach(x=>{if(/^(Solve puzzle|\+3 Easy solves|\+1 piece|Reset all)$/.test(x.textContent))x.parentElement.style.display='';}));console.log(n);};
 (async()=>{const b=await chromium.launch();
 for(const dark of [false,true]){const D=dark?'d':'';
@@ -19,7 +19,7 @@ for(const dark of [false,true]){const D=dark?'d':'';
  await holdGear(p);if(!dark)await shot(p,'Th-neutral-Pin');await pin(p);if(!dark)await shot(p,'Th-neutral-Settings');
  await p.locator('.ss-set').getByText('My Puzzles',{exact:true}).first().click();await p.waitForTimeout(400);await p.getByText('+ Add a Puzzle').click();await p.waitForTimeout(500);
  await p.locator('input[type=file][accept="image/*"]').first().setInputFiles('/tmp/mp/photo.jpg');await p.waitForTimeout(1200);await p.locator('#mp-name').fill('Our Garden');
- await p.getByRole('button',{name:'Make Puzzle'}).click();await p.waitForTimeout(1500);await p.getByText('Back to Puzzles').click();await p.waitForTimeout(700);
+ await p.getByRole('button',{name:'Make & Add Another'}).click();await p.getByText('Choose a picture from Photos or Files').waitFor();await p.waitForTimeout(700);await p.getByRole('button',{name:'Done'}).click();await p.waitForTimeout(300);await p.getByText('Back to Puzzles').click();await p.waitForTimeout(700);
  const playSolve=async(n)=>{await p.getByRole('button',{name:/^Play /}).first().click();await p.waitForTimeout(1200);
   for(let i=0;i<5;i++){await p.getByText('+1 piece').click();await p.waitForTimeout(150);}await p.waitForTimeout(600);await shot(p,n+'-Puzzle');
   await p.evaluate(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent==='Solve puzzle');b.parentElement.style.display='';});

@@ -1,5 +1,6 @@
 import { h, render } from './vendor/preact.module.js';
 import Main, { setShapes } from './Main.js';
+import { typing, sameWidth, watchKeyboard } from './keyboard.js';
 
 // The screens are designed at 1133x744, the iPad mini's landscape size. Scale to fit anything else.
 const stage = document.getElementById('stage');
@@ -8,12 +9,13 @@ const probe = document.createElement('div');
 probe.style.cssText = 'position:fixed;top:0;left:0;height:env(safe-area-inset-top,0px);width:0;visibility:hidden';
 document.body.appendChild(probe);
 function fit() {
+  if (typing() && sameWidth()) return;   // the keyboard is open: keep the size
   const top = probe.getBoundingClientRect().height || 0;
   // iPhone home-screen apps can report innerHeight taller than the screen in landscape, which cut off the bottom.
   // Take the smallest honest height: window, visual viewport, and the screen's short side when landscape.
   const vv = window.visualViewport;
   let vh = window.innerHeight;
-  if (vv && vv.height) vh = Math.min(vh, vv.height);
+  if (vv && vv.height && !typing()) vh = Math.min(vh, vv.height);
   if (window.innerWidth > window.innerHeight && screen.width && screen.height) vh = Math.min(vh, Math.min(screen.width, screen.height));
   const H = vh - top;
   const s = Math.min(window.innerWidth / 1133, H / 744);
@@ -23,6 +25,7 @@ function fit() {
 window.addEventListener('resize', fit);
 window.addEventListener('orientationchange', () => { fit(); setTimeout(fit, 300); setTimeout(fit, 800); });
 if (window.visualViewport) window.visualViewport.addEventListener('resize', fit);
+watchKeyboard(fit);
 fit();
 
 // Piece outlines for every puzzle, then the screens.

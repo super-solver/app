@@ -7,7 +7,7 @@ const cdp=await ctx.newCDPSession(p);
 const touch=async(type,x,y)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:type==='touchEnd'?[]:[{x,y}]});
 const tap=async(loc,ms=60)=>{const bb=await loc.boundingBox({timeout:4000});await touch('touchStart',bb.x+bb.width/2,bb.y+bb.height/2);await p.waitForTimeout(ms);await touch('touchEnd');await p.waitForTimeout(450);};
 const pin=async(c)=>{for(const k of c)await tap(p.getByRole('button',{name:k,exact:true}).first());await p.waitForTimeout(400);};
-const gear=async()=>{await tap(p.locator('[aria-label="Grown-up settings, press and hold"]').first(),2300);};
+const gear=async()=>{await tap(p.locator('[aria-label="Grown-Up Settings, press and hold"]').first(),2300);};
 await p.goto('http://localhost:8765/?nosw');await p.waitForTimeout(1200);
 await p.evaluate(()=>localStorage.setItem('supersolver.app',JSON.stringify({prog:{'farm:0':{easy:true}}})));await p.reload();await p.waitForTimeout(1000);
 await tap(p.getByText('Tap to Play'));await tap(p.locator('button[aria-label="Farm Animals"]'));

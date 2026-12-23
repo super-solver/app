@@ -7,7 +7,7 @@ const UA={iPad:'Mozilla/5.0 (iPad; CPU OS 18_0 like Mac OS X) AppleWebKit/605.1.
 (async()=>{const b=await chromium.launch();const errs=[];
 for(const [k,ua] of Object.entries(UA)){const ctx=await b.newContext({viewport:{width:1133,height:744},userAgent:ua,hasTouch:true});const p=await ctx.newPage();p.on('pageerror',e=>errs.push(e.message));
  await p.goto('http://localhost:8765/?nosw');await p.evaluate(()=>{localStorage.clear();});await p.reload();await p.waitForTimeout(900);await p.getByText('Tap to Play').click();await p.waitForTimeout(400);
- const g=p.getByRole('button',{name:/Grown-up/}).first();const bb=await g.boundingBox();await p.mouse.move(bb.x+20,bb.y+20);await p.mouse.down();await p.waitForTimeout(2300);await p.mouse.up();await p.waitForTimeout(400);
+ const g=p.getByRole('button',{name:/Grown-Up/}).first();const bb=await g.boundingBox();await p.mouse.move(bb.x+20,bb.y+20);await p.mouse.down();await p.waitForTimeout(2300);await p.mouse.up();await p.waitForTimeout(400);
  for(const d of '1234'){const kb=await p.getByRole('button',{name:d,exact:true}).boundingBox();await p.mouse.move(kb.x+10,kb.y+10);await p.mouse.down();await p.mouse.up();await p.waitForTimeout(100);}await p.waitForTimeout(500);
  const grab=async()=>p.evaluate(()=>[...document.body.innerText.matchAll(/[^\n.]*(this (iPad|iPhone|device)|Guided Access in [^›]*|asks:)[^\n.]*/g)].map(m=>m[0].trim()));
  let out=await grab();

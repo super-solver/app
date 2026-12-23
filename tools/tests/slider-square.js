@@ -20,7 +20,7 @@ await touch('touchStart',fr.x+300,fr.y+225);for(let k=1;k<=5;k++){await touch('t
 const imgAfter=await p.evaluate(()=>document.querySelector('[role=dialog] img').style.left);
 await p.screenshot({path:OUT+'2-slider-square-'+mode+'.png'});
 console.log(mode,'picture did not move in Slider Square view',imgBefore===imgAfter);
-await tap(p.getByRole('button',{name:'Make Puzzle'}),60,1800);
+await tap(p.getByRole('button',{name:'Make & Add Another'}),60,100);await p.getByText('Choose a picture from Photos or Files').waitFor();await p.waitForTimeout(700);await tap(p.getByRole('button',{name:'Done'}),60,400);
 const m=(await st()).mine[0];console.log(mode,'saved sq',m.sq,m.sq<0.5);
 // open the slider (Easy 3x3, square) from My Puzzles
 await tap(p.getByText('Back to Puzzles'));await p.evaluate(()=>{const s=JSON.parse(localStorage.getItem('supersolver.app'));});

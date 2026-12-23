@@ -11,7 +11,7 @@ const saved=p=>p.evaluate(()=>JSON.parse(localStorage.getItem('supersolver.app')
 const shot=async(p,n)=>{if(OUT){await p.waitForTimeout(300);await p.screenshot({path:OUT+'/'+n+'.png'});}};
 const hold=async(p,l,ms)=>{const q=await l.boundingBox();await p.mouse.move(q.x+q.width/2,q.y+q.height/2);await p.mouse.down();await p.waitForTimeout(ms);await p.mouse.up();await p.waitForTimeout(400);};
 const pin=async p=>{for(const d of '1234'){await p.getByRole('button',{name:d,exact:true}).click();await p.waitForTimeout(80);}await p.waitForTimeout(700);};
-const unlocks=async p=>{await hold(p,p.locator('button[aria-label^="Grown-up settings"]').first(),1300);await pin(p);await p.locator('[aria-label="Settings sections"]').getByText('Unlocks',{exact:true}).click();await p.waitForTimeout(400);};
+const unlocks=async p=>{await hold(p,p.locator('button[aria-label^="Grown-Up Settings"]').first(),1300);await pin(p);await p.locator('[aria-label="Settings sections"]').getByText('Unlocks',{exact:true}).click();await p.waitForTimeout(400);};
 const picks=p=>p.evaluate(()=>[...document.querySelectorAll('[role=radiogroup][aria-label=Difficulty]')].map(g=>[...g.querySelectorAll('button')].map(x=>x.getAttribute('aria-label'))));
 const L4={easy:true,med:true,hard:true,star:true};
 const pack=(sl,mode)=>async()=>{const t=(sl?'Sliders: ':'Jigsaw: ');const f=sl?'sprog':'prog',o=sl?'prog':'sprog';const real={'farm:0':{easy:true,med:true},'farm:5':{easy:true}};

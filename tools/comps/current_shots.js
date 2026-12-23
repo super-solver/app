@@ -18,7 +18,7 @@ const pack=async(p,name)=>{await home(p);await go(p,p.locator(`button[aria-label
 const hold=async(p,loc,ms)=>{const bb=await loc.first().boundingBox();await p.mouse.move(bb.x+bb.width/2,bb.y+bb.height/2);await p.mouse.down();await p.waitForTimeout(ms);await p.mouse.up();await p.waitForTimeout(500);};
 const pin=async p=>{for(const d of '1234'){await p.getByRole('button',{name:d,exact:true}).first().click();await p.waitForTimeout(90);}await p.waitForTimeout(800);};
 const devClick=async(p,t,n=1)=>{for(let i=0;i<n;i++){await p.evaluate(t=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent===t);b&&b.click();},t);await p.waitForTimeout(160);}};
-const settings=async p=>{await home(p);await hold(p,p.locator('button[aria-label="Grown-up settings, press and hold"]'),2400);await pin(p);};
+const settings=async p=>{await home(p);await hold(p,p.locator('button[aria-label="Grown-Up Settings, press and hold"]'),2400);await pin(p);};
 for(const [M,mode] of [['L','light'],['D','dark']]){
  if(ONLY&&ONLY!==mode)continue;
  let p=await open(mode);await shot(p,`Start-${M}`,300);await home(p);await shot(p,`Home-${M}`);
@@ -51,7 +51,7 @@ for(const [M,mode] of [['L','light'],['D','dark']]){
  await hold(p,p.locator('button[aria-label="Back"]'),3400);await shot(p,'Confirm-StartOver-L');await p.ctx.close();
  p=await open(mode);await home(p);await go(p,p.getByRole('button',{name:/^My Puzzles/}),900);await shot(p,'Pack-Mine-L');
  await go(p,p.getByRole('button',{name:/Add a Puzzle/}),600);await shot(p,'Gate-L');await p.ctx.close();
- p=await open(mode);await home(p);await hold(p,p.locator('button[aria-label="Grown-up settings, press and hold"]'),2400);
+ p=await open(mode);await home(p);await hold(p,p.locator('button[aria-label="Grown-Up Settings, press and hold"]'),2400);
  await p.getByRole('button',{name:'1',exact:true}).first().click();await p.waitForTimeout(90);await p.getByRole('button',{name:'2',exact:true}).first().click();await shot(p,'Pin-L');await p.ctx.close();
  p=await open(mode);await settings(p);
  for(const s of ['Jigsaw','Sliders','Sound','Appearance','Unlocks','My Puzzles','Grown-Up Lock','Backup']){await go(p,p.locator('[aria-label="Settings sections"]').getByText(s,{exact:true}),600);await shot(p,'Settings-'+s.replace(/\W+/g,'')+'-L',200);}

@@ -47,7 +47,7 @@ def variant(name, dark, home=None):
     # "In progress" / "Solved" badge on pictures. Boards without one: light uses the skin's good, dark #2B8A55 (as the dark boards).
     v['badge'] = b.group(1) if b else ('#2B8A55' if dark else v['good'])
     v['pill'] = one(r'\[aria-checked=true\]\{background:(#[0-9A-Fa-f]+)', s, name)
-    for key, lab in (('hBack', r'Back'), ('hMusic', r'Music'), ('hDark', r'"Dark theme"'), ('hHelp', r'"Piece outlines"'), ('hGear', r'\^="Grown-up"')):
+    for key, lab in (('hBack', r'Back'), ('hMusic', r'Music'), ('hDark', r'"Dark theme"'), ('hHelp', r'"Piece outlines"'), ('hGear', r'\^="Grown-Up"')):
         v[key] = one(r'\.hdr > button\[aria-label%s\][^{]*\{background:(#[0-9A-Fa-f]+)' % ('=' + lab if not lab.startswith('\\^') else lab), s, name)
     deco = one(r'<div class="deco" aria-hidden="true">(<svg.*?</svg>)</div>', s, name)
     v['deco'] = deco.replace('width="1133" height="744" ', '')

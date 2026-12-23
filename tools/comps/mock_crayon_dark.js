@@ -2,7 +2,7 @@
 // Usage: node tools/comps/mock_crayon_dark.js OUTDIR PREFIX  (needs :8765 and /tmp/mp/a.jpg)
 const {chromium}=require('playwright');const [OUT,PRE]=process.argv.slice(2);require('fs').mkdirSync(OUT,{recursive:true});
 const pin=async(p)=>{for(const d of '1234'){const k=p.getByRole('button',{name:d,exact:true});const kb=await k.boundingBox();await p.mouse.move(kb.x+10,kb.y+10);await p.mouse.down();await p.mouse.up();await p.waitForTimeout(100);}await p.waitForTimeout(600);};
-const holdGear=async(p)=>{const g=p.getByRole('button',{name:/Grown-up/}).first();const bb=await g.boundingBox();await p.mouse.move(bb.x+20,bb.y+20);await p.mouse.down();await p.waitForTimeout(1300);await p.mouse.up();await p.waitForTimeout(500);};
+const holdGear=async(p)=>{const g=p.getByRole('button',{name:/Grown-Up/}).first();const bb=await g.boundingBox();await p.mouse.move(bb.x+20,bb.y+20);await p.mouse.down();await p.waitForTimeout(1300);await p.mouse.up();await p.waitForTimeout(500);};
 (async()=>{const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:1133,height:744},deviceScaleFactor:2,hasTouch:true});const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
  await p.goto('http://localhost:8765/?nosw');await p.evaluate(()=>{localStorage.clear();indexedDB.deleteDatabase('supersolver');localStorage.setItem('supersolver.app',JSON.stringify({lv:2,mode:'dark'}));});await p.reload();await p.waitForTimeout(1000);
  await p.getByText('Tap to Play').click();await p.waitForTimeout(500);

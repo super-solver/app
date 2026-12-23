@@ -19,12 +19,12 @@ await g.click();await p.waitForTimeout(400);await hold();await p.screenshot({pat
 console.log(t,'sheet opened, settings closed',await p.getByText('Choose a Picture').count()>0,await p.locator('.ss-set nav').count()===0);
 await p.locator('input[type=file][accept="image/*"]').first().setInputFiles('/tmp/mp/photo.jpg');await p.waitForTimeout(1200);await p.locator('#mp-name').fill('Our Garden');
 await p.screenshot({path:SH+`ghost-sheet-${t}.png`});
-await p.getByRole('button',{name:'Make Puzzle'}).click();await p.waitForTimeout(1500);
+await p.getByRole('button',{name:'Make & Add Another'}).click();await p.getByText('Choose a picture from Photos or Files').waitFor();await p.waitForTimeout(700);await p.getByRole('button',{name:'Done'}).click();await p.waitForTimeout(300);
 const card=p.locator('[role=img][aria-label="Our Garden puzzle"]').locator('..');const cb=await card.boundingBox();const gb=await g.boundingBox();
 console.log(t,'card h',Math.round(cb.height),'ghost h',Math.round(gb.height),'ghost after card',gb.x>cb.x);
 await p.screenshot({path:SH+`ghost-ribbon-${t}.png`});
 // gear hold still opens Settings (no leftover add route)
-const gear=p.getByRole('button',{name:/Grown-up/}).first();const bb=await gear.boundingBox();await p.mouse.move(bb.x+20,bb.y+20);await p.mouse.down();await p.waitForTimeout(2300);await p.mouse.up();await p.waitForTimeout(500);
+const gear=p.getByRole('button',{name:/Grown-Up/}).first();const bb=await gear.boundingBox();await p.mouse.move(bb.x+20,bb.y+20);await p.mouse.down();await p.waitForTimeout(2300);await p.mouse.up();await p.waitForTimeout(500);
 for(const d of '1234')await key(d);await p.waitForTimeout(600);console.log(t,'gear PIN opens Settings',await p.locator('.ss-set nav').count()>0);
 await ctx.close();}
 console.log('errs',errs);await b.close();})().catch(e=>{console.error(String(e).slice(0,800));process.exit(1)});

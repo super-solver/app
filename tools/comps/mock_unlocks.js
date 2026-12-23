@@ -5,7 +5,7 @@
 const {chromium}=require('playwright');const OUT=process.argv[2];require('fs').mkdirSync(OUT,{recursive:true});
 const C={easy:'#3D9B5A',med:'#3B7DD8',hard:'#8B5CF6',star:'#F2B01E'};// P13 level colours
 const pin=async(p)=>{for(const d of '1234'){const k=p.getByRole('button',{name:d,exact:true});const kb=await k.boundingBox();await p.mouse.move(kb.x+10,kb.y+10);await p.mouse.down();await p.mouse.up();await p.waitForTimeout(100);}await p.waitForTimeout(600);};
-const holdGear=async(p)=>{const g=p.getByRole('button',{name:/Grown-up/}).first();const bb=await g.boundingBox();await p.mouse.move(bb.x+20,bb.y+20);await p.mouse.down();await p.waitForTimeout(2400);await p.mouse.up();await p.waitForTimeout(500);};
+const holdGear=async(p)=>{const g=p.getByRole('button',{name:/Grown-Up/}).first();const bb=await g.boundingBox();await p.mouse.move(bb.x+20,bb.y+20);await p.mouse.down();await p.waitForTimeout(2400);await p.mouse.up();await p.waitForTimeout(500);};
 // Jigsaw: Farm 5 Easy (3 Medium, 2 Hard), Dogs 2 Easy -> 7 jigsaw Easy solves: Dogs and Domestic Pets open, Sea Creatures at 9.
 const prog={'farm:0':{easy:1,med:1,hard:1},'farm:1':{easy:1,med:1,hard:1},'farm:2':{easy:1,med:1},'farm:3':{easy:1},'farm:4':{easy:1},'dogs:0':{easy:1},'dogs:1':{easy:1}};
 // Sliders: Farm 2 Easy (1 Medium) -> 2 slider Easy solves: only Farm is open, Dogs needs 1 more.

@@ -19,7 +19,7 @@ for(const mode of ['light','dark']) for(const plain of [false,true]){
    await p.getByRole('button',{name:'Back'}).first().click();await p.waitForTimeout(500);}
   await p.getByRole('button',{name:'Back'}).first().click();await p.waitForTimeout(500);}
  if(!plain){ // grown-up screens over a skin stay base
-  const g=p.getByRole('button',{name:/Grown-up/});const bb=await g.boundingBox();await p.mouse.move(bb.x+20,bb.y+20);await p.mouse.down();await p.waitForTimeout(2300);await p.mouse.up();await p.waitForTimeout(500);
+  const g=p.getByRole('button',{name:/Grown-Up/});const bb=await g.boundingBox();await p.mouse.move(bb.x+20,bb.y+20);await p.mouse.down();await p.waitForTimeout(2300);await p.mouse.up();await p.waitForTimeout(500);
   await p.screenshot({path:`${SH}${tag}-pin.png`});
   for(const d of ['1','2','3','4']){const k=p.getByRole('button',{name:d,exact:true});const kb=await k.boundingBox();await p.mouse.move(kb.x+10,kb.y+10);await p.mouse.down();await p.mouse.up();await p.waitForTimeout(120);}
   await p.waitForTimeout(700);const look=p.getByText('Appearance');if(await look.count())await look.first().click();await p.waitForTimeout(500);await p.screenshot({path:`${SH}${tag}-settings.png`});}

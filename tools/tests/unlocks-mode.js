@@ -26,7 +26,7 @@ await p.locator('[aria-label="Puzzle kind"] [role=radio]',{hasText:'Sliders'}).c
 ok(await p.getByText('Sliders for Dogs are locked').count()===1,'Dogs pack in Sliders: lock card');await shot('pack-locked');
 await p.locator('[aria-label="Puzzle kind"] [role=radio]',{hasText:'Jigsaw'}).click();await p.waitForTimeout(300);
 // 2. Settings > Unlocks
-const g=p.getByRole('button',{name:/Grown-up/}).first();const bb=await g.boundingBox();await p.mouse.move(bb.x+20,bb.y+20);await p.mouse.down();await p.waitForTimeout(2400);await p.mouse.up();await p.waitForTimeout(500);
+const g=p.getByRole('button',{name:/Grown-Up/}).first();const bb=await g.boundingBox();await p.mouse.move(bb.x+20,bb.y+20);await p.mouse.down();await p.waitForTimeout(2400);await p.mouse.up();await p.waitForTimeout(500);
 for(const d of '1234'){const k=p.getByRole('button',{name:d,exact:true});const kb=await k.boundingBox();await p.mouse.move(kb.x+10,kb.y+10);await p.mouse.down();await p.mouse.up();await p.waitForTimeout(90);}await p.waitForTimeout(600);
 await p.locator('.ss-set nav').getByText('Unlocks',{exact:true}).first().click();await p.waitForTimeout(400);
 const main=p.locator('.ss-set main');

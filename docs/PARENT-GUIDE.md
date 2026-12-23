@@ -117,7 +117,8 @@ Turn your own photos into puzzles. They stay on this device only.
 2. Pass the **Grown-Ups Only** hold (see Section 7).
 3. Choose a picture from Photos or Files.
 4. Drag and zoom to set the crop. The **Slider square** switch lets you slide the square used by Sliders left or right.
-5. Give it a name and save.
+5. Give it a name. If you leave the name empty, the puzzle is named after the day you added it, like **December 23**.
+6. Tap **Make & Go Home** to finish, or **Make & Add Another** to keep going with the next picture. The PIN is not asked again. **Done** closes the window and keeps every puzzle already made.
 
 My Puzzles plays as Jigsaw and Sliders. It has no Match game. All My Puzzles open from the start.
 
@@ -125,7 +126,7 @@ The My Puzzles card on Home shows up to 4 of your pictures in a random order. Wi
 
 ---
 
-## 7. Grown-up settings
+## 7. Grown-Up Settings
 
 **Open Settings.** Press and hold the **gear** (2 seconds by default), then enter the PIN. The PIN starts as **1234**. Change it under **Grown-Up Lock**.
 

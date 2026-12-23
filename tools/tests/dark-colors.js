@@ -48,7 +48,7 @@ const btn=(p,n)=>p.getByRole('button',{name:n});
 const hold=async(p,l,ms)=>{const q=await l.first().boundingBox();await p.mouse.move(q.x+q.width/2,q.y+q.height/2);await p.mouse.down();await p.waitForTimeout(ms);await p.mouse.up();await p.waitForTimeout(500);};
 const dev=async(p,t,n=1)=>{for(let i=0;i<n;i++){await p.evaluate(t=>[...document.querySelectorAll('button')].find(x=>x.textContent===t).click(),t);await p.waitForTimeout(160);}};
 const pin=async(p,s='1234')=>{for(const d of s){await click(p,p.getByRole('button',{name:d,exact:true}),90);}await p.waitForTimeout(700);};
-const gear=p=>hold(p,btn(p,/^Grown-up settings/),2400);
+const gear=p=>hold(p,btn(p,/^Grown-Up Settings/),2400);
 const packJob=([k,name])=>async()=>{
  let p=await open({allJ:true,allS:true,matchOn:{[k]:1},prog:{...prog,[k+':0']:L3,[k+':1']:{easy:true,med:true}},sel:{[k+':0']:'hard',[k+':1']:'easy'}});await click(p,p.locator(`button[aria-label="${name}"]`),1000);await measure(p,k+' pack, jigsaw');
  await click(p,p.getByRole('radio',{name:'Sliders'}));await measure(p,k+' pack, sliders');await click(p,p.getByRole('radio',{name:'Match'}));await measure(p,k+' pack, match');
