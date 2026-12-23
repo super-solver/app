@@ -120,6 +120,8 @@ Turn your own photos into puzzles. They stay on this device only.
 
 My Puzzles plays as Jigsaw and Sliders. It has no Match game. All My Puzzles open from the start.
 
+The My Puzzles card on Home shows up to 4 of your pictures in a random order. With more than 4 puzzles, the pictures slowly change so every puzzle gets a turn. They stay still when **Reduce Motion** is on in the device's settings.
+
 ---
 
 ## 7. Grown-up settings

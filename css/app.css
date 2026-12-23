@@ -66,3 +66,7 @@ button:active{transform:scale(.97)}
 .sk .hdr > button[aria-label="Piece outlines"],.sk .hdr > button[aria-label="Guide picture"],.sk .hdr > button[aria-label="Number helper"],.sk .hdr > button[aria-label="Peek at the picture"]{background:var(--hHelp) !important}
 .sk .hdr > button[aria-label^="Grown-up"]{background:var(--hGear) !important;box-shadow:none !important}
 .sk .hdr > button[aria-label="Number helper"][aria-pressed="true"]{box-shadow:inset 0 0 0 3px var(--hRing),0 4px 0 rgba(0,0,0,0.16) !important}
+/* My Puzzles card on Home: js/minethumbs.js */
+.mthumb{position:relative;width:112px;height:84px;flex:none;border-radius:var(--radius-sm);background:#E4DEF6;box-shadow:0 0 0 4px #FFFFFF}
+.mthumb-pic{position:absolute;inset:0;border-radius:inherit;background-color:#E4DEF6;background-size:cover;background-position:center}
+.mthumb-in{animation:mthumb-in 1.6s ease-in-out both}@keyframes mthumb-in{from{opacity:0}}
