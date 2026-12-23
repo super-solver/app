@@ -3,7 +3,8 @@
 Super Solver copies these Peck & Say screens exactly: PIN pad, rotate prompt, Settings (layout, rows, Backup page), Check for Updates button, version footer, About layout.
 Every Super Solver change to them is listed here, newest first, so Peck & Say can follow (or say why not). Peck & Say keeps its own log in its docs/SHARED-SCREENS.md; read it before every Super Solver release.
 
-## 0.4.4 (not released yet)
+## 0.4.4 (23-Dec-2026)
+- Peck & Say 0.3.10 checked: nothing new to copy.
 - Settings › Unlocks: Relock Packs says which packs it locks and which stay open, and has no button when nothing would lock. New Test Solves row with Undo Test Solves. Super Solver only.
 - Keyboard: the stage no longer shrinks when the on-screen keyboard opens (iPadOS shrinks the visual viewport, which `fit()` in js/app.js follows). `fit()` skips it while a text field is in use, and js/keyboard.js moves the field and its buttons above the keyboard. Peck & Say uses the same `fit()`, so any text field there has the same problem and can take the same fix.
 - Wording (Ross 12-23): "Grown-Up(s)" in titles, buttons and labels, "grown-up(s)" inside sentences. Fixed here: the gear's label "Grown-Up Settings, press and hold", the hold window's label "Grown-Ups Only", the My Puzzles add card "Grown-Ups". Peck & Say: its visible text already follows this; the screen reader labels "Settings for grown-ups", "Edit cards for grown-ups" and "Add a card, grown-ups only" are its own, and only the last differs from its window title "Grown-Ups Only".
