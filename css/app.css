@@ -1,6 +1,12 @@
 html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}
 /* The page color follows the app's own theme (set from Main.js), never the phone's. A layer taller than the screen, so no strip of another color shows at the edges (Peck & Say). */
 #bg{position:absolute;left:-50px;right:-50px;top:-100px;height:calc(100lvh + 300px);z-index:-1;background:var(--bg);pointer-events:none}
+/* Shadows and the tint behind every window: warm in light, black or navy in dark, so no brown shows on the navy (Ross 12-23).
+   Write shadows as rgba(var(--shade),.2), never rgba(40,30,20,.2). The navy is the one behind "Please wait" (js/busy.js).
+   Graykit's .gk-scrim is brown in both themes: drop that rule here once Graykit has a dark one. Checked by tools/tests/dark-colors.js. */
+:root{--shade:40,30,20;--shade-deep:40,25,10}
+html[data-theme=dark]{--shade:0,0,0;--shade-deep:0,0,0}
+html[data-theme=dark] .gk-scrim{background:rgba(16,22,36,.45)}
 /* Absolute, as in Peck & Say, never fixed: iPadOS 26 colors the status bar from a fixed element at the top edge and keeps that first color
    for as long as the same element is there, so after light/dark the bar kept the old look until the app was reopened (Ross 12-22). */
 #stage{position:absolute;left:50%;top:50%;width:1133px;height:744px;transform-origin:50% 50%}

@@ -82,7 +82,7 @@ The same pictures, cut into square tiles with one gap. Slide tiles into the gap 
 | Medium | 4 × 3 |
 | Hard | 4 × 4 |
 
-- The board spins to mix itself up at the start.
+- The board flips over to mix itself up at the start.
 - **Tap** a tile next to the gap to slide it. With **Slide a Whole Row** on, tapping a tile further along the same row or column slides the whole line.
 - **Undo** steps back one move. **Start Over** returns to the same mix-up.
 - The **eye** button (Peek) shows the finished picture for a moment.
@@ -127,7 +127,7 @@ My Puzzles plays as Jigsaw and Sliders. It has no Match game. All My Puzzles ope
 | Section | What's there |
 | --- | --- |
 | Jigsaw | Pick Up Pieces (Standard, Double-Tap, Left Drag), Snap Sensitivity (Low, Medium, High) |
-| Sliders | Slider Spin, Slider Nudge, Slide a Whole Row, Drag Tiles |
+| Sliders | Slider Start Flip, Slider Nudge, Slide a Whole Row, Drag Tiles |
 | Sound | Music on/off, Music Track (Cozy or Magic), volume, the Wow sound for solved puzzles |
 | Appearance | Light, Dark or Follow System; Playful or Plain theme; Lettering |
 | Unlocks | Pack controls and switches (see Section 9) |

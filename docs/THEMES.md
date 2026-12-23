@@ -24,6 +24,7 @@ Settings, update button, footer) always stay plain base and follow Peck & Say's 
 - Dark mode has no shadows (Graykit): surfaces step up in tone instead.
 - Corners use Graykit steps: `--radius-sm` 16, `--radius-md` 20, `--radius-lg` 24, `--radius-xl` 28, plus pills and circles.
 - Dark stays neutral navy. Colored tints in dark only come from a Skin on purpose.
+- No brown in dark. Write shadows as `rgba(var(--shade),.2)`: warm in light, black in dark. `node tools/tests/dark-colors.js` opens every dark screen and fails on brown. Warm on purpose: the gold glow of the Superstar celebration and the dimmed Crayon scenery.
 - Light/dark: Settings and the top-bar sun/moon. A Skin without both variants would disable the sun/moon (all current Skins have both).
 
 ## Updating Graykit
