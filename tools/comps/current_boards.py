@@ -3,7 +3,7 @@
 import sys, io, base64, os, json
 from PIL import Image
 S, OUT, V = sys.argv[1:4]
-NAMES = {'Start': 'Tap to play', 'Home': 'Home', 'Home-Sliders': 'Home, Sliders tab', 'Pack-Farm': 'Pack, Farm Animals', 'Pack-Dogs': 'Pack, Dogs',
+NAMES = {'Start': 'Tap to play', 'Home': 'Home', 'Home-Sliders': 'Home, Sliders tab', 'Home-Table': 'Home, progress table', 'Pack-Supernova': 'Pack, Supernova open', 'Pack-Farm': 'Pack, Farm Animals', 'Pack-Dogs': 'Pack, Dogs',
  'Pack-Pets': 'Pack, Domestic Pets', 'Pack-Sea': 'Pack, Sea Creatures', 'Pack-Mine': 'My Puzzles, ghost card', 'Puzzle': 'Puzzle, Easy', 'Solved': 'Solved',
  'Confirm-StartOver': 'Back hold 3 s, start over', 'Puzzle-Superstar': 'Puzzle, Superstar', 'Solved-Superstar': 'Superstar solved',
  'Pack-Farm-Sliders': 'Pack, Sliders tab', 'Slider': 'Slider, Medium, Number helper', 'Slider-Solved': 'Slider solved',

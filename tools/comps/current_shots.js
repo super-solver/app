@@ -23,6 +23,10 @@ for(const [M,mode] of [['L','light'],['D','dark']]){
  if(ONLY&&ONLY!==mode)continue;
  let p=await open(mode);await shot(p,`Start-${M}`,300);await home(p);await shot(p,`Home-${M}`);
  await go(p,p.getByRole('radio',{name:'Sliders'}),700);await shot(p,`Home-Sliders-${M}`);await p.ctx.close();
+ p=await open(mode);await home(p);await go(p,p.locator('button[aria-label="Farm Animals progress"]'),700);await shot(p,`Home-Table-${M}`);await p.ctx.close();
+ // Supernova: every Farm puzzle solved on Superstar
+ const all={};for(let i=0;i<24;i++)all['farm:'+i]={easy:true,med:true,hard:true,star:true};all['farm:0']=Object.assign({nova:true},all['farm:0']);
+ p=await open(mode,{prog:all,sel:{'farm:0':'nova','farm:1':'nova','farm:2':'nova'}});await pack(p,'Farm Animals');await shot(p,`Pack-Supernova-${M}`);await p.ctx.close();
  for(const [k,name] of [['Farm','Farm Animals'],['Dogs','Dogs'],['Pets','Domestic Pets'],['Sea','Sea Creatures']]){
   if(M==='D'&&k!=='Farm')continue;p=await open(mode,{allJ:true,allS:true});await pack(p,name);await shot(p,`Pack-${k}-${M}`);
   if(k==='Farm'){await go(p,p.getByRole('radio',{name:'Sliders'}),800);await shot(p,`Pack-Farm-Sliders-${M}`);await go(p,p.getByRole('radio',{name:'Match'}),800);await shot(p,`Pack-Farm-Match-${M}`);}

@@ -18,7 +18,7 @@ h = 1920
 open(f'{OUT}/Mock-Stars.dc.html', 'w').write(f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>0.4.1 · Star level labels</title><script src="./support.js"></script></head>
 <body><x-dc><div style="width:1133px;height:{h}px;box-sizing:border-box;padding:22px 26px;background:#EDEAE5;font-family:Jost,system-ui,sans-serif;color:#2D2A27;display:flex;flex-direction:column;gap:12px;overflow:hidden">
-<div style="display:flex;gap:14px;align-items:baseline"><div style="font-size:26px;font-weight:700;white-space:nowrap">0.4.1 · Star level labels</div><div style="font-size:13px;color:#615C56">Approved by Ross 12-22. Screens of the dev build, not live yet.</div></div>
+<div style="display:flex;gap:14px;align-items:baseline"><div style="font-size:26px;font-weight:700;white-space:nowrap">0.4.1 · Star level labels</div><div style="font-size:13px;color:#615C56">Approved by Ross 12-22. Shipped in 0.4.1.</div></div>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px 16px">{"".join(cell(*r) for r in rows)}</div>
 <div style="font-size:14px;line-height:1.45;background:#FFF6DC;border-radius:8px;padding:10px 14px">{note}</div></div></x-dc>
 <script type="text/x-dc" data-dc-script data-props='{{"$preview":{{"width":1133,"height":{h}}}}}'>
