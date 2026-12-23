@@ -7,7 +7,7 @@ NAMES = {'Start': 'Tap to play', 'Home': 'Home', 'Home-Sliders': 'Home, Sliders 
  'Pack-Pets': 'Pack, Domestic Pets', 'Pack-Sea': 'Pack, Sea Creatures', 'Pack-Mine': 'My Puzzles, ghost card', 'Puzzle': 'Puzzle, Easy', 'Solved': 'Solved',
  'Confirm-StartOver': 'Back hold 3 s, start over', 'Puzzle-Superstar': 'Puzzle, Superstar', 'Solved-Superstar': 'Superstar solved',
  'Pack-Farm-Sliders': 'Pack, Sliders tab', 'Slider': 'Slider, Medium, Number helper', 'Slider-Solved': 'Slider solved',
- 'Pack-Farm-Match': 'Pack, Match tab', 'Match': 'Match, peek', 'Match-Play': 'Match, playing', 'Match-Finish': 'Match, all pairs',
+ 'Pack-Farm-Match': 'Pack, Match tab', 'Match': 'Match, peek', 'Match-Medium': 'Match, Medium 5 × 4', 'Match-Big': 'Match, Big 6 × 6', 'Match-Play': 'Match, playing', 'Match-Finish': 'Match, all pairs',
  'Gate': 'Grown-Ups Only', 'Pin': 'Grown-up PIN', 'About': 'About, hold the title', 'AddPuzzle': 'Add a Puzzle sheet',
  'Settings-Jigsaw': 'Settings, Jigsaw', 'Settings-Sliders': 'Settings, Sliders', 'Settings-Sound': 'Settings, Sound', 'Settings-Appearance': 'Settings, Appearance',
  'Settings-Unlocks': 'Settings, Unlocks', 'Settings-MyPuzzles': 'Settings, My Puzzles', 'Settings-GrownUpLock': 'Settings, Grown-Up Lock', 'Settings-Backup': 'Settings, Backup'}

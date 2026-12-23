@@ -10,7 +10,7 @@ const pin=async(c)=>{for(const k of c)await tap(p.getByRole('button',{name:k,exa
 const gear=async()=>{await tap(p.locator('[aria-label="Grown-up settings, press and hold"]').first(),2300);};
 await p.goto('http://localhost:8765/?nosw');await p.waitForTimeout(1200);
 await p.evaluate(()=>localStorage.setItem('supersolver.app',JSON.stringify({prog:{'farm:0':{easy:true}}})));await p.reload();await p.waitForTimeout(1000);
-await tap(p.getByText('Tap to Play'));await tap(p.getByText('Farm Animals').first());
+await tap(p.getByText('Tap to Play'));await tap(p.locator('button[aria-label="Farm Animals"]'));
 await gear();await pin('1234');console.log('settings open',await p.getByText('Appearance').count());
 await tap(p.getByText('Appearance',{exact:true}).first());await tap(p.getByRole('button',{name:'Rounded'}));
 await p.screenshot({path:SH+'app-settings-lettering.png'});

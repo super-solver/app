@@ -15,18 +15,18 @@ await seed({mine:[{id:'mt',name:'Backyard',cut:'farm:0'}]});await tap(p.getByRol
 await tap(p.getByRole('button',{name:'Play Easy'}).first(),3800);await p.screenshot({path:OUT+'21-mine-board.png'});
 // Hard one move from solved -> Superstar unlocked
 const near=(c,r=c)=>{const n=c*r,a=[...Array(n).keys()];a[n-1]=n-2;a[n-2]=n-1;return a;};
-await seed({sprog:{'farm:1':{easy:true,med:true}},ssel:{'farm:1':'hard'},sboard:{'farm:1|hard':{start:near(4),cells:near(4),moves:40}}});await tap(p.getByText('Farm Animals').first());
+await seed({sprog:{'farm:1':{easy:true,med:true}},ssel:{'farm:1':'hard'},sboard:{'farm:1|hard':{start:near(4),cells:near(4),moves:40}}});await tap(p.locator('button[aria-label="Farm Animals"]'));
 await tap(p.getByRole('button',{name:'Play Hard'}).first(),900);await tap(p.getByRole('button',{name:'Tile 15'}),2400);await p.waitForTimeout(1500);await p.screenshot({path:OUT+'22-superstar-unlocked.png'});
 console.log('superstar unlocked',await p.getByText('Superstar unlocked!').count(),await p.getByText('A 5 × 4 slider!',{exact:false}).count());
 await tap(p.getByRole('button',{name:'Try Superstar'}),3900);await p.screenshot({path:OUT+'23-superstar-5x4.png'});console.log('5x4 tiles',await p.locator('button[aria-label^="Tile "]').count());
 // Superstar one move from solved -> medal
-await seed({sprog:{'farm:1':{easy:true,med:true,hard:true}},ssel:{'farm:1':'star'},sboard:{'farm:1|star':{start:near(5,4),cells:near(5,4),moves:80}}});await tap(p.getByText('Farm Animals').first());
+await seed({sprog:{'farm:1':{easy:true,med:true,hard:true}},ssel:{'farm:1':'star'},sboard:{'farm:1|star':{start:near(5,4),cells:near(5,4),moves:80}}});await tap(p.locator('button[aria-label="Farm Animals"]'));
 await tap(p.getByRole('button',{name:'Play Superstar'}).first(),900);await tap(p.getByRole('button',{name:'Tile 19'}),2400);await p.waitForTimeout(2000);await p.screenshot({path:OUT+'24-superstar-medal.png'});
 // a 3rd Easy slider solve opens Dogs (0.3.0 order), which has sliders
-await seed({sprog:{'farm:0':{easy:true},'farm:1':{easy:true}},sboard:{'farm:2|easy':{start:near(3),cells:near(3),moves:9}}});await tap(p.getByText('Farm Animals').first());
+await seed({sprog:{'farm:0':{easy:true},'farm:1':{easy:true}},sboard:{'farm:2|easy':{start:near(3),cells:near(3),moves:9}}});await tap(p.locator('button[aria-label="Farm Animals"]'));
 await p.evaluate(()=>document.querySelector('.noscroll').scrollLeft=400);await p.waitForTimeout(400);
 await tap(p.getByRole('button',{name:'Play Easy'}).nth(2),900);await tap(p.getByRole('button',{name:'Tile 8'}),3200);await p.screenshot({path:OUT+'25-new-pack.png'});
 console.log('new pack text',await p.getByText('New pack unlocked:').count());
 await tap(p.getByRole('button',{name:'Back',exact:true}),900);await tap(p.getByRole('button',{name:'Back',exact:true}),900);await p.screenshot({path:OUT+'26-home.png'});
-await tap(p.getByText('Dogs').first(),900);await p.screenshot({path:OUT+'27-dogs-sliders.png'});console.log('dogs slider cards',await p.locator('[role=img][aria-label$=" slider"]').count(),'soon',await p.getByText('Sliders are on the way!').count());
+await tap(p.locator('button[aria-label="Dogs"]'),900);await p.screenshot({path:OUT+'27-dogs-sliders.png'});console.log('dogs slider cards',await p.locator('[role=img][aria-label$=" slider"]').count(),'soon',await p.getByText('Sliders are on the way!').count());
 console.log('errs',errs);await ctx.close();await b.close();})();

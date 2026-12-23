@@ -8,7 +8,7 @@ const touch=async(type,x,y)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoin
 const drag=async(sx,sy,tx,ty,hold=300)=>{await touch('touchStart',sx,sy);await p.waitForTimeout(hold);for(let k=1;k<=15;k++){await touch('touchMove',sx+(tx-sx)*k/15,sy+(ty-sy)*k/15);await p.waitForTimeout(20);}await touch('touchEnd');await p.waitForTimeout(600);};
 const tap=async(loc)=>{const bb=await loc.boundingBox();await touch('touchStart',bb.x+bb.width/2,bb.y+bb.height/2);await p.waitForTimeout(60);await touch('touchEnd');await p.waitForTimeout(500);};
 await p.goto('http://localhost:8765/?nosw');await p.waitForTimeout(1200);
-await tap(p.getByText('Tap to Play'));await tap(p.getByText('Farm Animals').first());await p.waitForTimeout(800);
+await tap(p.getByText('Tap to Play'));await tap(p.locator('button[aria-label="Farm Animals"]'));await p.waitForTimeout(800);
 await tap(p.getByRole('button',{name:/Play Easy/}).first());await p.waitForTimeout(1200);
 const pieces=p.locator('button[aria-label="Puzzle piece"]');console.log('pieces',await pieces.count(),await p.locator('h1').allInnerTexts());
 await p.screenshot({path:SH+'app-play-start.png'});
@@ -25,7 +25,7 @@ await place(0);await place(0);console.log('after 3',await left());
 const t0=await pieces.nth(0).boundingBox();await drag(t0.x+t0.width/2,t0.y+t0.height/2,t0.x+t0.width/2,t0.y-200,20);console.log('after quick swipe',await left());
 await p.screenshot({path:SH+'app-play-3placed.png'});
 // relaunch: reload page and come back
-await p.reload();await p.waitForTimeout(1200);await tap(p.getByText('Tap to Play'));await tap(p.getByText('Farm Animals').first());await p.waitForTimeout(800);
+await p.reload();await p.waitForTimeout(1200);await tap(p.getByText('Tap to Play'));await tap(p.locator('button[aria-label="Farm Animals"]'));await p.waitForTimeout(800);
 console.log('chips after relaunch',await p.evaluate(()=>document.body.innerText.match(/In progress|Solved/g)));
 await tap(p.getByRole('button',{name:/Play Easy/}).first());await p.waitForTimeout(1200);console.log('resume',await left());
 // finish by placing all

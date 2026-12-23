@@ -9,7 +9,7 @@ const ctx=await b.newContext({viewport:{width:1133,height:744},deviceScaleFactor
 const cdp=await ctx.newCDPSession(p);const touch=async(t,x,y)=>cdp.send('Input.dispatchTouchEvent',{type:t,touchPoints:t==='touchEnd'?[]:[{x,y}]});
 const tap=async(l,w=500)=>{const bb=await l.boundingBox();await touch('touchStart',bb.x+bb.width/2,bb.y+bb.height/2);await p.waitForTimeout(60);await touch('touchEnd');await p.waitForTimeout(w);};
 const shot=async(n)=>p.screenshot({path:OUT+n+'-'+pk+'-'+mode+'.png'});
-await p.goto('http://localhost:8765/?nosw');await p.evaluate(m=>localStorage.setItem('supersolver.app',JSON.stringify({lv:2,sl5:1,sl6:1,hd2:1,mu2:1,mode:m,bank:9,allUnlocked:true,sfx:false})),mode);await p.reload();await p.waitForTimeout(1200);
+await p.goto('http://localhost:8765/?nosw');await p.evaluate(m=>localStorage.setItem('supersolver.app',JSON.stringify({lv:2,sl5:1,sl6:1,hd2:1,mu2:1,matchOn:{farm:1,dogs:1,pets:1,sea:1},mode:m,bank:9,allUnlocked:true,sfx:false})),mode);await p.reload();await p.waitForTimeout(1200);
 await tap(p.getByText('Tap to Play'),900);await tap(p.locator('button[aria-label="'+name+'"]'),900);
 await tap(p.getByRole('radio',{name:'Match'}),700);await shot('1-pick');
 const small=p.locator('button[aria-label^="Small"]'),med=p.locator('button[aria-label^="Medium"]');

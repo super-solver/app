@@ -8,7 +8,7 @@ const touch=async(type,x,y)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoin
 const tap=async(loc,ms=60)=>{const bb=await loc.boundingBox();await touch('touchStart',bb.x+bb.width/2,bb.y+bb.height/2);await p.waitForTimeout(ms);await touch('touchEnd');await p.waitForTimeout(600);};
 const drag=async(sx,sy,tx,ty)=>{await touch('touchStart',sx,sy);await p.waitForTimeout(300);for(let k=1;k<=15;k++){await touch('touchMove',sx+(tx-sx)*k/15,sy+(ty-sy)*k/15);await p.waitForTimeout(20);}await touch('touchEnd');await p.waitForTimeout(600);};
 await p.goto('http://localhost:8765/?nosw');await p.waitForTimeout(1200);
-await tap(p.getByText('Tap to Play'));await tap(p.getByText('Farm Animals').first());await p.waitForTimeout(600);
+await tap(p.getByText('Tap to Play'));await tap(p.locator('button[aria-label="Farm Animals"]'));await p.waitForTimeout(600);
 await tap(p.locator('[role=img][aria-label$="puzzle"]').first());await p.waitForTimeout(1000);
 const pieces=p.locator('button[aria-label="Puzzle piece"]');const left=async()=>p.locator('text=/left/').first().innerText().catch(()=>'?');
 console.log('thumbnail tap ->',await p.locator('h1').first().innerText(),await left());

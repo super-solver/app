@@ -6,7 +6,7 @@ const ctx=await b.newContext({viewport:{width:vw,height:vh},deviceScaleFactor:2,
 const cdp=await ctx.newCDPSession(p);const touch=async(t,x,y)=>cdp.send('Input.dispatchTouchEvent',{type:t,touchPoints:t==='touchEnd'?[]:[{x,y}]});
 const tap=async(l)=>{const bb=await l.boundingBox();await touch('touchStart',bb.x+bb.width/2,bb.y+bb.height/2);await p.waitForTimeout(60);await touch('touchEnd');await p.waitForTimeout(700);};
 await p.goto('http://localhost:8765/?nosw');await p.evaluate(m=>localStorage.setItem('supersolver.app',JSON.stringify({mode:m,prog:{'farm:0':{easy:true}}})),mode);await p.reload();await p.waitForTimeout(1200);
-await tap(p.getByText('Tap to Play'));await tap(p.getByText('Farm Animals').first());
+await tap(p.getByText('Tap to Play'));await tap(p.locator('button[aria-label="Farm Animals"]'));
 await p.screenshot({path:`${SH}sliders-jigsaw-${tag}.png`});
 await tap(p.getByRole('radio',{name:/Sliders/}));await p.waitForTimeout(500);await p.screenshot({path:`${SH}sliders-soon-${tag}.png`});
 console.log(tag,'slider cards',await p.locator('[role=img][aria-label$=" slider"]').count(),'saved',await p.evaluate(()=>JSON.parse(localStorage.getItem('supersolver.app')).game));

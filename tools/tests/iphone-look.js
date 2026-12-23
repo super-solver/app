@@ -9,7 +9,7 @@ const tap=async(loc,ms=60)=>{const bb=await loc.boundingBox({timeout:4000});awai
 await p.goto('http://localhost:8765/?nosw');await p.waitForTimeout(1200);
 console.log('stage',JSON.stringify(await p.locator('#stage').boundingBox()));
 await tap(p.getByText('Tap to Play'));await p.screenshot({path:SH+'app-iphone-home.png'});
-await tap(p.getByText('Farm Animals').first());await p.waitForTimeout(500);
+await tap(p.locator('button[aria-label="Farm Animals"]'));await p.waitForTimeout(500);
 await tap(p.getByRole('button',{name:/Play Easy/}).first());await p.waitForTimeout(1000);await p.screenshot({path:SH+'app-iphone-puzzle.png'});
 const pc=await p.locator('button[aria-label="Puzzle piece"]').first().boundingBox();console.log('piece on screen px',Math.round(pc.width),Math.round(pc.height));
 await p.setViewportSize({width:393,height:852});await p.waitForTimeout(600);await p.screenshot({path:SH+'app-iphone-portrait.png'});

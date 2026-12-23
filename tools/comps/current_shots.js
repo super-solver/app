@@ -1,15 +1,15 @@
 // Canvas "Current" page (Ross 12-17, Trial Time pattern): screenshots of the live build, one per screen, light and dark.
-// Needs the app served on :8766 at the live commit. Usage: node tools/comps/current_shots.js OUTDIR
-const {chromium}=require('playwright');const fs=require('fs');const OUT=process.argv[2];fs.mkdirSync(OUT,{recursive:true});
+// Needs the LIVE commit served (a git worktree of main), default :8766. Usage: node tools/comps/current_shots.js OUTDIR [light|dark] [port]. Run light and dark at the same time.
+const {chromium}=require('playwright');const fs=require('fs');const OUT=process.argv[2],ONLY=process.argv[3],PORT=process.argv[4]||8766;fs.mkdirSync(OUT,{recursive:true});
 const APP='/home/user/app';
 const prog={};['farm:0','farm:1','farm:2','farm:3','farm:4','farm:5','dogs:0','dogs:1','dogs:2'].forEach(k=>prog[k]={easy:true});
 prog['farm:0']={easy:true,med:true,hard:true,star:true};prog['farm:1']={easy:true,med:true};prog['farm:2']={easy:true,med:true,hard:true};
 const sprog={'farm:0':{easy:true,med:true},'farm:1':{easy:true},'farm:2':{easy:true}};
-const BASE={lv:2,sl5:1,sl6:1,hd2:1,mu2:1,um1:1,musicDef:false,sfx:false,prog,sprog};
+const BASE={lv:2,p24:1,sl3:1,sl5:1,sl6:1,hd2:1,mu2:1,um1:1,musicDef:false,sfx:false,prog,sprog};
 const HIDE='div[style*="ui-monospace"]{display:none !important}';
 (async()=>{const b=await chromium.launch();
 const open=async(mode,extra,dev)=>{const ctx=await b.newContext({viewport:{width:1133,height:744},deviceScaleFactor:2});const p=await ctx.newPage();
- await p.goto('http://localhost:8766/?nosw'+(dev?'&dev':''));await p.evaluate(s=>{localStorage.clear();localStorage.setItem('supersolver.app',JSON.stringify(s));},Object.assign({},BASE,{mode},extra||{}));
+ await p.goto('http://localhost:'+PORT+'/?nosw'+(dev?'&dev':''));await p.evaluate(s=>{localStorage.clear();localStorage.setItem('supersolver.app',JSON.stringify(s));},Object.assign({},BASE,{mode},extra||{}));
  await p.reload();await p.waitForTimeout(1200);await p.addStyleTag({content:HIDE});p.ctx=ctx;return p;};
 const shot=async(p,n,w=500)=>{await p.waitForTimeout(w);await p.screenshot({path:`${OUT}/${n}.png`});console.log(n);};
 const go=async(p,l,w=800)=>{await l.first().click();await p.waitForTimeout(w);};
@@ -20,6 +20,7 @@ const pin=async p=>{for(const d of '1234'){await p.getByRole('button',{name:d,ex
 const devClick=async(p,t,n=1)=>{for(let i=0;i<n;i++){await p.evaluate(t=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent===t);b&&b.click();},t);await p.waitForTimeout(160);}};
 const settings=async p=>{await home(p);await hold(p,p.locator('button[aria-label="Grown-up settings, press and hold"]'),2400);await pin(p);};
 for(const [M,mode] of [['L','light'],['D','dark']]){
+ if(ONLY&&ONLY!==mode)continue;
  let p=await open(mode);await shot(p,`Start-${M}`,300);await home(p);await shot(p,`Home-${M}`);
  await go(p,p.getByRole('radio',{name:'Sliders'}),700);await shot(p,`Home-Sliders-${M}`);await p.ctx.close();
  for(const [k,name] of [['Farm','Farm Animals'],['Dogs','Dogs'],['Pets','Domestic Pets'],['Sea','Sea Creatures']]){
@@ -43,6 +44,7 @@ for(const [M,mode] of [['L','light'],['D','dark']]){
  const keys=Object.keys(pos);for(const kk of keys.slice(0,3)){await cards.nth(pos[kk][0]).click();await p.waitForTimeout(150);await cards.nth(pos[kk][1]).click();await p.waitForTimeout(500);}
  await shot(p,`Match-Play-${M}`,700);for(const kk of keys.slice(3)){await cards.nth(pos[kk][0]).click();await p.waitForTimeout(150);await cards.nth(pos[kk][1]).click();await p.waitForTimeout(500);}
  await shot(p,`Match-Finish-${M}`,1400);await p.ctx.close();
+ for(const z of ['Medium','Big']){p=await open(mode);await pack(p,'Farm Animals');await go(p,p.getByRole('radio',{name:'Match'}),700);await go(p,p.locator(`button[aria-label^="${z}"]`),900);await shot(p,`Match-${z}-${M}`,300);await p.ctx.close();}
  if(M==='D')continue;
  // light only: start-over confirm, gate, PIN, every Settings section, Add a Puzzle sheet, About
  p=await open(mode,{},true);await pack(p,'Farm Animals');await go(p,p.getByRole('button',{name:/^Play Easy/}),1500);await devClick(p,'+1 piece',3);

@@ -10,7 +10,7 @@ const left=async()=>p.locator('text=/left/').first().innerText();
 const target=async(i)=>{const board=await p.locator('div[style*="width: 760px; height: 570px"]').first().boundingBox();const bp=await pieces.nth(i).locator('span').first().evaluate(e=>[e.style.backgroundPosition,e.style.width,e.style.height]);const [px,py]=bp[0].split(' ').map(v=>-parseFloat(v));const w=parseFloat(bp[1]),h=parseFloat(bp[2]);const sc=board.width/760;return [board.x+(px+w/2)*sc+3,board.y+(py+h/2)*sc-2];};
 for(const mode of ['Standard','Left Drag']){
 await p.goto('http://localhost:8765/?nosw');await p.evaluate(m=>localStorage.setItem('supersolver.app',JSON.stringify({pickup:m})),mode);await p.reload();await p.waitForTimeout(1000);
-await tap(p.getByText('Tap to Play'));await tap(p.getByText('Farm Animals').first());await tap(p.getByRole('button',{name:/Play Easy/}).first());await p.waitForTimeout(900);
+await tap(p.getByText('Tap to Play'));await tap(p.locator('button[aria-label="Farm Animals"]'));await tap(p.getByRole('button',{name:/Play Easy/}).first());await p.waitForTimeout(900);
 let bb=await pieces.nth(1).boundingBox();await swipe(bb.x+bb.width/2,bb.y+bb.height/2,bb.x+bb.width/2,bb.y-160);
 console.log(mode,'up-swipe: scrollTop',await tray.evaluate(e=>e.scrollTop),'left',await left());
 if(mode==='Left Drag'){for(let i=0;i<3;i++){bb=await pieces.nth(0).boundingBox();const [tx,ty]=await target(0);await swipe(bb.x+bb.width/2,bb.y+bb.height/2,tx,ty);}

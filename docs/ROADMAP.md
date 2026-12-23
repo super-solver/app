@@ -35,18 +35,18 @@ Updated 21-Dec-2026. Ross sets the order; one step at a time, each one shown wit
 - 0.3.10: packs open per mode (jigsaw Easy solves open jigsaw packs, slider solves slider packs; Match follows jigsaw; packs open before stay open in both); Home Jigsaw / Sliders tab and a 5 × 5 circle grid per pack in level colours; lock card on the pack screen for a mode not open yet; Settings › Unlocks with a Jigsaw and a Sliders line per pack (Unlock, Reset … Progress, Open), Unlock All Packs / Jigsaw / Slider Packs, Relock Packs, Offer Play Again (off: only Next Puzzle); Next goes to the next puzzle still needing Easy, then the lowest level still needed, with the puzzle's face in a circle; Solved chip in the highest level's colour; placed-piece pop-in plays on the right piece.
 - 0.3.11: ribbon no longer flashes when pulled past the last card; Settings always shows the hold time in use (empty = 2 Seconds); Quick Solve (hold the puzzle name 5 s, then the PIN; Settings › Unlocks switch, on while testing); holding Back 3 s asks "Start This Puzzle Over?"; In Progress chip moves right under the Superstar medal; Match card backs: square, stripes to the edge, huge Curious Bird inside the border (P17 D); Match flip has no blank frame; Match finish uses the jigsaw confetti burst.
 - 0.4.0: 24 puzzles in every pack (96 in all, 72 new Draw Things pictures, approved by Ross 12-20); the 6 originals spread through each pack and saved progress, boards and slider games move with their pictures; Match Medium 5 × 4 and Big 6 × 6 open, cards scaled to fit; Supernova cuts only for the 24 originals (hidden level, keeps the cut file small).
+- 0.4.1 (built on the dev branch, waiting for Ross's go): level labels are the same star circles as the Home cards (star + Easy / Medium / Hard; stars only once Superstar opens; a glowing violet star for Supernova); tapping a card's circles on Home opens a progress table with every puzzle and level; Supernova opens on every puzzle of a pack once all of them are solved on Superstar, counted separately for Jigsaw and Sliders; the Match tab appears in a pack after 4 different puzzles are solved there (Jigsaw and Sliders both count); no more brown in dark mode (Farm card, Farm pills and fence, Sea sand); the Farm moon is one real crescent; the iPad top bar should follow a light / dark switch (stage no longer position: fixed, as in Peck & Say).
 
 ## Next, in order
-1. Bonus puzzle per pack (Ross 12-16): once everything in a pack is unlocked, a bonus puzzle opens that shows all of the pack's subjects together in one picture (a panorama with the Curious Bird hidden in it, Ross 12-17). Super secret: never named in the app.
+1. Slider Hint (see Ideas to mock): two hints per puzzle by default, with a Settings switch for no limit (Ross 12-22). Mock first.
+2. Bonus puzzle (put off by Ross 12-22, the pictures take long to make) per pack (Ross 12-16): once everything in a pack is unlocked, a bonus puzzle opens that shows all of the pack's subjects together in one picture (a panorama with the Curious Bird hidden in it, Ross 12-17). Super secret: never named in the app.
 
 ## Ideas to mock (Ross 12-16)
-- Supernova (Ross 12-16, replaces "Superstar in both modes"): opens on every puzzle of a pack once Superstar is solved on all of that pack's puzzles, counted separately for Jigsaw and Sliders.
 - Quick Solve BUILT in 0.3.11 (hold the puzzle name 5 s, PIN; Settings › Unlocks switch). It is ON for testing: switch the default to OFF before the public release (Ross 16-Dec). Back 3 s hold now asks "Start This Puzzle Over?" first.
-- Progress table when the Home circles are tapped (canvas P14, option A, face close-ups).
 - Slider Hint button: plays 5 to 7 solver moves for the child (the next tile or row into place), on every level except Easy (Medium included). At most two hints per puzzle, so it can't replace solving; to explore in the mock: a press-and-hold Grown-Ups Only gate that gives more hints for a frustrated child. Mock first; not started.
 
 ## Match, later (Ross 16-Dec)
-- Match opens in a pack after 4 puzzles in that pack are solved (jigsaw and slider solves both count). Not a hard lock: "the more you play, the more delightful surprises start happening."
+- Match appears in a pack after 4 solved puzzles: built in 0.4.1.
 - Medium 5 × 4 and Big 6 × 6: open since 0.4.0.
 
 ## Polish pass (parked by Ross 15-Dec, build later)
@@ -66,7 +66,7 @@ Updated 21-Dec-2026. Ross sets the order; one step at a time, each one shown wit
 ## Parked
 - Mocked 12-14, not approved for build: Supernova picker on the puzzle card (E M H, star, Supernova coin; subtle orbit when solved). Falling star moved to Polish pass.
 - Supernova: rules, unlock and screens (it unlocks only once Superstar is reached in both Jigsaw and Sliders).
-- Secret 7th puzzle (now the bonus puzzle in Next, item 4).
+- Secret 7th puzzle (now the bonus puzzle in Next).
 - Pack "New Game+" reset.
 - Swipeable Home for more packs.
 - Graykit suggestions (notes/graykit-suggestions.md): the Light / Dark / Follow System wording and the iPad status-bar strip (#topfill). The stage backdrop and scaled-stage guidance landed in Graykit 0.1.6.

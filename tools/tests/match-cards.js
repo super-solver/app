@@ -4,7 +4,7 @@ const {chromium}=require('playwright');const OUT=process.argv[2];
 (async()=>{const b=await chromium.launch();let bad=0;
 for(const mode of ['light','dark']){
  const p=await b.newPage({viewport:{width:1133,height:744},deviceScaleFactor:OUT?2:1});
- await p.goto('http://localhost:8766/?nosw');await p.evaluate(m=>{localStorage.clear();localStorage.setItem('supersolver.app',JSON.stringify({lv:2,sl5:1,sl6:1,hd2:1,mu2:1,um1:1,musicDef:false,mode:m,screen:'pack',pack:'farm',game:'match'}));},mode);
+ await p.goto('http://localhost:8766/?nosw');await p.evaluate(m=>{localStorage.clear();localStorage.setItem('supersolver.app',JSON.stringify({lv:2,sl5:1,sl6:1,hd2:1,mu2:1,um1:1,musicDef:false,mode:m,matchOn:{farm:1},screen:'pack',pack:'farm',game:'match'}));},mode);
  await p.reload();await p.waitForTimeout(1000);const tp=p.getByText('Tap to Play');if(await tp.count()){await tp.first().click();await p.waitForTimeout(700);await p.locator('button[aria-label="Farm Animals"]').click();await p.waitForTimeout(700);}
  await p.getByRole('button',{name:/^Small/}).first().click();await p.waitForTimeout(600);
  const labels=await p.locator('[aria-label="Match cards"] button').evaluateAll(bs=>bs.map(b=>b.getAttribute('aria-label')));await p.waitForTimeout(4400);

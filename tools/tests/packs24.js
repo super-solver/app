@@ -31,7 +31,7 @@ ok(s.prog['farm:4']&&!s.prog['farm:16'],'migration runs only once');
 await p.screenshot({path:SH+'home.png'});
 ok(await p.evaluate(()=>document.querySelectorAll('[aria-label="Farm Animals"]').length>0),'home shows Farm Animals');
 for(const [k,name] of [['farm','Farm Animals'],['dogs','Dogs'],['pets','Domestic Pets'],['sea','Sea Creatures']]){
-  await p.getByText(name,{exact:true}).first().click();await p.waitForTimeout(900);
+  await p.locator('button[aria-label="'+name+'"]').click();await p.waitForTimeout(900);
   await p.screenshot({path:SH+'pack-'+k+'.png'});
   const n=await p.evaluate(()=>document.querySelectorAll('.art').length);
   ok(n>=24,name+': '+n+' pictures on the ribbon');

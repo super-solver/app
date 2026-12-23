@@ -16,7 +16,7 @@ await tap(p.getByRole('button',{name:/Add a Puzzle/}));await tap(p.getByRole('bu
 await tap(p.getByRole('button',{name:/Add a Puzzle/}));const lk=p.getByRole('button',{name:'Press and hold to unlock'});const bb=await lk.boundingBox();await touch('touchStart',bb.x+66,bb.y+66);await p.waitForTimeout(550);await p.screenshot({path:OUT+'gate-2-holding.png'});await p.waitForTimeout(700);await touch('touchEnd');await p.waitForTimeout(600);
 await p.screenshot({path:OUT+'gate-3-pin.png'});console.log('pin after hold',await p.getByText('Enter Your PIN').count());
 // next level after a solve: jigsaw Easy -> Medium (dev solve), slider Easy -> Medium
-await p.goto('http://localhost:8765/?nosw&dev');await seed({});await tap(p.getByText('Farm Animals').first());await tap(p.getByRole('button',{name:'Play Easy'}).first());
+await p.goto('http://localhost:8765/?nosw&dev');await seed({});await tap(p.locator('button[aria-label="Farm Animals"]'));await tap(p.getByRole('button',{name:'Play Easy'}).first());
 await p.getByRole('button',{name:/solve/i}).first().click().catch(()=>{});await p.waitForTimeout(1500);
 await tap(p.getByRole('button',{name:'Back',exact:true}));await p.screenshot({path:OUT+'next-1-jigsaw-ribbon.png'});
 const s=JSON.parse(await p.evaluate(()=>localStorage.getItem('supersolver.app')));console.log('jigsaw sel after easy',s.sel['farm:0'],'play label',await p.getByRole('button',{name:'Play Medium'}).count());

@@ -45,6 +45,8 @@ There are four packs: **Farm**, **Dogs**, **Domestic Pets** and **Sea Creatures*
 | Blue | Medium |
 | Purple | Hard |
 
+Tap the circles to open a table with every puzzle in the pack and the levels solved. Tap anywhere else on the card to open the pack.
+
 The Superstar medal is described in Section 9.
 
 ---
@@ -92,9 +94,9 @@ The same pictures, cut into square tiles with one gap. Slide tiles into the gap 
 
 ## 5. Match
 
-A memory game with the pack's animal faces. Open it from the **Match** tab on a pack screen.
+A memory game with the pack's animal faces. Open it from the **Match** tab on a pack screen. The tab appears once 4 different puzzles in that pack are solved. Jigsaw and Sliders both count.
 
-- **Small**: 12 cards (6 pairs).
+- **Small**: 12 cards (6 pairs). **Medium**: 20 cards (10 pairs). **Big**: 36 cards (18 pairs).
 - The cards show face up for a few seconds, then flip down.
 - Flip two at a time. A pair stays up with a green check.
 - The tray counts **Pairs found** and **Turns**.

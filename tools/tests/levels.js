@@ -21,13 +21,13 @@ await p.reload();await p.waitForTimeout(1200);
 await tap(p.getByText('Tap to Play'));await p.waitForTimeout(400);
 const m=await saved();console.log('migrated',JSON.stringify({lv:m.lv,prog:m.prog,placed:m.placed,rot:m.rot,sel:m.sel}));
 // 2. ribbon: farm:0 card levels
-await tap(p.getByText('Farm Animals').first());await p.waitForTimeout(900);
+await tap(p.locator('button[aria-label="Farm Animals"]'));await p.waitForTimeout(900);
 await p.screenshot({path:SH+'ribbon-levels.png'});
 const card=p.locator('[role=radiogroup]').nth(1);
 console.log('card 1 levels',await p.locator('[role=radio]').evaluateAll(es=>es.slice(2,14).map(e=>e.getAttribute('aria-label'))));
 // 3. piece counts per level (farm:1 has every level open)
 const count=async(pid,d)=>{await p.evaluate(([pid,d])=>{const s=JSON.parse(localStorage.getItem('supersolver.app'));s.sel[pid]=d;s.placed={};localStorage.setItem('supersolver.app',JSON.stringify(s));},[pid,d]);
-  await p.reload();await p.waitForTimeout(1000);await tap(p.getByText('Tap to Play'));await tap(p.getByText('Farm Animals').first());await p.waitForTimeout(700);
+  await p.reload();await p.waitForTimeout(1000);await tap(p.getByText('Tap to Play'));await tap(p.locator('button[aria-label="Farm Animals"]'));await p.waitForTimeout(700);
   await tap(p.getByRole('button',{name:/^Play /}).nth(1));await p.waitForTimeout(1100);
   return [await p.locator('button[aria-label="Puzzle piece"]').count(),await p.locator('h1 + span').first().innerText()];};
 for(const d of ['easy','med','hard','star']){const r=await count('farm:1',d);console.log(d,r);await p.screenshot({path:SH+'play-'+d+'.png'});
@@ -35,7 +35,7 @@ for(const d of ['easy','med','hard','star']){const r=await count('farm:1',d);con
     console.log('star tilted pieces',t);const bb=await p.locator('button[aria-label="Puzzle piece"]').first().boundingBox();await tapXY(bb.x+bb.width/2,bb.y+bb.height/2);console.log('turn buttons',await p.locator('[aria-label*="lockwise"]').count());}}
 // 4. fades: placed counts on Hard 24 and Superstar 35
 const fade=async(d,n)=>{await p.evaluate(([d,n,o])=>{const s=JSON.parse(localStorage.getItem('supersolver.app'));s.sel['farm:1']=d;s.placed={['farm:1|'+d]:o};localStorage.setItem('supersolver.app',JSON.stringify(s));},[d,n,ids(n)]);
-  await p.reload();await p.waitForTimeout(1000);await tap(p.getByText('Tap to Play'));await tap(p.getByText('Farm Animals').first());await p.waitForTimeout(700);
+  await p.reload();await p.waitForTimeout(1000);await tap(p.getByText('Tap to Play'));await tap(p.locator('button[aria-label="Farm Animals"]'));await p.waitForTimeout(700);
   await tap(p.getByRole('button',{name:/^Play /}).nth(1));await p.waitForTimeout(1100);
   const g=await p.getByRole('button',{name:'Guide picture'}).evaluate(e=>e.disabled).catch(()=>'?'),o=await p.getByRole('button',{name:'Piece outlines'}).evaluate(e=>e.disabled).catch(()=>'?');
   const op=await p.evaluate(()=>[...document.querySelectorAll('[class^=art]')].map(e=>getComputedStyle(e).opacity).filter(x=>x!=='1').slice(0,2));

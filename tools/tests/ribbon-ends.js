@@ -5,7 +5,7 @@ const ctx=await b.newContext({viewport:{width:1133,height:744},hasTouch:true});c
 const cdp=await ctx.newCDPSession(p);const touch=async(type,x,y)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:type==='touchEnd'?[]:[{x,y}]});
 const tap=async(l)=>{const bb=await l.boundingBox();await touch('touchStart',bb.x+bb.width/2,bb.y+bb.height/2);await p.waitForTimeout(60);await touch('touchEnd');await p.waitForTimeout(800);};
 await p.goto('http://localhost:8765/?nosw');await p.waitForTimeout(1200);
-await tap(p.getByText('Tap to Play'));await tap(p.getByText('Farm Animals').first());
+await tap(p.getByText('Tap to Play'));await tap(p.locator('button[aria-label="Farm Animals"]'));
 const info=()=>p.evaluate(()=>{const r=document.querySelector('.noscroll[style*="scroll-snap-type: x"]');const bk=document.querySelector('[aria-label="Scroll back"]'),nx=document.querySelector('[aria-label="Scroll for more puzzles"]');return `scroll ${Math.round(r.scrollLeft)}/${r.scrollWidth-r.clientWidth} back ${bk.disabled?'off':'on'} next ${nx.disabled?'off':'on'}`;});
 console.log('start',await info());
 for(let i=0;i<4;i++){await tap(p.getByLabel('Scroll for more puzzles'));console.log('next',await info());}

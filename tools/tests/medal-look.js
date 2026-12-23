@@ -12,9 +12,9 @@ const tap=async(l)=>{const bb=await l.boundingBox();await tapXY(bb.x+bb.width/2,
 const drag=async(sx,sy,tx,ty)=>{await touch('touchStart',sx,sy);await p.waitForTimeout(300);for(let k=1;k<=15;k++){await touch('touchMove',sx+(tx-sx)*k/15,sy+(ty-sy)*k/15);await p.waitForTimeout(20);}await touch('touchEnd');await p.waitForTimeout(600);};
 await p.goto('http://localhost:8765/?nosw');
 const pl={};ids.slice(0,-1).forEach(i=>pl[i]=1);
-await p.evaluate(pl=>localStorage.setItem('supersolver.app',JSON.stringify({lv:2,prog:{'farm:1':{easy:true,med:true,hard:true}},sel:{'farm:1':'star'},placed:{'farm:1|star':pl},pickup:'Standard'})),pl);
+await p.evaluate(pl=>localStorage.setItem('supersolver.app',JSON.stringify({lv:2,p24:1,prog:{'farm:1':{easy:true,med:true,hard:true}},sel:{'farm:1':'star'},placed:{'farm:1|star':pl},pickup:'Standard'})),pl);
 await p.reload();await p.waitForTimeout(1200);
-await tap(p.getByText('Tap to Play'));await tap(p.getByText('Farm Animals').first());await p.waitForTimeout(700);
+await tap(p.getByText('Tap to Play'));await tap(p.locator('button[aria-label="Farm Animals"]'));await p.waitForTimeout(700);
 await tap(p.getByRole('button',{name:/Play/}).nth(1));await p.waitForTimeout(1200);
 const pc=p.locator('button[aria-label="Puzzle piece"]').first();
 const rot=async()=>pc.evaluate(e=>{for(let n=e;n;n=n.firstElementChild){const t=n.style.transform;if(t&&t.includes('rotate'))return parseFloat(t.split('rotate(')[1]);}return 0;});

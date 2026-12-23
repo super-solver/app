@@ -20,6 +20,6 @@ for(const [dev,[w,h]] of Object.entries(sizes))for(const mode of ['light','dark'
  await run('settings',{},async(p,tap)=>{await gear(p,tap);for(const k of '1234')await tap(p.getByRole('button',{name:k,exact:true}).first());});
  const st={};SHAPES['farm:1'].star.slice(0,-1).forEach(x=>st[x.id]=1);
  await run('home',{},home);
- await run('pack',{},async(p,tap)=>{await home(p,tap);await tap(p.getByText('Farm Animals').first());});
+ await run('pack',{},async(p,tap)=>{await home(p,tap);await tap(p.locator('button[aria-label="Farm Animals"]'));});
 }
 await b.close();console.log(bad?'FAIL '+bad:'PASS');process.exit(bad?1:0);})();

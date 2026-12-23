@@ -1,7 +1,9 @@
 html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}
 /* The page color follows the app's own theme (set from Main.js), never the phone's. A layer taller than the screen, so no strip of another color shows at the edges (Peck & Say). */
 #bg{position:absolute;left:-50px;right:-50px;top:-100px;height:calc(100lvh + 300px);z-index:-1;background:var(--bg);pointer-events:none}
-#stage{position:fixed;left:50%;width:1133px;height:744px;transform-origin:50% 50%}
+/* Absolute, as in Peck & Say, never fixed: iPadOS 26 colors the status bar from a fixed element at the top edge and keeps that first color
+   for as long as the same element is there, so after light/dark the bar kept the old look until the app was reopened (Ross 12-22). */
+#stage{position:absolute;left:50%;top:50%;width:1133px;height:744px;transform-origin:50% 50%}
 /* Rounded lettering is Nunito extra bold (Peck & Say). Settings and the PIN pad keep their own lettering. */
 [data-font="round"] :is(span,button,h1,h2,p):not(.ss-set *){font-weight:800 !important}
 
@@ -39,7 +41,18 @@ button:active{transform:scale(.97)}
 .sk > .deco{position:absolute;left:-1133px;top:-744px;width:3399px;height:2232px;z-index:-1;pointer-events:none}
 .sk > .deco svg{display:block}
 .sk .kid [role=radio][aria-checked=true]{background:var(--pill) !important;color:#FFFFFF !important;box-shadow:0 3px 0 rgba(0,0,0,0.22) !important}
-.sk .kid [role=radio][aria-checked=true] svg *{stroke:#FFFFFF}
+.sk .kid [role=radio][aria-checked=true] svg:not(.ld) *{stroke:#FFFFFF}
+/* Supernova picked: violet pill and Play button (canvas P1) */
+.kid [role=radio].nvpill[aria-checked=true],.sk .kid [role=radio].nvpill[aria-checked=true]{background:linear-gradient(135deg,#3B2397,#7C4DFF) !important;box-shadow:0 0 14px rgba(140,100,255,.65) !important}
+.kid button.nvplay{background:linear-gradient(135deg,#5B3FD9,#B04BFF) !important;box-shadow:0 6px 0 #2E1C7A !important}
+/* Home pack card: a full-size button to open the pack, with the progress circles as their own button on top. The whole card gives the press. */
+.pcard{transition:transform .12s ease}.pcard:has(> .pcopen:active){transform:scale(.97)}.pcard > .pcopen:active{transform:none}
+/* Progress table (canvas P14 A) */
+.ptable table{width:100%;border-collapse:collapse}
+.ptable thead th{position:sticky;top:0;z-index:1;background:var(--sheet);padding:2px 0 8px;font-size:13px;font-weight:600;color:var(--muted)}
+.ptable tbody tr{border-top:1px solid var(--line)}.ptable td{text-align:center;padding:0}
+.ptable tbody th{padding:6px 0;text-align:left;font-weight:600;font-size:18px}.ptable tbody th > span{display:flex;align-items:center;gap:12px;white-space:nowrap}
+.ptable tbody i{width:40px;height:40px;border-radius:8px;flex:none;background-repeat:no-repeat}
 .sk .hdr > button{box-shadow:0 4px 0 rgba(0,0,0,0.16) !important}
 .sk .hdr > button[aria-label=Back]{background:var(--hBack) !important;box-shadow:inset 0 0 0 3px var(--hRing),0 4px 0 rgba(0,0,0,0.16) !important}
 .sk .hdr > button[aria-label=Music]{background:var(--hMusic) !important}

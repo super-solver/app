@@ -7,8 +7,8 @@ const touch=async(type,x,y)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoin
 const tapXY=async(x,y,ms=50,wait=120)=>{await touch('touchStart',x,y);await p.waitForTimeout(ms);await touch('touchEnd');await p.waitForTimeout(wait);};
 const tap=async(loc)=>{const bb=await loc.boundingBox();await tapXY(bb.x+bb.width/2,bb.y+bb.height/2,60,500);};
 const left=async()=>(await p.locator('text=/left/').first().innerText());
-const open=async(prog,btn,pick)=>{await p.goto('http://localhost:8765/?nosw');await p.evaluate(pr=>localStorage.setItem('supersolver.app',JSON.stringify({lv:2,prog:pr[0],pickup:pr[1],sel:{'farm:0':'nova'}})),[prog,pick]);await p.reload();await p.waitForTimeout(1000);
- await tap(p.getByText('Tap to Play'));await tap(p.getByText('Farm Animals').first());await p.waitForTimeout(600);await tap(p.getByRole('button',{name:btn}).first());await p.waitForTimeout(1000);};
+const open=async(prog,btn,pick)=>{await p.goto('http://localhost:8765/?nosw');await p.evaluate(pr=>localStorage.setItem('supersolver.app',JSON.stringify({lv:2,p24:1,prog:pr[0],pickup:pr[1],sel:{'farm:0':'nova'}})),[prog,pick]);await p.reload();await p.waitForTimeout(1000);
+ await tap(p.getByText('Tap to Play'));await tap(p.locator('button[aria-label="Farm Animals"]'));await p.waitForTimeout(600);await tap(p.getByRole('button',{name:btn}).first());await p.waitForTimeout(1000);};
 const pieces=p.locator('button[aria-label="Puzzle piece"]');
 const target=async(i)=>{const board=await p.locator('div[style*="width: 760px; height: 570px"]').first().boundingBox();const bp=await pieces.nth(i).locator('span').first().evaluate(e=>[e.style.backgroundPosition,e.style.width,e.style.height]);
  const [px,py]=bp[0].split(' ').map(v=>-parseFloat(v));const w=parseFloat(bp[1]),h=parseFloat(bp[2]);const sc=board.width/760;return [board.x+(px+w/2)*sc+3,board.y+(py+h/2)*sc-2];};
@@ -30,8 +30,8 @@ const far=[tx<board.x+380?board.x+700:board.x+40, ty<board.y+285?board.y+540:boa
 await tapXY(tx,ty,50,700);console.log('right board tap',await left());
 // single tap on a piece in Easy does nothing visible
 await tray.evaluate(e=>e.scrollTop=0);await p.waitForTimeout(300);bb=await pieces.nth(0).boundingBox();await tapXY(bb.x+bb.width/2,bb.y+bb.height/2,50,600);await tapXY(board.x+380,board.y+285,50,500);console.log('single tap + board tap (should not place)',await left());
-// 4. Supernova (hidden, only level with turning; picked through saved sel): single tap selects + turn buttons; double tap keeps selected
-await open({'farm:0':{easy:true,med:true,hard:true}},/Play Supernova/,'Standard');
+// 4. Supernova (only level with turning; open since every Farm puzzle here is solved on Superstar): single tap selects + turn buttons; double tap keeps selected
+await open(Object.fromEntries(Array.from({length:24},(_,i)=>['farm:'+i,{easy:true,med:true,hard:true,star:true}])),/Play Supernova/,'Standard');
 bb=await pieces.nth(0).boundingBox();await tapXY(bb.x+bb.width/2,bb.y+bb.height/2,50,600);console.log('star single tap -> turn btns',await p.locator('[aria-label="Turn clockwise"]').count());
 bb=await pieces.nth(0).boundingBox();await tapXY(bb.x+bb.width/2,bb.y+bb.height/2);await tapXY(bb.x+bb.width/2,bb.y+bb.height/2,50,600);console.log('star double tap -> still selected',await p.locator('[aria-label="Turn clockwise"]').count());
 const deg=async()=>{const t=await pieces.nth(0).evaluate(e=>{for(let n=e;n;n=n.firstElementChild){const t=n.style.transform;if(t&&t.includes('rotate'))return t;}return '';});const m=t.match(/-?\d+/);return m?((+m[0])%360+360)%360:0;};
