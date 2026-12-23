@@ -3,8 +3,9 @@
 Super Solver copies these Peck & Say screens exactly: PIN pad, rotate prompt, Settings (layout, rows, Backup page), Check for Updates button, version footer, About layout.
 Every Super Solver change to them is listed here, newest first, so Peck & Say can follow (or say why not). Peck & Say keeps its own log in its docs/SHARED-SCREENS.md; read it before every Super Solver release.
 
-## 0.4.1 (not released yet)
+## 0.4.1 (22-Dec-2026)
 - `#stage` is `position: absolute` again, the same as Peck & Say. It was `fixed`, and iPadOS 26 colors the top bar from a fixed element that touches the top edge and keeps that color until relaunch. Peck & Say: nothing to do; keep the stage `absolute`.
+- Peck & Say 0.3.9 and 0.3.10 checked: strip changes only, nothing to copy.
 - New progress table (Super Solver only) uses the About window (`.gk-scrim` / `.gk-about` / `.gk-close`).
 - Seen, not changed: the `.gk-scrim` tint behind every window is a warm brown (`rgba(40,34,28,.45)`), also in dark. A neutral tint for dark belongs in Graykit, so both apps get it.
 
