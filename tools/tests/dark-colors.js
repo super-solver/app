@@ -32,6 +32,7 @@ const PIX=`async(b64)=>{const brown=${BROWN};const im=new Image();im.src='data:i
  const N=6,hit={};let n=0;for(let y=0;y+N<=c.height;y+=N)for(let X=0;X+N<=c.width;X+=N){let all=1;for(let j=0;j<N&&all;j++)for(let i=0;i<N;i++){const k=((y+j)*c.width+X+i)*4;if(!brown(d[k],d[k+1],d[k+2])){all=0;break;}}if(all){n++;const k=(y*c.width+X)*4,q=[d[k],d[k+1],d[k+2]].join(',');(hit[q]=hit[q]||{n:0,at:[X,y]}).n++;}}
  return {pct:+(100*n*N*N/(c.width*c.height)).toFixed(2),top:Object.entries(hit).sort((a,b)=>b[1].n-a[1].n).slice(0,3).map(([q,o])=>q+' at '+o.at.join(','))};}`;
 let bad=0;const seen=[],warm={},allowed=new Set();
+const holdDots=async p=>{const q=await p.locator('.pdots').first().boundingBox();await p.mouse.move(q.x+q.width/2,q.y+q.height/2);await p.mouse.down();await p.waitForTimeout(2150);await p.mouse.up();await p.waitForTimeout(600);};
 (async()=>{const b=await chromium.launch();const lab=await (await b.newContext()).newPage();
 const open=async(save,o={})=>{const ctx=await b.newContext({viewport:{width:1133,height:744},deviceScaleFactor:1,...o.ctx});const p=await ctx.newPage();p.setDefaultTimeout(8000);p.on('pageerror',e=>{bad++;console.log('FAIL page error '+e.message);});
  await p.goto('http://localhost:'+PORT+'/?nosw&dev');await p.evaluate(s=>{localStorage.clear();localStorage.setItem('supersolver.app',JSON.stringify(s));},Object.assign({},BASE,save));await p.reload();
@@ -65,7 +66,7 @@ const packJob=([k,name])=>async()=>{
  await click(p,p.locator('[aria-label="Tile 8"]'),800);await measure(p,k+' slider, shine');await p.waitForTimeout(3200);await measure(p,k+' slider, solved');await p.context().close();};
 const jobs=[...PACKS.map(packJob),
 async()=>{let p=await open({},{start:true});await measure(p,'start');await click(p,p.getByText('Tap to Play'),900);await measure(p,'home, jigsaw, locked packs');await click(p,p.getByRole('radio',{name:'Sliders'}));await measure(p,'home, sliders');
- await click(p,p.locator('button[aria-label="Farm Animals progress"]'));await measure(p,'progress table');await click(p,p.locator('.gk-close'));
+ await holdDots(p);await measure(p,'progress table');await click(p,p.locator('.gk-close'));
  await click(p,p.locator('[aria-label="Super Solver. Press and hold for About."]'),400);await measure(p,'home, bird says hi');await hold(p,p.locator('[aria-label="Super Solver. Press and hold for About."]'),2400);await measure(p,'About');await p.context().close();
  p=await open({allJ:true,allS:true,plain:true});await measure(p,'plain home');await click(p,p.locator('button[aria-label="Farm Animals"]'),900);await measure(p,'plain pack');await click(p,btn(p,/^Play Medium/).or(btn(p,/^Play Easy/)),1300);await measure(p,'plain jigsaw');await p.context().close();},
 async()=>{let p=await open({});await click(p,btn(p,/^My Puzzles/),900);await measure(p,'My Puzzles, empty');await click(p,btn(p,/Add a Puzzle/));await measure(p,'Grown-Ups Only');
@@ -86,7 +87,7 @@ async()=>{const all={};for(let i=0;i<24;i++)all['farm:'+i]=L4;let p=await open({
  p=await open({});await click(p,p.locator('button[aria-label="Farm Animals"]'),900);await click(p,p.getByRole('radio',{name:'Match'}));const cards=p.locator('[role=grid] > button');await click(p,btn(p,/^Small/),600);const lab=await cards.evaluateAll(e=>e.map(x=>x.getAttribute('aria-label')));await p.waitForTimeout(4200);
  const pos={};lab.forEach((l,i)=>(pos[l]=pos[l]||[]).push(i));for(const [a,c] of Object.values(pos)){await cards.nth(a).click();await p.waitForTimeout(150);await cards.nth(c).click();await p.waitForTimeout(550);}await p.waitForTimeout(1400);await measure(p,'match, all pairs found');await p.context().close();
  p=await open({},{start:true,ctx:{viewport:{width:744,height:1133},hasTouch:true,isMobile:true}});await measure(p,'turn sideways prompt');await p.context().close();
- p=await open({},{ctx:{viewport:{width:844,height:390}}});await click(p,p.locator('button[aria-label="Farm Animals progress"]'));await measure(p,'iPhone, progress table and side bars');await p.context().close();}];
+ p=await open({},{ctx:{viewport:{width:844,height:390}}});await holdDots(p);await measure(p,'iPhone, progress table and side bars');await p.context().close();}];
 const only=process.env.ONLY?process.env.ONLY.split(',').map(Number):null;const q=jobs.map((j,i)=>[j,i]).filter(([,i])=>!only||only.includes(i));
 await Promise.all([0,1,2,3].map(async()=>{while(q.length){const [j,i]=q.shift();try{await j();}catch(e){bad++;console.log('FAIL job '+i+' stopped: '+String(e.message).split('\n').slice(0,4).join(' '));}}}));
 await b.close();console.log('\n'+seen.length+' dark screens and states measured');if(allowed.size)console.log('Warm on purpose:\n  '+[...allowed].join('\n  '));

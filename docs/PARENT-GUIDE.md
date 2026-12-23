@@ -45,7 +45,7 @@ There are four packs: **Farm**, **Dogs**, **Domestic Pets** and **Sea Creatures*
 | Blue | Medium |
 | Purple | Hard |
 
-Tap the circles to open a table with every puzzle in the pack and the levels solved. Tap anywhere else on the card to open the pack.
+Press and hold anywhere on an open pack's card for 2 seconds to open a table with every puzzle in the pack and the levels solved. A quick tap opens the pack.
 
 The Superstar medal is described in Section 9.
 

@@ -124,6 +124,15 @@ class Component extends DCLogic {
   chirp(){if(!this.S().sfx)return;const ac=this.ac();if(!ac)return;const t=ac.currentTime+0.02;[[0,2300,3600],[0.14,2500,3900]].forEach(([d,f0,f1])=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(f0,t+d);o.frequency.exponentialRampToValueAtTime(f1,t+d+0.06);o.frequency.exponentialRampToValueAtTime(f0+300,t+d+0.1);g.gain.setValueAtTime(0.0001,t+d);g.gain.exponentialRampToValueAtTime(0.22,t+d+0.015);g.gain.exponentialRampToValueAtTime(0.0001,t+d+0.11);o.connect(g);g.connect(ac.destination);o.start(t+d);o.stop(t+d+0.12);});}
   aboutBackdrop(){if(Date.now()-(this._abUpAt||0)<500)return;this.setState({about:false});}
   aboutUp(){clearTimeout(this._abT);if(this._abLong){this._abLong=false;this._abUpAt=Date.now();}if(this.S().abHeld)this.setState({abHeld:false});}
+  // An open pack's card on Home (Ross 12-23): a quick tap anywhere opens the pack; a 2 s hold anywhere opens its progress table.
+  // A touch opens the pack from touchend: iPadOS may send no click after a slow press, and preventDefault keeps a late click off the next screen.
+  cardDown(e,k){if(e&&e.button>0)return;clearTimeout(this._cdT);this._cdLong=false;try{e.currentTarget.setPointerCapture(e.pointerId);}catch(_){}
+    this._cdT=setTimeout(()=>{const s=this.S();if(s.screen!=='home'||s.pinOpen||s.about)return;this._cdLong=true;this.setState({table:k});},2000);}
+  cardUp(){clearTimeout(this._cdT);if(this._cdLong){this._cdLong=false;this._cdUpAt=Date.now();}}
+  cardHeld(){return this._cdLong||Date.now()-(this._cdUpAt||0)<500;}
+  cardTouchEnd(e,open){if(e.cancelable)e.preventDefault();const held=this.cardHeld();this.cardUp();if(held)return;const t=e.changedTouches[0],b=e.currentTarget.getBoundingClientRect();
+    if(t&&t.clientX>=b.left&&t.clientX<=b.right&&t.clientY>=b.top&&t.clientY<=b.bottom)open();}
+  cardClick(open){if(!this.cardHeld())open();}
   // Which look a state shows: a change of skin (pack, Home, Plain) crossfades like the light/dark switch (setMode).
   skinOf(s){if(s.plain)return 'plain';const sc=s.screen;return (sc==='pack'||sc==='puzzle'||sc==='slider'||sc==='finish'||sc==='match')?skinId(s.pack):'crayon';}
   setState(patch,cb){
@@ -506,16 +515,17 @@ class Component extends DCLogic {
     const hn=hsl?this.easyCountS(st.sprog):n;
     v.packs=PACKS.map(pk=>{const open=this.packOpenM(pk,st,hm);
       const dots=[];for(let i=0;i<25;i++){const l=i<pk.items.length?this.topLevel(pk.k+':'+i,hsl):'';dots.push({l:l,op:i===24?0:(i<pk.items.length?1:0.3)});}
-      return {progress:()=>this.setState({table:pk.k}),progAria:pk.name+' progress',face:'art/face-'+pk.k+'.jpg',open:()=>{if(!open)return;this.setState({screen:'pack',pack:pk.k,newPack:st.newPack===pk.k?null:st.newPack});},locked:!open,isOpen:open,aria:open?pk.name:pk.name+', locked',cls:st.newPack===pk.k&&open?'newpack':'',
+      const openPack=()=>{if(!open)return;this.setState({screen:'pack',pack:pk.k,newPack:st.newPack===pk.k?null:st.newPack});};
+      return {cardDown:(e)=>{if(open)this.cardDown(e,pk.k);},cardUp:()=>this.cardUp(),cardEnd:(e)=>this.cardTouchEnd(e,openPack),cardClick:()=>this.cardClick(openPack),progAria:pk.name+' progress',holdAria:open?'Press and hold for the progress table':undefined,face:'art/face-'+pk.k+'.jpg',locked:!open,isOpen:open,aria:open?pk.name:pk.name+', locked',cls:st.newPack===pk.k&&open?'newpack':'',
         bg:open?'var(--'+pk.k+')':'var(--soft)',ring:open?'inset 0 0 0 4px var(--'+pk.k+'e), var(--sh)':'inset 0 0 0 3px var(--line)',fg:open?'var(--ink)':'var(--muted)',
         disc:open?(dk?'rgba(255,255,255,0.14)':'rgba(255,255,255,0.6)'):'var(--track)',gOp:open?1:0.35,gFilter:open?'none':'grayscale(1)',
         is_farm:pk.k==='farm',is_pets:pk.k==='pets',is_sea:pk.k==='sea',is_dogs:pk.k==='dogs',name:pk.name,dots:dots,needText:'Solve '+Math.max(0,pk.at-hn)+' more to open'};});
-    // Progress table (Ross 12-16, canvas P14 A, 0.4.1): tap a pack's circles. Follows the Jigsaw / Sliders tab. Secrets: the Superstar column shows only once one is
+    // Progress table (Ross 12-16, canvas P14 A, 0.4.1): hold a pack's card for 2 s (0.4.4; a tap opens the pack). Follows the Jigsaw / Sliders tab. Secrets: the Superstar column shows only once one is
     // open in the pack (its cell only where open), the Supernova column only once Supernova is open there. The bonus puzzle is never named.
     v.table=null;if(sc==='home'&&st.table){const T=this.packOf(st.table),dn=(x,d)=>hsl?this.sdone(x,d):this.done(x,d);const ids=T.items.map((_,i)=>T.k+':'+i);const nv=this.novaOpen(T.k,hsl);
       const cols=['easy','med','hard'].concat(ids.some(x=>dn(x,'hard'))?['star']:[]).concat(nv?['nova']:[]);let k=1;try{const w=this._root.getBoundingClientRect().width/1133;if(w<.75)k=1/w;}catch(e){}
       const D=40;v.table={name:T.name,face:'art/face-'+T.k+'.jpg',sub:(hsl?'Sliders':'Jigsaw')+' · '+ids.filter(x=>this.topLevel(x,hsl)).length+' of '+ids.length+' solved',cols:cols.map(d=>({d:d,n:DIFFS[d].long})),zoom:k.toFixed(3),maxH:Math.floor((744-40)/k)+'px',colW:cols.length>4?'76px':'92px',
-        close:()=>this.setState({table:null}),rows:T.items.map((nm,i)=>{const [cx,cy,fw]=facePt(T.k,i),W=D/fw,H=W*.75;return {name:nm,cls:ART[ids[i]]||'',bs:W.toFixed(1)+'px '+H.toFixed(1)+'px',bp:(-(cx*W-D/2)).toFixed(1)+'px '+(-(cy*H-D/2)).toFixed(1)+'px',
+        close:()=>this.setState({table:null}),backdrop:()=>{if(!this.cardHeld())this.setState({table:null});},rows:T.items.map((nm,i)=>{const [cx,cy,fw]=facePt(T.k,i),W=D/fw,H=W*.75;return {name:nm,cls:ART[ids[i]]||'',bs:W.toFixed(1)+'px '+H.toFixed(1)+'px',bp:(-(cx*W-D/2)).toFixed(1)+'px '+(-(cy*H-D/2)).toFixed(1)+'px',
           cells:cols.map(d=>({l:dn(ids[i],d)?d:'',show:d!=='star'||dn(ids[i],'hard'),aria:DIFFS[d].long+(dn(ids[i],d)?' solved':' not solved yet')}))};})};}
     {const L=st.mine||[];v.mineLocked=false;v.mineSub=L.length?(L.length===1?'1 puzzle':L.length+' puzzles'):'Ask a grown-up to add a puzzle';v.mineAria=L.length?'My Puzzles, '+v.mineSub:'My Puzzles, ask a grown-up to add a puzzle';
       v.mineThumbs=L.slice(-4).reverse().map(m=>'art-mine-'+m.id);v.openMine=()=>this.setState({screen:'pack',pack:'mine'});}
@@ -737,10 +747,10 @@ ${v.isHome ? html`<div class="pk-fade kid" style="flex: 1; min-height: 0; displa
 <div style="flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr) 150px; gap: 18px">
 ${(v.packs || []).map((p) => html`
 <div class=${'pcard ' + p?.cls} style="position: relative; border-radius: 32px; background: ${p?.bg}; box-shadow: ${p?.ring}; display: flex; flex-direction: column; align-items: center; justify-content: ${p?.isOpen ? 'flex-start' : 'center'}; padding-top: ${p?.isOpen ? '34px' : '0'}; gap: ${p?.isOpen ? '12px' : '16px'}; color: ${p?.fg}">
-<button class="pcopen" onClick=${p?.open} disabled=${p?.locked} aria-label=${p?.aria} style="position: absolute; inset: 0; border-radius: 32px"></button>
+<button class="pcopen" onClick=${p?.cardClick} onPointerDown=${p?.cardDown} onPointerUp=${p?.cardUp} onPointerCancel=${p?.cardUp} onTouchEnd=${p?.cardEnd} onContextMenu=${(e)=>e.preventDefault()} disabled=${p?.locked} aria-label=${p?.aria} aria-description=${p?.holdAria} style="touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; position: absolute; inset: 0; border-radius: 32px"></button>
 <div style="pointer-events: none; width: 180px; height: 180px; border-radius: 90px; background: ${p?.disc}; display: flex; align-items: center; justify-content: center; position: relative"><div role="img" aria-hidden="true" style="width: 164px; height: 164px; border-radius: 82px; background: url(${p?.face}) center / cover no-repeat; box-shadow: 0 0 0 5px #FFFFFF, 0 6px 16px rgba(var(--shade),0.18); opacity: ${p?.gOp}; filter: ${p?.gFilter}"></div>${p?.locked ? html`<span style="position: absolute; width: 64px; height: 64px; border-radius: 32px; background: var(--card); box-shadow: var(--sh); color: var(--muted); display: flex; align-items: center; justify-content: center"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5" style="fill: currentColor"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3" style="fill: none; stroke: currentColor; stroke-width: 2.6px"></path></svg></span>` : null}</div>
 <span style="pointer-events: none; position: relative; font-size: 28px; font-weight: 700; text-align: center; line-height: 1.1">${p?.name}</span>
-${p?.isOpen ? html`<button onClick=${p?.progress} aria-label=${p?.progAria} style="position: relative; margin-top: -10px; padding: 12px; border-radius: 20px; display: grid; grid-template-columns: repeat(5, 18px); gap: 5px">${(p?.dots || []).map((d) => html`<${LevelDot} l=${d.l} size=${18} op=${d.op}/>`)}</button>` : null}
+${p?.isOpen ? html`<div class="pdots" role="img" aria-label=${p?.progAria} style="pointer-events: none; position: relative; margin-top: -10px; padding: 12px; border-radius: 20px; display: grid; grid-template-columns: repeat(5, 18px); gap: 5px">${(p?.dots || []).map((d) => html`<${LevelDot} l=${d.l} size=${18} op=${d.op}/>`)}</div>` : null}
 ${p?.locked ? html`<span style="pointer-events: none; position: relative; height: 34px; padding: 0 14px; border-radius: 17px; background: var(--chip); color: var(--chipInk); display: flex; align-items: center; font-size: 15px; font-weight: 700">${p?.needText}</span>` : null}
 </div>
 `)}
@@ -862,7 +872,7 @@ ${v.mpErr ? html`<div style="padding: 12px 16px; border-radius: var(--radius-md)
 </div>
 <div style="display: flex; justify-content: flex-end; align-items: center; gap: 12px"><button onClick=${v.mpCancel} style="height: 52px; padding: 0 22px; font-size: 18px; color: var(--muted)">Cancel</button><button onClick=${v.mpMake} aria-disabled=${v.mpReady ? 'false' : 'true'} style="height: 56px; padding: 0 32px; border-radius: var(--radius-xl); background: #3D6B4C; color: #FFFFFF; font-size: 20px; font-weight: 700; opacity: ${v.mpGoOp}">${v.mpGoLabel}</button></div>
 </div></div>` : null}
-${v.table ? html`<div class="gk-scrim gk-scrim--stage pk-fade" data-theme=${v.aboutDark ? 'dark' : 'light'} onClick=${v.table.close}>
+${v.table ? html`<div class="gk-scrim gk-scrim--stage pk-fade" data-theme=${v.aboutDark ? 'dark' : 'light'} onClick=${v.table.backdrop}>
 <div class="gk-about ptable" role="dialog" aria-modal="true" aria-label="${v.table.name} progress" onClick=${(e) => e.stopPropagation()} style="zoom: ${v.table.zoom}; width: 700px; max-width: none; max-height: ${v.table.maxH}; gap: 12px; padding: 26px 32px 18px">
 <button class="gk-close" onClick=${v.table.close} aria-label="Close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"></path></svg></button>
 <div style="flex: none; display: flex; align-items: center; gap: 14px"><span aria-hidden="true" style="width: 52px; height: 52px; border-radius: 26px; background: url(${v.table.face}) center / cover; box-shadow: 0 0 0 3px #FFFFFF"></span><div style="text-align: left"><div style="font-size: 26px; font-weight: 700; line-height: 1.1">${v.table.name}</div><div style="font-size: 15px; color: var(--muted)">${v.table.sub}</div></div></div>

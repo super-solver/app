@@ -4,6 +4,7 @@ const {chromium}=require('playwright');const OUT=process.argv[2];if(OUT)require(
 let bad=0;const ok=(n,c,x)=>{if(!c)bad++;console.log((c?'ok   ':'FAIL ')+n+(c||x===undefined?'':' -> '+JSON.stringify(x)));};
 const BASE={lv:2,p24:1,um1:1,sl3:1,sl5:1,sl6:1,hd2:1,mu2:1,musicDef:false,sfx:false,mode:'light'};
 const L4={easy:true,med:true,hard:true,star:true};const full=(k,lv,not)=>{const o={};for(let i=0;i<24;i++)if(i!==not)o[k+':'+i]=Object.assign({},lv);return o;};
+const holdDots=async p=>{const q=await p.locator('.pdots').first().boundingBox();await p.mouse.move(q.x+q.width/2,q.y+q.height/2);await p.mouse.down();await p.waitForTimeout(2150);await p.mouse.up();await p.waitForTimeout(600);};
 (async()=>{const b=await chromium.launch();
 const open=async(save,vp,dev)=>{const ctx=await b.newContext({viewport:vp||{width:1133,height:744},deviceScaleFactor:OUT?2:1});const p=await ctx.newPage();p.on('pageerror',e=>ok('no page error',false,e.message));
  await p.goto('http://localhost:8766/?nosw'+(dev?'&dev':''));await p.evaluate(s=>localStorage.setItem('supersolver.app',JSON.stringify(s)),Object.assign({},BASE,save));await p.reload();await p.waitForTimeout(900);await p.getByText('Tap to Play').click();await p.waitForTimeout(500);return p;};
@@ -49,13 +50,13 @@ async()=>{ // Match by sliders where jigsaw is locked; reset keeps it
 async()=>{ // table
  const prog={'farm:0':L4,'farm:1':{easy:true,med:true},'farm:2':{easy:true,med:true,hard:true},'farm:3':{easy:true}};
  let p=await open({prog,sprog:{'farm:0':{easy:true}}});const tb=()=>p.evaluate(()=>{const d=document.querySelector('.ptable');return d&&{t:d.innerText,h:[...d.querySelectorAll('thead th')].map(x=>x.textContent),r:d.querySelectorAll('tbody tr').length};});
- await p.locator('button[aria-label="Farm Animals progress"]').click();await p.waitForTimeout(500);let t=await tb();ok('table opens, 24 rows',t&&t.r===24,t);ok('Superstar column shown once open',t.h.join()===',Easy,Medium,Hard,Superstar',t.h);ok('never names Supernova or a bonus',!/Supernova|bonus/i.test(t.t));ok('count',/Jigsaw · 4 of 24 solved/.test(t.t),t.t.slice(0,60));
+ await holdDots(p);await p.waitForTimeout(500);let t=await tb();ok('table opens, 24 rows',t&&t.r===24,t);ok('Superstar column shown once open',t.h.join()===',Easy,Medium,Hard,Superstar',t.h);ok('never names Supernova or a bonus',!/Supernova|bonus/i.test(t.t));ok('count',/Jigsaw · 4 of 24 solved/.test(t.t),t.t.slice(0,60));
  ok('Superstar cell blank where locked',await p.evaluate(()=>{const r=document.querySelectorAll('.ptable tbody tr');return !r[1].children[4].children.length&&!!r[2].children[4].children.length;}));await shot(p,'table');
  const st=await p.evaluate(async()=>{const d=document.querySelector('.ptable .noscroll');d.scrollTop=600;await new Promise(r=>setTimeout(r,200));const a=d.getBoundingClientRect(),h=d.querySelector('thead th:nth-child(2)').getBoundingClientRect();return [d.scrollTop,Math.abs(a.top-h.top)];});ok('scrolls, header sticks',st[0]>100&&st[1]<2,st);await shot(p,'table-scrolled');
  await p.locator('.ptable .gk-close').click();await p.waitForTimeout(300);ok('X closes',!(await tb()));await p.getByRole('radio',{name:'Sliders'}).click();await p.waitForTimeout(400);
- await p.locator('button[aria-label="Farm Animals progress"]').click();await p.waitForTimeout(400);t=await tb();ok('slider table follows the tab, no Superstar',/Sliders · 1 of 24/.test(t.t)&&t.h.join()===',Easy,Medium,Hard',t.h);await p.mouse.click(20,400);await p.waitForTimeout(300);ok('tap outside closes',!(await tb()));
+ await holdDots(p);await p.waitForTimeout(400);t=await tb();ok('slider table follows the tab, no Superstar',/Sliders · 1 of 24/.test(t.t)&&t.h.join()===',Easy,Medium,Hard',t.h);await p.mouse.click(20,400);await p.waitForTimeout(300);ok('tap outside closes',!(await tb()));
  await farm(p);ok('card still opens the pack',await p.locator('h1').first().textContent()==='Farm Animals');await p.context().close();
- p=await open({prog:full('farm',L4)},{width:844,height:390});await p.locator('button[aria-label="Farm Animals progress"]').click();await p.waitForTimeout(500);t=await tb();ok('Supernova column once open',t.h.includes('Supernova'));
+ p=await open({prog:full('farm',L4)},{width:844,height:390});await holdDots(p);await p.waitForTimeout(500);t=await tb();ok('Supernova column once open',t.h.includes('Supernova'));
  const bx=await p.locator('.ptable').boundingBox();ok('table fits iPhone',bx.y>=0&&bx.y+bx.height<=390&&bx.x>=0&&bx.x+bx.width<=844,bx);await shot(p,'table-iphone');await p.context().close();},
 ];
 await Promise.all([0,1].map(async w=>{for(let i=w;i<jobs.length;i+=2)await jobs[i]();}));
