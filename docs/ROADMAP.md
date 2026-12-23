@@ -66,6 +66,7 @@ Updated 23-Dec-2026. Ross sets the order; one step at a time, each one shown wit
 - Smoother transitions everywhere, better fades on the slider win (Ross 16-Dec).
 - Superstar medal shimmer: the wipe should travel fully off the medal (today it stops at the right edge, then vanishes abruptly) (Ross 15-Dec).
 - "New Best Record!": a cheerful notice when the player beats their best (fewest moves for each slider puzzle and level, fewest turns for each Match size and pack); the best is saved (Ross 16-Dec).
+- Reduced motion: when the device asks for it, the win screens show a subtle still celebration instead of nothing (Ross 12-23).
 - Home with more than 4 packs needs the swipeable Home first (Home is a fixed 4-tile grid today).
 
 ## Notes for later

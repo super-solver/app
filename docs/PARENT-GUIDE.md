@@ -210,4 +210,5 @@ Press and hold the **Super Solver** title for 2 seconds to see the version, cred
 - **Stuck in portrait.** Turn off Rotation Lock in Control Center.
 - **Pieces are hard to place.** Raise **Snap Sensitivity**, or try another **Pick Up Pieces** style.
 - **Sliders are too hard.** Turn on **Slider Nudge** and the number helper. Turn off **Slide a Whole Row** if whole lines move by surprise.
+- **No celebrations after a win.** Reduced motion is probably on. iPad: **Settings › Accessibility › Motion › Reduce Motion**. Windows: **Settings › Accessibility › Visual Effects › Animation Effects** (celebrations need this one on).
 - **Progress vanished.** Clearing Safari website data also clears the app's data. Restore from a backup file.
