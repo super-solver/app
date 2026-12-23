@@ -7,11 +7,11 @@ Every Super Solver change to them is listed here, newest first, so Peck & Say ca
 - Settings › Sliders: new "Limit Hints" switch. Super Solver only.
 - Grown-Ups Only: also opened by More Hints on a slider, with its own sentence, then the PIN. Same look. Peck & Say: nothing to do.
 
-## 0.4.2 (not released yet)
+## 0.4.2 (23-Dec-2026)
 - Dark mode only: the tint behind every window (PIN, Grown-Ups Only, Add a Puzzle, About, Start This Puzzle Over?, progress table) is navy `rgba(16,22,36,.45)`, the "Please wait" navy, in place of Graykit's brown `rgba(40,34,28,.45)`. One rule in css/app.css; the Graykit files are unchanged. Light is unchanged.
 - Dark mode only: the sheet and lock button shadows on those windows are black, not brown `rgba(40,30,20,…)`.
 - Settings › Sliders: "Slider Spin" is now "Slider Start Flip" (Ross 12-23). Super Solver only.
-- Peck & Say: should follow the dark tint and shadows. Best place for the tint is a dark `.gk-scrim` in Graykit; Super Solver then drops its own rule.
+- Peck & Say 0.3.10 checked: nothing new to copy. It should follow the dark tint and shadows. Best place for the tint is a dark `.gk-scrim` in Graykit; Super Solver then drops its own rule.
 
 ## 0.4.1 (22-Dec-2026)
 - `#stage` is `position: absolute` again, the same as Peck & Say. It was `fixed`, and iPadOS 26 colors the top bar from a fixed element that touches the top edge and keeps that color until relaunch. Peck & Say: nothing to do; keep the stage `absolute`.
