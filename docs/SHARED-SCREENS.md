@@ -3,6 +3,10 @@
 Super Solver copies these Peck & Say screens exactly: PIN pad, rotate prompt, Settings (layout, rows, Backup page), Check for Updates button, version footer, About layout.
 Every Super Solver change to them is listed here, newest first, so Peck & Say can follow (or say why not). Peck & Say keeps its own log in its docs/SHARED-SCREENS.md; read it before every Super Solver release.
 
+## 0.4.4 (not released yet)
+- Settings › Unlocks: Relock Packs says which packs it locks and which stay open, and has no button when nothing would lock. New Test Solves row with Undo Test Solves. Super Solver only.
+- Quick Solve: a small choice window after the PIN, in the look of the confirm window. Super Solver only.
+
 ## 0.4.3 (23-Dec-2026)
 - Settings › Sliders: new "Limit Hints" switch. Super Solver only.
 - Grown-Ups Only: also opened by More Hints on a slider, with its own sentence, then the PIN. Same look. Peck & Say: nothing to do.

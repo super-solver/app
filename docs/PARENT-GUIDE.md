@@ -36,6 +36,7 @@ There are four packs: **Farm**, **Dogs**, **Domestic Pets** and **Sea Creatures*
 - Every **3 Easy puzzles solved** opens the next pack.
 - Jigsaw and Sliders count separately. Solving Easy jigsaws opens jigsaw packs. Solving Easy sliders opens slider packs.
 - A locked pack card says how many more Easy solves it needs.
+- Grown-up shortcut: press and hold a locked pack for 5 seconds, then enter the PIN. That opens the pack for the game the **Jigsaw / Sliders** switch is on. **Relock Packs** (Section 9) locks it again.
 
 **Progress on Home.** Each pack card shows a grid of circles, one per puzzle. A circle fills in when its puzzle is solved. Its color shows the highest level solved:
 
@@ -87,8 +88,8 @@ The same pictures, cut into square tiles with one gap. Slide tiles into the gap 
 - **Undo** steps back one move. **Start Over** returns to the same mix-up.
 - The **eye** button (Peek) shows the finished picture for a moment.
 - The **number** button shows big ghosted numbers on each tile.
-- **Hint** (every level except Easy) plays the next 5 to 7 moves while the other tiles dim. The dots on the button show the hints left. The moves count, and each hint adds 2 more. Start Over does not give hints back.
-- When both hints are used, the button says **More Hints**. A grown-up holds the lock and enters the PIN to add 2 more.
+- **Hint** (every level except Easy) plays until one block of the picture is done, while the other tiles dim. The block is 2 × 2 tiles on Medium and 3 × 2 (either way up) on the harder levels. That takes about 10 seconds. Each puzzle has 1 hint, shown by the dot on the button. The moves count, and the hint adds 1 more. Start Over does not give the hint back.
+- When the hint is used, the button says **More Hints**. A grown-up holds the lock and enters the PIN to add 1 more. **Settings › Sliders › Limit Hints** turns the limit off.
 - **Slider Nudge**: after a pause, a tile that can move wiggles toward the gap.
 - The tray counts moves.
 
@@ -174,7 +175,9 @@ For checking unlocks without playing every puzzle.
 
 1. On a puzzle screen, press and hold the **puzzle name** in the header for 5 seconds.
 2. Enter the PIN.
-3. The current level counts as solved.
+3. Choose **Solve This Level**, or **Solve Whole Pack** to mark every puzzle in the pack as solved up to Superstar, in Jigsaw or in Sliders, whichever is on screen. Solve Whole Pack asks first.
+
+**Settings › Unlocks › Undo Test Solves** takes a Solve Whole Pack back. Real progress stays, and so does anything solved since.
 
 Turn it on or off under **Settings › Unlocks › Quick Solve**. It is on in this test build and will be off by default in the release.
 
@@ -190,7 +193,7 @@ Under **Settings › Unlocks**:
   - **Unlock** opens a locked pack.
   - **Reset Progress…** clears that pack's progress for that mode, after a confirm.
 - **Unlock All Packs**, **Unlock All Jigsaw Packs** and **Unlock All Slider Packs** open packs without solving puzzles.
-- **Relock Packs** appears after a hand unlock. It locks the packs you opened by hand again. Earned packs and progress stay.
+- **Relock Packs** appears after a hand unlock. It locks the packs you opened by hand again, and names them. Packs earned with Easy solves stay open, and the row says which. When every pack is earned there is nothing to lock, so the button is not shown.
 - **Offer Play Again** (off by default). Off means the solved screen shows only **Next Puzzle**, so children finish every Easy before coming back for harder levels. On adds **Play Again**.
 
 **About**

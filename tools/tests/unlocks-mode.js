@@ -39,7 +39,7 @@ let s=await saved();ok(!s.prog['dogs:0']&&!s.prog['dogs:1']&&!s.placed['dogs:1|m
 ok(await main.getByText('Done ✓').count()===1,'Done ✓ after reset');await shot('unlocks-done');
 await main.getByRole('button',{name:'Unlock Sliders'}).first().click();await p.waitForTimeout(250);
 s=await saved();ok(s.extraS&&s.extraS.dogs===1,'Unlock Sliders on Dogs');
-ok(await main.getByText('Locks again every pack opened with an Unlock button',{exact:false}).count()===1,'Relock Packs row after a hand unlock');
+ok(await main.getByText('Locks the packs you opened by hand',{exact:false}).count()===1,'Relock Packs row after a hand unlock');
 await main.getByRole('button',{name:'Unlock All Jigsaw Packs'}).click();await p.waitForTimeout(250);s=await saved();ok(s.allJ===true&&!s.allS,'Unlock All Jigsaw Packs');
 await main.evaluate(e=>e.scrollTop=e.scrollHeight);await p.waitForTimeout(200);await shot('unlocks-bottom');
 await main.getByRole('button',{name:'Relock Packs'}).click();await p.waitForTimeout(250);s=await saved();ok(!s.allJ&&!s.allS&&!Object.keys(s.extraJ).length&&!Object.keys(s.extraS).length,'Relock Packs clears hand unlocks');

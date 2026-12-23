@@ -9,16 +9,17 @@ const page=async(extra,mode)=>{const p=await b.newPage({viewport:{width:1133,hei
  await p.locator('button[aria-label="Farm Animals"]').click();await p.waitForTimeout(700);return p;};
 const hold=async(p,loc,ms)=>{const bb=await loc.boundingBox();await p.mouse.move(bb.x+bb.width/2,bb.y+bb.height/2);await p.mouse.down();await p.waitForTimeout(ms);await p.mouse.up();await p.waitForTimeout(400);};
 const pin=async p=>{for(const d of '1234'){await p.getByRole('button',{name:d,exact:true}).click();await p.waitForTimeout(80);}await p.waitForTimeout(900);};
+const one=async p=>{await p.getByRole('button',{name:'Solve This Level'}).click();await p.waitForTimeout(400);};
 const shot=async(p,n)=>{if(OUT)await p.screenshot({path:OUT+'/'+n+'.png'});};
 // jigsaw quick solve
 let p=await page({});await p.getByRole('button',{name:/^Play Easy/}).first().click();await p.waitForTimeout(1500);
 const h1=p.locator('.hdr h1').first();await hold(p,h1,2000);ok(!(await p.getByRole('button',{name:'1',exact:true}).count()),'short hold does nothing');
 await hold(p,h1,5300);ok(await p.getByRole('button',{name:'1',exact:true}).count()>0,'5 s hold on name opens PIN');await shot(p,'qs-1-pin');
-await pin(p);await p.waitForTimeout(1500);const prog=await p.evaluate(()=>JSON.parse(localStorage.getItem('supersolver.app')).prog);
+await pin(p);await one(p);await p.waitForTimeout(1500);const prog=await p.evaluate(()=>JSON.parse(localStorage.getItem('supersolver.app')).prog);
 ok(prog&&prog['farm:0']&&prog['farm:0'].easy,'PIN solves Cow Easy');await shot(p,'qs-2-solved');await p.close();
 // slider quick solve
 p=await page({game:'sliders'});await p.getByRole('button',{name:/^Play Easy/}).first().click();await p.waitForTimeout(4500);
-await hold(p,p.locator('.hdr h1').first(),5300);await pin(p);await p.waitForTimeout(2500);
+await hold(p,p.locator('.hdr h1').first(),5300);await pin(p);await one(p);await p.waitForTimeout(2500);
 const sp=await p.evaluate(()=>JSON.parse(localStorage.getItem('supersolver.app')).sprog);ok(sp&&sp['farm:0']&&sp['farm:0'].easy,'slider Quick Solve solves Cow Easy slider');await p.close();
 // switch off
 p=await page({quickSolve:false});await p.getByRole('button',{name:/^Play Easy/}).first().click();await p.waitForTimeout(1500);
