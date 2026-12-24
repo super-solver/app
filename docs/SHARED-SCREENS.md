@@ -3,6 +3,9 @@
 Super Solver copies these Peck & Say screens exactly: PIN pad, rotate prompt, Settings (layout, rows, Backup page), Check for Updates button, version footer, About layout.
 Every Super Solver change to them is listed here, newest first, so Peck & Say can follow (or say why not). Peck & Say keeps its own log in its docs/SHARED-SCREENS.md; read it before every Super Solver release.
 
+## 0.4.5 (not released yet)
+- Keyboard: iPadOS can keep reporting the smaller `visualViewport.height`, or leave the page scrolled, after the keyboard has closed. `fit()` now keeps its size until the full height is back (`keepSize` in js/keyboard.js) and the page scroll goes back to 0. Peck & Say: its `fit()` reads the same height, so check it wherever it has a text field.
+
 ## 0.4.4 (23-Dec-2026)
 - Peck & Say 0.3.10 checked: nothing new to copy.
 - Settings › Unlocks: Relock Packs says which packs it locks and which stay open, and has no button when nothing would lock. New Test Solves row with Undo Test Solves. Super Solver only.

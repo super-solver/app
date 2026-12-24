@@ -72,7 +72,8 @@ button:active{transform:scale(.97)}
 .mthumb-in{animation:mthumb-in 1.6s ease-in-out both}@keyframes mthumb-in{from{opacity:0}}
 /* Typing with the on-screen keyboard open: js/keyboard.js */
 [data-kb-sheet]{transition:translate .22s ease-out}
-.kb [data-kb-sheet]{translate:0 var(--kb-y,0px)}
+/* Moves at once, before the keyboard is up: Safari scrolls the page for a field it still finds behind the keyboard. Slides on the way back. */
+.kb [data-kb-sheet]{translate:0 var(--kb-y,0px);transition:none}
 .kb [data-kb-foot]{position:absolute;right:28px;top:var(--kb-foot);width:var(--kb-w);margin-top:0 !important;flex-direction:column-reverse;align-items:stretch !important;gap:10px !important}
 .kb [data-kb-foot] > span,.kb .mpcancel{display:none}
 .kb .mpnote,.kb .mpnote ~ *{visibility:hidden}
