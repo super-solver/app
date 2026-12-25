@@ -3,6 +3,10 @@
 Super Solver copies these Peck & Say screens exactly: PIN pad, rotate prompt, Settings (layout, rows, Backup page), Check for Updates button, version footer, About layout.
 Every Super Solver change to them is listed here, newest first, so Peck & Say can follow (or say why not). Peck & Say keeps its own log in its docs/SHARED-SCREENS.md; read it before every Super Solver release.
 
+## 0.4.6 (not released yet)
+- Page: `#stage` sits in a new `#view` (absolute, inset 0, overflow clip), and `#bg` no longer reaches past the right and bottom edges (a shadow paints there). `overflow:hidden` on html and body hides overflow but iOS can still scroll it: it did, to center a text field, and left the page there. Peck & Say has the same #stage and #bg, so check it wherever it has a text field.
+- Settings › My Puzzles: temporary line of numbers beside + Add a Puzzle. Super Solver only.
+
 ## 0.4.5 (24-Dec-2026)
 - Keyboard: iPadOS can keep reporting the smaller `visualViewport.height`, or leave the page scrolled, after the keyboard has closed. `fit()` now keeps its size until the full height is back (`keepSize` in js/keyboard.js) and the page scroll goes back to 0. Peck & Say: its `fit()` reads the same height, so check it wherever it has a text field.
 

@@ -45,12 +45,18 @@ const top0 = () => {
   if (window.scrollY || window.scrollX || d.scrollTop || document.body.scrollTop) { window.scrollTo(0, 0); d.scrollTop = 0; document.body.scrollTop = 0; }
 };
 
+// Temporary (0.4.6), until the keyboard is confirmed on Ross's iPad and iPhone: one line of numbers beside + Add a Puzzle, once a field has been used.
+// It shows where the device says the page is, at its farthest while typing and 2 seconds after. Drawn by [data-kb-report] in css/app.css.
+let far = '';
+const spot = () => { const r = document.getElementById('stage').getBoundingClientRect(), n = Math.round, d = document.scrollingElement || root; return [n(window.scrollX) + ',' + n(window.scrollY), vv ? n(vv.offsetLeft) + ',' + n(vv.offsetTop) + ' ' + n(vv.width) + 'x' + n(vv.height) + ' @' + (+vv.scale.toFixed(2)) : '-', window.innerWidth + 'x' + window.innerHeight, d.scrollWidth + 'x' + d.scrollHeight, n(r.left) + ',' + n(r.top)].join(' | '); };
+const report = () => root.style.setProperty('--kb-report', JSON.stringify('Typing: ' + far + '\\a After: ' + spot()).replace('\\\\a', '\\a'));
+
 export function watchKeyboard(fit) {
   const clear = () => { clearTimeout(timer); later.forEach(clearTimeout); later = []; };
   const cut = () => { if (was && window.innerWidth === was.w && navigator.maxTouchPoints > 0 && height() < was.h - 1) was.cut = true; };
   // Put everything back. Checked again for 2 seconds, because Safari reports the closed keyboard late and in any order.
   const back = () => { root.classList.remove('kb'); top0(); fit(); };
-  const settle = () => { clear(); back(); later = [60, 200, 500, 1000, 2000].map((ms) => setTimeout(() => { if (!shown() || !field) back(); }, ms)); };
+  const settle = () => { clear(); back(); later = [60, 200, 500, 1000, 2000].map((ms) => setTimeout(() => { if (!shown() || !field) back(); if (ms === 2000) report(); }, ms)); };
   const done = () => { cut(); field = null; guess = 0; clearInterval(watch); settle(); };
   const start = (el) => {
     clear();
@@ -58,7 +64,7 @@ export function watchKeyboard(fit) {
     field = el; guess = navigator.maxTouchPoints > 0 ? 1 : 0; place();
     timer = setTimeout(() => { guess = 0; if (shown()) place(); else settle(); }, 900);   // no keyboard came up (one is attached): back to normal
     // Safari sends no blur for a field that is taken away while in use (the window closes)
-    clearInterval(watch); watch = setInterval(() => { if (field && (!field.isConnected || document.activeElement !== field) && !leaving) done(); }, 250);
+    clearInterval(watch); watch = setInterval(() => { if (field && shown()) far = spot(); if (field && (!field.isConnected || document.activeElement !== field) && !leaving) done(); }, 250);
   };
   let leaving = false;
   document.addEventListener('focusin', (e) => { if (e.target.matches && e.target.matches(TEXT)) { leaving = false; start(e.target); } });

@@ -1,6 +1,10 @@
 html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}
 /* The page color follows the app's own theme (set from Main.js), never the phone's. A layer taller than the screen, so no strip of another color shows at the edges (Peck & Say). */
-#bg{position:absolute;left:-50px;right:-50px;top:-100px;height:calc(100lvh + 300px);z-index:-1;background:var(--bg);pointer-events:none}
+#bg{position:absolute;left:-50px;right:0;top:-100px;bottom:0;box-shadow:0 0 0 300px var(--bg);z-index:-1;background:var(--bg);pointer-events:none}
+/* Nothing may reach past the right or bottom edge of the page, or the page can scroll, hidden overflow or not. iOS then scrolls to center the field being
+   typed in and leaves the page there: everything sat 186 px to the left until the device was turned (Ross 12-24, iPhone and iPad). So the stage is clipped
+   here (windows tint 300 px past it), and #bg paints past the edges with a shadow, which doesn't count. Checked by tools/tests/no-page-scroll.js. */
+#view{position:absolute;inset:0;overflow:hidden;overflow:clip}
 /* Shadows and the tint behind every window: warm in light, black or navy in dark, so no brown shows on the navy (Ross 12-23).
    Write shadows as rgba(var(--shade),.2), never rgba(40,30,20,.2). The navy is the one behind "Please wait" (js/busy.js).
    Graykit's .gk-scrim is brown in both themes: drop that rule here once Graykit has a dark one. Checked by tools/tests/dark-colors.js. */
@@ -78,3 +82,4 @@ button:active{transform:scale(.97)}
 .kb [data-kb-foot] > span,.kb .mpcancel{display:none}
 .kb .mpnote,.kb .mpnote ~ *{visibility:hidden}
 #mp-name::placeholder{color:var(--muted2);opacity:1}
+[data-kb-report]{align-self:center;margin-left:18px;font-size:12px;line-height:1.5;color:var(--muted);white-space:pre}[data-kb-report]::after{content:var(--kb-report)}
