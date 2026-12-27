@@ -18,7 +18,7 @@ const run=(dev,vp,ua)=>async()=>{const c=await b.newContext({viewport:vp,hasTouc
  await p.locator('#mp-name').tap();await p.waitForTimeout(100);await p.evaluate(()=>{const q=document.getElementById('mp-name').getBoundingClientRect(),d=document.scrollingElement;d.scrollLeft=q.left+q.width/2-innerWidth/2;d.scrollTop=41;});await room('Add a Puzzle while typing');
  await p.evaluate(()=>{const q=document.getElementById('mp-name').getBoundingClientRect(),d=document.scrollingElement;d.scrollLeft=q.left+q.width/2-innerWidth/2;d.scrollTop=41;});
  await p.keyboard.press('Enter');await p.waitForTimeout(400);await p.getByRole('button',{name:'Make & Add Another'}).click();await p.getByText('Choose a picture from Photos or Files').waitFor();await p.waitForTimeout(700);await p.getByRole('button',{name:'Done'}).click();await p.waitForTimeout(2200);
- ok(dev+': after submitting, Settings is where it was',await look()===a,[a,await look()]);const line=await p.evaluate(()=>getComputedStyle(document.querySelector('[data-kb-report]'),'::after').content);ok(dev+': the numbers line shows',/After: 0,0/.test(line),line);
+ ok(dev+': after submitting, Settings is where it was',await look()===a,[a,await look()]);
  if(OUT)await p.screenshot({path:OUT+'/noscroll-'+dev.replace(/\W+/g,'-')+'.png'});await c.close();};
 let b;(async()=>{b=await chromium.launch();const ph=devices['iPhone 15'].userAgent;
 await Promise.all([run('iPhone Pro Max',{width:956,height:440},ph),run('iPhone small',{width:667,height:375},ph),run('iPad mini',{width:1133,height:744}),run('iPad Pro',{width:1376,height:1032})].map(f=>f().catch(e=>ok('run',false,String(e.message).slice(0,300)))));

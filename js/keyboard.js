@@ -4,6 +4,11 @@
 // (.kb rules in css/app.css).
 const TEXT = 'input:not([type]),input[type=text],input[type=search],textarea';
 const root = document.documentElement, vv = window.visualViewport;
+// Devices where the field leaves its window while typing and sits, wide, just above the keyboard (.kb-bar rules in css/app.css), and the height the keyboard
+// takes there with the bar iOS puts on it. Measured on Ross's iPhone (12-26): it never said the keyboard was up, so the window stayed and the field was hidden.
+// To turn it on for another device add its class from index.html: 'dev-ipad' or 'dev-other', with the height measured there.
+const BAR = { 'dev-iphone': 282 };
+const taken = () => BAR[Object.keys(BAR).find((d) => root.classList.contains(d))] || 0;
 const SHUT = 80;   // a smaller loss of height than this is not a keyboard
 let field = null, timer = 0, guess = 0, later = [], watch = 0;
 // The screen as it was before the keyboard: its width and height, and whether the keyboard took some of it (cut).
@@ -22,9 +27,21 @@ export const keepSize = () => {
   was = null; return false;
 };
 
+// All sizes in real pixels, then turned into the stage's own (it is scaled).
+const placeBar = (block) => {
+  const top = vv ? vv.offsetTop : 0, w = Math.min(800, window.innerWidth - 156), h = 52;
+  const line = Math.min(was.h - taken(), shown() ? top + vv.height : Infinity), y = Math.max(30, line - 12 - h);
+  if (!root.classList.contains('kb-bar')) root.style.setProperty('--nf-gap', block.offsetHeight + 'px');
+  const b = block.getBoundingClientRect(), s = b.width / block.offsetWidth || 1, set = (k, v) => root.style.setProperty('--nf-' + k, (v / s).toFixed(1) + 'px');
+  set('x', (window.innerWidth - w) / 2 - b.left); set('y', y - b.top); set('w', w); set('dx', -b.left); set('dy', -b.top); set('dw', window.innerWidth); set('dh', window.innerHeight);
+  root.style.setProperty('--nf-px', (1 / s).toFixed(4) + 'px'); root.classList.add('kb-bar');
+};
+
 const place = () => {
   if (!field) return;
   const sheet = field.closest('[data-kb-sheet]'); if (!sheet) return;
+  if (!was) was = { w: window.innerWidth, h: window.innerHeight, cut: false };   // turned while typing: fit() has let go of the old size
+  if (taken()) { placeBar(field.closest('[data-kb-field]')); return; }
   const top = vv ? vv.offsetTop : 0, open = shown();
   // before the keyboard is up, move for the tallest one, so the system has no reason to scroll the page
   const bottom = open ? top + vv.height : guess ? was.h * .42 : 0;
@@ -45,26 +62,20 @@ const top0 = () => {
   if (window.scrollY || window.scrollX || d.scrollTop || document.body.scrollTop) { window.scrollTo(0, 0); d.scrollTop = 0; document.body.scrollTop = 0; }
 };
 
-// Temporary (0.4.6), until the keyboard is confirmed on Ross's iPad and iPhone: one line of numbers beside + Add a Puzzle, once a field has been used.
-// It shows where the device says the page is, at its farthest while typing and 2 seconds after. Drawn by [data-kb-report] in css/app.css.
-let far = '';
-const spot = () => { const r = document.getElementById('stage').getBoundingClientRect(), n = Math.round, d = document.scrollingElement || root; return [n(window.scrollX) + ',' + n(window.scrollY), vv ? n(vv.offsetLeft) + ',' + n(vv.offsetTop) + ' ' + n(vv.width) + 'x' + n(vv.height) + ' @' + (+vv.scale.toFixed(2)) : '-', window.innerWidth + 'x' + window.innerHeight, d.scrollWidth + 'x' + d.scrollHeight, n(r.left) + ',' + n(r.top)].join(' | '); };
-const report = () => root.style.setProperty('--kb-report', JSON.stringify('Typing: ' + far + '\\a After: ' + spot()).replace('\\\\a', '\\a'));
-
 export function watchKeyboard(fit) {
   const clear = () => { clearTimeout(timer); later.forEach(clearTimeout); later = []; };
   const cut = () => { if (was && window.innerWidth === was.w && navigator.maxTouchPoints > 0 && height() < was.h - 1) was.cut = true; };
   // Put everything back. Checked again for 2 seconds, because Safari reports the closed keyboard late and in any order.
-  const back = () => { root.classList.remove('kb'); top0(); fit(); };
-  const settle = () => { clear(); back(); later = [60, 200, 500, 1000, 2000].map((ms) => setTimeout(() => { if (!shown() || !field) back(); if (ms === 2000) report(); }, ms)); };
+  const back = () => { root.classList.remove('kb', 'kb-bar'); top0(); fit(); };
+  const settle = () => { clear(); back(); later = [60, 200, 500, 1000, 2000].map((ms) => setTimeout(() => { if (!field || (!shown() && !taken())) back(); }, ms)); };
   const done = () => { cut(); field = null; guess = 0; clearInterval(watch); settle(); };
   const start = (el) => {
     clear();
     if (!keepSize()) { fit(); was = { w: window.innerWidth, h: height(), cut: false }; }
     field = el; guess = navigator.maxTouchPoints > 0 ? 1 : 0; place();
-    timer = setTimeout(() => { guess = 0; if (shown()) place(); else settle(); }, 900);   // no keyboard came up (one is attached): back to normal
+    timer = setTimeout(() => { guess = 0; if (shown() || taken()) place(); else settle(); }, 900);   // no keyboard came up (one is attached): back to normal
     // Safari sends no blur for a field that is taken away while in use (the window closes)
-    clearInterval(watch); watch = setInterval(() => { if (field && shown()) far = spot(); if (field && (!field.isConnected || document.activeElement !== field) && !leaving) done(); }, 250);
+    clearInterval(watch); watch = setInterval(() => { if (field && (!field.isConnected || document.activeElement !== field) && !leaving) done(); }, 250);
   };
   let leaving = false;
   document.addEventListener('focusin', (e) => { if (e.target.matches && e.target.matches(TEXT)) { leaving = false; start(e.target); } });
@@ -83,9 +94,9 @@ export function watchKeyboard(fit) {
   document.addEventListener('click', () => { if (outside && field && document.activeElement === field) field.blur(); outside = false; });
   const move = () => {
     if (!field) { if (later.length || (was && was.cut)) back(); return; }
-    if (was && window.innerWidth !== was.w) { was = null; fit(); was = { w: window.innerWidth, h: window.innerHeight, cut: false }; }   // turned while typing
+    if (!was || window.innerWidth !== was.w) { was = null; fit(); was = { w: window.innerWidth, h: window.innerHeight, cut: false }; }   // turned while typing
     cut();
-    if (shown() || guess) place(); else if (!leaving) settle();   // closed with its hide key: the field is still in use, the screen goes back
+    if (shown() || guess || taken()) place(); else if (!leaving) settle();   // closed with its hide key: the field is still in use, the screen goes back
   };
   if (vv) { vv.addEventListener('resize', move); vv.addEventListener('scroll', move); }
   window.addEventListener('scroll', () => { if (!field || (!shown() && !guess)) top0(); });

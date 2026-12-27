@@ -3,6 +3,10 @@
 Super Solver copies these Peck & Say screens exactly: PIN pad, rotate prompt, Settings (layout, rows, Backup page), Check for Updates button, version footer, About layout.
 Every Super Solver change to them is listed here, newest first, so Peck & Say can follow (or say why not). Peck & Say keeps its own log in its docs/SHARED-SCREENS.md; read it before every Super Solver release.
 
+## 0.4.7 (not released yet)
+- iPhone: a text field opens wide just above the keyboard while typing (`placeBar` in js/keyboard.js, `.kb-bar` in css/app.css). In a home screen app on Ross's iPhone the keyboard is not reported to the page, so a field in the lower half stays hidden. Peck & Say: use the same wherever it has a text field.
+- Settings › My Puzzles: the temporary line of numbers is gone.
+
 ## 0.4.6 (26-Dec-2026)
 - Page: `#stage` sits in a new `#view` (absolute, inset 0, overflow clip), and `#bg` no longer reaches past the right and bottom edges (a shadow paints there). `overflow:hidden` on html and body hides overflow but iOS can still scroll it: it did, to center a text field, and left the page there. Peck & Say has the same #stage and #bg, so check it wherever it has a text field.
 - Settings › My Puzzles: temporary line of numbers beside + Add a Puzzle. Super Solver only.

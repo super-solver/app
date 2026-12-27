@@ -82,4 +82,8 @@ button:active{transform:scale(.97)}
 .kb [data-kb-foot] > span,.kb .mpcancel{display:none}
 .kb .mpnote,.kb .mpnote ~ *{visibility:hidden}
 #mp-name::placeholder{color:var(--muted2);opacity:1}
-[data-kb-report]{align-self:center;margin-left:18px;font-size:12px;line-height:1.5;color:var(--muted);white-space:pre}[data-kb-report]::after{content:var(--kb-report)}
+/* iPhone: the field itself, wide, just above the keyboard, with everything behind it dimmed. Places come from placeBar in js/keyboard.js; --nf-px is one real pixel. */
+.kb-bar [data-kb-field]{position:relative;z-index:9;min-height:var(--nf-gap)}
+.kb-bar [data-kb-field]::before{content:"";position:absolute;left:var(--nf-dx);top:var(--nf-dy);width:var(--nf-dw);height:var(--nf-dh);background:rgba(10,14,24,.62)}
+.kb-bar [data-kb-field] label{position:absolute;left:calc(var(--nf-x) + 22*var(--nf-px));top:calc(var(--nf-y) - 24*var(--nf-px));font-size:calc(15*var(--nf-px)) !important;color:#FFFFFF !important;pointer-events:none}
+.kb-bar [data-kb-field] input{position:absolute;left:var(--nf-x);top:var(--nf-y);width:var(--nf-w);height:calc(52*var(--nf-px)) !important;font-size:calc(22*var(--nf-px)) !important;padding:0 calc(20*var(--nf-px)) !important;border:calc(2*var(--nf-px)) solid #5B8FD6 !important;border-radius:calc(26*var(--nf-px)) !important;outline:none}
