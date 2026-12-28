@@ -135,7 +135,7 @@ The My Puzzles card on Home shows up to 4 of your pictures in a random order. Wi
 | --- | --- |
 | Jigsaw | Pick Up Pieces (Standard, Double-Tap, Left Drag), Snap Sensitivity (Low, Medium, High) |
 | Sliders | Slider Start Flip, Slider Nudge, Limit Hints, Slide a Whole Row, Drag Tiles |
-| Sound | Music on/off, Music Track (Cozy, Magic or LoFi 1), volume, the Wow sound for solved puzzles |
+| Sound | Music on/off, Shuffle Tracks (random order), Music Track (LoFi 1, Cozy or Magic), volume, the Wow sound for solved puzzles |
 | Appearance | Light, Dark or Follow System; Playful or Plain theme; Lettering |
 | Unlocks | Pack controls and switches (see Section 9) |
 | My Puzzles | Add, edit, re-crop, rename or delete your own puzzles |
