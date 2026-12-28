@@ -22,7 +22,7 @@ Adding it from another browser gives a plain letter icon instead of the app icon
 - Home shows the picture packs and **My Puzzles**.
 - The **Jigsaw / Sliders** switch at the top of Home picks the game. The packs and progress circles follow it.
 
-**Turn the device sideways.** In portrait, the app asks you to rotate.
+**Rotate the device to landscape.** In portrait, the app asks you to.
 
 **Privacy.** Everything stays on the device: progress, settings and your own pictures. There are no accounts, ads or tracking.
 

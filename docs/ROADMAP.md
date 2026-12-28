@@ -56,6 +56,7 @@ Updated 27-Dec-2026. Ross sets the order; one step at a time, each one shown wit
   - Match card backs are a tone of each look's own background (`mb` in js/skins.js), Plain included.
   - The arrows in the piece tray show again right after a puzzle opens.
 - 0.5.2: third music track, LoFi 1 by R89 (Ross 12-28), a seamless 20-bar loop, and the default track (a saved Cozy moves to it once). Settings › Sound › Shuffle Tracks plays all tracks in random order: each for whole loops, 3 to 5 minutes, then a fade (off by default). Tests: tools/tests/lofi.js, tools/tests/shuffle.js.
+- 0.5.3 (ready, not released): Graykit 0.1.8, new rotate prompt wording: "Rotate Your iPhone / iPad / Device" and "Super Solver only works in landscape orientation." (Ross 12-28).
 
 ## Next, in order (Ross 12-23)
 1. PC (Chrome) and Android support. Read from the code, not yet tried on a real device:

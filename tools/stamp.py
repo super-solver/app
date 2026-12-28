@@ -12,7 +12,7 @@ from zoneinfo import ZoneInfo
 # Release date in Pacific time, DD-MMM-YYYY (Peck & Say eb8eefb)
 day = datetime.datetime.now(ZoneInfo('America/Los_Angeles')).strftime('%d-%b-%Y')
 
-SKIP = {'sw.js', 'README.md', 'LICENSE', 'CHANGELOG.md', 'tokens.json'}
+SKIP = {'sw.js', 'README.md', 'LICENSE', 'CHANGELOG.md', 'tokens.json', 'STATUS-BAR.md'}
 files = []
 for top in ['index.html', 'manifest.webmanifest', 'css', 'js', 'graykit', 'icons', 'art', 'data', 'sounds']:
     if os.path.isfile(top):

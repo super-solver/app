@@ -87,7 +87,7 @@ async()=>{const all={};for(let i=0;i<24;i++)all['farm:'+i]=L4;let p=await open({
  await click(p,btn(p,/^Play Supernova/),1300);await measure(p,'Supernova jigsaw');await dev(p,'Solve puzzle');await p.waitForTimeout(2600);await measure(p,'medal, Supernova celebration');await p.context().close();
  p=await open({});await click(p,p.locator('button[aria-label="Farm Animals"]'),900);await click(p,p.getByRole('radio',{name:'Match'}));const cards=p.locator('[role=grid] > button');await click(p,btn(p,/^Small/),600);const lab=await cards.evaluateAll(e=>e.map(x=>x.getAttribute('aria-label')));await p.waitForTimeout(4200);
  const pos={};lab.forEach((l,i)=>(pos[l]=pos[l]||[]).push(i));for(const [a,c] of Object.values(pos)){await cards.nth(a).click();await p.waitForTimeout(150);await cards.nth(c).click();await p.waitForTimeout(550);}await p.waitForTimeout(1400);await measure(p,'match, all pairs found');await p.context().close();
- p=await open({},{start:true,ctx:{viewport:{width:744,height:1133},hasTouch:true,isMobile:true}});await measure(p,'turn sideways prompt');await p.context().close();
+ p=await open({},{start:true,ctx:{viewport:{width:744,height:1133},hasTouch:true,isMobile:true}});await measure(p,'rotate prompt');await p.context().close();
  p=await open({},{ctx:{viewport:{width:844,height:390}}});await holdDots(p);await measure(p,'iPhone, progress table and side bars');await p.context().close();}];
 const only=process.env.ONLY?process.env.ONLY.split(',').map(Number):null;const q=jobs.map((j,i)=>[j,i]).filter(([,i])=>!only||only.includes(i));
 await Promise.all([0,1,2,3].map(async()=>{while(q.length){const [j,i]=q.shift();try{await j();}catch(e){bad++;console.log('FAIL job '+i+' stopped: '+String(e.message).split('\n').slice(0,4).join(' '));}}}));
