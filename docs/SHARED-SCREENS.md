@@ -3,6 +3,10 @@
 Super Solver copies these Peck & Say screens exactly: PIN pad, rotate prompt, Settings (layout, rows, Backup page), Check for Updates button, version footer, About layout.
 Every Super Solver change to them is listed here, newest first, so Peck & Say can follow (or say why not). Peck & Say keeps its own log in its docs/SHARED-SCREENS.md; read it before every Super Solver release.
 
+## 0.5.2 (28-Dec-2026)
+- Settings › Sound: new Shuffle Tracks switch, a third track (LoFi 1 by R89, the default) and its credit in the line below the tracks and in About. Super Solver only.
+- Peck & Say 0.3.10: no push since the last check, nothing new to copy.
+
 ## 0.5.0
 - Peck & Say 0.3.10 checked again: nothing new to copy. PIN, Grown-Ups Only, rotate prompt and Settings are unchanged.
 - About and the progress table open with a small pop and shrink away on close (`.wpop` in css/app.css, `closing()` in js/moves.js). Layout unchanged. Peck & Say: optional for its About.
