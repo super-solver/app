@@ -1,8 +1,8 @@
 # Super Solver roadmap
 
-Updated 28-Dec-2026. Ross sets the order; one step at a time, each one shown with screenshots before it ships.
+Updated 27-Dec-2026. Ross sets the order; one step at a time, each one shown with screenshots before it ships.
 
-## Shipped (live up to 0.4.7)
+## Shipped (live up to 0.5.0)
 - 0.1.0 to 0.1.10: jigsaw app on GitHub Pages: 4 packs × 6 puzzles, Easy/Medium/Hard, snap, guide, music, light/dark, grown-up PIN and Settings copied from Peck & Say, Jigsaw/Sliders toggle (Sliders "Coming soon").
 - 0.1.11 to 0.1.13: Graykit base colours; playful skins (Crayon + Farm/Pets/Sea/Dogs, light and dark), Playful/Plain look.
 - 0.1.14: My Puzzles (own photos, on the device only).
@@ -42,7 +42,7 @@ Updated 28-Dec-2026. Ross sets the order; one step at a time, each one shown wit
 - 0.4.5: Add a Puzzle goes back to its place when the keyboard closes, however it is closed (Ross 12-23, on his iPad the layout stayed moved). The screens keep their size until the full height is back, and the page scroll is always reset (js/keyboard.js). Test: tools/tests/keyboard-close.js.
 - 0.4.6: the page has nowhere to scroll any more (Ross 12-24, iPhone and iPad: after typing a puzzle name everything stayed shifted until the device was turned). iOS scrolled the page sideways to center the name field, and the windows' tint reaching past the edges made that a valid place to stay. The stage is now clipped (#view in css/app.css). Test: tools/tests/no-page-scroll.js.
 - 0.4.7: on iPhone the Puzzle Name field opens wide, just above the keyboard, with the sheet dimmed behind it (Ross 12-26: it was hidden behind the iOS bar). One line per device in js/keyboard.js (`BAR`) turns it on elsewhere; it needs that device's keyboard height from a screenshot. The temporary line of numbers is gone: the sideways shift is confirmed fixed. Test: tools/tests/name-bar.js.
-- 0.5.0 (ready, not released): polish pass (Ross 12-27, canvas P21 to P25).
+- 0.5.0: polish pass (Ross 12-27, canvas P21 to P25).
   - New Best Record!: Sliders keep the lowest moves for every puzzle at every level, Match the fewest turns for every pack and board size (js/best.js, saved as `best`). The first solve only saves, a tie is no new best, Quick Solve never counts.
   - Screen transitions (js/moves.js): a pack opens in a circle out of its card, the picture grows into the board, hops to its place when solved, Next Puzzle turns like a page, Match cards are dealt, tabs slide, About / progress table / Quick Solve pop open and shut. Going back lands on the card you came from. PIN, Grown-Ups Only and Settings are unchanged, as in Peck & Say.
   - Superstar medal: a soft band of light that leaves the medal completely, then rests.

@@ -3,7 +3,7 @@
 Super Solver copies these Peck & Say screens exactly: PIN pad, rotate prompt, Settings (layout, rows, Backup page), Check for Updates button, version footer, About layout.
 Every Super Solver change to them is listed here, newest first, so Peck & Say can follow (or say why not). Peck & Say keeps its own log in its docs/SHARED-SCREENS.md; read it before every Super Solver release.
 
-## 0.5.0 (ready, not released)
+## 0.5.0
 - Peck & Say 0.3.10 checked again: nothing new to copy. PIN, Grown-Ups Only, rotate prompt and Settings are unchanged.
 - About and the progress table open with a small pop and shrink away on close (`.wpop` in css/app.css, `closing()` in js/moves.js). Layout unchanged. Peck & Say: optional for its About.
 - Reduce Motion: the light/dark switch changes at once, without the crossfade.
