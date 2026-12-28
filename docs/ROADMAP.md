@@ -55,6 +55,7 @@ Updated 27-Dec-2026. Ross sets the order; one step at a time, each one shown wit
   - No Material Design motion: no pack opening out of its card, no picture flying between screens, no sideways pages or tabs, no sliding pill. Everything hops, pops or is dealt, and Back is a short fade (js/moves.js).
   - Match card backs are a tone of each look's own background (`mb` in js/skins.js), Plain included.
   - The arrows in the piece tray show again right after a puzzle opens.
+- 0.5.2 (ready, not released): third music track, LoFi 1 by R89 (Ross 12-28), a seamless 20-bar loop. Test: tools/tests/lofi.js.
 
 ## Next, in order (Ross 12-23)
 1. PC (Chrome) and Android support. Read from the code, not yet tried on a real device:
@@ -82,6 +83,7 @@ Updated 27-Dec-2026. Ross sets the order; one step at a time, each one shown wit
 ## Notes for later
 - Choose or add background music loops, possibly tied to each pack's background pictures (Ross 14-Dec).
 - Music (Ross 16-Dec): Cozy and Magic In-Game 1 loops shipped in 0.3.8 (CC0, M4A, gapless buffer loop). The set has more loops (Title, In-Game 2 and 3, Stage Select) if more tracks are wanted later.
+- LoFi 1 (Ross 28-Dec): original song by R89, added as a third track in 0.5.2. A phone recording as a placeholder; Ross will polish the sound later. To swap it in: tools/music/loop.py.
 - Peck & Say uses the same stage fit code that cut off on iPhone in 0.1.20; it may need the 0.1.21 fix.
 
 ## Parked

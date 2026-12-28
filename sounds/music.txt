@@ -1,3 +1,6 @@
 cozy.m4a = "Cozy Puzzle In-Game 1" (bpm 118) and magic.m4a = "Magic Puzzle In-Game 1" (bpm 110) by MintoDog,
 from the collection "For Puzzle Game (MintoDog's Music)" on OpenGameArt: https://opengameart.org/content/for-puzzle-game-mintodogs-music
 License: CC0 (public domain). Credited in About anyway. Converted from the OGG originals to AAC 128 kbps (ffmpeg); loop length 64 bars / 56 bars.
+
+lofi1.m4a = "LoFi 1" (bpm 89), original song by R89. A placeholder: the song may be swapped later.
+Loop: 20 bars, from the first drum beat to the last; the quiet opening and ending are left out. Made with tools/music/loop.py (AAC 160 kbps).

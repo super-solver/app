@@ -8,7 +8,7 @@ sell any part of it, in whole or in part, without prior written permission
 from the copyright holder. The code is visible here only because the app is
 served from this repository; being able to read it does not grant any rights.
 
-Third-party material bundled with the app (fonts, the Wow sound, the music
-loops, Preact and htm) remains under its own licence. See the Credits section
+Third-party material bundled with the app (fonts, the Wow sound, the Cozy
+and Magic music loops, Preact and htm) remains under its own licence. See the Credits section
 of README.md and the licence files in graykit/licenses/, js/vendor/ and
 sounds/ for details.
