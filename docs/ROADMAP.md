@@ -2,7 +2,7 @@
 
 Updated 27-Dec-2026. Ross sets the order; one step at a time, each one shown with screenshots before it ships.
 
-## Shipped (live up to 0.5.0)
+## Shipped (live up to 0.5.1)
 - 0.1.0 to 0.1.10: jigsaw app on GitHub Pages: 4 packs × 6 puzzles, Easy/Medium/Hard, snap, guide, music, light/dark, grown-up PIN and Settings copied from Peck & Say, Jigsaw/Sliders toggle (Sliders "Coming soon").
 - 0.1.11 to 0.1.13: Graykit base colours; playful skins (Crayon + Farm/Pets/Sea/Dogs, light and dark), Playful/Plain look.
 - 0.1.14: My Puzzles (own photos, on the device only).
@@ -50,7 +50,7 @@ Updated 27-Dec-2026. Ross sets the order; one step at a time, each one shown wit
   - Surprises in the scenery (js/surprises.js, drawings in js/surpriseart.js), around the edges only: birds, balloon, tractor, barn window (Farm), ball and puppy (Dogs), tail and butterfly (Pets), bubbles, fish, jellyfish (Sea), a doodle on Home, the Curious Bird anywhere and by default for packs with none. None in the first minute, at most one every 5 minutes; a shooting star at night at most once per session. Never while a piece is dragged, with a window open, in the Plain look or with Reduce Motion.
   - Match (Ross 12-27): card backs wear the look of the screen, a color per pack in light and dark, neutral in Plain (js/cardback.js; `mb` in js/skins.js, else the tab color). A tap while a missed pair is showing turns the pair back at once and opens the tapped card; a tap on one of the two keeps it as the next first pick.
   - Tests: tools/tests/v050.js, tools/tests/match-fast.js.
-- 0.5.1 (ready, not released): (Ross 12-27, on 0.5.0)
+- 0.5.1: fixes to 0.5.0 (Ross 12-27)
   - No layout hitch when leaving a screen. Cause: the zoom used to open a pack stayed switched on, so the next Back or theme change showed the old screen 6 % too big for a moment. The still copy of the old screen also lost its button colors, and the picture was seen twice. Test: tools/tests/exits.js.
   - No Material Design motion: no pack opening out of its card, no picture flying between screens, no sideways pages or tabs, no sliding pill. Everything hops, pops or is dealt, and Back is a short fade (js/moves.js).
   - Match card backs are a tone of each look's own background (`mb` in js/skins.js), Plain included.
