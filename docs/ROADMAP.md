@@ -52,14 +52,13 @@ Updated 27-Dec-2026. Ross sets the order; one step at a time, each one shown wit
   - Tests: tools/tests/v050.js, tools/tests/match-fast.js.
 
 ## Next, in order (Ross 12-23)
-1. Polish pass (list below).
-2. PC (Chrome) and Android support. Read from the code, not yet tried on a real device:
+1. PC (Chrome) and Android support. Read from the code, not yet tried on a real device:
    - Android: press and hold must not open Chrome's own menu (the app blocks it only on iPhone and iPad). Holds pick up pieces and open Settings.
    - PC: type the PIN and move pieces with the keyboard, not only the mouse.
    - HEIC photos: Chrome usually can't open them in My Puzzles. JPEG and PNG work.
    - Keep Them in the App: add the steps for Android app pinning beside Apple's Guided Access.
-3. Wide screen layouts (Ross 12-26). Today every screen is one iPad-shaped layout scaled to fit, so an iPhone shows empty space on both sides and everything looks small. iPhones, most Android phones and PC windows are all wide, so one wide layout could serve them all. Starts with mockups of Home, a pack and a puzzle at iPhone size.
-4. Swipeable Home for more than 4 packs. After the wide layouts, so Home is designed once.
+2. Wide screen layouts (Ross 12-26). Today every screen is one iPad-shaped layout scaled to fit, so an iPhone shows empty space on both sides and everything looks small. iPhones, most Android phones and PC windows are all wide, so one wide layout could serve them all. Starts with mockups of Home, a pack and a puzzle at iPhone size.
+3. Swipeable Home for more than 4 packs. After the wide layouts, so Home is designed once.
 
 ## Put off
 - Bonus puzzle (put off by Ross 12-22, the pictures take long to make) per pack (Ross 12-16): once everything in a pack is unlocked, a bonus puzzle opens that shows all of the pack's subjects together in one picture (a panorama with the Curious Bird hidden in it, Ross 12-17). Super secret: never named in the app.
@@ -71,14 +70,8 @@ Updated 27-Dec-2026. Ross sets the order; one step at a time, each one shown wit
 - Match appears in a pack after 4 solved puzzles: built in 0.4.1.
 - Medium 5 × 4 and Big 6 × 6: open since 0.4.0.
 
-## Polish pass (parked by Ross 15-Dec, build later)
+## Polish pass: built in 0.5.0, still open
 - Idle shimmer: pack tiles and puzzle thumbnails now and then shimmer with a wipe (like the Superstar medal) to invite a tap. Long interval, only one shimmer on screen at a time.
-- Falling-star easter egg in Farm dark (mocked 12-14, canvas P3).
-- Other small easter eggs.
-- Smoother transitions everywhere, better fades on the slider win (Ross 16-Dec).
-- Superstar medal shimmer: the wipe should travel fully off the medal (today it stops at the right edge, then vanishes abruptly) (Ross 15-Dec).
-- "New Best Record!": a cheerful notice when the player beats their best (fewest moves for each slider puzzle and level, fewest turns for each Match size and pack); the best is saved (Ross 16-Dec).
-- Reduced motion: when the device asks for it, the win screens show a subtle still celebration instead of nothing (Ross 12-23).
 - Home with more than 4 packs needs the swipeable Home first (Home is a fixed 4-tile grid today).
 
 ## Notes for later
