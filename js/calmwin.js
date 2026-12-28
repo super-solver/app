@@ -22,5 +22,5 @@ function bits(kind) {
   return (made[kind] = out);
 }
 export function StillConfetti({ kind }) {
-  return html`<div class="calmconf" aria-hidden="true">${bits(kind).map((b) => html`<i style="left: ${b.x.toFixed(0)}px; top: ${b.y.toFixed(0)}px; background: ${b.c}; transform: rotate(${b.r}deg); --d: ${b.d}s"></i>`)}</div>`;
+  return html`<div class="calmconf" aria-hidden="true">${bits(kind).map((b) => html`<i style="left: ${(b.x / FREE[kind].w * 100).toFixed(2)}%; top: ${(b.y / FREE[kind].h * 100).toFixed(2)}%; background: ${b.c}; transform: rotate(${b.r}deg); --d: ${b.d}s"></i>`)}</div>`;
 }

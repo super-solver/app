@@ -1,0 +1,103 @@
+/* The wide layout (0.6.0): iPhones, most Android phones, PC windows. js/wide.js decides when and measures; html.wide is on while it is used.
+   The kid screens are 440 units tall and as wide as the screen, drawn larger on the stage; everything outside .kid keeps its 1133 x 744 place and size.
+   The arrangement is the iPad's (Ross 12-28), so only sizes and places are set here, over the inline ones in js/Main.js (hence the !important).
+   --w-w screen width, --w-ins room at the left and right for the camera, --w-btn round button (at least 44 real pixels), --w-area height under the header,
+   --w-bs scale of the 760 x 570 board, --w-cw pack card width. 1.6909 = 744 / 440. */
+.confbox{display:contents}
+html.wide .kid{position:absolute !important;left:var(--w-x);top:0;box-sizing:border-box;width:var(--w-w);height:440px;padding:8px var(--w-ins) 14px;gap:8px !important;transform-origin:0 0;transform:scale(1.6909)}
+html.wide .fxl > .kid{left:var(--w-x);top:0;width:var(--w-w);height:440px}
+/* confetti is made in stage units */
+html.wide .confbox{display:block;position:absolute;left:0;top:0;z-index:1;transform-origin:0 0;transform:scale(.5914);pointer-events:none}
+html.wide .k-match .confbox{z-index:5}
+/* the small barn of the farm's night stands at the edge of the screen */
+html.wide .szbarn{left:calc(1133px - var(--w-x) - 104px - 1.6909*var(--w-ins))}
+
+/* Header */
+html.wide .kid > .hdr{height:var(--w-btn) !important;gap:10px !important;padding:0 !important}
+html.wide .hdr > button{width:var(--w-btn) !important;height:var(--w-btn) !important}
+html.wide .hdr h1{font-size:23px !important}
+html.wide .hdr h1 ~ span{font-size:12.5px !important}
+html.wide .hdr h1[data-m=logo],html.wide .hdr h1[data-m=logo] + button{zoom:.72}
+html.wide .hdr [role=radiogroup]{padding:4px !important}
+html.wide .hdr [role=radio]{position:relative;height:calc(var(--w-btn) - 8px) !important;font-size:15.5px !important;padding:0 15px 0 12px !important}
+/* the whole track takes the tap, not only the pill in it */
+html.wide .hdr [role=radio]::after,html.wide .k-pack [data-id] [role=radio]::after{content:"";position:absolute;inset:-4px 0}
+
+/* Start */
+html.wide .k-start > .hdr + div{gap:15px !important;border-radius:24px !important}
+html.wide .k-start > .hdr + div > *{zoom:.74}
+
+/* Home */
+html.wide .k-home > .hdr + div{gap:12px !important;grid-template-rows:minmax(0,1fr) 74px !important}
+html.wide .pcard{--face:calc(170px - var(--w-btn));border-radius:24px !important;padding-top:14px !important;gap:7px !important}
+html.wide .pcard[class]:not(:has(.pdots)){padding-top:0 !important}
+html.wide .pcard > .pcopen{border-radius:24px !important}
+html.wide .pcard > span{font-size:19px !important}
+html.wide .pcard > span + span{font-size:12.5px !important;height:28px !important}
+html.wide .pcard > div:not(.pdots){width:var(--face) !important;height:var(--face) !important}
+html.wide .pcard > div:not(.pdots) > [data-m=face]{width:calc(var(--face) - 8px) !important;height:calc(var(--face) - 8px) !important}
+html.wide .pcard > .pdots{zoom:.76;margin:0 !important;padding:4px !important}
+html.wide [data-m=mine]{border-radius:24px !important;gap:18px !important;padding:0 24px !important}
+html.wide [data-m=mine] > svg{height:46px;width:auto}
+html.wide [data-m=mine] > span > span:first-child{font-size:21px !important}
+html.wide [data-m=mine] > span > span + span{font-size:13px !important}
+html.wide .mthumb{width:75px;height:56px}
+
+/* Pack */
+html.wide .k-pack > div:has(> [data-m=strip]){margin:0 calc(var(--w-ins)*-1) !important;gap:8px !important}
+html.wide [data-m=strip]{padding:10px var(--w-ins) 12px !important;gap:14px !important;scroll-padding-left:var(--w-ins) !important}
+html.wide .k-pack [data-id]{width:var(--w-cw) !important;padding:9px 9px 12px !important;gap:8px !important;border-radius:22px !important}
+html.wide .k-pack [data-id] > span{font-size:19px !important;line-height:1.1}
+html.wide .k-pack [data-id] > [role=img],html.wide .k-pack [data-id] > [role=img] > [data-m=pic]{border-radius:15px !important}
+html.wide .k-pack [data-id] > [role=img] > span{zoom:.8}
+html.wide .k-pack [data-id] > button{height:var(--w-btn) !important;font-size:17px !important;gap:7px !important}
+html.wide .k-pack [data-id] > [role=radiogroup]{padding:3px !important}
+html.wide .k-pack [data-id] [role=radio]{height:calc(var(--w-btn) - 8px) !important;font-size:13px !important}
+html.wide .k-pack [data-id] [role=radio] > :first-child{zoom:.78}
+html.wide .k-pack [data-id] [role=radio] > span{display:none}
+html.wide [data-m=strip] > button{width:var(--w-cw) !important;height:auto !important;align-self:stretch;font-size:18px !important;gap:10px !important}
+html.wide [data-m=strip] > button > span:first-child{zoom:.66}
+html.wide [data-m=strip] > button > span:last-child{font-size:13px !important}
+html.wide [data-m=foot]{height:44px !important;padding:3px !important;gap:12px !important}
+html.wide [data-m=foot] button{position:relative;width:38px !important;height:38px !important}
+html.wide [data-m=foot] button::after{content:"";position:absolute;inset:-8px}
+/* Match sizes, and the pages for a kind that isn't open yet */
+html.wide .k-pack > .pk-fade{gap:18px !important}
+html.wide .k-pack > .pk-fade > *{zoom:.85}
+
+/* Jigsaw */
+html.wide .kid > div:has(> [data-m=frame]){gap:12px !important}
+html.wide [data-m=frame]{box-sizing:border-box !important;width:calc(760px*var(--w-bs) + 10px) !important;height:calc(570px*var(--w-bs) + 10px) !important;padding:5px !important;border-radius:22px !important;overflow:hidden;align-items:flex-start !important;justify-content:flex-start !important}
+html.wide [data-m=board]{flex:none;transform-origin:0 0;transform:scale(var(--w-bs))}
+html.wide [data-m=tray]{border-radius:22px !important}
+html.wide .k-puzzle [data-m=tray]{height:calc(570px*var(--w-bs) + 10px)}
+html.wide .k-puzzle [data-m=tray] > span{height:28px !important;font-size:13px !important}
+html.wide [data-m=tray] .noscroll{flex-direction:row !important;flex-wrap:wrap;justify-content:center;align-content:flex-start;gap:4px !important;padding:10px 4px 6px !important}
+html.wide [data-m=tray] .noscroll > div{position:relative;width:88px !important;height:88px !important}
+html.wide [data-m=tray] [data-m=piece]{zoom:.7}
+/* Supernova: the turn buttons stand over the corners of the chosen piece's place */
+html.wide [data-m=tray] .noscroll > div > button:not([data-m=piece]){position:absolute;z-index:4;bottom:-4px;width:44px !important;height:44px !important}
+html.wide [data-m=tray] .noscroll > div > button:not([data-m=piece]):first-child{left:-2px}
+html.wide [data-m=tray] .noscroll > div > button:not([data-m=piece]):last-child{right:-2px}
+
+/* Slider */
+html.wide .k-slider [data-m=frame]{padding:0 !important;align-items:center !important;justify-content:center !important}
+html.wide .k-slider [data-m=board]{transform-origin:50% 50%}
+html.wide .k-slider [data-m=tray]{height:calc(570px*var(--w-bs) + 10px);padding:10px 14px !important;gap:6px !important}
+html.wide .k-slider [data-m=tray] > span{font-size:13px !important}
+html.wide [data-m=goal]{zoom:.78}
+html.wide .k-slider [data-m=tray] > div:last-child{flex-direction:row !important;flex-wrap:wrap;gap:12px 10px !important}
+html.wide .k-slider [data-m=tray] > div:last-child > button{height:max(48px,var(--w-btn)) !important;width:auto !important;flex:1 1 40% !important;min-width:0;padding:0 6px;font-size:16px !important;gap:6px !important;white-space:nowrap}
+html.wide .k-slider [data-m=tray] > div:last-child > button svg{flex:none;width:18px}
+html.wide .k-slider [data-m=tray] > div:last-child > button[aria-label*=int]{flex-basis:100% !important}
+
+/* Match */
+html.wide .k-match > .hdr + div{gap:24px !important;overflow:visible}
+html.wide .k-match [data-m=side]{width:200px !important;margin:6px 0 !important;gap:10px !important;border-radius:24px !important;padding:0 14px !important}
+html.wide .k-match [data-m=side] h2{font-size:27px !important}
+html.wide .k-match [data-m=side] button{height:50px !important;font-size:18px !important;white-space:nowrap}
+
+/* Solved */
+html.wide .k-finish > [data-m=panel]{padding:0 20px !important;gap:20px !important;border-radius:24px !important}
+html.wide .k-finish [data-m=side]{zoom:.82;gap:14px !important}
+html.wide .k-finish .calmconf i{scale:.6}

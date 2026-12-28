@@ -1,13 +1,18 @@
 import { h, render } from './vendor/preact.module.js';
 import Main, { setShapes } from './Main.js';
+import { measure } from './wide.js';
 import { typing, keepSize, watchKeyboard } from './keyboard.js';
 
-// The screens are designed at 1133x744, the iPad mini's landscape size. Scale to fit anything else.
+// The screens are designed at 1133x744, the iPad mini's landscape size. Scale to fit anything else; much wider screens get the wide layout (js/wide.js).
 const stage = document.getElementById('stage');
 // iPadOS always shows the status bar (clock, battery) over home screen web apps. Keep the screen below it.
 const probe = document.createElement('div');
 probe.style.cssText = 'position:fixed;top:0;left:0;height:env(safe-area-inset-top,0px);width:0;visibility:hidden';
 document.body.appendChild(probe);
+// The part of a wide screen the camera takes, on whichever side it is
+const side = document.createElement('div');
+side.style.cssText = 'position:fixed;top:0;left:0;height:0;width:max(env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));visibility:hidden';
+document.body.appendChild(side);
 function fit() {
   if (keepSize()) return;   // the on-screen keyboard is open, or closed without giving the height back
   const top = probe.getBoundingClientRect().height || 0;
@@ -21,6 +26,7 @@ function fit() {
   const s = Math.min(window.innerWidth / 1133, H / 744);
   stage.style.top = (top + H / 2) + 'px';
   stage.style.transform = 'translate(-50%, -50%) scale(' + s + ')';
+  if (measure(window.innerWidth, H, side.getBoundingClientRect().width || 0)) window.dispatchEvent(new Event('ss-wide'));
 }
 window.addEventListener('resize', fit);
 window.addEventListener('orientationchange', () => { fit(); setTimeout(fit, 300); setTimeout(fit, 800); });

@@ -56,7 +56,10 @@ Updated 27-Dec-2026. Ross sets the order; one step at a time, each one shown wit
   - Match card backs are a tone of each look's own background (`mb` in js/skins.js), Plain included.
   - The arrows in the piece tray show again right after a puzzle opens.
 - 0.5.2: third music track, LoFi 1 by R89 (Ross 12-28), a seamless 20-bar loop, and the default track (a saved Cozy moves to it once). Settings › Sound › Shuffle Tracks plays all tracks in random order: each for whole loops, 3 to 5 minutes, then a fade (off by default). Tests: tools/tests/lofi.js, tools/tests/shuffle.js.
-- 0.5.3 (ready, not released): Graykit 0.1.8, new rotate prompt wording: "Rotate Your iPhone / iPad / Device" and "Super Solver only works in landscape orientation." (Ross 12-28).
+- 0.6.0 (ready, not released), Ross 12-28:
+  - Wide layout for iPhones, most Android phones and PC windows (screens at least 1.7 times as wide as tall): the kid screens fill the screen, in the iPad's arrangement. Round buttons are at least 44 pixels, and content stays clear of the camera. iPads, Settings, the PIN pad and all windows are unchanged. js/wide.js measures, css/wide.css holds the sizes. Test: tools/tests/wide.js.
+  - Superstar medal: the ribbons run off the top of the screen, and the medal drops in and swings to rest. css/medal.css is written by tools/medal/swing.py. With Reduce Motion it hangs still.
+  - Graykit 0.1.8, new rotate prompt wording: "Rotate Your iPhone / iPad / Device" and "Super Solver only works in landscape orientation." (Ross 12-28).
 
 ## Next, in order (Ross 12-23)
 1. PC (Chrome) and Android support. Read from the code, not yet tried on a real device:
@@ -64,7 +67,7 @@ Updated 27-Dec-2026. Ross sets the order; one step at a time, each one shown wit
    - PC: type the PIN and move pieces with the keyboard, not only the mouse.
    - HEIC photos: Chrome usually can't open them in My Puzzles. JPEG and PNG work.
    - Keep Them in the App: add the steps for Android app pinning beside Apple's Guided Access.
-2. Wide screen layouts (Ross 12-26). Today every screen is one iPad-shaped layout scaled to fit, so an iPhone shows empty space on both sides and everything looks small. iPhones, most Android phones and PC windows are all wide, so one wide layout could serve them all. Starts with mockups of Home, a pack and a puzzle at iPhone size.
+2. Wide screen layouts: built in 0.6.0. Left to check on real devices: an iPhone with a camera cutout, an Android phone, a PC.
 3. Swipeable Home for more than 4 packs. After the wide layouts, so Home is designed once.
 
 ## Put off

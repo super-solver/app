@@ -6,6 +6,7 @@
 import { DRAW } from './surpriseart.js';
 import { BIRD } from './brand.js';
 import { calm } from './moves.js';
+import { W, UP } from './wide.js';
 
 const MIN = 60000;
 export const TIMING = { first: MIN, firstMore: MIN, gap: 5 * MIN, gapMore: 2 * MIN, star: 2 * MIN, starMore: 8 * MIN, retry: 5000, away: 30 * MIN };
@@ -50,7 +51,11 @@ export class Surprises {
   fits(k, w) {
     const g = (GAP[this.kind(w)] || {})[k], root = this.app.root(), hdr = root && root.querySelector(':scope > .kid > .hdr'); if (!g) return true; if (!hdr) return false;
     const o = root.getBoundingClientRect(), s = o.width / 1133 || 1;
-    return ![...hdr.querySelectorAll('h1,span,button,[role=radiogroup]')].some((e) => { if (e.closest('[aria-hidden=true]')) return false; const r = e.getBoundingClientRect(); return r.width && (r.left - o.left) / s < g[1] && (r.right - o.left) / s > g[0]; });
+    const used = [...hdr.querySelectorAll('h1,span,button,[role=radiogroup]')].filter((e) => !e.closest('[aria-hidden=true]')).map((e) => e.getBoundingClientRect()).filter((r) => r.width).map((r) => [(r.left - o.left) / s, (r.right - o.left) / s]).sort((a, b) => a[0] - b[0]);
+    const free = (x) => !used.some((r) => r[0] < g[1] + x && r[1] > g[0] + x); this.dx = 0; if (free(0)) return true; if (!W.on) return false;
+    // The wide layout has the same header with more room in it, at other places: move to the middle of the widest gap.
+    let best = null; for (let i = 1, end = used[0] ? used[0][1] : 0; i < used.length; i++) { if (used[i][0] - end > (best ? best[1] - best[0] : 0)) best = [end, used[i][0]]; end = Math.max(end, used[i][1]); }
+    if (!best || best[1] - best[0] < g[1] - g[0] + 8) return false; this.dx = Math.round((best[0] + best[1] - g[0] - g[1]) / 2); return free(this.dx);
   }
   edges() { const r = this.app.root().getBoundingClientRect(), k = r.width / 1133 || 1; return { l: Math.max(0, r.left / k), r: Math.max(0, (innerWidth - r.right) / k), t: Math.max(0, r.top / k), b: Math.max(0, (innerHeight - r.bottom) / k) }; }
   stop(fade) {
@@ -69,7 +74,7 @@ export class Surprises {
   sway(n, a, b, ms, total, delay = 0) { this.a(this.part(n), [{ transform: a }, { transform: b }], ms, delay, H, { iterations: Math.ceil(total / ms), direction: 'alternate' }); }
   play(k, w) {
     const root = this.app.root(), layer = root && root.querySelector(':scope > .szl'); if (!layer || calm() || !this.fits(k, w)) return false;
-    this.stop(); this.box = document.createElement('div'); layer.appendChild(this.box); this.on = k; const box = this.box;
+    this.stop(); this.box = document.createElement('div'); if ((GAP[this.kind(w)] || {})[k] && this.dx) this.box.style.transform = `translateX(${this.dx}px)`; layer.appendChild(this.box); this.on = k; const box = this.box;
     try { this['p_' + k](this.edges(), this.kind(w), w.dark); } catch (e) { this.stop(); return false; }
     Promise.all(this.an.map((x) => x.finished)).then(() => { if (this.box === box) this.stop(); }, () => {}); return true;
   }
@@ -95,8 +100,9 @@ export class Surprises {
     this.a(this.part('flame'), [{ opacity: 0, transform: 'scaleY(.4)' }, { opacity: 1, transform: 'scaleY(1.15)', offset: 0.15 }, { opacity: 0.8, transform: 'scaleY(.8)', offset: 0.4 }, { opacity: 1, transform: 'scaleY(1.2)', offset: 0.7 }, { opacity: 0, transform: 'scaleY(.4)' }], 900, ms * 0.7);
   }
   p_tractor(E) {
-    const x = 1150 + E.r; this.go(this.put('tractor', 0, 664), [[0, x, 0], [0.36, 712, 0], [0.42, 712, 1], [0.46, 712, -1], [0.5, 712, 1], [0.54, 712, -1], [0.6, 712, 0], [1, x, 0]], 7000);
-    ['tw1', 'tw2'].forEach((n, i) => { const t = Math.round((i ? 1980 : 1260) * (x - 712) / 438); this.a(this.part(n), [{ transform: 'rotate(0deg)', easing: H }, { transform: `rotate(-${t}deg)`, offset: 0.36 }, { transform: `rotate(-${t}deg)`, offset: 0.6, easing: H }, { transform: 'rotate(0deg)' }], 7000); });
+    const on = W.on ? 60 : 0, x = 1150 + E.r;// the Swipe pill is wider in the wide layout
+    this.go(this.put('tractor', 0, 664), [[0, x, 0], [0.36, 712 + on, 0], [0.42, 712 + on, 1], [0.46, 712 + on, -1], [0.5, 712 + on, 1], [0.54, 712 + on, -1], [0.6, 712 + on, 0], [1, x, 0]], 7000);
+    ['tw1', 'tw2'].forEach((n, i) => { const t = Math.round((i ? 1980 : 1260) * (x - 712 - on) / 438); this.a(this.part(n), [{ transform: 'rotate(0deg)', easing: H }, { transform: `rotate(-${t}deg)`, offset: 0.36 }, { transform: `rotate(-${t}deg)`, offset: 0.6, easing: H }, { transform: 'rotate(0deg)' }], 7000); });
     [0, 1, 2].forEach((i) => this.a(this.part('puff' + i), [{ opacity: 0.9, transform: 'scale(.4)' }, { opacity: 0, transform: 'translate(20px,-9px) scale(1.2)' }], 1200, i * 400, 'ease-out', { iterations: 5 }));
   }
   // the small barn is part of the farm's night scenery on the pack screen (Main.js, .szbarn); only its window lights up
@@ -116,9 +122,10 @@ export class Surprises {
     const dn = 'cubic-bezier(.6,0,.8,.4)', up = 'cubic-bezier(.2,.6,.4,1)', ball = this.put('ball', 0, 0);
     const b = (p, ms) => this.a(ball, p.map(([o, x, y, r], i) => ({ opacity: 1, offset: o, easing: y < p[Math.min(i + 1, p.length - 1)][2] ? dn : up, transform: `translate(${x}px,${y}px) rotate(${r}deg)` })), ms);
     if (kind !== 'pack') { const t = -40 - E.t; b([[0, 340, t, 0], [0.14, 390, 66, 60], [0.28, 440, 10, 130], [0.42, 490, 66, 200], [0.55, 540, 22, 260], [0.68, 590, 66, 320], [0.84, 640, 30, 380], [1, 690, t, 440]], 3000); return; }
-    const l = E.l; b([[0, -40 - l, 680, 0], [0.06, 20, 706, 60], [0.13, 90, 662, 130], [0.2, 160, 706, 220], [0.26, 215, 678, 290], [0.32, 270, 706, 350], [0.4, 306, 706, 420], [0.6, 306, 706, 420], [0.63, 308, 688, 420], [1, -162 - l, 688, 420]], 4400);
+    const l = E.l, u = W.on ? 70 : 0;// left of the Swipe pill
+    b([[0, -40 - l, 680, 0], [0.06, 20, 706, 60], [0.13, 90, 662, 130], [0.2, 160, 706, 220], [0.26, 215 - u / 2, 678, 290], [0.32, 270 - u, 706, 350], [0.4, 306 - u, 706, 420], [0.6, 306 - u, 706, 420], [0.63, 308 - u, 688, 420], [1, -162 - l, 688, 420]], 4400);
     const g = this.put('dog', 0, 648), f = (o, x, sx) => ({ opacity: 1, offset: o, transform: `translateX(${x}px) scale(${sx},.78)` });
-    this.a(g, [f(0, -170 - l, 0.78), f(0.22, -170 - l, 0.78), f(0.58, 306, 0.78), f(0.592, 306, 0.1), f(0.604, 306, -0.78), f(1, -164 - l, -0.78)], 4400);
+    this.a(g, [f(0, -170 - l, 0.78), f(0.22, -170 - l, 0.78), f(0.58, 306 - u, 0.78), f(0.592, 306 - u, 0.1), f(0.604, 306 - u, -0.78), f(1, -164 - l, -0.78)], 4400);
     this.sway('dogb', 'translateY(0) rotate(2deg)', 'translateY(-9px) rotate(-3deg)', 190, 4400); [['lg1', 1], ['lg3', -1], ['lg2', -1], ['lg4', 1]].forEach(([n, s]) => this.sway(n, `rotate(${46 * s}deg)`, `rotate(${-46 * s}deg)`, 190, 4400));
     this.sway('dt', 'rotate(-14deg)', 'rotate(20deg)', 150, 4400); this.sway('de', 'rotate(30deg)', 'rotate(62deg)', 190, 4400);
   }
@@ -126,7 +133,8 @@ export class Surprises {
     const R = [14, 10, 16, 9, 13, 16, 10, 14, 9, 15], side = kind !== 'pack';
     R.forEach((r, i) => {
       const e = document.createElement('div'); e.className = 'sz sz-bub'; e.style.cssText = `left:0;top:0;width:${r}px;height:${r}px;opacity:0`; this.box.appendChild(e); const y0 = 746 + E.b;
-      if (side) { const x = i % 2 ? 1112 + (i * 3) % (21 - r) : 2 + (i * 3) % (20 - r); this.go(e, [[0, x, y0], [0.25, x + 1, 555], [0.5, x - 1, 370], [0.75, x + 1, 185], [1, x, -20 - E.t]], 4600 + i % 3 * 500, '', L, i * 260); return; }
+      if (side) { const out = W.on ? [E.l - Math.max(0, W.ins * UP / 2 - 12), E.r - Math.max(0, W.ins * UP / 2 - 12)] : [0, 0], x = i % 2 ? 1112 + out[1] + (i * 3) % (21 - r) : 2 - out[0] + (i * 3) % (20 - r);// up the free edge of the screen
+        this.go(e, [[0, x, y0], [0.25, x + 1, 555], [0.5, x - 1, 370], [0.75, x + 1, 185], [1, x, -20 - E.t]], 4600 + i % 3 * 500, '', L, i * 260); return; }
       const x = [24, 150, 250, 330, 412, 716, 800, 890, 1010, 1100][i], y = 664 + i * 7 % 18, at = (yy, o, s = '') => ({ opacity: o, transform: `translate(${x}px,${yy}px)${s}` });
       this.a(e, [at(y0, 1), Object.assign(at(y + 40, 1), { offset: 0.45 }), Object.assign(at(y, 1), { offset: 0.9 }), at(y, 0, ' scale(1.5)')], 1900 + i % 3 * 300, (i * 7 % 10) * 260);
     });
