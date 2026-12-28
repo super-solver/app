@@ -91,7 +91,7 @@ The same pictures, cut into square tiles with one gap. Slide tiles into the gap 
 - **Hint** (every level except Easy) plays until one block of the picture is done, while the other tiles dim. The block is 2 × 2 tiles on Medium and 3 × 2 (either way up) on the harder levels. That takes about 10 seconds. Each puzzle has 1 hint, shown by the dot on the button. The moves count, and the hint adds 1 more. Start Over does not give the hint back.
 - When the hint is used, the button says **More Hints**. A grown-up holds the lock and enters the PIN to add 1 more. **Settings › Sliders › Limit Hints** turns the limit off.
 - **Slider Nudge**: after a pause, a tile that can move wiggles toward the gap.
-- The tray counts moves.
+- The tray counts moves. The lowest count is kept for every puzzle at every level. Beat it and the finish screen shows **New Best Record!** Undo and Hint count as moves. Quick Solve never sets a record.
 
 ---
 
@@ -103,7 +103,8 @@ A memory game with the pack's animal faces. Open it from the **Match** tab on a 
 - The cards show face up for a few seconds, then flip down.
 - Flip two at a time. A pair stays up with a green check.
 - The tray counts **Pairs found** and **Turns**.
-- Match is just for fun. It does not save progress or open anything.
+- The fewest turns are kept for each pack and board size. Beat them to see **New Best Record!**
+- Match is just for fun. It does not open anything.
 
 ---
 
@@ -210,5 +211,5 @@ Press and hold the **Super Solver** title for 2 seconds to see the version, cred
 - **Stuck in portrait.** Turn off Rotation Lock in Control Center.
 - **Pieces are hard to place.** Raise **Snap Sensitivity**, or try another **Pick Up Pieces** style.
 - **Sliders are too hard.** Turn on **Slider Nudge** and the number helper. Turn off **Slide a Whole Row** if whole lines move by surprise.
-- **No celebrations after a win.** Reduced motion is probably on. iPad: **Settings › Accessibility › Motion › Reduce Motion**. Windows: **Settings › Accessibility › Visual Effects › Animation Effects** (celebrations need this one on).
+- **Still celebrations after a win, and no screen animations.** Reduced motion is probably on: a win then shows a glowing border and still confetti, and the background surprises stay away. iPad: **Settings › Accessibility › Motion › Reduce Motion**. Windows: **Settings › Accessibility › Visual Effects › Animation Effects** (the moving celebrations need this one on).
 - **Progress vanished.** Clearing Safari website data also clears the app's data. Restore from a backup file.
