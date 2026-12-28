@@ -1,5 +1,6 @@
 // Written by tools/skins_from_canvas.py from the design canvas "Playful themes" boards (approved 12-13).
 // Hand-edited since: Farm dark in night blue (0.2.6, Ross 12-14); Crayon dark neutral grey-blue (Ross 12-15). Those canvas boards are now live screenshots, so edit this file directly.
+// `mb` = Match card back, where the tab color (`pill`) does not suit it (Ross 12-27).
 // Skin layer: colours and drawn scenery only; never sizes, spacing, type or motion.
 export const SKINS = {
  "crayon": {
@@ -153,6 +154,7 @@ export const SKINS = {
    "goEdge": "#9E2A1B",
    "badge": "#4E8A2E",
    "pill": "#7A4B26",
+   "mb": "#D9412F",
    "hBack": "#F7C59A",
    "hMusic": "#FFE08A",
    "hDark": "#FFF1B8",
@@ -349,6 +351,7 @@ export const SKINS = {
    "goEdge": "#C4402C",
    "badge": "#0F8A70",
    "pill": "#0E5C8C",
+   "mb": "#1C7DB5",
    "hBack": "#FFD3C2",
    "hMusic": "#FFF0A8",
    "hDark": "#FFF6C8",

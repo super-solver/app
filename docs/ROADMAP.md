@@ -48,7 +48,8 @@ Updated 28-Dec-2026. Ross sets the order; one step at a time, each one shown wit
   - Superstar medal: a soft band of light that leaves the medal completely, then rests.
   - Reduce Motion: a win shows a glowing border and still confetti (js/calmwin.js); no slider flip, no crossfades.
   - Surprises in the scenery (js/surprises.js, drawings in js/surpriseart.js), around the edges only: birds, balloon, tractor, barn window (Farm), ball and puppy (Dogs), tail and butterfly (Pets), bubbles, fish, jellyfish (Sea), a doodle on Home, the Curious Bird anywhere and by default for packs with none. None in the first minute, at most one every 5 minutes; a shooting star at night at most once per session. Never while a piece is dragged, with a window open, in the Plain look or with Reduce Motion.
-  - Test: tools/tests/v050.js.
+  - Match (Ross 12-27): card backs wear the look of the screen, a color per pack in light and dark, neutral in Plain (js/cardback.js; `mb` in js/skins.js, else the tab color). A tap while a missed pair is showing turns the pair back at once and opens the tapped card; a tap on one of the two keeps it as the next first pick.
+  - Tests: tools/tests/v050.js, tools/tests/match-fast.js.
 
 ## Next, in order (Ross 12-23)
 1. Polish pass (list below).

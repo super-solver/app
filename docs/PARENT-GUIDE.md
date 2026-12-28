@@ -101,7 +101,7 @@ A memory game with the pack's animal faces. Open it from the **Match** tab on a 
 
 - **Small**: 12 cards (6 pairs). **Medium**: 20 cards (10 pairs). **Big**: 36 cards (18 pairs).
 - The cards show face up for a few seconds, then flip down.
-- Flip two at a time. A pair stays up with a green check.
+- Flip two at a time. A pair stays up with a green check. Two that do not match flip back on their own, or as soon as another card is tapped.
 - The tray counts **Pairs found** and **Turns**.
 - The fewest turns are kept for each pack and board size. Beat them to see **New Best Record!**
 - Match is just for fun. It does not open anything.
