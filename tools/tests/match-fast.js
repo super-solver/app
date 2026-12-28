@@ -32,5 +32,9 @@ const same=(a,c)=>JSON.stringify(a)===JSON.stringify([...c].sort((x,y)=>x-y));
  await g.p.getByRole('button',{name:'Play Again'}).tap();await g.p.waitForTimeout(500);ok((await g.up()).length===12,'Play Again deals');await g.ctx.close();}
 const seen={};for(const [pack,mode,plain] of [['Farm Animals','light'],['Farm Animals','dark'],['Dogs','light'],['Dogs','dark'],['Domestic Pets','light'],['Domestic Pets','dark'],['Sea Creatures','light'],['Sea Creatures','dark'],['Farm Animals','light',true],['Sea Creatures','light',true]]){
  const g=await open({pack,state:{mode,plain:!!plain}});const c=await g.p.evaluate(()=>getComputedStyle(document.querySelector('[role=grid]')).getPropertyValue('--mbA').trim());seen[pack+mode+(plain?'P':'')]=c;await g.ctx.close();}
-console.log(seen);const v=Object.values(seen);ok(new Set(v.slice(0,8)).size===8,'every pack has its own back in light and dark');ok(v[8]==='#E6EAF1'&&v[9]===v[8],'Plain backs are neutral in every pack');
+console.log(seen);const v=Object.values(seen);ok(new Set(v.slice(0,8)).size===8,'every pack has its own back in light and dark');ok(v[8]==='#C9C1B4'&&v[9]===v[8],'Plain backs are neutral in every pack');
+// each back is a tone of its own background: same family of color (hue), except the farm's grass under its sky
+const hue=h=>{const [r,g,b]=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));const M=Math.max(r,g,b),d=M-Math.min(r,g,b);return d?((M===r?(g-b)/d:M===g?2+(b-r)/d:4+(r-g)/d)*60+360)%360:0;};
+const BG={'Farm Animalslight':'#7CC05A','Farm Animalsdark':'#1B2A4E','Dogslight':'#DDF1C2','Dogsdark':'#1C2A1C','Domestic Petslight':'#FFE9E1','Domestic Petsdark':'#2A1E2B','Sea Creatureslight':'#5CC6E3','Sea Creaturesdark':'#0B2D48'};
+for(const k in BG){const d=Math.abs(hue(seen[k])-hue(BG[k]));ok(Math.min(d,360-d)<=20,k+' back is a tone of its background '+Math.round(Math.min(d,360-d)));}
 await b.close();console.log(bad?'FAILED':'ALL PASS');process.exit(bad?1:0);})();

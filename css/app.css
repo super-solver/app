@@ -103,14 +103,10 @@ button:active{transform:scale(.97)}
 .fxl{position:absolute;inset:0;z-index:20;pointer-events:none}
 .fxl *{animation:none !important;transition:none !important;pointer-events:none !important}
 .fxl > .kid{position:absolute;left:24px;top:20px;width:1085px;height:700px}
-.fxl .cfall,.fxl .fxl{display:none}
-.fxpic{position:absolute;left:0;top:0;transform-origin:0 0;background-repeat:no-repeat;overflow:hidden;box-shadow:0 12px 30px rgba(var(--shade),.18);will-change:transform}
-.segpill{position:absolute;left:0;top:0;width:0;height:0;border-radius:23px;background:var(--ink);opacity:0;pointer-events:none}.sk .segpill{background:var(--pill);box-shadow:0 3px 0 rgba(0,0,0,.22)}
-.segrun button{position:relative}.kid .segrun [role=radio][aria-checked=true]{background:transparent !important;box-shadow:none !important}
+.fxl .fxl{display:none}
 @keyframes wpop{0%{opacity:0;transform:scale(.86)}50%{opacity:1}100%{opacity:1;transform:none}}.wpop{animation:wpop .28s cubic-bezier(.3,1.35,.5,1) backwards}
-/* Home <-> pack: the circle (js/moves.js, circle()) does the work, so the browser's own crossfade is off */
-.vt-open::view-transition-old(root),.vt-open::view-transition-new(root),.vt-close::view-transition-old(root),.vt-close::view-transition-new(root),.vt-page::view-transition-old(root),.vt-page::view-transition-new(root){animation:none;mix-blend-mode:normal}
-.vt-close::view-transition-old(root){z-index:2}
+/* A new screen with new scenery comes in quicker than the light/dark switch */
+.vt-screen::view-transition-old(root),.vt-screen::view-transition-new(root){animation-duration:.2s}
 
 /* Winning with Reduce Motion on (0.5.0, js/calmwin.js): a glowing border and still confetti. Only fades, nothing moves. */
 .calmglow,.calmconf{display:none}

@@ -1,6 +1,6 @@
 // Written by tools/skins_from_canvas.py from the design canvas "Playful themes" boards (approved 12-13).
 // Hand-edited since: Farm dark in night blue (0.2.6, Ross 12-14); Crayon dark neutral grey-blue (Ross 12-15). Those canvas boards are now live screenshots, so edit this file directly.
-// `mb` = Match card back, where the tab color (`pill`) does not suit it (Ross 12-27).
+// `mb` = Match card back, a stronger tone of that look's own background: sky, grass, sea, blanket (Ross 12-27).
 // Skin layer: colours and drawn scenery only; never sizes, spacing, type or motion.
 export const SKINS = {
  "crayon": {
@@ -42,6 +42,7 @@ export const SKINS = {
    "goEdge": "#0B7563",
    "badge": "#13866F",
    "pill": "#D6336C",
+   "mb": "#E3AE45",
    "hBack": "#A8E8D9",
    "hMusic": "#FFC1D6",
    "hDark": "#FFE07A",
@@ -97,6 +98,7 @@ export const SKINS = {
    "goEdge": "#0F7F69",
    "badge": "#2B8A55",
    "pill": "#F0588A",
+   "mb": "#4C566B",
    "hBack": "#303643",
    "hMusic": "#303643",
    "hDark": "#303643",
@@ -154,7 +156,7 @@ export const SKINS = {
    "goEdge": "#9E2A1B",
    "badge": "#4E8A2E",
    "pill": "#7A4B26",
-   "mb": "#D9412F",
+   "mb": "#5FA83F",
    "hBack": "#F7C59A",
    "hMusic": "#FFE08A",
    "hDark": "#FFF1B8",
@@ -203,6 +205,7 @@ export const SKINS = {
    "goEdge": "#9E2A1B",
    "badge": "#2B8A55",
    "pill": "#6673D9",
+   "mb": "#3C528F",
    "hBack": "#22305A",
    "hMusic": "#22305A",
    "hDark": "#22305A",
@@ -253,6 +256,7 @@ export const SKINS = {
    "goEdge": "#A82A5B",
    "badge": "#2F8F5E",
    "pill": "#7A3E8F",
+   "mb": "#E8917F",
    "hBack": "#FFC6B3",
    "hMusic": "#E4CCF5",
    "hDark": "#FFE9A8",
@@ -301,6 +305,7 @@ export const SKINS = {
    "goEdge": "#A8325F",
    "badge": "#2B8A55",
    "pill": "#A66BC0",
+   "mb": "#6E4B72",
    "hBack": "#3B2C40",
    "hMusic": "#3B2C40",
    "hDark": "#3B2C40",
@@ -351,7 +356,7 @@ export const SKINS = {
    "goEdge": "#C4402C",
    "badge": "#0F8A70",
    "pill": "#0E5C8C",
-   "mb": "#1C7DB5",
+   "mb": "#1F93B8",
    "hBack": "#FFD3C2",
    "hMusic": "#FFF0A8",
    "hDark": "#FFF6C8",
@@ -400,6 +405,7 @@ export const SKINS = {
    "goEdge": "#B8432F",
    "badge": "#2B8A55",
    "pill": "#2C8FD0",
+   "mb": "#1F6390",
    "hBack": "#143A57",
    "hMusic": "#143A57",
    "hDark": "#143A57",
@@ -450,6 +456,7 @@ export const SKINS = {
    "goEdge": "#B25E0C",
    "badge": "#3A8A36",
    "pill": "#2F64B0",
+   "mb": "#8AB94A",
    "hBack": "#FFD9A8",
    "hMusic": "#E8F28A",
    "hDark": "#FFF3B0",
@@ -498,6 +505,7 @@ export const SKINS = {
    "goEdge": "#A8600F",
    "badge": "#2B8A55",
    "pill": "#5A8FE0",
+   "mb": "#4D7145",
    "hBack": "#2D3628",
    "hMusic": "#2D3628",
    "hDark": "#2D3628",

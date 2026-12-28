@@ -40,18 +40,18 @@ best:async()=>{
   const f=await p.evaluate(()=>{const a=document.querySelector('[data-m=panel]').getBoundingClientRect(),c=document.querySelector('[data-m=side]').getBoundingClientRect();return [a.top,c.top,c.bottom,a.bottom];});ok('Superstar unlocked with a new best fits the panel',f[0]<=f[1]&&f[2]<=f[3],f);await p.context().close();},
 moves:async()=>{
   const p=await open({pack:'farm',game:'jigsaw'});
-  const clean=(p)=>p.evaluate(()=>({ghosts:document.querySelector('.fxl').children.length,run:APP._mvs?APP._mvs.jobs.size:0,anims:document.getAnimations().filter(a=>a.constructor.name==='Animation'&&!a.effect.target.closest('.bob')).length,seg:document.querySelectorAll('.segrun').length,vt:document.documentElement.className}));
+  const clean=(p)=>p.evaluate(()=>({ghosts:document.querySelector('.fxl').children.length,run:APP._mvs?APP._mvs.jobs.size:0,anims:document.getAnimations().filter(a=>a.constructor.name==='Animation'&&!a.effect.target.closest('.bob')).length,vt:document.documentElement.className}));
   const step=async(n,f,sel)=>{await f();const t0=Date.now();await p.waitForSelector(sel);await w(p,60);const usable=Date.now()-t0;await p.waitForFunction(()=>!document.querySelector('.fxl').children.length&&!APP._mvs.jobs.size&&!/vt-/.test(document.documentElement.className),null,{timeout:3000}).catch(()=>{});const c=await clean(p);
-    ok(n+': nothing left behind',!c.ghosts&&!c.run&&!c.seg&&!/vt-/.test(c.vt),c);ok(n+': new screen there at once',usable<700,usable);};
+    ok(n+': nothing left behind',!c.ghosts&&!c.run&&!/vt-/.test(c.vt),c);ok(n+': new screen there at once',usable<700,usable);};
   await step('Start to Home',()=>p.getByText('Tap to Play').tap(),'[data-m=card]');
-  await step('Home tabs',()=>p.locator('[data-m=pill] ~ button').nth(1).tap(),'[data-m=dots]');await step('Home tabs back',()=>p.locator('[data-m=pill] ~ button').nth(0).tap(),'[data-m=dots]');
+  await step('Home tabs',()=>p.locator('[role=radiogroup] button').nth(1).tap(),'[data-m=dots]');await step('Home tabs back',()=>p.locator('[role=radiogroup] button').nth(0).tap(),'[data-m=dots]');
   await step('Home to a pack',()=>p.locator('[data-k=farm] .pcopen').tap(),'[data-m=strip]');
-  // a tap while the circle is still opening goes to the button under the finger
-  await p.evaluate(()=>APP.setState({screen:'home'}));await w(p,800);await p.evaluate(()=>document.querySelector('[data-k=farm] .pcopen').click());await w(p,200);const mid=await p.evaluate(()=>/vt-open/.test(document.documentElement.className));await p.touchscreen.tap(200,560);await w(p,500);ok('a quick tap during the opening is not lost',mid&&await p.evaluate(()=>APP.S().screen==='puzzle'),[mid,await p.evaluate(()=>APP.S().screen)]);
+  // a tap during the crossfade goes to the button under the finger
+  await p.evaluate(()=>APP.setState({screen:'home'}));await w(p,800);await p.evaluate(()=>document.querySelector('[data-k=farm] .pcopen').click());await w(p,70);const mid=await p.evaluate(()=>/vt-screen/.test(document.documentElement.className));await p.touchscreen.tap(200,560);await w(p,500);ok('a quick tap during the opening is not lost',mid&&await p.evaluate(()=>APP.S().screen==='puzzle'),[mid,await p.evaluate(()=>APP.S().screen)]);
   await p.evaluate(()=>APP.setState({screen:'pack'}));await w(p,800);
-  await step('Pack tabs',()=>p.locator('[data-m=pill] ~ button').nth(1).tap(),'[aria-label$=" slider"]');await step('Match tab',()=>p.locator('[data-m=pill] ~ button').nth(2).tap(),'button[aria-label^=Small]');
+  await step('Pack tabs',()=>p.locator('[role=radiogroup] button').nth(1).tap(),'[aria-label$=" slider"]');await step('Match tab',()=>p.locator('[role=radiogroup] button').nth(2).tap(),'button[aria-label^=Small]');
   await step('Match deal',()=>p.locator('button[aria-label^=Small]').tap(),'[data-m=grid]');await step('Match back',()=>p.locator('.hdr button[aria-label=Back]').tap(),'button[aria-label^=Small]');
-  await step('Jigsaw tab',()=>p.locator('[data-m=pill] ~ button').nth(0).tap(),'[data-m=strip]');
+  await step('Jigsaw tab',()=>p.locator('[role=radiogroup] button').nth(0).tap(),'[data-m=strip]');
   await p.evaluate(()=>{APP._rib.scrollLeft=352*7;});await w(p,400);
   await step('Pack to a puzzle',()=>p.locator('[data-m=card][data-id="farm:8"] [data-m=pic]').tap(),'[data-m=board]');
   const kid=await p.evaluate(()=>{const b=document.querySelector('[data-m=board]').getBoundingClientRect();return [Math.round(b.width),Math.round(b.left)];});ok('the board is at rest',kid[0]===760&&kid[1]===44,kid);
@@ -66,7 +66,7 @@ moves:async()=>{
   for(const x of ["APP.setState({screen:'pack',pack:'farm'})","APP.enter('farm:1','easy')","APP.setState({screen:'pack',fin:null})","APP.setState({game:'sliders'})","APP.senter('farm:1','easy')","APP.slStop();APP.setState({screen:'pack',sl:null})","APP.setState({screen:'home'})","APP.setState({screen:'pack',pack:'farm',game:'jigsaw'})"]){await p.evaluate(x=>{eval(x);},x);await w(p,60);}await w(p,1500);
   const c=await clean(p);ok('hurried taps leave nothing behind',!c.ghosts&&!c.run&&await p.evaluate(()=>APP.S().screen==='pack'&&APP.S().game==='jigsaw'&&!!document.querySelector('[data-m=strip]')),c);
   await p.context().close();
-  const q=await open({pack:'farm',game:'jigsaw'},{calm:true});await q.getByText('Tap to Play').tap();await w(q,80);ok('Reduce Motion: no copies, no circle',await q.evaluate(()=>!document.querySelector('.fxl').children.length&&APP.S().screen==='home'&&document.getAnimations().length===0));
+  const q=await open({pack:'farm',game:'jigsaw'},{calm:true});await q.getByText('Tap to Play').tap();await w(q,80);ok('Reduce Motion: no copies, no motion',await q.evaluate(()=>!document.querySelector('.fxl').children.length&&APP.S().screen==='home'&&document.getAnimations().length===0));
   await q.locator('[data-k=farm] .pcopen').tap();await w(q,80);ok('Reduce Motion: the pack is just there',await q.evaluate(()=>APP.S().screen==='pack'&&!/vt-|tfade/.test(document.documentElement.className)&&document.getAnimations().length===0));await q.context().close();},
 calm:async()=>{
   const p=await open({pack:'farm',game:'sliders'},{calm:true});const vis=(s)=>p.evaluate(s=>[...document.querySelectorAll(s)].filter(e=>getComputedStyle(e).display!=='none'&&e.getBoundingClientRect().width).length,s);
