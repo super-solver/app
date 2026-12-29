@@ -3,7 +3,7 @@
 Super Solver copies these Peck & Say screens exactly: PIN pad, rotate prompt, Settings (layout, rows, Backup page), Check for Updates button, version footer, About layout.
 Every Super Solver change to them is listed here, newest first, so Peck & Say can follow (or say why not). Peck & Say keeps its own log in its docs/SHARED-SCREENS.md; read it before every Super Solver release.
 
-## 0.6.0 (28-Dec-2026)
+## 0.5.50 (28-Dec-2026)
 - Rotate prompt wording, copied from Peck & Say 0.3.11 (Graykit 0.1.8 rule): heading "Rotate Your iPhone" / "Rotate Your iPad" / "Rotate Your Device"; note "Super Solver only works in landscape orientation." Never "sideways". Wording only; layout, drawing, colors and device check unchanged.
 - The wide layout (Super Solver only) leaves every shared screen at its size: Settings, PIN pad, Grown-Ups Only, About.
 

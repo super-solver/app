@@ -1,4 +1,4 @@
-// The wide layout (0.6.0): iPhones, most Android phones and PC windows are much wider than an iPad. There the kid screens are drawn 440 units tall and as
+// The wide layout (0.5.50): iPhones, most Android phones and PC windows are much wider than an iPad. There the kid screens are drawn 440 units tall and as
 // wide as the screen, so the puzzle and the buttons get bigger. The arrangement is the iPad's on every screen (Ross 12-28: buttons on top, so little kids
 // aren't confused). Everything else (scenery, windows, Settings, PIN, the medal) stays on the 1133 x 744 stage. Sizes and places: css/wide.css.
 export const TALL = 440;

@@ -1,4 +1,4 @@
-/* The wide layout (0.6.0): iPhones, most Android phones, PC windows. js/wide.js decides when and measures; html.wide is on while it is used.
+/* The wide layout (0.5.50): iPhones, most Android phones, PC windows. js/wide.js decides when and measures; html.wide is on while it is used.
    The kid screens are 440 units tall and as wide as the screen, drawn larger on the stage; everything outside .kid keeps its 1133 x 744 place and size.
    The arrangement is the iPad's (Ross 12-28), so only sizes and places are set here, over the inline ones in js/Main.js (hence the !important).
    --w-w screen width, --w-ins room at the left and right for the camera, --w-btn round button (at least 44 real pixels), --w-area height under the header,

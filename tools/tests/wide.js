@@ -1,4 +1,4 @@
-// Wide layout (0.6.0): iPhone, Android and PC sizes. Nothing off screen, round buttons at least 44 px, pieces drop where the finger is, strip and tray work,
+// Wide layout (0.5.50): iPhone, Android and PC sizes. Nothing off screen, round buttons at least 44 px, pieces drop where the finger is, strip and tray work,
 // iPad sizes unchanged, windows and Settings the same size as before. Usage: app on :8765 (or PORT), node tools/tests/wide.js
 const {chromium}=require('/opt/node-tools/node_modules/playwright-core');
 const URL='http://localhost:'+(process.env.PORT||8765)+'/?nosw';let bad=0;const ok=(n,c,x)=>{console.log((c?'ok   ':'FAIL ')+n+(c?'':' '+JSON.stringify(x)));if(!c)bad++;};
