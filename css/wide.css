@@ -67,9 +67,9 @@ html.wide .k-pack > .pk-fade > *{zoom:.85}
 
 /* Jigsaw */
 html.wide .kid > div:has(> [data-m=frame]){gap:12px !important}
-html.wide [data-m=frame]{box-sizing:border-box !important;width:calc(760px*var(--w-bs) + 10px) !important;height:calc(570px*var(--w-bs) + 10px) !important;padding:5px !important;border-radius:22px !important;overflow:hidden;align-items:flex-start !important;justify-content:flex-start !important}
+html.wide [data-m=frame]{box-sizing:border-box !important;width:calc(760px*var(--w-bs) + 10px) !important;height:calc(570px*var(--w-bs) + 10px) !important;padding:5px !important;overflow:hidden;align-items:flex-start !important;justify-content:flex-start !important}
 html.wide [data-m=board]{flex:none;transform-origin:0 0;transform:scale(var(--w-bs))}
-html.wide [data-m=tray]{border-radius:22px !important}
+html.wide [data-m=frame],html.wide .kid [data-m=tray]{border-radius:calc(36px*var(--w-bs) + 5px) !important}
 html.wide .k-puzzle [data-m=tray]{height:calc(570px*var(--w-bs) + 10px)}
 html.wide .k-puzzle [data-m=tray] > span{height:28px !important;font-size:13px !important}
 html.wide [data-m=tray] .noscroll{flex-direction:row !important;flex-wrap:wrap;justify-content:center;align-content:flex-start;gap:4px !important;padding:10px 4px 6px !important}

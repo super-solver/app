@@ -60,7 +60,8 @@ Updated 27-Dec-2026. Ross sets the order; one step at a time, each one shown wit
   - Wide layout for iPhones, most Android phones and PC windows (screens at least 1.7 times as wide as tall): the kid screens fill the screen, in the iPad's arrangement. Round buttons are at least 44 pixels, and content stays clear of the camera. iPads, Settings, the PIN pad and all windows are unchanged. js/wide.js measures, css/wide.css holds the sizes. Test: tools/tests/wide.js.
   - Superstar medal: the ribbons run off the top of the screen, and the medal drops in and swings to rest. js/medalswing.js works out the motion and sets every frame. With Reduce Motion it hangs still.
   - Graykit 0.1.8, new rotate prompt wording: "Rotate Your iPhone / iPad / Device" and "Super Solver only works in landscape orientation." (Ross 12-28).
-- 0.5.51 (ready, not released), Ross 12-28: the Superstar medal hung still on his iPhone. The swing is now set frame by frame (js/medalswing.js) instead of by CSS animations. The rays behind it turn without restarting every 20 seconds.
+- 0.5.51 (live 12-29), Ross 12-28: the Superstar medal hung still on his iPhone. The swing is now set frame by frame (js/medalswing.js) instead of by CSS animations. The rays behind it turn without restarting every 20 seconds.
+  - Rounded puzzle corners (Ross 12-28 and 12-29): the board, guide picture, outlines and the four corner pieces share one corner (CORNER in js/Main.js); the frame around it is rounder by the gap between them, so the curves run side by side. Sliders use the same frame.
 
 ## Next, in order (Ross 12-23)
 1. PC (Chrome) and Android support. Read from the code, not yet tried on a real device:

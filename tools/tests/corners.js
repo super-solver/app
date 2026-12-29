@@ -1,0 +1,24 @@
+// Rounded puzzle corners (0.5.51): on every cut exactly the four corner pieces are rounded, by the same amount as the board, and the frame's curve runs beside it.
+const { chromium } = require('playwright'); const fs = require('fs'), path = require('path');
+(async () => {
+  let bad = 0; const ok = (n, c, x) => { console.log((c ? 'ok   ' : 'FAIL ') + n + (c ? '' : ' ' + JSON.stringify(x))); if (!c) bad++; };
+  const src = fs.readFileSync(path.join(__dirname, '../../js/Main.js'), 'utf8'), a = src.indexOf('const CORNER='), f = src.slice(a, src.indexOf('function shp(', a));
+  const [round, C] = new Function(f + ';return [roundCorner,CORNER];')(), S = JSON.parse(fs.readFileSync(path.join(__dirname, '../../data/shapes.json')));
+  let cuts = 0; const odd = [];
+  for (const id in S) for (const d in S[id]) { if (!Array.isArray(S[id][d])) continue; cuts++; const ch = S[id][d].map((p) => round(p)).filter((x, i) => x !== S[id][d][i].dl); if (ch.length !== 4 || ch.some((x) => (x.match(/Q/g) || []).length !== 1 || /NaN/.test(x))) odd.push(id + ' ' + d); }
+  ok('four rounded corner pieces on all ' + cuts + ' cuts', cuts > 0 && !odd.length, odd.slice(0, 5));
+  const b = await chromium.launch(), err = [];
+  for (const [n, vw, vh] of [['iPad', 1133, 744], ['iPhone', 956, 440], ['iPhone SE', 667, 375]]) {
+    const p = await (await b.newContext({ viewport: { width: vw, height: vh }, serviceWorkers: 'block' })).newPage(); p.on('pageerror', (e) => err.push(e.message));
+    await p.goto('http://localhost:8765/'); await p.waitForSelector('text=Tap to Play');
+    await p.evaluate(() => { const q = [document.getElementById('stage')].map((s) => Object.values(s).find((v) => v && v.__k)); while (q.length) { const n = q.shift(); if (n && n.__c && n.__c.renderVals) { window.APP = n.__c; break; } if (n && n.__k) q.push(...n.__k); } });
+    await p.evaluate(() => APP.enter('farm:0', 'star', 'farm')); await p.waitForTimeout(700);
+    const m = await p.evaluate(() => { const F = document.querySelector('[data-m=frame]'), B = document.querySelector('[data-m=board]'), T = document.querySelector('[data-m=tray]'), f = F.getBoundingClientRect(), r = B.getBoundingClientRect(), k = f.width / F.offsetWidth, R = (e) => parseFloat(getComputedStyle(e).borderTopLeftRadius); return { gap: (r.left - f.left) / k, top: (r.top - f.top) / k, frame: R(F), tray: R(T), board: R(B) * r.width / B.offsetWidth / k }; });
+    ok(n + ': frame and puzzle curves run side by side', Math.abs(m.frame - m.board - m.gap) < 1.1 && Math.abs(m.tray - m.frame) < .1, m);
+    // the sliders sit in the same frame
+    const s = await p.evaluate(async () => { APP.senter('farm:0', 'easy', 'farm'); await new Promise((r) => setTimeout(r, 900)); const F = document.querySelector('.k-slider [data-m=frame]'); return F && [getComputedStyle(F).borderTopLeftRadius, getComputedStyle(document.querySelector('.k-slider [data-m=tray]')).borderTopLeftRadius].map(parseFloat); });
+    ok(n + ': slider frame matches the jigsaw', s && Math.abs(s[0] - m.frame) < .1 && Math.abs(s[1] - m.frame) < .1, s);
+    await p.context().close();
+  }
+  ok('no page errors', !err.length, err); await b.close(); console.log(bad ? bad + ' FAILED' : 'all ok'); process.exit(bad ? 1 : 0);
+})();
