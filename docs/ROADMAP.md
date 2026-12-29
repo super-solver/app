@@ -56,7 +56,7 @@ Updated 27-Dec-2026. Ross sets the order; one step at a time, each one shown wit
   - Match card backs are a tone of each look's own background (`mb` in js/skins.js), Plain included.
   - The arrows in the piece tray show again right after a puzzle opens.
 - 0.5.2: third music track, LoFi 1 by R89 (Ross 12-28), a seamless 20-bar loop, and the default track (a saved Cozy moves to it once). Settings › Sound › Shuffle Tracks plays all tracks in random order: each for whole loops, 3 to 5 minutes, then a fade (off by default). Tests: tools/tests/lofi.js, tools/tests/shuffle.js.
-- 0.5.50 (ready, not released), Ross 12-28:
+- 0.5.50 (live 12-28), Ross 12-28:
   - Wide layout for iPhones, most Android phones and PC windows (screens at least 1.7 times as wide as tall): the kid screens fill the screen, in the iPad's arrangement. Round buttons are at least 44 pixels, and content stays clear of the camera. iPads, Settings, the PIN pad and all windows are unchanged. js/wide.js measures, css/wide.css holds the sizes. Test: tools/tests/wide.js.
   - Superstar medal: the ribbons run off the top of the screen, and the medal drops in and swings to rest. css/medal.css is written by tools/medal/swing.py. With Reduce Motion it hangs still.
   - Graykit 0.1.8, new rotate prompt wording: "Rotate Your iPhone / iPad / Device" and "Super Solver only works in landscape orientation." (Ross 12-28).
