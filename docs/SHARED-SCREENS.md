@@ -3,6 +3,9 @@
 Super Solver copies these Peck & Say screens exactly: PIN pad, rotate prompt, Settings (layout, rows, Backup page), Check for Updates button, version footer, About layout.
 Every Super Solver change to them is listed here, newest first, so Peck & Say can follow (or say why not). Peck & Say keeps its own log in its docs/SHARED-SCREENS.md; read it before every Super Solver release.
 
+## 0.5.52 (29-Dec-2026)
+- No shared screen changed. Peck & Say 0.3.11: no push since the last check, nothing new to copy.
+
 ## 0.5.51 (29-Dec-2026)
 - No shared screen changed. Peck & Say 0.3.11: no push since the last check, nothing new to copy.
 

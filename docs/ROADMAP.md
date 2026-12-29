@@ -62,6 +62,7 @@ Updated 27-Dec-2026. Ross sets the order; one step at a time, each one shown wit
   - Graykit 0.1.8, new rotate prompt wording: "Rotate Your iPhone / iPad / Device" and "Super Solver only works in landscape orientation." (Ross 12-28).
 - 0.5.51 (live 12-29), Ross 12-28: the Superstar medal hung still on his iPhone. The swing is now set frame by frame (js/medalswing.js) instead of by CSS animations. The rays behind it turn without restarting every 20 seconds.
   - Rounded puzzle corners (Ross 12-28 and 12-29): the board, guide picture, outlines and the four corner pieces share one corner (CORNER in js/Main.js); the frame around it is rounder by the gap between them, so the curves run side by side. Sliders use the same frame.
+- 0.5.52 (live 12-29), Ross 12-29: rounder slider corners. The slider board has the same corner as the jigsaw (36), and the tile corner that lies in a corner of the board follows it. The rounding belongs to the place, so it changes as a tile slides or is dragged in or out. Test: tools/tests/corners.js.
 
 ## Next, in order (Ross 12-23)
 1. PC (Chrome) and Android support. Read from the code, not yet tried on a real device:
