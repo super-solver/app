@@ -98,6 +98,6 @@ html.wide .k-match [data-m=side] h2{font-size:27px !important}
 html.wide .k-match [data-m=side] button{height:50px !important;font-size:18px !important;white-space:nowrap}
 
 /* Solved */
-html.wide .k-finish > [data-m=panel]{padding:0 20px !important;gap:20px !important;border-radius:24px !important}
+html.wide .k-finish > [data-m=panel]{padding:0 20px !important;gap:20px !important;border-radius:24px !important;--gk-outer-radius:24px !important;--gk-gap:16px !important}
 html.wide .k-finish [data-m=side]{zoom:.82;gap:14px !important}
 html.wide .k-finish .calmconf i{scale:.6}
