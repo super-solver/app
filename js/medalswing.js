@@ -36,10 +36,18 @@ export function pose(ms) {
   const i = Math.floor(n), f = n - i, a = F[i], b = F[i + 1];
   return a.map((v, k) => v + (b[k] - v) * f);
 }
+// The rays: they fade and grow in once, then turn at one steady speed for as long as the screen is open. [turn, size, opacity]
+// (The old animation played its fade-in again every 20 seconds, which showed as a hitch.)
+export function rays(ms) {
+  const t = Math.max(0, ms - 720) / 1000, k = 1 - (1 - Math.min(1, t / 2)) ** 3;
+  return [(t * 20) % 360, .6 + .4 * k, k];
+}
 export function put(el, ms) {
   const [y, swing, rock] = pose(ms), disc = el.querySelector('.mrock');
   el.style.transform = 'rotate(' + swing.toFixed(3) + 'deg) translateY(' + y.toFixed(2) + 'px)';
   if (disc) disc.style.transform = 'rotate(' + rock.toFixed(3) + 'deg)';
+  const R = el.closest('[role=dialog]')?.querySelector('.mrays');
+  if (R) { const [turn, size, op] = rays(ms); R.style.transform = 'rotate(' + turn.toFixed(2) + 'deg) scale(' + size.toFixed(3) + ')'; R.style.opacity = op.toFixed(3); }
 }
 let raf = 0;
 // The ref of .min: starts when the medal is drawn and stops when it goes. With Reduce Motion the medal hangs still.

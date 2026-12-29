@@ -1,3 +1,4 @@
-/* The Superstar medal swings from a point above the screen, and its disc rocks at the end of the ribbon. The motion is js/medalswing.js. */
+/* The Superstar medal swings from a point above the screen, and its disc rocks at the end of the ribbon. The rays behind it turn. The motion is js/medalswing.js. */
 .min{transform-origin:150px -300px;will-change:transform}
 .mrock{transform-origin:150px 128px;will-change:transform}
+.mrays{will-change:transform,opacity}
