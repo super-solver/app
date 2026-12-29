@@ -1,14 +1,17 @@
 // Canvas "Current" page (Ross 12-17, Trial Time pattern): screenshots of the live build, one per screen, light and dark.
-// Needs the LIVE commit served (a git worktree of main), default :8766. Usage: node tools/comps/current_shots.js OUTDIR [light|dark] [port]. Run light and dark at the same time.
+// Needs the LIVE commit served (a git worktree of main), default :8766. Usage: node tools/comps/current_shots.js OUTDIR [light|dark|iphone] [port]. Run the three at the same time.
+// SHOTS=Home-Table,Slider-Solved does only the groups with those names (tags at each block).
+// iphone = the wide layout at 956 x 440 with the camera's 62 px at both sides (0.5.50).
 const {chromium}=require('playwright');const fs=require('fs');const OUT=process.argv[2],ONLY=process.argv[3],PORT=process.argv[4]||8766;fs.mkdirSync(OUT,{recursive:true});
-const APP='/home/user/app';
+const APP=require('path').resolve(__dirname,'../..');const PICK=(process.env.SHOTS||'').split(',').filter(Boolean),want=(...n)=>!PICK.length||n.some(x=>PICK.includes(x));
 const prog={};['farm:0','farm:1','farm:2','farm:3','farm:4','farm:5','dogs:0','dogs:1','dogs:2'].forEach(k=>prog[k]={easy:true});
 prog['farm:0']={easy:true,med:true,hard:true,star:true};prog['farm:1']={easy:true,med:true};prog['farm:2']={easy:true,med:true,hard:true};
 const sprog={'farm:0':{easy:true,med:true},'farm:1':{easy:true},'farm:2':{easy:true}};
 const BASE={lv:2,p24:1,sl3:1,sl5:1,sl6:1,hd2:1,mu2:1,um1:1,musicDef:false,sfx:false,prog,sprog};
 const HIDE='div[style*="ui-monospace"]{display:none !important}';
 (async()=>{const b=await chromium.launch();
-const open=async(mode,extra,dev)=>{const ctx=await b.newContext({viewport:{width:1133,height:744},deviceScaleFactor:2});const p=await ctx.newPage();
+const open=async(mode,extra,dev,phone)=>{const ctx=await b.newContext({viewport:phone||{width:1133,height:744},deviceScaleFactor:2});const p=await ctx.newPage();
+ if(phone&&phone.width>phone.height){const cd=await ctx.newCDPSession(p);await cd.send('Emulation.setSafeAreaInsetsOverride',{insets:{left:62,right:62,bottom:21}});}
  await p.goto('http://localhost:'+PORT+'/?nosw'+(dev?'&dev':''));await p.evaluate(s=>{localStorage.clear();localStorage.setItem('supersolver.app',JSON.stringify(s));},Object.assign({},BASE,{mode},extra||{}));
  await p.reload();await p.waitForTimeout(1200);await p.addStyleTag({content:HIDE});p.ctx=ctx;return p;};
 const shot=async(p,n,w=500)=>{await p.waitForTimeout(w);await p.screenshot({path:`${OUT}/${n}.png`});console.log(n);};
@@ -19,8 +22,26 @@ const hold=async(p,loc,ms)=>{const bb=await loc.first().boundingBox();await p.mo
 const pin=async p=>{for(const d of '1234'){await p.getByRole('button',{name:d,exact:true}).first().click();await p.waitForTimeout(90);}await p.waitForTimeout(800);};
 const devClick=async(p,t,n=1)=>{for(let i=0;i<n;i++){await p.evaluate(t=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent===t);b&&b.click();},t);await p.waitForTimeout(160);}};
 const settings=async p=>{await home(p);await hold(p,p.locator('button[aria-label="Grown-Up Settings, press and hold"]'),2400);await pin(p);};
+const L4={easy:true,med:true,hard:true,star:true},allStar={};for(let i=0;i<24;i++)allStar['farm:'+i]=L4;
+// iPhone, wide layout
+const IPHONE={width:956,height:440};
+if(!ONLY||ONLY==='iphone'){
+ let p=await open('light',{},false,IPHONE);await shot(p,'iPhone-Start-L',300);await home(p);await shot(p,'iPhone-Home-L');await p.ctx.close();
+ p=await open('dark',{},false,IPHONE);await home(p);await shot(p,'iPhone-Home-D');await p.ctx.close();
+ p=await open('light',{},false,IPHONE);await pack(p,'Farm Animals');await shot(p,'iPhone-Pack-Farm-L');await p.ctx.close();
+ p=await open('light',{prog:Object.assign({},prog,{'farm:0':undefined})},true,IPHONE);await pack(p,'Farm Animals');await go(p,p.getByRole('button',{name:/^Play Easy/}),1500);
+ await devClick(p,'+1 piece',4);await shot(p,'iPhone-Puzzle-L',600);await devClick(p,'Solve puzzle');await shot(p,'iPhone-Solved-L',3400);await p.ctx.close();
+ p=await open('light',{sel:{'farm:2':'star'}},true,IPHONE);await pack(p,'Farm Animals');await go(p,p.getByRole('button',{name:/^Play Superstar/}),1500);await devClick(p,'Solve puzzle');await shot(p,'iPhone-Solved-Superstar-L',3800);await p.ctx.close();
+ p=await open('light',{game:'sliders',ssel:{'farm:1':'med'},slideNudge:false},false,IPHONE);await pack(p,'Farm Animals');await go(p,p.getByRole('button',{name:/^Play Medium/}),4800);await shot(p,'iPhone-Slider-L',300);await p.ctx.close();
+ p=await open('light',{},false,IPHONE);await pack(p,'Farm Animals');await go(p,p.getByRole('radio',{name:'Match'}),700);await go(p,p.locator('button[aria-label^="Small"]'),900);await shot(p,'iPhone-Match-L',300);await p.ctx.close();
+}
 for(const [M,mode] of [['L','light'],['D','dark']]){
  if(ONLY&&ONLY!==mode)continue;
+ if(want('Home-Table')){const p=await open(mode);await home(p);await hold(p,p.locator('button[aria-label="Farm Animals"]'),2300);await shot(p,`Home-Table-${M}`);await p.ctx.close();}
+ if(want('Pack-Supernova')){const p=await open(mode,{prog:allStar,sel:{'farm:0':'nova'}});await pack(p,'Farm Animals');await shot(p,`Pack-Supernova-${M}`);await p.ctx.close();}
+ if(want('Slider-Solved')){const p=await open(mode,{game:'sliders',ssel:{'farm:1':'med'},slNums:true,slideNudge:false});await pack(p,'Farm Animals');await go(p,p.getByRole('button',{name:/^Play Medium/}),4800);
+  await hold(p,p.locator('.hdr h1'),5400);await pin(p);await go(p,p.getByText('Solve This Level'),300);await shot(p,`Slider-Solved-${M}`,3600);await p.ctx.close();}
+ if(PICK.length)continue;
  let p=await open(mode);await shot(p,`Start-${M}`,300);await home(p);await shot(p,`Home-${M}`);
  await go(p,p.getByRole('radio',{name:'Sliders'}),700);await shot(p,`Home-Sliders-${M}`);await p.ctx.close();
  for(const [k,name] of [['Farm','Farm Animals'],['Dogs','Dogs'],['Pets','Domestic Pets'],['Sea','Sea Creatures']]){
@@ -33,10 +54,9 @@ for(const [M,mode] of [['L','light'],['D','dark']]){
  // Superstar (Sheep has Hard solved, so Superstar is open)
  p=await open(mode,{sel:{'farm:2':'star'}},true);await pack(p,'Farm Animals');await go(p,p.getByRole('button',{name:/^Play Superstar/}),1500);
  await devClick(p,'+1 piece',3);await shot(p,`Puzzle-Superstar-${M}`,600);await devClick(p,'Solve puzzle');await shot(p,`Solved-Superstar-${M}`,3800);await p.ctx.close();
- // slider Medium, Number helper on, then Quick Solve
+ // slider Medium, Number helper on, 
  p=await open(mode,{game:'sliders',ssel:{'farm:1':'med'},sprog:Object.assign({},sprog,{'farm:1':{easy:true}}),slNums:true,slideNudge:false});await pack(p,'Farm Animals');
- await go(p,p.getByRole('button',{name:/^Play Medium/}),4800);await shot(p,`Slider-${M}`,300);
- await hold(p,p.locator('.hdr h1'),5400);await pin(p);await shot(p,`Slider-Solved-${M}`,3200);await p.ctx.close();
+ await go(p,p.getByRole('button',{name:/^Play Medium/}),4800);await shot(p,`Slider-${M}`,300);await p.ctx.close();
  // Match Small
  p=await open(mode);await pack(p,'Farm Animals');await go(p,p.getByRole('radio',{name:'Match'}),700);await go(p,p.locator('button[aria-label^="Small"]'),700);await shot(p,`Match-${M}`,300);
  const cards=p.locator('[role=grid] > button');const n=await cards.count();const lab=[];for(let i=0;i<n;i++)lab.push(await cards.nth(i).getAttribute('aria-label'));await p.waitForTimeout(3400);

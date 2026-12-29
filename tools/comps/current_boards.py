@@ -1,4 +1,5 @@
 # Current page boards from current_shots.js screenshots: one full-screen JPEG per board, versioned file names.
+# iPhone boards (names starting iPhone-) are 956 x 440, everything else 1133 x 744.
 # Usage: python3 -I current_boards.py SHOTDIR OUTDIR VERSION
 import sys, io, base64, os, json
 from PIL import Image
@@ -11,17 +12,21 @@ NAMES = {'Start': 'Tap to play', 'Home': 'Home', 'Home-Sliders': 'Home, Sliders 
  'Gate': 'Grown-Ups Only', 'Pin': 'Grown-Up PIN', 'About': 'About, hold the title', 'AddPuzzle': 'Add a Puzzle sheet',
  'Settings-Jigsaw': 'Settings, Jigsaw', 'Settings-Sliders': 'Settings, Sliders', 'Settings-Sound': 'Settings, Sound', 'Settings-Appearance': 'Settings, Appearance',
  'Settings-Unlocks': 'Settings, Unlocks', 'Settings-MyPuzzles': 'Settings, My Puzzles', 'Settings-GrownUpLock': 'Settings, Grown-Up Lock', 'Settings-Backup': 'Settings, Backup'}
+NAMES.update({'Home-Table': 'Home, progress table', 'Pack-Supernova': 'Pack, Supernova open', 'iPhone-Start': 'iPhone, Tap to play', 'iPhone-Home': 'iPhone, Home',
+ 'iPhone-Pack-Farm': 'iPhone, Pack', 'iPhone-Puzzle': 'iPhone, Puzzle, Easy', 'iPhone-Solved': 'iPhone, Solved', 'iPhone-Solved-Superstar': 'iPhone, Superstar solved',
+ 'iPhone-Slider': 'iPhone, Slider, Medium', 'iPhone-Match': 'iPhone, Match, peek'})
 meta = {}
 for f in sorted(os.listdir(S)):
     if not f.endswith('.png'): continue
     n = f[:-4]; base, m = n.rsplit('-', 1)
     im = Image.open(f'{S}/{f}').convert('RGB'); b = io.BytesIO(); im.save(b, 'JPEG', quality=76)
     u = base64.b64encode(b.getvalue()).decode(); fn = f'{base}-{"Dark" if m == "D" else "Light"}-v{V}.dc.html'
+    W, H = (956, 440) if base.startswith('iPhone') else (1133, 744)
     title = f'{NAMES[base]} · v{V} · {"Dark" if m == "D" else "Light"}'
     open(f'{OUT}/{fn}', 'w').write(f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>{title}</title><script src="./support.js"></script></head>
-<body style="margin:0"><x-dc><img alt="{title}" src="data:image/jpeg;base64,{u}" style="width:1133px;height:744px;display:block"/></x-dc>
-<script type="text/x-dc" data-dc-script data-props='{{"$preview":{{"width":1133,"height":744}}}}'>
+<body style="margin:0"><x-dc><img alt="{title}" src="data:image/jpeg;base64,{u}" style="width:{W}px;height:{H}px;display:block"/></x-dc>
+<script type="text/x-dc" data-dc-script data-props='{{"$preview":{{"width":{W},"height":{H}}}}}'>
 class Component extends DCLogic {{ renderVals() {{ return {{}}; }} }}
 </script></body></html>''')
     meta[n] = [fn, title]
