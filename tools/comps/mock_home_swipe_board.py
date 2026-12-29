@@ -61,7 +61,7 @@ xg = [24 + i * 275.75 for i in range(4)] + [1133 + 24]
 page('Mock-HomePages', 'Proposal · Swipeable Home, pages', 940, head('Proposal · Swipeable Home · B, Pages of Four', 'Mock only, not built. Cards keep today\'s width. A full page turns at once, with dots below. Page 2 stays mostly empty until there are 8 packs.')
      + sw() + cap('iPad') + stage('pg', 1133, 744, 98, 424, 257.75, xg, 24, (12, 12), 1, 64, 28, 0, True), script=JS)
 def pic(n, W, H, r, c): return f'<div style="display:flex;flex-direction:column;gap:8px"><div style="font-size:15px;font-weight:600;color:#615C56">{c}</div><img alt="{c}" src="{uri(f"{SH}/{n}.png")}" style="width:{W}px;height:{H}px;border-radius:{r}px;display:block"></div>'
-page('Mock-NewPack', 'Proposal · Placeholder 5th pack', 1500, head('Proposal · Placeholder 5th Pack', 'Stand-in for a small pack of 12 pictures. Name, color, face and pictures are placeholders. It uses the Crayon look until the pack gets its own theme.')
+page('Mock-NewPack', 'Proposal · Placeholder 5th pack', 1280, head('Proposal · Placeholder 5th Pack', 'Stand-in for a small pack of 12 pictures. Name, color, face and pictures are placeholders. It uses the Crayon look until the pack gets its own theme.')
      + '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 21px;padding:0 26px">'
      + pic('k1', 530, 348, 12, 'Pack screen, iPad, light') + pic('kd', 530, 348, 12, 'Pack screen, iPad, dark') + pic('a2', 530, 348, 12, 'Home, locked, light') + pic('ad', 530, 348, 12, 'Home, open, dark')
      + pic('kp', 530, 244, 24, 'Pack screen, iPhone') + pic('pd', 530, 244, 24, 'Home, locked, iPhone, dark') + '</div>'
