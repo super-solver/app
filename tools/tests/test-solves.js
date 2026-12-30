@@ -6,7 +6,7 @@ let bad=0;const ok=(n,c,x)=>{if(!c)bad++;console.log((c?'ok   ':'FAIL ')+n+(c||x
 const BASE={lv:2,p24:1,um1:1,sl3:1,sl5:1,sl6:1,hd2:1,mu2:1,musicDef:false,sfx:false,slideNudge:false,mode:'light',hold:'1 Second'};
 (async()=>{const b=await chromium.launch();
 const open=async save=>{const ctx=await b.newContext({viewport:{width:1133,height:744},deviceScaleFactor:OUT?2:1});const p=await ctx.newPage();p.setDefaultTimeout(9000);p.on('pageerror',e=>ok('no page error',false,e.message));
- await p.goto('http://localhost:8766/?nosw');await p.evaluate(s=>localStorage.setItem('supersolver.app',JSON.stringify(s)),Object.assign({},BASE,save));await p.reload();await p.waitForTimeout(900);await p.getByText('Tap to Play').click();await p.waitForTimeout(600);return p;};
+ await p.goto('http://localhost:8766/?nosw');await p.evaluate(s=>localStorage.setItem('supersolver.app',JSON.stringify(s)),Object.assign({},BASE,save));await p.reload();await p.waitForTimeout(900);await p.locator('.k-start').getByText('Play',{exact:true}).click();await p.waitForTimeout(600);return p;};
 const saved=p=>p.evaluate(()=>JSON.parse(localStorage.getItem('supersolver.app')));const text=p=>p.evaluate(()=>document.body.innerText);
 const shot=async(p,n)=>{if(OUT){await p.waitForTimeout(300);await p.screenshot({path:OUT+'/'+n+'.png'});}};
 const hold=async(p,l,ms)=>{const q=await l.boundingBox();await p.mouse.move(q.x+q.width/2,q.y+q.height/2);await p.mouse.down();await p.waitForTimeout(ms);await p.mouse.up();await p.waitForTimeout(400);};
@@ -26,7 +26,7 @@ const pack=(sl,mode)=>async()=>{const t=(sl?'Sliders: ':'Jigsaw: ');const f=sl?'
  // solve one test-solved level for real: Goat on Medium
  await p.locator('button[aria-label="Back"]').click();await p.waitForTimeout(800);await p.locator('[role=radiogroup][aria-label=Difficulty]').nth(2).getByRole('radio').nth(1).click();await p.waitForTimeout(300);await p.getByRole('button',{name:'Play Medium'}).first().click();await p.waitForTimeout(sl?3800:1300);
  await hold(p,p.locator('.hdr h1').first(),5300);await pin(p);await p.getByRole('button',{name:'Solve This Level'}).click();await p.waitForTimeout(2200);
- await p.reload();await p.waitForTimeout(900);await p.getByText('Tap to Play').click();await p.waitForTimeout(600);await unlocks(p);ok(t+'Undo Test Solves after a restart',await p.getByRole('button',{name:'Undo Test Solves'}).count()===1);await p.getByRole('button',{name:'Undo Test Solves'}).scrollIntoViewIfNeeded();await shot(p,'undo-'+mode);
+ await p.reload();await p.waitForTimeout(900);await p.locator('.k-start').getByText('Play',{exact:true}).click();await p.waitForTimeout(600);await unlocks(p);ok(t+'Undo Test Solves after a restart',await p.getByRole('button',{name:'Undo Test Solves'}).count()===1);await p.getByRole('button',{name:'Undo Test Solves'}).scrollIntoViewIfNeeded();await shot(p,'undo-'+mode);
  await p.getByRole('button',{name:'Undo Test Solves'}).click();await p.waitForTimeout(500);s=await saved(p);ok(t+'real progress is back, and Goat stays solved',JSON.stringify(s[f]['farm:0'])==='{"easy":true,"med":true}'&&JSON.stringify(s[f]['farm:5'])==='{"easy":true}'&&s[f]['farm:2'].med&&!s[f]['farm:2'].hard&&Object.keys(s[f]).length===3&&!s.testSolves,s[f]);
  ok(t+'the Undo row is gone',await p.getByRole('button',{name:'Undo Test Solves'}).count()===0);await p.context().close();};
 await Promise.all([pack(false,'light'),pack(true,'dark'),

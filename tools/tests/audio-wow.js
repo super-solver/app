@@ -10,7 +10,7 @@ const wav=fs.readFileSync('/tmp/s4/wow.wav').toString('base64');
 await p.evaluate(async(w)=>{localStorage.setItem('supersolver.app',JSON.stringify({lv:2,p24:1,prog:{'farm:1':{easy:true,med:true}},sel:{'farm:1':'hard'},placed:{}}));
   const bin=Uint8Array.from(atob(w),c=>c.charCodeAt(0));await new Promise(r=>{const q=indexedDB.open('supersolver',1);q.onupgradeneeded=()=>q.result.createObjectStore('audio');q.onsuccess=()=>{const t=q.result.transaction('audio','readwrite');t.objectStore('audio').put(new Blob([bin],{type:'audio/wav'}),'wow');t.oncomplete=r;};});},wav);
 await p.reload();await p.waitForTimeout(1200);
-await p.getByText('Tap to Play').click();await p.waitForTimeout(500);
+await p.locator('.k-start').getByText('Play',{exact:true}).click();await p.waitForTimeout(500);
 console.log('audioSession type',await p.evaluate(()=>navigator.audioSession.type),'decoded',await p.evaluate(()=>window.__dec));
 await p.locator('button[aria-label="Farm Animals"]').click();await p.waitForTimeout(700);
 await p.getByRole('button',{name:/^Play /}).nth(1).click();await p.waitForTimeout(1000);

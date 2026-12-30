@@ -15,7 +15,7 @@ for(const dark of [false,true]){const t=dark?'dark':'light';
  const ctx=await b.newContext({viewport:{width:1133,height:744},deviceScaleFactor:2,hasTouch:true});const p=await ctx.newPage();p.on('pageerror',e=>errs.push(e.message));
  await p.goto('http://localhost:8766/?nosw');
  const seed=async(pr)=>{await p.evaluate(([d,pr,sp])=>{localStorage.clear();localStorage.setItem('supersolver.app',JSON.stringify({lv:2,sl5:1,sl6:1,hd2:1,mu2:1,mode:d?'dark':'light',prog:pr,sprog:sp,game:'jigsaw',musicDef:false}));},[dark,pr,sprog]);await p.reload();await p.waitForTimeout(1200);
-  const tp=p.getByText('Tap to Play');if(await tp.count()){await tp.first().click();await p.waitForTimeout(900);}};
+  const tp=p.locator('.k-start').getByText('Play',{exact:true});if(await tp.count()){await tp.first().click();await p.waitForTimeout(900);}};
  // Home: the live Home still opens a pack when EITHER count is reached, so each shot is seeded with that mode's progress only.
  await seed(prog);
  await p.locator('button[aria-label="Farm Animals"]').click();await p.waitForTimeout(900);
@@ -45,7 +45,7 @@ for(const dark of [false,true]){const t=dark?'dark':'light';
   await p.waitForTimeout(200);await p.screenshot({path:`${OUT}/home-${game}-${t}.png`});}
  // Settings > Unlocks with both counts
  await p.evaluate(([d,pr,sp])=>{localStorage.setItem('supersolver.app',JSON.stringify({lv:2,sl5:1,sl6:1,hd2:1,mu2:1,mode:d?'dark':'light',prog:pr,sprog:sp,placed:{'dogs:1|med':{0:1,1:1}},musicDef:false}));},[dark,prog,sprog]);
- await p.reload();await p.waitForTimeout(1200);{const tp=p.getByText('Tap to Play');if(await tp.count()){await tp.first().click();await p.waitForTimeout(900);}}
+ await p.reload();await p.waitForTimeout(1200);{const tp=p.locator('.k-start').getByText('Play',{exact:true});if(await tp.count()){await tp.first().click();await p.waitForTimeout(900);}}
  await holdGear(p);await pin(p);
  await p.locator('.ss-set nav').getByText('Unlocks',{exact:true}).first().click();await p.waitForTimeout(400);
  if(!dark)await p.screenshot({path:`${OUT}/unlocks-0-before-${t}.png`});
@@ -95,7 +95,7 @@ for(const dark of [false,true]){const t=dark?'dark':'light';
  {const rp={'farm:0':{easy:1,med:1,hard:1,star:1},'farm:1':{easy:1,med:1,hard:1},'farm:2':{easy:1,med:1},'farm:3':{easy:1},'farm:4':{easy:1,med:1}};
   await p.goto('http://localhost:8766/?nosw');
   await p.evaluate(([d,pr])=>{localStorage.setItem('supersolver.app',JSON.stringify({lv:2,sl5:1,sl6:1,hd2:1,mu2:1,mode:d?'dark':'light',prog:pr,game:'jigsaw',musicDef:false,sel:{'farm:0':'star','farm:1':'star','farm:2':'hard','farm:3':'med','farm:4':'hard'}}));},[dark,rp]);
-  await p.reload();await p.waitForTimeout(1200);{const tp=p.getByText('Tap to Play');if(await tp.count()){await tp.first().click();await p.waitForTimeout(900);}}
+  await p.reload();await p.waitForTimeout(1200);{const tp=p.locator('.k-start').getByText('Play',{exact:true});if(await tp.count()){await tp.first().click();await p.waitForTimeout(900);}}
   await p.locator('button[aria-label="Farm Animals"]').click();await p.waitForTimeout(1000);
   await p.screenshot({path:`${OUT}/chip-before-${t}.png`});
   await p.evaluate(([C,rp])=>{const names=['Cow','Pig','Sheep','Chicken','Horse','Duck'];
@@ -107,7 +107,7 @@ for(const dark of [false,true]){const t=dark?'dark':'light';
  for(const kind of ['jigsaw']){ // sliders use the same finish buttons (no dev solve on the slider screen)
   await p.goto('http://localhost:8766/?nosw&dev');
   await p.evaluate(([d,pr,sp,kind])=>{localStorage.setItem('supersolver.app',JSON.stringify({lv:2,sl5:1,sl6:1,hd2:1,mu2:1,mode:d?'dark':'light',prog:pr,sprog:sp,game:kind==='slider'?'sliders':'jigsaw',musicDef:false,sfx:false}));},[dark,prog,sprog,kind]);
-  await p.reload();await p.waitForTimeout(1200);{const tp=p.getByText('Tap to Play');if(await tp.count()){await tp.first().click();await p.waitForTimeout(900);}}
+  await p.reload();await p.waitForTimeout(1200);{const tp=p.locator('.k-start').getByText('Play',{exact:true});if(await tp.count()){await tp.first().click();await p.waitForTimeout(900);}}
   await p.locator('button[aria-label="Farm Animals"]').click();await p.waitForTimeout(900);
   await p.getByRole('button',{name:/^Play Easy/}).nth(2).click();await p.waitForTimeout(kind==='slider'?4500:1500);
   await p.locator('button',{hasText:'Solve puzzle'}).first().click();await p.waitForTimeout(3500);

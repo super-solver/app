@@ -12,7 +12,7 @@ const tap=async(loc,ms)=>{const bb=await loc.boundingBox();await tapXY(bb.x+bb.w
 await p.goto('http://localhost:8765/?nosw');
 await p.evaluate(()=>localStorage.setItem('supersolver.app',JSON.stringify({lv:2,p24:1,prog:Object.fromEntries(Array.from({length:24},(_,i)=>['farm:'+i,{easy:true,med:true,hard:true,star:true}])),sel:{'farm:1':'nova'}})));
 await p.reload();await p.waitForTimeout(1200);
-await tap(p.getByText('Tap to Play'));await tap(p.locator('button[aria-label="Farm Animals"]'));await p.waitForTimeout(800);
+await tap(p.locator('.k-start').getByText('Play',{exact:true}));await tap(p.locator('button[aria-label="Farm Animals"]'));await p.waitForTimeout(800);
 const play=p.getByRole('button',{name:/Play/}).nth(1);console.log('btn',await play.innerText());await tap(play);await p.waitForTimeout(1200);
 const pieces=p.locator('button[aria-label="Puzzle piece"]');console.log('pieces',await pieces.count(),await p.locator('h1').allInnerTexts());
 const firstIds=await pieces.evaluateAll(es=>es.slice(0,4).map(e=>e.querySelector('span').style.backgroundPosition));
@@ -39,7 +39,7 @@ await tap(p.getByRole('button',{name:/Play/}).nth(1));await p.waitForTimeout(100
 const bk=await back.boundingBox();await tapXY(bk.x+bk.width/2,bk.y+bk.height/2,3300);await p.waitForTimeout(800);
 console.log('after hold 3.3s',await p.locator('h1').allInnerTexts(),await left());
 // new session order
-await p.reload();await p.waitForTimeout(1200);await tap(p.getByText('Tap to Play'));await tap(p.locator('button[aria-label="Farm Animals"]'));await p.waitForTimeout(800);
+await p.reload();await p.waitForTimeout(1200);await tap(p.locator('.k-start').getByText('Play',{exact:true}));await tap(p.locator('button[aria-label="Farm Animals"]'));await p.waitForTimeout(800);
 await tap(p.getByRole('button',{name:/Play/}).nth(1));await p.waitForTimeout(1200);
 const ids2=await pieces.evaluateAll(es=>es.slice(0,4).map(e=>e.querySelector('span').style.backgroundPosition));
 console.log('order changed across sessions',JSON.stringify(firstIds)!==JSON.stringify(ids2));

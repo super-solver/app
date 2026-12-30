@@ -5,7 +5,7 @@ let bad=0;const ok=(n,c,x)=>{if(!c)bad++;console.log((c?'ok   ':'FAIL ')+n+(c||x
 const SAVE={lv:2,p24:1,um1:1,sl3:1,sl5:1,sl6:1,hd2:1,mu2:1,musicDef:false,sfx:false,mode:'light',prog:{'farm:0':{easy:true,med:true},'farm:1':{easy:true}}};
 (async()=>{const b=await chromium.launch();
 const open=async touch=>{const ctx=await b.newContext({viewport:{width:1133,height:744},hasTouch:touch});const p=await ctx.newPage();p.on('pageerror',e=>ok('no page error',false,e.message));
- await p.goto('http://localhost:8766/?nosw');await p.evaluate(s=>localStorage.setItem('supersolver.app',JSON.stringify(s)),SAVE);await p.reload();await p.waitForTimeout(900);await p.getByText('Tap to Play').click();await p.waitForTimeout(600);return p;};
+ await p.goto('http://localhost:8766/?nosw');await p.evaluate(s=>localStorage.setItem('supersolver.app',JSON.stringify(s)),SAVE);await p.reload();await p.waitForTimeout(900);await p.locator('.k-start').getByText('Play',{exact:true}).click();await p.waitForTimeout(600);return p;};
 const where=p=>p.evaluate(()=>document.querySelector('.ptable')?'table':document.querySelector('.pcard')?'home':document.querySelector('[aria-label="Puzzle kind"]')?'pack':'other');
 const back=async p=>{if(await where(p)==='table')await p.locator('.ptable .gk-close').click();else await p.locator('button[aria-label="Back"]').click();await p.waitForTimeout(700);};
 const mid=async l=>{const q=await l.boundingBox();return [q.x+q.width/2,q.y+q.height/2];};

@@ -2,7 +2,7 @@
 const {chromium}=require('playwright');
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1133,height:744}});
 await p.goto('http://localhost:8766/?nosw&dev');await p.evaluate(()=>{localStorage.clear();localStorage.setItem('supersolver.app',JSON.stringify({lv:2,sl5:1,sl6:1,hd2:1,mu2:1,musicDef:false,screen:'home'}));});await p.reload();await p.waitForTimeout(1000);
-const tp=p.getByText('Tap to Play');if(await tp.count()){await tp.first().click();await p.waitForTimeout(700);}
+const tp=p.locator('.k-start').getByText('Play',{exact:true});if(await tp.count()){await tp.first().click();await p.waitForTimeout(700);}
 await p.locator('button[aria-label="Farm Animals"]').click();await p.waitForTimeout(700);
 await p.getByRole('button',{name:/^Play Easy/}).first().click();await p.waitForTimeout(1500);
 const btn=p.locator('button',{hasText:'+1 piece'}).first();

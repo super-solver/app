@@ -19,12 +19,12 @@ for(const dark of [false,true]){
  const ctx=await b.newContext({viewport:{width:1133,height:744},deviceScaleFactor:2,hasTouch:true});const p=await ctx.newPage();
  await p.goto('http://localhost:8765/?nosw&dev');await p.evaluate(()=>{localStorage.clear();indexedDB.deleteDatabase('supersolver');});
  await p.evaluate((d)=>localStorage.setItem('supersolver.app',JSON.stringify({lv:2,mode:d?'dark':'light'})),dark);await p.reload();await p.waitForTimeout(1000);
- await p.getByText('Tap to Play').click();await p.waitForTimeout(500);
+ await p.locator('.k-start').getByText('Play',{exact:true}).click();await p.waitForTimeout(500);
  // make one real puzzle through Settings (today's only path)
  await holdGear(p);await pin(p);await p.locator('.ss-set').getByText('My Puzzles',{exact:true}).first().click();await p.waitForTimeout(400);await p.getByText('+ Add a Puzzle').click();await p.waitForTimeout(500);
  await p.locator('input[type=file][accept="image/*"]').first().setInputFiles('/tmp/mp/photo.jpg');await p.waitForTimeout(1200);await p.locator('#mp-name').fill('Our Garden');
  await p.getByRole('button',{name:'Make & Add Another'}).click();await p.getByText('Choose a picture from Photos or Files').waitFor();await p.waitForTimeout(700);await p.getByRole('button',{name:'Done'}).click();await p.waitForTimeout(300);await p.getByText('Back to Puzzles').click();await p.waitForTimeout(600);
- await p.goto('http://localhost:8765/?nosw');await p.waitForTimeout(1200);await p.getByText('Tap to Play').click();await p.waitForTimeout(600);
+ await p.goto('http://localhost:8765/?nosw');await p.waitForTimeout(1200);await p.locator('.k-start').getByText('Play',{exact:true}).click();await p.waitForTimeout(600);
  await p.getByRole('button',{name:/^My Puzzles/}).click();await p.waitForTimeout(1000);
  const t=dark?'dark':'light';
  await p.evaluate(GHOST,false);await p.waitForTimeout(300);await p.screenshot({path:`${OUT}/ghost-1-ribbon-${t}.png`});

@@ -8,7 +8,7 @@ for(const dark of [false,true]){const t=dark?'dark':'light';
 const ctx=await b.newContext({viewport:{width:1133,height:744},deviceScaleFactor:OUT?2:1,hasTouch:true});const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
 const shot=async(n)=>{if(OUT)await p.screenshot({path:`${OUT}/${n}-${t}.png`});};
 const load=async(st,q='')=>{await p.goto('http://localhost:8766/?nosw'+q);await p.evaluate(([s])=>{localStorage.clear();localStorage.setItem('supersolver.app',JSON.stringify(s));},[Object.assign({mode:dark?'dark':'light'},base,st)]);await p.reload();await p.waitForTimeout(1100);
-  const tp=p.getByText('Tap to Play');if(await tp.count()){await tp.first().click();await p.waitForTimeout(800);}};
+  const tp=p.locator('.k-start').getByText('Play',{exact:true});if(await tp.count()){await tp.first().click();await p.waitForTimeout(800);}};
 const saved=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('supersolver.app')));
 const lockedNames=()=>p.evaluate(()=>[...document.querySelectorAll('button[aria-label$=", locked"]')].map(b=>b.getAttribute('aria-label').replace(', locked','')));
 const tab=(n)=>p.locator('[aria-label="Puzzle kind on Home"] [role=radio]',{hasText:n}).click();

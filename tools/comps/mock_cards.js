@@ -32,7 +32,7 @@ const OPTS={
 for(const mode of ['light','dark']){for(const k of (process.argv[3]||'now,A,B,C,D').split(',')){
  const ctx=await b.newContext({viewport:{width:1133,height:744},deviceScaleFactor:2});const p=await ctx.newPage();
  await p.goto('http://localhost:8766/?nosw');await p.evaluate(m=>{localStorage.clear();localStorage.setItem('supersolver.app',JSON.stringify({lv:2,sl5:1,sl6:1,hd2:1,mu2:1,um1:1,musicDef:false,mode:m,screen:'pack',pack:'farm',game:'match'}));},mode);
- await p.reload();await p.waitForTimeout(1000);const tp=p.getByText('Tap to Play');if(await tp.count()){await tp.first().click();await p.waitForTimeout(700);await p.locator('button[aria-label="Farm Animals"]').click();await p.waitForTimeout(700);}
+ await p.reload();await p.waitForTimeout(1000);const tp=p.locator('.k-start').getByText('Play',{exact:true});if(await tp.count()){await tp.first().click();await p.waitForTimeout(700);await p.locator('button[aria-label="Farm Animals"]').click();await p.waitForTimeout(700);}
  const mt=p.getByRole('radio',{name:/Match/});if(await mt.count())await mt.first().click();await p.waitForTimeout(500);
  await p.getByRole('button',{name:/^Small/}).first().click();
  await p.evaluate(([css,dark])=>{const g=document.querySelector('[aria-label="Match cards"]');g.classList.add('G');const s=document.createElement('style');

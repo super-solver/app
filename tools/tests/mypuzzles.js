@@ -6,7 +6,7 @@ const cdp=await ctx.newCDPSession(p);const touch=async(t,pts)=>cdp.send('Input.d
 const openSet=async()=>{const g=p.getByRole('button',{name:/Grown-Up/}).first();const bb=await g.boundingBox();await p.mouse.move(bb.x+20,bb.y+20);await p.mouse.down();await p.waitForTimeout(2300);await p.mouse.up();await p.waitForTimeout(400);
  for(const d of '1234'){const k=p.getByRole('button',{name:d,exact:true});const kb=await k.boundingBox();await p.mouse.move(kb.x+10,kb.y+10);await p.mouse.down();await p.mouse.up();await p.waitForTimeout(100);}await p.waitForTimeout(600);};
 await p.goto('http://localhost:8765/?nosw&dev');await p.evaluate(()=>{localStorage.clear();indexedDB.deleteDatabase('supersolver');});await p.reload();await p.waitForTimeout(900);
-await p.getByText('Tap to Play').click();await p.waitForTimeout(500);await p.screenshot({path:SH+'1-home-empty.png'});
+await p.locator('.k-start').getByText('Play',{exact:true}).click();await p.waitForTimeout(500);await p.screenshot({path:SH+'1-home-empty.png'});
 console.log('tile enabled when empty (ghost card, 0.2.6)',!(await p.getByRole('button',{name:/^My Puzzles/}).isDisabled()));
 await openSet();await p.locator('.ss-set').getByText('My Puzzles',{exact:true}).first().click();await p.waitForTimeout(400);await p.getByText('+ Add a Puzzle').click();await p.waitForTimeout(500);
 await p.screenshot({path:SH+'2-add-empty.png'});
@@ -29,7 +29,7 @@ console.log('pack counter not moved (Pets still locked)',await p.evaluate(()=>{c
 await p.getByRole('button',{name:'Back'}).first().click();await p.waitForTimeout(500);await p.getByRole('button',{name:'Back'}).first().click();await p.waitForTimeout(500);
 await openSet();await p.locator('.ss-set').getByText('Backup',{exact:true}).first().click();await p.waitForTimeout(400);const dl=p.waitForEvent('download',{timeout:8000});await p.getByRole('button',{name:'Save Backup'}).click();
 const d=await dl;await d.saveAs('/tmp/mp/bk.json');const j=JSON.parse(fs.readFileSync('/tmp/mp/bk.json'));console.log('backup pictures',Object.keys(j.audio||{}),'mine in settings',!!(j.settings.app&&j.settings.app.mine&&j.settings.app.mine.length));
-await p.reload();await p.waitForTimeout(1200);await p.getByText('Tap to Play').click();await p.waitForTimeout(600);console.log('after relaunch thumb css',await p.evaluate(()=>(document.getElementById('mine-art')||{}).textContent?.length>10));
+await p.reload();await p.waitForTimeout(1200);await p.locator('.k-start').getByText('Play',{exact:true}).click();await p.waitForTimeout(600);console.log('after relaunch thumb css',await p.evaluate(()=>(document.getElementById('mine-art')||{}).textContent?.length>10));
 await openSet();await p.locator('.ss-set').getByText('My Puzzles',{exact:true}).first().click();await p.waitForTimeout(300);await p.getByRole('button',{name:'Edit'}).click();await p.waitForTimeout(1200);await p.screenshot({path:SH+'9-edit.png'});console.log('crop on Edit',await IMG(),'zoom',await p.locator('input[aria-label=Zoom]').inputValue());
 await p.getByRole('button',{name:'Cancel'}).click();await p.waitForTimeout(300);
 await p.getByRole('button',{name:'Delete…'}).click();await p.waitForTimeout(300);await p.screenshot({path:SH+'10-delete-confirm.png'});

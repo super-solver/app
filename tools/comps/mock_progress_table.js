@@ -9,7 +9,7 @@ const top=['nova','novaOpen','hard','med','easy','easy','star','star','med','eas
 for(const [dev,vp] of [['ipad',{width:1133,height:744}],['iphone',{width:844,height:390}]]) for(const mode of ['light','dark']){
 const ctx=await b.newContext({viewport:vp,deviceScaleFactor:2});const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
 await p.goto('http://localhost:8766/?nosw');await p.evaluate(m=>{localStorage.setItem('supersolver.app',JSON.stringify({lv:2,sl5:1,sl6:1,mode:m,bank:9,screen:'home'}));},mode);await p.reload();await p.waitForTimeout(1500);
-const t=p.getByText('Tap to Play');if(await t.count()){await t.first().click();await p.waitForTimeout(900);}
+const t=p.locator('.k-start').getByText('Play',{exact:true});if(await t.count()){await t.first().click();await p.waitForTimeout(900);}
 for(const thumbs of [true,false]){
 await p.evaluate(([C,names,top,dark,thumbs])=>{
   document.querySelectorAll('.mockm').forEach(e=>e.remove());

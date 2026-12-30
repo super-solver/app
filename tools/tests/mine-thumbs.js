@@ -8,7 +8,7 @@ const open=async(n,o={})=>{const ctx=await b.newContext({viewport:{width:1133,he
  await p.goto('http://localhost:8766/?nosw');await p.evaluate(async({n,pics,mode})=>{const blobs=await Promise.all(pics.slice(0,n).map(f=>fetch('art/'+f).then(r=>r.blob())));
   await new Promise((res,rej)=>{const r=indexedDB.open('supersolver',1);r.onupgradeneeded=()=>r.result.createObjectStore('audio');r.onsuccess=()=>{const t=r.result.transaction('audio','readwrite');blobs.forEach((x,i)=>t.objectStore('audio').put(x,'pic:t'+i));t.oncomplete=()=>{r.result.close();res();};t.onerror=rej;};});
   localStorage.setItem('supersolver.app',JSON.stringify({lv:2,p24:1,um1:1,sl3:1,sl5:1,sl6:1,hd2:1,mu2:1,musicDef:false,sfx:false,mode,mine:blobs.map((_,i)=>({id:'t'+i,name:'Puzzle '+i,cut:'farm:'+i}))}));},{n,pics:PICS,mode:o.mode||'light'});
- await p.reload();await p.clock.runFor(1200);await p.waitForTimeout(300);await p.getByText('Tap to Play').click();await p.clock.runFor(800);await p.waitForTimeout(200);return p;};
+ await p.reload();await p.clock.runFor(1200);await p.waitForTimeout(300);await p.locator('.k-start').getByText('Play',{exact:true}).click();await p.clock.runFor(800);await p.waitForTimeout(200);return p;};
 const show=p=>p.evaluate(()=>[...document.querySelectorAll('.mthumb')].map(s=>(s.lastElementChild.className.match(/art-mine-(\w+)/)||[])[1]));
 const tick=async(p,ms=6000)=>{await p.clock.runFor(ms);return show(p);};
 const diff=(a,c)=>a.filter((x,i)=>x!==c[i]).length;

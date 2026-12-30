@@ -5,11 +5,11 @@ const {chromium}=require('playwright');const fs=require('fs');const SH='/mnt/pro
 (async()=>{const b=await chromium.launch();const errs=[];
 for(const dark of [false,true]){const t=dark?'dark':'light';
 const ctx=await b.newContext({viewport:{width:1133,height:744},deviceScaleFactor:2,hasTouch:true});const p=await ctx.newPage();p.on('pageerror',e=>errs.push(e.message));
-const hold=async()=>{const lk=p.getByRole('button',{name:'Press and hold to unlock'});const lb=await lk.boundingBox();await p.mouse.move(lb.x+66,lb.y+66);await p.mouse.down();await p.waitForTimeout(2300);await p.mouse.up();await p.waitForTimeout(400);};
+const hold=async()=>{const lk=p.getByRole('button',{name:'Hold to unlock'});const lb=await lk.boundingBox();await p.mouse.move(lb.x+66,lb.y+66);await p.mouse.down();await p.waitForTimeout(2300);await p.mouse.up();await p.waitForTimeout(400);};
 const key=async(d)=>{const k=p.getByRole('button',{name:d,exact:true});const kb=await k.boundingBox();await p.mouse.move(kb.x+10,kb.y+10);await p.mouse.down();await p.mouse.up();await p.waitForTimeout(100);};
 await p.goto('http://localhost:8765/?nosw');await p.evaluate(()=>{localStorage.clear();indexedDB.deleteDatabase('supersolver');});
 await p.evaluate(d=>localStorage.setItem('supersolver.app',JSON.stringify({lv:2,mode:d?'dark':'light'})),dark);await p.reload();await p.waitForTimeout(1000);
-await p.getByText('Tap to Play').click();await p.waitForTimeout(500);
+await p.locator('.k-start').getByText('Play',{exact:true}).click();await p.waitForTimeout(500);
 console.log(t,'tile enabled when empty',!(await p.getByRole('button',{name:/^My Puzzles/}).isDisabled()));
 await p.getByRole('button',{name:/^My Puzzles/}).click();await p.waitForTimeout(900);await p.screenshot({path:SH+`ghost-empty-${t}.png`});
 const g=p.getByRole('button',{name:/Add a Puzzle, for grown-ups/});console.log(t,'ghost shown',await g.count());

@@ -3,6 +3,9 @@
 Super Solver copies these Peck & Say screens exactly: PIN pad, rotate prompt, Settings (layout, rows, Backup page), Check for Updates button, version footer, About layout.
 Every Super Solver change to them is listed here, newest first, so Peck & Say can follow (or say why not). Peck & Say keeps its own log in its docs/SHARED-SCREENS.md; read it before every Super Solver release.
 
+## Next release (not live)
+- Wording (Ross 12-29): no "tap", "click" or "touch" in app text. "Update Ready · Tap to Install" is now "Install Update"; the Grown-Ups Only note says "Hold the lock for 2 seconds. Letting go early does nothing"; "Press-and-Hold Time" is "Hold Time"; Guided Access says "press the top button three times". Peck & Say still has the old wording.
+
 ## 0.5.53 (29-Dec-2026)
 - Settings: setting cards go from 20px to 18.7px corners (Graykit 0.1.10 nested corner rule). The sheet (28px), side buttons, text fields and pills are unchanged.
 - Peck & Say 0.3.11: no push since the last check, nothing new to copy.

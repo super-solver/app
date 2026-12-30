@@ -7,7 +7,7 @@ const L4={easy:true,med:true,hard:true,star:true};const full=(k,lv,not)=>{const 
 const holdDots=async p=>{const q=await p.locator('.pdots').first().boundingBox();await p.mouse.move(q.x+q.width/2,q.y+q.height/2);await p.mouse.down();await p.waitForTimeout(2150);await p.mouse.up();await p.waitForTimeout(600);};
 (async()=>{const b=await chromium.launch();
 const open=async(save,vp,dev)=>{const ctx=await b.newContext({viewport:vp||{width:1133,height:744},deviceScaleFactor:OUT?2:1});const p=await ctx.newPage();p.on('pageerror',e=>ok('no page error',false,e.message));
- await p.goto('http://localhost:8766/?nosw'+(dev?'&dev':''));await p.evaluate(s=>localStorage.setItem('supersolver.app',JSON.stringify(s)),Object.assign({},BASE,save));await p.reload();await p.waitForTimeout(900);await p.getByText('Tap to Play').click();await p.waitForTimeout(500);return p;};
+ await p.goto('http://localhost:8766/?nosw'+(dev?'&dev':''));await p.evaluate(s=>localStorage.setItem('supersolver.app',JSON.stringify(s)),Object.assign({},BASE,save));await p.reload();await p.waitForTimeout(900);await p.locator('.k-start').getByText('Play',{exact:true}).click();await p.waitForTimeout(500);return p;};
 const farm=async p=>{await p.locator('button[aria-label="Farm Animals"]').click();await p.waitForTimeout(800);};
 const picks=(p,i=0)=>p.evaluate(i=>[...document.querySelectorAll('[role=radiogroup][aria-label=Difficulty]')[i].querySelectorAll('button')].map(x=>x.getAttribute('aria-label')+(x.textContent.trim()?'|'+x.textContent.trim():'')),i);
 const tabs=p=>p.evaluate(()=>[...document.querySelectorAll('[aria-label="Puzzle kind"] button')].map(x=>x.textContent.trim()));
@@ -21,7 +21,7 @@ async()=>{ // labels
  ok('words before Superstar',JSON.stringify(await picks(p,0))===JSON.stringify(['Easy|Easy','Medium|Medium','Hard|Hard']),await picks(p,0));
  ok('4 stars, no words',JSON.stringify(await picks(p,1))===JSON.stringify(['Easy','Medium','Hard','Superstar']),await picks(p,1));
  ok('locked levels on a new puzzle',(await picks(p,2)).join().includes('Medium (locked)'),await picks(p,2));
- for(const f of ['geo','round','friendly']){await p.evaluate(f=>{const s=JSON.parse(localStorage.getItem('supersolver.app'));s.font=f;localStorage.setItem('supersolver.app',JSON.stringify(s));},f);await p.reload();await p.waitForTimeout(900);await p.getByText('Tap to Play').click();await p.waitForTimeout(400);await farm(p);
+ for(const f of ['geo','round','friendly']){await p.evaluate(f=>{const s=JSON.parse(localStorage.getItem('supersolver.app'));s.font=f;localStorage.setItem('supersolver.app',JSON.stringify(s));},f);await p.reload();await p.waitForTimeout(900);await p.locator('.k-start').getByText('Play',{exact:true}).click();await p.waitForTimeout(400);await farm(p);
   const o=await p.evaluate(()=>[...document.querySelectorAll('[role=radiogroup][aria-label=Difficulty] button')].filter(x=>x.scrollWidth>x.clientWidth+1&&!x.querySelector('span span')).map(x=>x.textContent));ok('labels fit, '+f,!o.length,o);}
  await p.context().close();},
 async()=>{ // Supernova, jigsaw: last Superstar opens it for the pack; sliders stay shut
@@ -33,7 +33,7 @@ async()=>{ // Supernova, jigsaw: last Superstar opens it for the pack; sliders s
  await p.getByText('Next Puzzle').click();await p.waitForTimeout(1000);ok('Supernova jigsaw opens, 48 pieces',/Supernova · 48 pieces/.test(await p.evaluate(()=>document.body.innerText)));
  const own=await p.evaluate(()=>document.querySelectorAll('[aria-label="Puzzle piece"]').length);ok('48 pieces in the strip',own===48,own);await shot(p,'supernova-play');
  await p.evaluate(()=>[...document.querySelectorAll('button')].find(x=>x.textContent==='Solve puzzle').click());await p.waitForTimeout(900);const s=await saved(p);ok('Supernova solve saved',Object.keys(s.prog).filter(k=>s.prog[k].nova).length===1);
- await p.evaluate(()=>{const s=JSON.parse(localStorage.getItem('supersolver.app'));});await p.reload();await p.waitForTimeout(900);await p.getByText('Tap to Play').click();await p.waitForTimeout(500);await farm(p);
+ await p.evaluate(()=>{const s=JSON.parse(localStorage.getItem('supersolver.app'));});await p.reload();await p.waitForTimeout(900);await p.locator('.k-start').getByText('Play',{exact:true}).click();await p.waitForTimeout(500);await farm(p);
  ok('5 stars on every card',(await picks(p,0)).length===5&&(await picks(p,20)).length===5);await p.getByRole('radio',{name:'Sliders'}).click();await p.waitForTimeout(600);ok('sliders have no Supernova yet',(await picks(p,0)).length===4,await picks(p,0));await p.context().close();},
 async()=>{ // Supernova slider
  let p=await open({sprog:full('farm',L4),ssel:{'farm:0':'nova'},game:'sliders',slideNudge:false});await farm(p);ok('slider Supernova picked',(await picks(p,0)).length===5);
@@ -42,7 +42,7 @@ async()=>{ // Match
  let p=await open({prog:{'farm:0':{easy:true},'farm:1':{easy:true}},sprog:{'farm:0':{easy:true},'farm:2':{easy:true}},sel:{'farm:0':'med','farm:1':'med','farm:2':'med'},game:'match'},null,true);await farm(p);
  ok('no Match at 3 puzzles (Cow solved both ways counts once)',(await tabs(p)).join()==='Jigsaw,Sliders',await tabs(p));await p.evaluate(()=>{});
  await solve(p,/^Play Easy/);ok('Match news',/New game unlocked: Match!/.test(await p.evaluate(()=>document.body.innerText)));await shot(p,'match-unlocked');
- await p.reload();await p.waitForTimeout(900);await p.getByText('Tap to Play').click();await p.waitForTimeout(500);await farm(p);ok('Match tab at 4 puzzles',(await tabs(p)).includes('Match'),await tabs(p));await p.context().close();},
+ await p.reload();await p.waitForTimeout(900);await p.locator('.k-start').getByText('Play',{exact:true}).click();await p.waitForTimeout(500);await farm(p);ok('Match tab at 4 puzzles',(await tabs(p)).includes('Match'),await tabs(p));await p.context().close();},
 async()=>{ // Match by sliders where jigsaw is locked; reset keeps it
  let p=await open({sprog:{'dogs:0':{easy:true},'dogs:1':{easy:true},'dogs:2':{easy:true},'dogs:3':{easy:true}},game:'sliders'});await p.locator('button[aria-label="Dogs"]').click();await p.waitForTimeout(800);
  ok('Match from slider solves',(await tabs(p)).includes('Match'));await p.getByRole('radio',{name:'Match'}).click();await p.waitForTimeout(500);ok('Match plays though Dogs jigsaws are locked',await p.locator('button[aria-label^="Small"]').count()===1);await p.context().close();

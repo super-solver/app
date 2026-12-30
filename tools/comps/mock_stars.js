@@ -7,7 +7,7 @@ const done={};for(let i=0;i<24;i++)done['farm:'+i]=up(i%5===1||i===0?5:4);done['
 const BASE={lv:2,p24:1,um1:1,sl3:1,sl5:1,sl6:1,hd2:1,mu2:1,musicDef:false,sfx:false};
 (async()=>{const b=await chromium.launch();
 const open=async(mode,save,vp,dsf=2)=>{const ctx=await b.newContext({viewport:vp||{width:1133,height:744},deviceScaleFactor:dsf});const p=await ctx.newPage();p.on('pageerror',e=>console.log('ERR',e.message));
- await p.goto('http://localhost:8766/?nosw');await p.evaluate(s=>localStorage.setItem('supersolver.app',JSON.stringify(s)),Object.assign({mode},BASE,save));await p.reload();await p.waitForTimeout(900);await p.getByText('Tap to Play').click();await p.waitForTimeout(600);return p;};
+ await p.goto('http://localhost:8766/?nosw');await p.evaluate(s=>localStorage.setItem('supersolver.app',JSON.stringify(s)),Object.assign({mode},BASE,save));await p.reload();await p.waitForTimeout(900);await p.locator('.k-start').getByText('Play',{exact:true}).click();await p.waitForTimeout(600);return p;};
 const farm=async p=>{await p.locator('button[aria-label="Farm Animals"]').click();await p.waitForTimeout(900);};
 const url=async l=>'data:image/png;base64,'+(await l.screenshot()).toString('base64');
 const cards=p=>p.locator('div:has(> [role=radiogroup][aria-label=Difficulty])');

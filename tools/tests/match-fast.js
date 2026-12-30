@@ -4,7 +4,7 @@ const {chromium}=require('playwright');let bad=0;const ok=(c,t)=>{if(!c)bad++;co
 (async()=>{const b=await chromium.launch();
 const open=async(o={})=>{const ctx=await b.newContext({viewport:{width:1133,height:744},hasTouch:true});const p=await ctx.newPage();p.on('pageerror',e=>ok(false,'page error '+e.message));
  await p.goto('http://localhost:8765/?nosw');await p.evaluate(s=>localStorage.setItem('supersolver.app',JSON.stringify(s)),Object.assign({lv:2,sl3:1,sl5:1,sl6:1,hd2:1,mu2:1,um1:1,p24:1,mode:'light',musicDef:false,sfx:false,allUnlocked:true,bank:9,matchOn:{farm:1,dogs:1,pets:1,sea:1}},o.state||{}));
- await p.reload();await p.waitForTimeout(900);await p.getByText('Tap to Play').tap();await p.waitForTimeout(900);await p.locator(`button[aria-label="${o.pack||'Farm Animals'}"]`).tap();await p.waitForTimeout(1000);
+ await p.reload();await p.waitForTimeout(900);await p.locator('.k-start').getByText('Play',{exact:true}).tap();await p.waitForTimeout(900);await p.locator(`button[aria-label="${o.pack||'Farm Animals'}"]`).tap();await p.waitForTimeout(1000);
  await p.getByRole('radio',{name:'Match'}).tap();await p.waitForTimeout(600);await p.getByRole('button',{name:/^Small/}).tap();await p.waitForTimeout(600);
  const cards=p.locator('[role=grid] > button');const lab=()=>cards.evaluateAll(x=>x.map(e=>e.getAttribute('aria-label')));const names=await lab();const pos={};names.forEach((l,i)=>(pos[l]=pos[l]||[]).push(i));
  const at=await cards.evaluateAll(x=>x.map(e=>{const r=e.getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2];}));await p.waitForTimeout(3600);

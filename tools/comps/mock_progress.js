@@ -12,7 +12,7 @@ const ctx=await b.newContext({viewport:{width:1133,height:744},deviceScaleFactor
 const prog={'farm:0':{easy:1,med:1,hard:1,star:1},'farm:1':{easy:1,med:1,hard:1},'farm:2':{easy:1,med:1},'farm:3':{easy:1},'farm:4':{easy:1},'dogs:0':{easy:1},'dogs:1':{easy:1,med:1},'pets:0':{easy:1},'sea:0':{easy:1}};
 const sprog={'farm:0':{easy:1,med:1,hard:1},'farm:1':{easy:1,med:1},'farm:2':{easy:1},'dogs:0':{easy:1}};
 await p.goto('http://localhost:8766/?nosw');await p.evaluate(([m,prog,sprog])=>{localStorage.setItem('supersolver.app',JSON.stringify({lv:2,sl5:1,sl6:1,mode:m,prog,sprog,bank:9,screen:'home'}));},[mode,prog,sprog]);await p.reload();await p.waitForTimeout(1500);
-const t=p.getByText('Tap to Play');if(await t.count()){await t.first().click();await p.waitForTimeout(900);}
+const t=p.locator('.k-start').getByText('Play',{exact:true});if(await t.count()){await t.first().click();await p.waitForTimeout(900);}
 await p.screenshot({path:OUT+'/prog-0-now-'+mode+'.png'});
 await p.locator('button[aria-label="Farm Animals"]').click();await p.waitForTimeout(900);
 const tog=await p.locator('[role=radiogroup][aria-label="Puzzle kind"]').evaluate(e=>e.outerHTML);

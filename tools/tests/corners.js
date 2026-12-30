@@ -10,7 +10,7 @@ const { chromium } = require('playwright'); const fs = require('fs'), path = req
   const b = await chromium.launch(), err = [];
   for (const [n, vw, vh] of [['iPad', 1133, 744], ['iPhone', 956, 440], ['iPhone SE', 667, 375]]) {
     const p = await (await b.newContext({ viewport: { width: vw, height: vh }, serviceWorkers: 'block' })).newPage(); p.on('pageerror', (e) => err.push(e.message));
-    await p.goto('http://localhost:8765/'); await p.waitForSelector('text=Tap to Play');
+    await p.goto('http://localhost:8765/'); await p.waitForSelector('text="Play"');
     await p.evaluate(() => { const q = [document.getElementById('stage')].map((s) => Object.values(s).find((v) => v && v.__k)); while (q.length) { const n = q.shift(); if (n && n.__c && n.__c.renderVals) { window.APP = n.__c; break; } if (n && n.__k) q.push(...n.__k); } });
     await p.evaluate(() => APP.enter('farm:0', 'star', 'farm')); await p.waitForTimeout(700);
     const m = await p.evaluate(() => { const F = document.querySelector('[data-m=frame]'), B = document.querySelector('[data-m=board]'), T = document.querySelector('[data-m=tray]'), f = F.getBoundingClientRect(), r = B.getBoundingClientRect(), k = f.width / F.offsetWidth, R = (e) => parseFloat(getComputedStyle(e).borderTopLeftRadius); return { gap: (r.left - f.left) / k, top: (r.top - f.top) / k, frame: R(F), tray: R(T), board: R(B) * r.width / B.offsetWidth / k }; });

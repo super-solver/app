@@ -6,7 +6,7 @@ const {chromium}=require('/opt/node-tools/node_modules/playwright-core');const O
 for(const [pk,mode] of [['farm','light'],['farm','dark'],['dogs','light']]){
 const ctx=await b.newContext({viewport:{width:1133,height:744},deviceScaleFactor:2});const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
 await p.goto('http://localhost:8766/?nosw');await p.evaluate(([m,pk])=>localStorage.setItem('supersolver.app',JSON.stringify({lv:2,sl5:1,sl6:1,hd2:1,mu2:1,mode:m,bank:9,screen:'pack',pack:pk})),[mode,pk]);await p.reload();await p.waitForTimeout(1500);
-const t=p.getByText('Tap to Play');if(await t.count()){await t.first().click();await p.waitForTimeout(900);await p.locator('button[aria-label="'+(pk==='farm'?'Farm Animals':'Dogs')+'"]').click();await p.waitForTimeout(900);}
+const t=p.locator('.k-start').getByText('Play',{exact:true});if(await t.count()){await t.first().click();await p.waitForTimeout(900);await p.locator('button[aria-label="'+(pk==='farm'?'Farm Animals':'Dogs')+'"]').click();await p.waitForTimeout(900);}
 const shot=async n=>{await p.waitForTimeout(400);await p.screenshot({path:`${OUT}/match-${n}-${pk}-${mode}.png`});};
 const setup=async(stage)=>p.evaluate(async([stage,dark,pk])=>{
   const {BIRD}=await import('/js/brand.js');

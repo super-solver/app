@@ -7,7 +7,7 @@ const w=(p,ms)=>p.waitForTimeout(ms);
 (async()=>{const b=await chromium.launch({executablePath:'/opt/pw-browsers/chromium-1243/chrome-linux64/chrome'});const errs=[];
 const open=async(vw,vh,o={})=>{const c=await b.newContext({viewport:{width:vw,height:vh},hasTouch:true,reducedMotion:o.motion?'no-preference':'reduce'});const p=await c.newPage();p.on('pageerror',e=>errs.push(e.message));
   if(o.side){const cd=await c.newCDPSession(p);await cd.send('Emulation.setSafeAreaInsetsOverride',{insets:{left:o.side,right:o.side,bottom:21}});}
-  await p.goto(URL);await p.evaluate(s=>localStorage.setItem('supersolver.app',JSON.stringify(s)),Object.assign({},BASE,o.state));await p.reload();await p.waitForSelector('text=Tap to Play');
+  await p.goto(URL);await p.evaluate(s=>localStorage.setItem('supersolver.app',JSON.stringify(s)),Object.assign({},BASE,o.state));await p.reload();await p.waitForSelector('text="Play"');
   await p.evaluate(()=>{const q=[document.getElementById('stage')].map(s=>Object.values(s).find(v=>v&&v.__k));while(q.length){const n=q.shift();if(n&&n.__c&&n.__c.renderVals){window.APP=n.__c;break;}if(n&&n.__k)q.push(...n.__k);}});return p;};
 // every control, card and title inside the screen (the strip and the tray scroll), clear of the camera, round buttons big enough
 const look=(p,side)=>p.evaluate(side=>{const off=[],r=(e)=>e.getBoundingClientRect(),k=document.querySelector('.kid');

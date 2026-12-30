@@ -8,8 +8,8 @@ const { chromium } = require('playwright'); const OUT = process.argv[2], PORT = 
   for (const mode of ['light', 'dark']) {
     const p = await (await b.newContext({ viewport: { width: 1133, height: 744 }, deviceScaleFactor: OUT ? 2 : 1, serviceWorkers: 'block' })).newPage(); p.on('pageerror', (e) => err.push(e.message));
     await p.goto('http://localhost:' + PORT + '/?nosw'); await p.evaluate((m) => localStorage.setItem('supersolver.app', JSON.stringify({ lv: 2, mode: m, musicDef: false, sfx: false })), mode); await p.reload();
-    await p.getByText('Tap to Play').click(); await p.waitForTimeout(900);
-    const g = await p.locator('button[aria-label="Grown-Up Settings, press and hold"]').first().boundingBox(); await p.mouse.move(g.x + g.width / 2, g.y + g.height / 2); await p.mouse.down(); await p.waitForTimeout(2400); await p.mouse.up(); await p.waitForTimeout(500);
+    await p.locator('.k-start').getByText('Play',{exact:true}).click(); await p.waitForTimeout(900);
+    const g = await p.locator('button[aria-label="Grown-Up Settings, hold"]').first().boundingBox(); await p.mouse.move(g.x + g.width / 2, g.y + g.height / 2); await p.mouse.down(); await p.waitForTimeout(2400); await p.mouse.up(); await p.waitForTimeout(500);
     for (const d of '1234') await p.getByRole('button', { name: d, exact: true }).first().click(); await p.waitForTimeout(900);
     for (const s of ['Jigsaw', 'Sliders', 'Sound', 'Appearance', 'Unlocks', 'My Puzzles', 'Grown-Up Lock', 'Backup']) {
       const nav = p.locator('[aria-label="Settings sections"]'); await nav.getByText(s, { exact: true }).click(); await p.waitForTimeout(450);
@@ -22,11 +22,11 @@ const { chromium } = require('playwright'); const OUT = process.argv[2], PORT = 
   const find = () => { const q = [document.getElementById('stage')].map((s) => Object.values(s).find((v) => v && v.__k)); while (q.length) { const n = q.shift(); if (n && n.__c && n.__c.renderVals) { window.APP = n.__c; break; } if (n && n.__k) q.push(...n.__k); } };
   for (const [dev, width, height, want] of [['iPad', 1133, 744, { pack: 18.7, solved: 21.3 }], ['iPhone', 956, 440, { pack: 15, solved: 16 }]]) {
     const p = await (await b.newContext({ viewport: { width, height }, serviceWorkers: 'block' })).newPage(); p.on('pageerror', (e) => err.push(e.message));
-    await p.goto('http://localhost:' + PORT + '/?nosw&dev'); await p.evaluate(() => localStorage.setItem('supersolver.app', JSON.stringify({ lv: 2, p24: 1, sl3: 1, musicDef: false, sfx: false, mode: 'light' }))); await p.reload(); await p.waitForSelector('text=Tap to Play'); await p.waitForTimeout(500);
+    await p.goto('http://localhost:' + PORT + '/?nosw&dev'); await p.evaluate(() => localStorage.setItem('supersolver.app', JSON.stringify({ lv: 2, p24: 1, sl3: 1, musicDef: false, sfx: false, mode: 'light' }))); await p.reload(); await p.waitForSelector('text="Play"'); await p.waitForTimeout(500);
     const R = (sel, pseudo) => p.evaluate(([s, q]) => [...document.querySelectorAll(s)].map((e) => +parseFloat(getComputedStyle(e, q || null).borderTopLeftRadius).toFixed(1)), [sel, pseudo]);
     const all = (n, a, v, min = 1) => ok(dev + ' ' + n + ': ' + v, a.length >= min && a.every((x) => Math.abs(x - v) < .06), a.slice(0, 5));
     all('Start tiles', await R('.bob > span'), 18.7, 4);
-    await p.getByText('Tap to Play').click(); await p.waitForTimeout(900); await p.locator('button[aria-label="Farm Animals"]').click(); await p.waitForTimeout(1000); await p.evaluate(find);
+    await p.locator('.k-start').getByText('Play',{exact:true}).click(); await p.waitForTimeout(900); await p.locator('button[aria-label="Farm Animals"]').click(); await p.waitForTimeout(1000); await p.evaluate(find);
     all('pack pictures', await R('[data-m=card] [data-m=pic]'), want.pack, 24);
     await p.evaluate(() => APP.setState({ game: 'sliders' })); await p.waitForTimeout(500); all('slider pack pictures', await R('[data-m=card] > [role=img], [data-m=card] [data-m=pic]'), want.pack, 48);
     await p.evaluate(() => APP.mstart('small')); await p.waitForTimeout(900); all('Match card backs', await R('.mback', '::before'), 16, 6);

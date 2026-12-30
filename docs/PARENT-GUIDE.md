@@ -11,14 +11,14 @@ Written for version 0.3.11.
 **Add it to the Home Screen (iPad or iPhone)**
 
 1. Open https://super-solver.github.io/app/ in **Safari**.
-2. Tap **Share**, then **Add to Home Screen**.
+2. Use the **Share** button, then **Add to Home Screen**.
 3. Open it from the new icon. It runs full screen, in landscape, and works offline.
 
 Adding it from another browser gives a plain letter icon instead of the app icon.
 
 **First open**
 
-- Tap **Tap to Play** on the start screen.
+- Use the **Play** button on the start screen.
 - Home shows the picture packs and **My Puzzles**.
 - The **Jigsaw / Sliders** switch at the top of Home picks the game. The packs and progress circles follow it.
 
@@ -36,7 +36,7 @@ There are four packs: **Farm**, **Dogs**, **Domestic Pets** and **Sea Creatures*
 - Every **3 Easy puzzles solved** opens the next pack.
 - Jigsaw and Sliders count separately. Solving Easy jigsaws opens jigsaw packs. Solving Easy sliders opens slider packs.
 - A locked pack card says how many more Easy solves it needs.
-- Grown-up shortcut: press and hold a locked pack for 5 seconds, then enter the PIN. That opens the pack for the game the **Jigsaw / Sliders** switch is on. **Relock Packs** (Section 9) locks it again.
+- Grown-up shortcut: hold a locked pack for 5 seconds, then enter the PIN. That opens the pack for the game the **Jigsaw / Sliders** switch is on. **Relock Packs** (Section 9) locks it again.
 
 **Progress on Home.** Each pack card shows a grid of circles, one per puzzle. A circle fills in when its puzzle is solved. Its color shows the highest level solved:
 
@@ -46,7 +46,7 @@ There are four packs: **Farm**, **Dogs**, **Domestic Pets** and **Sea Creatures*
 | Blue | Medium |
 | Purple | Hard |
 
-Press and hold anywhere on an open pack's card for 2 seconds to open a table with every puzzle in the pack and the levels solved. A quick tap opens the pack.
+Hold anywhere on an open pack's card for 2 seconds to open a table with every puzzle in the pack and the levels solved. Selecting the card opens the pack.
 
 The Superstar medal is described in Section 9.
 
@@ -84,7 +84,7 @@ The same pictures, cut into square tiles with one gap. Slide tiles into the gap 
 | Hard | 4 × 4 |
 
 - The board flips over to mix itself up at the start.
-- **Tap** a tile next to the gap to slide it. With **Slide a Whole Row** on, tapping a tile further along the same row or column slides the whole line.
+- Select a tile next to the gap to slide it. With **Slide a Whole Row** on, a tile further along the same row or column slides the whole line.
 - **Undo** steps back one move. **Start Over** returns to the same mix-up.
 - The **eye** button (Peek) shows the finished picture for a moment.
 - The **number** button shows big ghosted numbers on each tile.
@@ -101,7 +101,7 @@ A memory game with the pack's animal faces. Open it from the **Match** tab on a 
 
 - **Small**: 12 cards (6 pairs). **Medium**: 20 cards (10 pairs). **Big**: 36 cards (18 pairs).
 - The cards show face up for a few seconds, then flip down.
-- Flip two at a time. A pair stays up with a green check. Two that do not match flip back on their own, or as soon as another card is tapped.
+- Flip two at a time. A pair stays up with a green check. Two that do not match flip back on their own, or as soon as another card is selected.
 - The tray counts **Pairs found** and **Turns**.
 - The fewest turns are kept for each pack and board size. Beat them to see **New Best Record!**
 - Match is just for fun. It does not open anything.
@@ -114,12 +114,12 @@ Turn your own photos into puzzles. They stay on this device only.
 
 **Add a puzzle**
 
-1. Tap the dashed **add** card in the My Puzzles row, or go to **Settings › My Puzzles**.
+1. Select the dashed **add** card in the My Puzzles row, or go to **Settings › My Puzzles**.
 2. Pass the **Grown-Ups Only** hold (see Section 7).
 3. Choose a picture from Photos or Files.
 4. Drag and zoom to set the crop. The **Slider square** switch lets you slide the square used by Sliders left or right.
 5. Give it a name. If you leave the name empty, the puzzle is named after the day you added it, like **December 23**.
-6. Tap **Make & Go Home** to finish, or **Make & Add Another** to keep going with the next picture. The PIN is not asked again. **Done** closes the window and keeps every puzzle already made.
+6. Use **Make & Go Home** to finish, or **Make & Add Another** to keep going with the next picture. The PIN is not asked again. **Done** closes the window and keeps every puzzle already made.
 
 My Puzzles plays as Jigsaw and Sliders. It has no Match game. All My Puzzles open from the start.
 
@@ -129,11 +129,11 @@ The My Puzzles card on Home shows up to 4 of your pictures in a random order. Wi
 
 ## 7. Grown-Up Settings
 
-**Open Settings.** Press and hold the **gear** (2 seconds by default), then enter the PIN. The PIN starts as **1234**. Change it under **Grown-Up Lock**.
+**Open Settings.** Hold the **gear** (2 seconds by default), then enter the PIN. The PIN starts as **1234**. Change it under **Grown-Up Lock**.
 
 | Section | What's there |
 | --- | --- |
-| Jigsaw | Pick Up Pieces (Standard, Double-Tap, Left Drag), Snap Sensitivity (Low, Medium, High) |
+| Jigsaw | Pick Up Pieces (Standard, Select, Then Place, Left Drag), Snap Sensitivity (Low, Medium, High) |
 | Sliders | Slider Start Flip, Slider Nudge, Limit Hints, Slide a Whole Row, Drag Tiles |
 | Sound | Music on/off, Shuffle Tracks (random order), Music Track (LoFi 1, Cozy or Magic), volume, the Wow sound for solved puzzles |
 | Appearance | Light, Dark or Follow System; Playful or Plain theme; Lettering |
@@ -161,7 +161,7 @@ The My Puzzles card on Home shows up to 4 of your pictures in a random order. Wi
 **Updates**
 
 - New versions download quietly in the background.
-- A ready update shows **Update Ready · Tap to Install**. It applies only when a grown-up taps it, so play is never interrupted mid-puzzle.
+- A ready update shows an **Install Update** button. It applies only when a grown-up uses it, so play is never interrupted mid-puzzle.
 
 ---
 
@@ -175,7 +175,7 @@ Solving **Hard** on a picture reveals a hidden surprise level, the **Superstar**
 
 For checking unlocks without playing every puzzle.
 
-1. On a puzzle screen, press and hold the **puzzle name** in the header for 5 seconds.
+1. On a puzzle screen, hold the **puzzle name** in the header for 5 seconds.
 2. Enter the PIN.
 3. Choose **Solve This Level**, or **Solve Whole Pack** to mark every puzzle in the pack as solved up to Superstar, in Jigsaw or in Sliders, whichever is on screen. Solve Whole Pack asks first.
 
@@ -185,7 +185,7 @@ Turn it on or off under **Settings › Unlocks › Quick Solve**. It is on in th
 
 **Start a puzzle over**
 
-Press and hold **Back** on a puzzle screen for 3 seconds. The app asks **Start This Puzzle Over?** before it clears that puzzle.
+Hold **Back** on a puzzle screen for 3 seconds. The app asks **Start This Puzzle Over?** before it clears that puzzle.
 
 **Unlocks**
 
@@ -200,13 +200,13 @@ Under **Settings › Unlocks**:
 
 **About**
 
-Press and hold the **Super Solver** title for 2 seconds to see the version, credits and licenses.
+Hold the **Super Solver** title for 2 seconds to see the version, credits and licenses.
 
 ---
 
 ## 10. Troubleshooting
 
-- **No sound.** Check the side switch and volume, then **Settings › Sound**. iPads play no sound until the first tap.
+- **No sound.** Check the side switch and volume, then **Settings › Sound**. iPads play no sound until **Play** is used.
 - **The icon is a letter.** The app was added from a browser other than Safari. Remove it and add it again from Safari.
 - **Stuck in portrait.** Turn off Rotation Lock in Control Center.
 - **Pieces are hard to place.** Raise **Snap Sensitivity**, or try another **Pick Up Pieces** style.

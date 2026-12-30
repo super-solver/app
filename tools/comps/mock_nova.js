@@ -16,7 +16,7 @@ for(const dark of [false,true]){
  const p=await b.newPage({viewport:{width:1133,height:744},deviceScaleFactor:2});
  await p.goto('http://localhost:8765/?nosw');
  await p.evaluate((d)=>localStorage.setItem('supersolver.app',JSON.stringify({lv:2,mode:d?'dark':'light',prog:{'farm:0':{easy:true,med:true,hard:true,star:true}},sel:{'farm:0':'star'}})),dark);
- await p.reload();await p.waitForTimeout(1200);await p.getByText('Tap to Play').click();await p.waitForTimeout(700);
+ await p.reload();await p.waitForTimeout(1200);await p.locator('.k-start').getByText('Play',{exact:true}).click();await p.waitForTimeout(700);
  await p.getByText('Farm Animals').first().click();await p.waitForTimeout(1300);
  await p.evaluate(({NOVA,GLINT,dark})=>{const nova=eval(NOVA),glint=eval(GLINT);
   const src=document.querySelectorAll('[role=radiogroup]')[1].parentElement;
@@ -69,7 +69,7 @@ for(const [tag,scr] of [['pack',null],['puzzle','Play Superstar']]){
   const p=await b.newPage({viewport:{width:1133,height:744},deviceScaleFactor:2});
   await p.goto('http://localhost:8765/?nosw');
   await p.evaluate(()=>localStorage.setItem('supersolver.app',JSON.stringify({lv:2,mode:'dark',prog:{'farm:0':{easy:true,med:true,hard:true,star:true},'farm:1':{easy:true}},sel:{'farm:0':'easy'}})));
-  await p.reload();await p.waitForTimeout(1200);await p.getByText('Tap to Play').click();await p.waitForTimeout(700);
+  await p.reload();await p.waitForTimeout(1200);await p.locator('.k-start').getByText('Play',{exact:true}).click();await p.waitForTimeout(700);
   await p.getByText('Farm Animals').first().click();await p.waitForTimeout(1200);
   if(scr){await p.getByRole('button',{name:/^Play /}).first().click();await p.waitForTimeout(1300);}
   if(blue)await p.evaluate((B)=>{const st=document.createElement('style');st.textContent='.sk.sk-farm{'+Object.entries(B).map(([k,v])=>k+':'+v+' !important').join(';')+'}';document.head.appendChild(st);},BLUE);

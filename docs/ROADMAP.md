@@ -66,6 +66,7 @@ Updated 29-Dec-2026. Ross sets the order; one step at a time, each one shown wit
 - 0.5.53 (live 12-29), Ross 12-29: Graykit 0.1.10 and its nested corner rule (inner radius = the larger of outer minus gap and two thirds of outer). Setting cards 18.7. Pictures inside cards: Start tiles 18.7, pack pictures 18.7 (iPhone 15, as before), solved picture 21.3 (iPhone 16), Add a Puzzle picture 21.3, Match card backs 16. The jigsaw, slider and goal picture corners stay as they are. Test: tools/tests/nested-cards.js.
 
 - 0.5.54 (live 12-29): Home can hold more than 4 packs (Ross 12-29, canvas P37): one row that swipes, the next pack peeking in at the edge, and an arrow button. With 4 packs Home looks and works as before. One rainbow in the Crayon scenery on wide screens (it was mirrored into a second one). Test: tools/tests/home-swipe.js.
+- Next release (not live): app text and parent guide say "Play", "Use the X button", "Select" and "Hold" instead of tap, click and touch (Ross 12-29; tools/tests/words.js checks it).
 
 ## Next, in order (Ross 12-29)
 1. Swipeable Home is in 0.5.54. Next: a small 5th pack of 12 pictures with its own theme, hidden until it is earned and then offered as a download (Ross 12-29). Open: the picture model, the theme, and what earns it.

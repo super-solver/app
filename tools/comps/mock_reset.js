@@ -11,7 +11,7 @@ for(const dark of [false,true]){const t=dark?'dark':'light';
  await p.goto('http://localhost:8765/?nosw');await p.evaluate(()=>{localStorage.clear();indexedDB.deleteDatabase('supersolver');});
  const prog={};for(let i=0;i<6;i++)prog['farm:'+i]={easy:true,med:i<4,hard:i<3,star:i<1};prog['pets:0']={easy:true};prog['pets:1']={easy:true,med:true};
  await p.evaluate(([d,pr])=>localStorage.setItem('supersolver.app',JSON.stringify({lv:2,mode:d?'dark':'light',prog:pr,placed:{'farm:4|hard':{}}})),[dark,prog]);await p.reload();await p.waitForTimeout(1000);
- await p.getByText('Tap to Play').click();await p.waitForTimeout(500);
+ await p.locator('.k-start').getByText('Play',{exact:true}).click();await p.waitForTimeout(500);
  await holdGear(p);await pin(p);
  if(!dark){await sec(p,'My Puzzles');for(const [f,n] of [['a','Grandma’s Farm'],['b','Zoo Day'],['c','Beach Trip']]){await p.getByText('+ Add a Puzzle').click();await p.waitForTimeout(500);
   await p.locator('input[type=file][accept="image/*"]').first().setInputFiles('/tmp/mp/'+f+'.jpg');await p.waitForTimeout(1200);await p.locator('#mp-name').fill(n);await p.getByRole('button',{name:'Make Puzzle'}).click();await p.waitForTimeout(1500);}}

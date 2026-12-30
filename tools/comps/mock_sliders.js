@@ -29,7 +29,7 @@ const HELP=()=>{
 };
 const go=async(b,dark,fn)=>{const ctx=await b.newContext({viewport:{width:1133,height:744},deviceScaleFactor:2,hasTouch:true});const p=await ctx.newPage();
  await p.goto('http://localhost:8765/?nosw&dev');await p.evaluate((d)=>{localStorage.clear();localStorage.setItem('supersolver.app',JSON.stringify({lv:2,mode:d?'dark':'light'}));},dark);await p.reload();await p.waitForTimeout(900);
- await p.getByText('Tap to Play').click();await p.waitForTimeout(500);await p.getByRole('button',{name:/Farm Animals/}).first().click();await p.waitForTimeout(900);
+ await p.locator('.k-start').getByText('Play',{exact:true}).click();await p.waitForTimeout(500);await p.getByRole('button',{name:/Farm Animals/}).first().click();await p.waitForTimeout(900);
  await p.evaluate(HELP);await fn(p);await ctx.close();};
 const hideDev=async(p)=>p.evaluate(()=>{document.querySelectorAll('div,span').forEach(e=>{if(e.textContent.trim().startsWith('DEV')&&e.getBoundingClientRect().width<400&&e.getBoundingClientRect().y<60)e.style.display='none';});});
 (async()=>{const b=await chromium.launch();

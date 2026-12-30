@@ -13,7 +13,7 @@ for(const dark of [false,true]){const D=dark?'d':'';
  const prog={};PACKS.forEach(([k])=>{prog[k+':0']={easy:true,med:true,hard:true};prog[k+':2']={easy:true};});
  await p.goto('http://localhost:8765/?nosw&dev');await p.evaluate(()=>{localStorage.clear();indexedDB.deleteDatabase('supersolver');});
  await p.evaluate(([d,prog])=>localStorage.setItem('supersolver.app',JSON.stringify({lv:2,mode:d?'dark':'light',allUnlocked:true,prog})),[dark,prog]);await p.reload();await p.waitForTimeout(1200);
- await p.getByText('Tap to Play').click();await p.waitForTimeout(700);
+ await p.locator('.k-start').getByText('Play',{exact:true}).click();await p.waitForTimeout(700);
  // Crayon: Home, then My Puzzles (Crayon skin) with one puzzle
  await shot(p,`Th-play${D}-Home`);
  await holdGear(p);if(!dark)await shot(p,'Th-neutral-Pin');await pin(p);if(!dark)await shot(p,'Th-neutral-Settings');
@@ -38,6 +38,6 @@ for(const dark of [false,true]){const D=dark?'d':'';
   await p.getByText('Solve puzzle').click();await p.waitForTimeout(3200);await shot(p,`Th-${k}${D}-Solved`);
   // reset that solve so the next run looks the same, then go Home
   await p.goto('http://localhost:8765/?nosw&dev');await p.evaluate(([d,prog])=>{const s=JSON.parse(localStorage.getItem('supersolver.app'));s.prog=prog;s.placed={};localStorage.setItem('supersolver.app',JSON.stringify(s));},[dark,prog]);
-  await p.reload();await p.waitForTimeout(1200);await p.getByText('Tap to Play').click();await p.waitForTimeout(700);}
+  await p.reload();await p.waitForTimeout(1200);await p.locator('.k-start').getByText('Play',{exact:true}).click();await p.waitForTimeout(700);}
  await ctx.close();}
 await b.close();})().catch(e=>{console.error(String(e).slice(0,800));process.exit(1)});

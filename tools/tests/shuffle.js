@@ -10,11 +10,11 @@ const open=async(saved)=>{const c=await b.newContext({viewport:{width:1133,heigh
     S.start=function(...a){if(this.buffer&&this.buffer.duration>30){const d=this.buffer.duration;window.__src.push({n:d<60?'LoFi 1':d<125?'Magic':'Cozy',at:a[0]||0,now:g.call(this.context),stop:null,s:this});}return st.apply(this,a);};
     S.stop=function(...a){const r=window.__src.find(x=>x.s===this);if(r)r.stop=a[0];return sp.apply(this,a);};
     window.__clock=g;},saved);
-  await p.goto('http://localhost:8765/?nosw');await p.waitForTimeout(700);await p.getByText('Tap to Play').click();await p.waitForTimeout(1500);return p;};
+  await p.goto('http://localhost:8765/?nosw');await p.waitForTimeout(700);await p.locator('.k-start').getByText('Play',{exact:true}).click();await p.waitForTimeout(1500);return p;};
 const src=p=>p.evaluate(()=>window.__src.map(x=>({n:x.n,at:x.at,now:x.now,stop:x.stop})));
 const last=async p=>{const l=await src(p);return l[l.length-1];};
 const state=p=>p.evaluate(()=>{const s=JSON.parse(localStorage.getItem('supersolver.app'));return {track:s.track,shuffle:s.shuffle,mu3:s.mu3};});
-const settings=async p=>{const g=await p.locator('[aria-label="Grown-Up Settings, press and hold"]').first().boundingBox();
+const settings=async p=>{const g=await p.locator('[aria-label="Grown-Up Settings, hold"]').first().boundingBox();
   await p.mouse.move(g.x+g.width/2,g.y+g.height/2);await p.mouse.down();await p.waitForTimeout(2400);await p.mouse.up();await p.waitForTimeout(400);
   for(const k of '1234')await p.getByRole('button',{name:k,exact:true}).first().click();await p.waitForTimeout(500);await p.getByText('Sound',{exact:true}).first().click();await p.waitForTimeout(300);};
 const old={lv:2,sl3:1,sl5:1,sl6:1,hd2:1,mu2:1,musicDef:true};

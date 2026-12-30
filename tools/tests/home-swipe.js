@@ -7,7 +7,7 @@ const SAVE={lv:2,p24:1,um1:1,sl3:1,sl5:1,sl6:1,hd2:1,mu2:1,musicDef:false,sfx:fa
 (async()=>{const b=await chromium.launch();
 const open=async(five,size,more={},calm)=>{const ctx=await b.newContext({viewport:size,hasTouch:true,reducedMotion:calm?'reduce':'no-preference'});const p=await ctx.newPage();p.on('pageerror',e=>ok('no page error',false,e.message));
  if(five)await p.route('**/js/packs.js*',async r=>{const a=await r.fetch();const t=(await a.text()).replace('];\nexport const FACEPT',','+PK+'];\nexport const FACEPT');await r.fulfill({response:a,body:t});});
- await p.goto('http://localhost:8766/?nosw');await p.evaluate(s=>localStorage.setItem('supersolver.app',JSON.stringify(s)),Object.assign({},SAVE,more));await p.reload();await p.waitForTimeout(900);await p.getByText('Tap to Play').click();await p.waitForTimeout(600);
+ await p.goto('http://localhost:8766/?nosw');await p.evaluate(s=>localStorage.setItem('supersolver.app',JSON.stringify(s)),Object.assign({},SAVE,more));await p.reload();await p.waitForTimeout(900);await p.locator('.k-start').getByText('Play',{exact:true}).click();await p.waitForTimeout(600);
  const cdp=await ctx.newCDPSession(p);p.t=(type,x,y)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:x===undefined?[]:[{x,y}]});
  p.swipe=async(x,y,dx)=>{await p.t('touchStart',x,y);for(let i=1;i<=10;i++){await p.t('touchMove',x+dx*i/10,y);await p.waitForTimeout(16);}await p.t('touchEnd');await p.waitForTimeout(900);};return p;};
 const where=p=>p.evaluate(()=>document.querySelector('.ptable')?'table':document.querySelector('.pcard')?'home':document.querySelector('[aria-label="Puzzle kind"]')?'pack':'other');

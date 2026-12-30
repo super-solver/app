@@ -4,7 +4,7 @@ const DOWN='<svg viewBox="0 0 44 44" width="100%" height="100%" aria-hidden="tru
 (async()=>{const b=await chromium.launch();
 for(const dark of [false,true]){const ctx=await b.newContext({viewport:{width:1133,height:744},deviceScaleFactor:2,hasTouch:true});const p=await ctx.newPage();
  await p.goto('http://localhost:8765/?nosw');await p.evaluate((d)=>{localStorage.clear();localStorage.setItem('supersolver.app',JSON.stringify({lv:2,mode:d?'dark':'light'}));},dark);await p.reload();await p.waitForTimeout(900);
- await p.getByText('Tap to Play').click();await p.waitForTimeout(700);
+ await p.locator('.k-start').getByText('Play',{exact:true}).click();await p.waitForTimeout(700);
  const bird=p.getByRole('button',{name:/Super Solver bird/}).first();const bb=await bird.boundingBox();
  await p.mouse.move(bb.x+30,bb.y+30);await p.mouse.down();await p.mouse.up();await p.waitForTimeout(500);
  await p.evaluate((svg)=>{const btn=[...document.querySelectorAll('button')].find(x=>/Super Solver bird/.test(x.getAttribute('aria-label')||''));btn.style.zIndex='5';

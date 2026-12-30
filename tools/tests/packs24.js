@@ -15,7 +15,7 @@ const old={lv:2,sl3:1,sl6:1,hd2:1,quickSolve:true,allUnlocked:true,prog:{'farm:1
   placed:{'sea:1|hard':{r0c0:1,r0c1:1}},sprog:{'sea:1':{easy:true}},ssel:{'sea:1':'med'},sboard:{'sea:1|easy':[1,2,3]},rot:{},mine:[{id:'m1',name:'Mine',cut:'farm:1'}]};
 await p.evaluate(o=>localStorage.setItem('supersolver.app',JSON.stringify(o)),old);
 await p.reload();await p.waitForTimeout(1500);
-await p.getByText('Tap to Play').click();await p.waitForTimeout(600);
+await p.locator('.k-start').getByText('Play',{exact:true}).click();await p.waitForTimeout(600);
 let s=await saved();
 ok(s.p24===1,'migration marker set');
 ok(s.prog['farm:4']&&s.prog['farm:4'].med&&!s.prog['farm:1'],'Pig progress moved farm:1 -> farm:4');
@@ -25,7 +25,7 @@ ok(s.placed['sea:6|hard']&&s.placed['sea:6|hard'].r0c1,'Whale board moved sea:1 
 ok(s.sprog['sea:6']&&s.ssel['sea:6']==='med'&&s.sboard['sea:6|easy'],'Whale slider progress moved');
 ok(s.mine[0].cut==='farm:4','My Puzzle keeps the Pig cut');
 ok(s.quickSolve===true,'Quick Solve setting kept');
-await p.reload();await p.waitForTimeout(1200);await p.getByText('Tap to Play').click();await p.waitForTimeout(600);s=await saved();
+await p.reload();await p.waitForTimeout(1200);await p.locator('.k-start').getByText('Play',{exact:true}).click();await p.waitForTimeout(600);s=await saved();
 ok(s.prog['farm:4']&&!s.prog['farm:16'],'migration runs only once');
 // home: 24 circles per pack card
 await p.screenshot({path:SH+'home.png'});
@@ -35,7 +35,7 @@ for(const [k,name] of [['farm','Farm Animals'],['dogs','Dogs'],['pets','Domestic
   await p.screenshot({path:SH+'pack-'+k+'.png'});
   const n=await p.evaluate(()=>document.querySelectorAll('.art').length);
   ok(n>=24,name+': '+n+' pictures on the ribbon');
-  await p.reload();await p.waitForTimeout(1200);await p.getByText('Tap to Play').click();await p.waitForTimeout(600);
+  await p.reload();await p.waitForTimeout(1200);await p.locator('.k-start').getByText('Play',{exact:true}).click();await p.waitForTimeout(600);
 }
 console.log(errs.length?'ERRORS '+errs.join(' | '):'no page errors');
 if(errs.length)fail++;

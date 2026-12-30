@@ -8,7 +8,7 @@ const BASE={lv:2,sl3:1,sl5:1,sl6:1,hd2:1,mu2:1,um1:1,p24:1,mode:'light',musicDef
 (async()=>{const b=await chromium.launch({executablePath:'/opt/pw-browsers/chromium-1243/chrome-linux64/chrome'});const errs=[];
 const open=async(state={},o={})=>{const c=await b.newContext({viewport:{width:o.w||1133,height:o.h||744},hasTouch:true,reducedMotion:o.calm?'reduce':'no-preference'});const p=await c.newPage();p.on('pageerror',e=>errs.push(e.message));
   if(o.clock)await p.clock.install();await p.goto('http://localhost:8765/?nosw');await p.evaluate(s=>localStorage.setItem('supersolver.app',JSON.stringify(s)),Object.assign({},BASE,state));await p.reload();
-  await p.waitForSelector('text=Tap to Play');await p.evaluate(()=>{const q=[document.getElementById('stage')].map(s=>Object.values(s).find(v=>v&&v.__k));while(q.length){const n=q.shift();if(n&&n.__c&&n.__c.renderVals){window.APP=n.__c;break;}if(n&&n.__k)q.push(...n.__k);}});return p;};
+  await p.waitForSelector('text="Play"');await p.evaluate(()=>{const q=[document.getElementById('stage')].map(s=>Object.values(s).find(v=>v&&v.__k));while(q.length){const n=q.shift();if(n&&n.__c&&n.__c.renderVals){window.APP=n.__c;break;}if(n&&n.__k)q.push(...n.__k);}});return p;};
 const saved=(p)=>p.evaluate(()=>JSON.parse(localStorage.getItem('supersolver.app')));const w=(p,ms)=>p.waitForTimeout(ms);
 const text=(p)=>p.evaluate(()=>[...document.getElementById('stage').firstElementChild.children].filter(e=>!/fxl|szl|deco/.test(e.className)).map(e=>e.innerText).join(' ').replace(/\s+/g,' '));
 const parts={
@@ -43,7 +43,7 @@ moves:async()=>{
   const clean=(p)=>p.evaluate(()=>({ghosts:document.querySelector('.fxl').children.length,run:APP._mvs?APP._mvs.jobs.size:0,anims:document.getAnimations().filter(a=>a.constructor.name==='Animation'&&!a.effect.target.closest('.bob')).length,vt:document.documentElement.className}));
   const step=async(n,f,sel)=>{await f();const t0=Date.now();await p.waitForSelector(sel);await w(p,60);const usable=Date.now()-t0;await p.waitForFunction(()=>!document.querySelector('.fxl').children.length&&!APP._mvs.jobs.size&&!/vt-/.test(document.documentElement.className),null,{timeout:3000}).catch(()=>{});const c=await clean(p);
     ok(n+': nothing left behind',!c.ghosts&&!c.run&&!/vt-/.test(c.vt),c);ok(n+': new screen there at once',usable<700,usable);};
-  await step('Start to Home',()=>p.getByText('Tap to Play').tap(),'[data-m=card]');
+  await step('Start to Home',()=>p.locator('.k-start').getByText('Play',{exact:true}).tap(),'[data-m=card]');
   await step('Home tabs',()=>p.locator('[role=radiogroup] button').nth(1).tap(),'[data-m=dots]');await step('Home tabs back',()=>p.locator('[role=radiogroup] button').nth(0).tap(),'[data-m=dots]');
   await step('Home to a pack',()=>p.locator('[data-k=farm] .pcopen').tap(),'[data-m=strip]');
   // a tap during the crossfade goes to the button under the finger
@@ -66,7 +66,7 @@ moves:async()=>{
   for(const x of ["APP.setState({screen:'pack',pack:'farm'})","APP.enter('farm:1','easy')","APP.setState({screen:'pack',fin:null})","APP.setState({game:'sliders'})","APP.senter('farm:1','easy')","APP.slStop();APP.setState({screen:'pack',sl:null})","APP.setState({screen:'home'})","APP.setState({screen:'pack',pack:'farm',game:'jigsaw'})"]){await p.evaluate(x=>{eval(x);},x);await w(p,60);}await w(p,1500);
   const c=await clean(p);ok('hurried taps leave nothing behind',!c.ghosts&&!c.run&&await p.evaluate(()=>APP.S().screen==='pack'&&APP.S().game==='jigsaw'&&!!document.querySelector('[data-m=strip]')),c);
   await p.context().close();
-  const q=await open({pack:'farm',game:'jigsaw'},{calm:true});await q.getByText('Tap to Play').tap();await w(q,80);ok('Reduce Motion: no copies, no motion',await q.evaluate(()=>!document.querySelector('.fxl').children.length&&APP.S().screen==='home'&&document.getAnimations().length===0));
+  const q=await open({pack:'farm',game:'jigsaw'},{calm:true});await q.locator('.k-start').getByText('Play',{exact:true}).tap();await w(q,80);ok('Reduce Motion: no copies, no motion',await q.evaluate(()=>!document.querySelector('.fxl').children.length&&APP.S().screen==='home'&&document.getAnimations().length===0));
   await q.locator('[data-k=farm] .pcopen').tap();await w(q,80);ok('Reduce Motion: the pack is just there',await q.evaluate(()=>APP.S().screen==='pack'&&!/vt-|tfade/.test(document.documentElement.className)&&document.getAnimations().length===0));await q.context().close();},
 calm:async()=>{
   const p=await open({pack:'farm',game:'sliders'},{calm:true});const vis=(s)=>p.evaluate(s=>[...document.querySelectorAll(s)].filter(e=>getComputedStyle(e).display!=='none'&&e.getBoundingClientRect().width).length,s);

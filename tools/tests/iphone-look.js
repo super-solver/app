@@ -8,7 +8,7 @@ const touch=async(type,x,y)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoin
 const tap=async(loc,ms=60)=>{const bb=await loc.boundingBox({timeout:4000});await touch('touchStart',bb.x+bb.width/2,bb.y+bb.height/2);await p.waitForTimeout(ms);await touch('touchEnd');await p.waitForTimeout(500);};
 await p.goto('http://localhost:8765/?nosw');await p.waitForTimeout(1200);
 console.log('stage',JSON.stringify(await p.locator('#stage').boundingBox()));
-await tap(p.getByText('Tap to Play'));await p.screenshot({path:SH+'app-iphone-home.png'});
+await tap(p.locator('.k-start').getByText('Play',{exact:true}));await p.screenshot({path:SH+'app-iphone-home.png'});
 await tap(p.locator('button[aria-label="Farm Animals"]'));await p.waitForTimeout(500);
 await tap(p.getByRole('button',{name:/Play Easy/}).first());await p.waitForTimeout(1000);await p.screenshot({path:SH+'app-iphone-puzzle.png'});
 const pc=await p.locator('button[aria-label="Puzzle piece"]').first().boundingBox();console.log('piece on screen px',Math.round(pc.width),Math.round(pc.height));

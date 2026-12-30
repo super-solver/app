@@ -8,7 +8,7 @@ for(const mode of ['light','dark']) for(const plain of [false,true]){
  const ctx=await b.newContext({viewport:{width:1133,height:744},deviceScaleFactor:1});const p=await ctx.newPage();p.on('pageerror',e=>errs.push(tag+': '+e.message));
  await p.goto('http://localhost:8765/?nosw&dev');await p.evaluate(s=>localStorage.setItem('supersolver.app',JSON.stringify(Object.assign({lv:2},s))),Object.assign({mode,plain},ALL));await p.reload();await p.waitForTimeout(900);
  await p.screenshot({path:`${SH}${tag}-start.png`});
- await p.getByText('Tap to Play').click();await p.waitForTimeout(700);await p.screenshot({path:`${SH}${tag}-home.png`});
+ await p.locator('.k-start').getByText('Play',{exact:true}).click();await p.waitForTimeout(700);await p.screenshot({path:`${SH}${tag}-home.png`});
  const dis=await p.getByRole('switch',{name:'Dark theme'}).isDisabled();console.log(tag,'theme button disabled',dis);
  for(const [k,name] of [['farm','Farm Animals'],['pets','Domestic Pets'],['sea','Sea Creatures'],['dogs','Dogs']]){
   if(k==='dogs'){await p.getByText('+3 Easy solves').click();await p.waitForTimeout(300);}

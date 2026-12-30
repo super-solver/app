@@ -5,7 +5,7 @@ const pin=async(p)=>{for(const d of '1234'){const k=p.getByRole('button',{name:d
 const holdGear=async(p)=>{const g=p.getByRole('button',{name:/Grown-Up/}).first();const bb=await g.boundingBox();await p.mouse.move(bb.x+20,bb.y+20);await p.mouse.down();await p.waitForTimeout(1300);await p.mouse.up();await p.waitForTimeout(500);};
 (async()=>{const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:1133,height:744},deviceScaleFactor:2,hasTouch:true});const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
  await p.goto('http://localhost:8765/?nosw');await p.evaluate(()=>{localStorage.clear();indexedDB.deleteDatabase('supersolver');localStorage.setItem('supersolver.app',JSON.stringify({lv:2,mode:'dark'}));});await p.reload();await p.waitForTimeout(1000);
- await p.getByText('Tap to Play').click();await p.waitForTimeout(500);
+ await p.locator('.k-start').getByText('Play',{exact:true}).click();await p.waitForTimeout(500);
  await holdGear(p);await pin(p);await p.locator('.ss-set nav').getByText('My Puzzles',{exact:true}).first().click();await p.waitForTimeout(400);await p.getByText('+ Add a Puzzle').click();await p.waitForTimeout(500);
  await p.locator('input[type=file][accept="image/*"]').first().setInputFiles('/tmp/mp/a.jpg');await p.waitForTimeout(1200);await p.locator('#mp-name').fill('Grandma’s Farm');await p.getByRole('button',{name:'Make Puzzle'}).click();await p.waitForTimeout(1500);
  await p.getByText('Back to Puzzles').click();await p.waitForTimeout(900);await p.screenshot({path:`${OUT}/${PRE}-home.png`});
