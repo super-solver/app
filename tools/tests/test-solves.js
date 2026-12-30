@@ -11,7 +11,7 @@ const saved=p=>p.evaluate(()=>JSON.parse(localStorage.getItem('supersolver.app')
 const shot=async(p,n)=>{if(OUT){await p.waitForTimeout(300);await p.screenshot({path:OUT+'/'+n+'.png'});}};
 const hold=async(p,l,ms)=>{const q=await l.boundingBox();await p.mouse.move(q.x+q.width/2,q.y+q.height/2);await p.mouse.down();await p.waitForTimeout(ms);await p.mouse.up();await p.waitForTimeout(400);};
 const pin=async p=>{for(const d of '1234'){await p.getByRole('button',{name:d,exact:true}).click();await p.waitForTimeout(80);}await p.waitForTimeout(700);};
-const unlocks=async p=>{await hold(p,p.locator('button[aria-label^="Grown-Up Settings"]').first(),1300);await pin(p);await p.locator('[aria-label="Settings sections"]').getByText('Unlocks',{exact:true}).click();await p.waitForTimeout(400);};
+const unlocks=async p=>{await hold(p,p.locator('button[aria-label^="Grown-Up Settings"]').first(),1300);await pin(p);await p.locator('[aria-label="Settings sections"]').getByText('Packs',{exact:true}).click();await p.waitForTimeout(400);};
 const picks=p=>p.evaluate(()=>[...document.querySelectorAll('[role=radiogroup][aria-label=Difficulty]')].map(g=>[...g.querySelectorAll('button')].map(x=>x.getAttribute('aria-label'))));
 const L4={easy:true,med:true,hard:true,star:true};
 const pack=(sl,mode)=>async()=>{const t=(sl?'Sliders: ':'Jigsaw: ');const f=sl?'sprog':'prog',o=sl?'prog':'sprog';const real={'farm:0':{easy:true,med:true},'farm:5':{easy:true}};
@@ -32,7 +32,7 @@ const pack=(sl,mode)=>async()=>{const t=(sl?'Sliders: ':'Jigsaw: ');const f=sl?'
 await Promise.all([pack(false,'light'),pack(true,'dark'),
 async()=>{ // Reset after a test solve: test solves are not banked
  const prog={'farm:0':{easy:true}},add={};for(let i=0;i<24;i++){const id='farm:'+i;add[id]=i?['easy','med','hard','star']:['med','hard','star'];prog[id]=L4;}const p=await open({prog,testSolves:{prog:add}});await unlocks(p);
- await p.getByRole('button',{name:/^Reset Jigsaw/}).first().click();await p.waitForTimeout(200);await p.getByRole('button',{name:'Yes, Reset'}).click();await p.waitForTimeout(400);const s=await saved(p);ok('pack reset banks only the real Easy solve',s.bank===1&&!Object.keys(s.prog).length&&!Object.keys(s.testSolves.prog).length,[s.bank,s.testSolves]);await p.context().close();},
+ await p.locator("[data-pk=farm] [aria-expanded]").click();await p.getByRole('button',{name:/^Reset Jigsaw/}).first().click();await p.waitForTimeout(200);await p.getByRole('button',{name:'Yes, Reset'}).click();await p.waitForTimeout(400);const s=await saved(p);ok('pack reset banks only the real Easy solve',s.bank===1&&!Object.keys(s.prog).length&&!Object.keys(s.testSolves.prog).length,[s.bank,s.testSolves]);await p.context().close();},
 async()=>{ // Relock
  const nine={};for(let i=0;i<9;i++)nine['farm:'+i]={easy:true};const row=p=>p.getByText('Relock Packs',{exact:true}).count(),btn=p=>p.getByRole('button',{name:'Relock Packs'}).count();
  let p=await open({prog:nine,sprog:nine,allJ:true,allS:true});await unlocks(p);let t=await text(p);ok('all packs earned: no Relock button, says why',await btn(p)===0&&/Nothing to lock\. Still open, earned with Easy solves: /.test(t),t.match(/Nothing to lock.*/));await p.getByText('Nothing to lock',{exact:false}).scrollIntoViewIfNeeded();await shot(p,'relock-nothing');await p.context().close();

@@ -1,6 +1,8 @@
 import { h, render } from './vendor/preact.module.js';
 import Main, { setShapes } from './Main.js';
 import { measure } from './wide.js';
+import { EXTRAS, loadExtras } from './extras.js';
+import { store } from './dc.js';
 import { typing, keepSize, watchKeyboard } from './keyboard.js';
 
 // The screens are designed at 1133x744, the iPad mini's landscape size. Scale to fit anything else; much wider screens get the wide layout (js/wide.js).
@@ -34,8 +36,8 @@ if (window.visualViewport) window.visualViewport.addEventListener('resize', fit)
 watchKeyboard(fit);
 fit();
 
-// Piece outlines for every puzzle, then the screens.
-fetch('data/shapes.json').then((r) => r.json()).then((s) => {
+// Piece outlines for every puzzle and the extra packs on this device, then the screens.
+Promise.all([fetch('data/shapes.json').then((r) => r.json()), EXTRAS.length ? loadExtras(store.get('app', {}).ex || {}) : null]).then(([s]) => {
   setShapes(s);
   render(h(Main, {}), stage);
 });

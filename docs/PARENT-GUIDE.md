@@ -137,7 +137,7 @@ The My Puzzles card on Home shows up to 4 of your pictures in a random order. Wi
 | Sliders | Slider Start Flip, Slider Nudge, Limit Hints, Slide a Whole Row, Drag Tiles |
 | Sound | Music on/off, Shuffle Tracks (random order), Music Track (LoFi 1, Cozy or Magic), volume, the Wow sound for solved puzzles |
 | Appearance | Light, Dark or Follow System; Playful or Plain theme; Lettering |
-| Unlocks | Pack controls and switches (see Section 9) |
+| Packs | Turn packs on or off, unlock or reset them (see Section 9) |
 | My Puzzles | Add, edit, re-crop, rename or delete your own puzzles |
 | Grown-Up Lock | Hold time (1, 2 or 3 seconds), Change PIN, Keep Them in the App |
 | Backup | Save Backup, Restore from Backup, resets |
@@ -179,19 +179,20 @@ For checking unlocks without playing every puzzle.
 2. Enter the PIN.
 3. Choose **Solve This Level**, or **Solve Whole Pack** to mark every puzzle in the pack as solved up to Superstar, in Jigsaw or in Sliders, whichever is on screen. Solve Whole Pack asks first.
 
-**Settings › Unlocks › Undo Test Solves** takes a Solve Whole Pack back. Real progress stays, and so does anything solved since.
+**Settings › Packs › Undo Test Solves** takes a Solve Whole Pack back. Real progress stays, and so does anything solved since.
 
-Turn it on or off under **Settings › Unlocks › Quick Solve**. It is on in this test build and will be off by default in the release.
+Turn it on or off under **Settings › Packs › Quick Solve**. It is on in this test build and will be off by default in the release.
 
 **Start a puzzle over**
 
 Hold **Back** on a puzzle screen for 3 seconds. The app asks **Start This Puzzle Over?** before it clears that puzzle.
 
-**Unlocks**
+**Packs**
 
-Under **Settings › Unlocks**:
+Under **Settings › Packs**:
 
-- Each pack has a **Jigsaw** line and a **Sliders** line. Each line offers one of these:
+- Each pack has a switch. Off hides the pack from Home; its progress is kept. At least one pack stays on.
+- Select a pack's name to open its **Jigsaw** line and **Sliders** line. Each line offers one of these:
   - **Unlock** opens a locked pack.
   - **Reset Progress…** clears that pack's progress for that mode, after a confirm.
 - **Unlock All Packs**, **Unlock All Jigsaw Packs** and **Unlock All Slider Packs** open packs without solving puzzles.

@@ -14,7 +14,7 @@ A puzzle app for iPad, made for one five-year-old. Pick a pack, pick a picture, 
 - Sliders: the same pictures as sliding puzzles. Easy 3 × 3, Medium 4 × 3, Hard 4 × 4, secret Superstar 5 × 4. Number helper, a quick peek at the picture, Hint, Undo and Start Over.
 - My Puzzles: a grown-up adds the family's own photos (Photos or Files), crops them, and the app cuts them into puzzles on the iPad.
 - Light and dark themes, playful pack themes or a plain look, three lettering styles, music and sounds.
-- Grown-up lock: hold the gear, then the PIN (it starts as 1234; change it in Settings). Settings has Jigsaw, Sliders, Sound, Appearance, Unlocks, My Puzzles, Grown-Up Lock and Backup.
+- Grown-up lock: hold the gear, then the PIN (it starts as 1234; change it in Settings). Settings has Jigsaw, Sliders, Sound, Appearance, Packs, My Puzzles, Grown-Up Lock and Backup.
 
 ## Privacy
 

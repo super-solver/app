@@ -67,9 +67,10 @@ Updated 29-Dec-2026. Ross sets the order; one step at a time, each one shown wit
 
 - 0.5.54 (live 12-29): Home can hold more than 4 packs (Ross 12-29, canvas P37): one row that swipes, the next pack peeking in at the edge, and an arrow button. With 4 packs Home looks and works as before. One rainbow in the Crayon scenery on wide screens (it was mirrored into a second one). Test: tools/tests/home-swipe.js.
 - 0.5.55 (live 12-29): app text and parent guide say "Play", "Use the X button", "Select" and "Hold" instead of tap, click and touch (Ross 12-29; tools/tests/words.js checks it).
+- 0.5.56 (built, waiting for Ross): Settings › Packs replaces Unlocks (packs on or off, canvas P41); extra packs can be earned, offered as a present, downloaded and removed (canvas P40, docs/EXTRA-PACKS.md). No extra pack ships yet, so the app shows no sign of one. iPhone: Home no longer shows beside Settings.
 
 ## Next, in order (Ross 12-29)
-1. Swipeable Home is in 0.5.54. Next: a small 5th pack of 12 pictures with its own theme, hidden until it is earned and then offered as a download (Ross 12-29). Open: the picture model, the theme, and what earns it.
+1. Swipeable Home is in 0.5.54. Next: a small 5th pack of 12 pictures with its own theme, hidden until every puzzle is solved on Easy, then offered as a download (built in 0.5.56). Open: the picture model and the theme.
 2. PC (Chrome) and Android support. Read from the code, not yet tried on a real device:
    - Android: press and hold must not open Chrome's own menu (the app blocks it only on iPhone and iPad). Holds pick up pieces and open Settings.
    - PC: type the PIN and move pieces with the keyboard, not only the mouse.

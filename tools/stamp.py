@@ -23,6 +23,9 @@ for top in ['index.html', 'manifest.webmanifest', 'css', 'js', 'graykit', 'icons
             p = os.path.join(d, f).replace(os.sep, '/')
             if f not in SKIP and not f.endswith(('.LICENSE', '.txt')):
                 files.append(p)
+# Extra packs download on their own (js/extras.js); only their little face is part of the app, for Settings and the locked card.
+if os.path.isdir('packs'):
+    files += ['packs/%s/face.jpg' % k for k in os.listdir('packs') if os.path.isfile('packs/%s/face.jpg' % k)]
 files.sort()
 h = hashlib.sha256()
 for p in files:

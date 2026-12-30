@@ -11,7 +11,7 @@ const { chromium } = require('playwright'); const OUT = process.argv[2], PORT = 
     await p.locator('.k-start').getByText('Play',{exact:true}).click(); await p.waitForTimeout(900);
     const g = await p.locator('button[aria-label="Grown-Up Settings, hold"]').first().boundingBox(); await p.mouse.move(g.x + g.width / 2, g.y + g.height / 2); await p.mouse.down(); await p.waitForTimeout(2400); await p.mouse.up(); await p.waitForTimeout(500);
     for (const d of '1234') await p.getByRole('button', { name: d, exact: true }).first().click(); await p.waitForTimeout(900);
-    for (const s of ['Jigsaw', 'Sliders', 'Sound', 'Appearance', 'Unlocks', 'My Puzzles', 'Grown-Up Lock', 'Backup']) {
+    for (const s of ['Jigsaw', 'Sliders', 'Sound', 'Appearance', 'Packs', 'My Puzzles', 'Grown-Up Lock', 'Backup']) {
       const nav = p.locator('[aria-label="Settings sections"]'); await nav.getByText(s, { exact: true }).click(); await p.waitForTimeout(450);
       const m = await p.evaluate(() => { const M = document.querySelector('.ss-set main'), R = (e) => parseFloat(getComputedStyle(e).borderTopLeftRadius), cards = [...M.querySelectorAll('.gk-nested')].map(R); return { sheet: R(M), nav: R(document.querySelector('[aria-label="Settings sections"] [aria-current]')), cards, old: [...M.querySelectorAll('*')].filter((e) => R(e) === 20 && e.offsetHeight > 41).length }; });
       ok(mode + ' ' + s + ': ' + m.cards.length + ' cards at 18.7', m.sheet === 28 && m.nav === 20 && !m.old && m.cards.every((x) => Math.abs(x - 18.667) < .05), m);

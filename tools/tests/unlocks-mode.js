@@ -1,4 +1,4 @@
-// 0.3.10 (Ross 12-16): packs open per mode, Home mode tab + 5 x 5 circles, Settings > Unlocks per mode, Offer Play Again (off),
+// 0.3.10 (Ross 12-16): packs open per mode, Home mode tab + 5 x 5 circles, Settings > Packs per mode, Offer Play Again (off),
 // Next goes to the lowest level still needed, Solved chip in level colours. App on :8766. Usage: node tools/tests/unlocks-mode.js [SHOTS_DIR]
 const {chromium}=require('playwright');const OUT=process.argv[2]||'';if(OUT)require('fs').mkdirSync(OUT,{recursive:true});
 let bad=0;const ok=(c,m)=>{console.log((c?'ok   ':'FAIL ')+m);if(!c)bad++;};
@@ -25,15 +25,16 @@ await tab('Jigsaw');await p.waitForTimeout(300);await p.locator('button[aria-lab
 await p.locator('[aria-label="Puzzle kind"] [role=radio]',{hasText:'Sliders'}).click();await p.waitForTimeout(500);
 ok(await p.getByText('Sliders for Dogs are locked').count()===1,'Dogs pack in Sliders: lock card');await shot('pack-locked');
 await p.locator('[aria-label="Puzzle kind"] [role=radio]',{hasText:'Jigsaw'}).click();await p.waitForTimeout(300);
-// 2. Settings > Unlocks
+// 2. Settings > Packs
 const g=p.getByRole('button',{name:/Grown-Up/}).first();const bb=await g.boundingBox();await p.mouse.move(bb.x+20,bb.y+20);await p.mouse.down();await p.waitForTimeout(2400);await p.mouse.up();await p.waitForTimeout(500);
 for(const d of '1234'){const k=p.getByRole('button',{name:d,exact:true});const kb=await k.boundingBox();await p.mouse.move(kb.x+10,kb.y+10);await p.mouse.down();await p.mouse.up();await p.waitForTimeout(90);}await p.waitForTimeout(600);
-await p.locator('.ss-set nav').getByText('Unlocks',{exact:true}).first().click();await p.waitForTimeout(400);
+await p.locator('.ss-set nav').getByText('Packs',{exact:true}).first().click();await p.waitForTimeout(400);
 const main=p.locator('.ss-set main');
-ok(!/Superstar|Supernova/.test(await main.innerText()),'Unlocks never names the secret levels');
+ok(!/Superstar|Supernova/.test(await main.innerText()),'Packs never names the secret levels');
 ok(await main.getByRole('switch',{name:/Offer Play Again/}).getAttribute('aria-checked')==='false','Offer Play Again is off by default');
 await shot('unlocks');
-await main.getByRole('button',{name:'Reset Jigsaw Progress…'}).nth(1).click();await p.waitForTimeout(250);await shot('unlocks-ask');
+await main.locator('[data-pk=dogs] [aria-expanded]').click();await p.waitForTimeout(200);
+await main.getByRole('button',{name:'Reset Jigsaw Progress…'}).click();await p.waitForTimeout(250);await shot('unlocks-ask');
 await main.getByRole('button',{name:'Yes, Reset'}).click();await p.waitForTimeout(300);
 let s=await saved();ok(!s.prog['dogs:0']&&!s.prog['dogs:1']&&!s.placed['dogs:1|med']&&s.bank===2,'Dogs jigsaw reset, its Easy solves banked');
 ok(await main.getByText('Done ✓').count()===1,'Done ✓ after reset');await shot('unlocks-done');

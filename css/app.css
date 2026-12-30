@@ -135,3 +135,26 @@ button:active{transform:scale(.97)}
 .szl{position:absolute;inset:0;z-index:-1;pointer-events:none}.sz{position:absolute;pointer-events:none;will-change:transform}.sz svg,.szbarn svg{display:block}
 .sz-bub{border-radius:50%;box-shadow:inset 0 0 0 1.6px rgba(255,255,255,.95);background:rgba(255,255,255,.35)}
 .szbarn{position:absolute;left:985px;top:660px;width:104px;height:84px;z-index:-1;pointer-events:none}
+
+/* Extra packs: the present on Home and the window that offers, downloads and opens one (js/extraswin.js) */
+.sk{--gift:#C4F1EA;--gifte:#2FB5AC}html[data-theme=dark] .sk{--gift:#123F4B;--gifte:#45C9C0}
+.exs{display:flex;align-items:center;justify-content:center}
+.exw{--w:1;width:620px;box-sizing:border-box;padding:30px 40px 34px;border-radius:40px;background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 5px var(--gifte),0 24px 60px rgba(0,0,0,.3);display:flex;flex-direction:column;align-items:center;text-align:center;font-family:inherit}
+html.wide .exw{zoom:1.28}
+.exw h2{margin:6px 0 0;font-size:42px;line-height:1.1;font-weight:700}.exw p{margin:8px 0 0;font-size:21px;font-weight:500;color:var(--muted)}
+.exart{position:relative;height:200px;width:200px}.giftbox{width:200px;height:200px;overflow:visible;pointer-events:none}
+.pcard .giftbox{width:170px;height:170px}html.wide .pcard .giftbox{width:112px;height:112px}
+.giftbox.hello{animation:ghop 2.6s ease-in-out infinite;transform-origin:50% 90%}
+.giftbox.busy{animation:gshake .5s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes ghop{0%,62%,100%{transform:none}68%{transform:scale(1.06,.93)}76%{transform:translateY(-14px) rotate(-4deg)}84%{transform:translateY(-3px) rotate(4deg)}92%{transform:scale(1.03,.97)}}
+@keyframes gshake{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.exface{position:absolute;inset:8px;border-radius:50%;background-size:cover;box-shadow:0 0 0 6px #FFFFFF,0 8px 20px rgba(0,0,0,.2)}
+.exstars i{position:absolute;left:50%;top:50%;font-style:normal;font-size:38px;color:#F2B632;margin:-24px 0 0 -19px;transform:rotate(calc(var(--i)*48deg)) translateY(-134px) rotate(calc(var(--i)*-48deg));animation:exst .5s cubic-bezier(.3,1.5,.6,1) backwards;animation-delay:calc(var(--i)*70ms + 300ms)}
+@keyframes exst{from{opacity:0;transform:rotate(calc(var(--i)*48deg)) translateY(-40px) scale(.2)}}
+.exoff{position:absolute;right:2px;bottom:4px;width:64px;height:64px;border-radius:50%;background:var(--card);box-shadow:0 3px 12px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;color:var(--muted)}
+.exbar{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;width:100%;margin-top:22px}.exbar i{height:22px;border-radius:7px;background:var(--track)}.exbar i.on{background:var(--gifte)}
+.exbtn{display:flex;gap:16px;margin-top:26px;justify-content:center}.exbtn button{height:76px;border-radius:38px;padding:0 36px;font-size:26px;font-weight:700;display:flex;align-items:center;gap:12px}
+.exgo{background:var(--go);color:#FFFFFF;box-shadow:var(--goSh);min-width:200px;justify-content:center}.exno{background:var(--track);color:var(--ink)}
+.exchip{pointer-events:none;height:38px;padding:0 18px;border-radius:19px;background:var(--go);color:#FFFFFF;display:flex;align-items:center;font-size:17px;font-weight:700}
+html.wide .pcard > .exchip{font-size:14px !important;height:30px !important}
+@media (prefers-reduced-motion:reduce){.giftbox,.exstars i{animation:none !important}}

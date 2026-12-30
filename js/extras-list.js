@@ -1,0 +1,3 @@
+// Extra packs that can be earned and downloaded (docs/EXTRA-PACKS.md). Empty: nothing is offered and Settings doesn't mention them.
+// { k: 'key', name: 'Pack Name', n: 12, mb: 3 }   The files are in packs/<key>/: pack.json, face.jpg and 0.jpg, 1.jpg...
+export const EXTRAS = [];
