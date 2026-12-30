@@ -1,6 +1,6 @@
 # Super Solver roadmap
 
-Updated 27-Dec-2026. Ross sets the order; one step at a time, each one shown with screenshots before it ships.
+Updated 29-Dec-2026. Ross sets the order; one step at a time, each one shown with screenshots before it ships.
 
 ## Shipped (live up to 0.5.1)
 - 0.1.0 to 0.1.10: jigsaw app on GitHub Pages: 4 packs × 6 puzzles, Easy/Medium/Hard, snap, guide, music, light/dark, grown-up PIN and Settings copied from Peck & Say, Jigsaw/Sliders toggle (Sliders "Coming soon").
@@ -65,14 +65,16 @@ Updated 27-Dec-2026. Ross sets the order; one step at a time, each one shown wit
 - 0.5.52 (live 12-29), Ross 12-29: rounder slider corners. The slider board has the same corner as the jigsaw (36), and the tile corner that lies in a corner of the board follows it. The rounding belongs to the place, so it changes as a tile slides or is dragged in or out. Test: tools/tests/corners.js.
 - 0.5.53 (live 12-29), Ross 12-29: Graykit 0.1.10 and its nested corner rule (inner radius = the larger of outer minus gap and two thirds of outer). Setting cards 18.7. Pictures inside cards: Start tiles 18.7, pack pictures 18.7 (iPhone 15, as before), solved picture 21.3 (iPhone 16), Add a Puzzle picture 21.3, Match card backs 16. The jigsaw, slider and goal picture corners stay as they are. Test: tools/tests/nested-cards.js.
 
-## Next, in order (Ross 12-23)
-1. PC (Chrome) and Android support. Read from the code, not yet tried on a real device:
+- 0.5.54 (built, not released): Home can hold more than 4 packs (Ross 12-29, canvas P37): one row that swipes, the next pack peeking in at the edge, and an arrow button. With 4 packs Home looks and works as before. One rainbow in the Crayon scenery on wide screens (it was mirrored into a second one). Test: tools/tests/home-swipe.js.
+
+## Next, in order (Ross 12-29)
+1. Swipeable Home (built in 0.5.54) and a small 5th pack of 12 pictures with its own theme. Open: the picture model, the theme, and what opens the pack.
+2. PC (Chrome) and Android support. Read from the code, not yet tried on a real device:
    - Android: press and hold must not open Chrome's own menu (the app blocks it only on iPhone and iPad). Holds pick up pieces and open Settings.
    - PC: type the PIN and move pieces with the keyboard, not only the mouse.
    - HEIC photos: Chrome usually can't open them in My Puzzles. JPEG and PNG work.
    - Keep Them in the App: add the steps for Android app pinning beside Apple's Guided Access.
-2. Wide screen layouts: built in 0.5.50. Left to check on real devices: an iPhone with a camera cutout, an Android phone, a PC.
-3. Swipeable Home for more than 4 packs. After the wide layouts, so Home is designed once.
+3. Android, on a real device (the points above).
 
 ## Put off
 - Bonus puzzle (put off by Ross 12-22, the pictures take long to make) per pack (Ross 12-16): once everything in a pack is unlocked, a bonus puzzle opens that shows all of the pack's subjects together in one picture (a panorama with the Curious Bird hidden in it, Ross 12-17). Super secret: never named in the app.
@@ -85,8 +87,7 @@ Updated 27-Dec-2026. Ross sets the order; one step at a time, each one shown wit
 - Medium 5 × 4 and Big 6 × 6: open since 0.4.0.
 
 ## Polish pass: built in 0.5.0, still open
-- Idle shimmer: pack tiles and puzzle thumbnails now and then shimmer with a wipe (like the Superstar medal) to invite a tap. Long interval, only one shimmer on screen at a time.
-- Home with more than 4 packs needs the swipeable Home first (Home is a fixed 4-tile grid today).
+- Before 1.0: go through all animations and transitions once more. The idle shimmer is dropped (Ross 12-29).
 
 ## Notes for later
 - Choose or add background music loops, possibly tied to each pack's background pictures (Ross 14-Dec). Themes may later bring their own music loops (Ross 28-Dec).
@@ -99,5 +100,4 @@ Updated 27-Dec-2026. Ross sets the order; one step at a time, each one shown wit
 - Supernova: rules, unlock and screens (it unlocks only once Superstar is reached in both Jigsaw and Sliders).
 - Secret 7th puzzle (now the bonus puzzle in Next).
 - Pack "New Game+" reset.
-- Swipeable Home for more packs.
 - Graykit suggestions (notes/graykit-suggestions.md): the Light / Dark / Follow System wording and the iPad status-bar strip (#topfill). The stage backdrop and scaled-stage guidance landed in Graykit 0.1.6.

@@ -35,6 +35,8 @@ function wide(key, svg) {
   const scatter = cols.length ? doodles(key, [...new Set(cols)], /^<g opacity="0\.75"><g opacity="0\.7">/.test(inner) ? 0.525 : 0.7) : '';
   const T = ['scale(-1,1)', 'translate(2266,0) scale(-1,1)', 'scale(1,-1)', 'translate(0,1488) scale(1,-1)',
     'scale(-1,-1)', 'translate(2266,0) scale(-1,-1)', 'translate(0,1488) scale(-1,-1)', 'translate(2266,1488) scale(-1,-1)'];
+  // The Crayon rainbow is drawn whole, both ends included: mirrored sideways it became a second rainbow beside it on wide screens (Ross 12-30).
+  if (key.startsWith('crayon')) for (let i = T.length - 1; i >= 0; i--) if (T[i].includes('scale(-1')) T.splice(i, 1);
   return (WIDE[key] = '<svg viewBox="-1133 -744 3399 2232" width="3399" height="2232" aria-hidden="true"><g id="skd">' + inner + '</g>' +
     T.map((t) => '<use href="#skd" transform="' + t + '"/>').join('') + scatter + '</svg>');
 }

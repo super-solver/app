@@ -29,6 +29,13 @@ html.wide .k-start > .hdr + div > *{zoom:.74}
 
 /* Home */
 html.wide .k-home > .hdr + div{gap:12px !important;grid-template-rows:minmax(0,1fr) 74px !important}
+html.wide .hstrip{gap:12px}
+html.wide .hbox:has(> .more){margin:0 calc(var(--w-ins)*-1)}
+html.wide .hstrip.more{padding:0 var(--w-ins) 12px;height:calc(100% + 12px);scroll-padding:0 var(--w-ins)}
+html.wide .hstrip.more > .pcard{width:calc((var(--w-w) - var(--w-ins) - 132px)/4)}
+html.wide .harr{top:calc(50% - 25px);width:50px;height:50px;border-radius:25px}
+html.wide .hprev{left:max(8px,calc(var(--w-ins) - 25px))}
+html.wide .hnext{right:max(8px,calc(var(--w-ins) - 30px))}
 html.wide .pcard{--face:calc(170px - var(--w-btn));border-radius:24px !important;padding-top:14px !important;gap:7px !important}
 html.wide .pcard[class]:not(:has(.pdots)){padding-top:0 !important}
 html.wide .pcard > .pcopen{border-radius:24px !important}

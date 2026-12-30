@@ -57,6 +57,15 @@ button:active{transform:scale(.97)}
 .kid button.nvplay{background:linear-gradient(135deg,#5B3FD9,#B04BFF) !important;box-shadow:0 6px 0 #2E1C7A !important}
 /* Home pack card: a full-size button to open the pack, with the progress circles as their own button on top. The whole card gives the press. */
 .pcard{transition:transform .12s ease}.pcard:has(> .pcopen:active:not([aria-disabled])){transform:scale(.97)}.pcard > .pcopen:active{transform:none}
+/* The packs on Home: 4 fill the row; more than 4 make a row that swipes, with the next pack peeking in at the edge (canvas P37). */
+.hbox{position:relative;min-width:0;min-height:0}
+.hstrip{height:100%;display:flex;gap:18px}
+.hstrip > .pcard{flex:1 1 0;min-width:0}
+.hbox:has(> .more){margin:0 -24px}
+.hstrip.more{box-sizing:border-box;height:calc(100% + 14px);padding:0 24px 14px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding:0 24px}
+.hstrip.more > .pcard{flex:none;width:240px;scroll-snap-align:start}
+.harr{position:absolute;z-index:3;top:calc(50% - 32px);width:64px;height:64px;border-radius:32px;background:var(--card);color:var(--ink);box-shadow:0 4px 14px rgba(0,0,0,.22);display:flex;align-items:center;justify-content:center}
+.hprev{left:12px}.hnext{right:12px}
 /* Progress table (canvas P14 A) */
 .ptable table{width:100%;border-collapse:collapse}
 .ptable thead th{position:sticky;top:0;z-index:1;background:var(--sheet);padding:2px 0 8px;font-size:13px;font-weight:600;color:var(--muted)}
