@@ -3,9 +3,10 @@
 Super Solver copies these Peck & Say screens exactly: PIN pad, rotate prompt, Settings (layout, rows, Backup page), Check for Updates button, version footer, About layout.
 Every Super Solver change to them is listed here, newest first, so Peck & Say can follow (or say why not). Peck & Say keeps its own log in its docs/SHARED-SCREENS.md; read it before every Super Solver release.
 
-## 0.5.56 (not released yet)
+## 0.5.56 (29-Dec-2026)
 - Settings › Unlocks is now Settings › Packs (Ross 12-29, Super Solver only): one row per pack with an on/off switch; the row opens to the Jigsaw and Sliders lines. Quick Solve and Offer Play Again sit below, under "Levels and Testing".
 - Settings on wide screens: its own color fills the sides, so Home no longer shows beside it.
+- Peck & Say 0.3.11: no push since the last check, nothing new to copy.
 
 ## 0.5.55 (29-Dec-2026)
 - Wording (Ross 12-29): no "tap", "click" or "touch" in app text. "Update Ready · Tap to Install" is now "Install Update"; the Grown-Ups Only note says "Hold the lock for 2 seconds. Letting go early does nothing"; "Press-and-Hold Time" is "Hold Time"; Guided Access says "press the top button three times". Peck & Say still has the old wording.
