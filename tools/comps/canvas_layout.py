@@ -1,12 +1,12 @@
-# Lays out every page of the design canvas from one table, so each board always has a home (Ross 12-30: pages in a logical order, the newest board always in the same spot).
+# Lays out the design canvas from one table: Explore (Latest top left, then one row per feature), Current, Archive, Pack Pictures (Ross 12-30).
 # Moves, renames and labels boards. Never deletes or redraws one.
 # Usage: python3 -I canvas_layout.py CANVAS_JSON TABLE_JSON PROJECT_DIR
-#   TABLE_JSON = the shared project folder's canvas/canvas-table.json: page titles, the feature rows of Explore and Decided, board names, the Latest list. Edit that, not coordinates.
+#   TABLE_JSON = the shared project folder's canvas/canvas-table.json: page titles, the feature rows of Explore, board names, the Latest list. Edit that, not coordinates.
 #   PROJECT_DIR = folder holding the .dc.html files named in "latest"; their copies Latest-1.dc.html, Latest-2.dc.html ... are written there. Publish them with the index.
 # Rewrites CANVAS_JSON, prints what has no row yet and any overlap. A board missing from the table goes to the "Not Sorted Yet" row on Explore.
 import json, re, sys, shutil, os
 GX, GLINE, HEAD, GROW = 80, 160, 820, 700      # gap between boards, between lines of one row, heading to boards, row to next heading
-COL2 = 11000                                   # left edge of a page's second column of rows (Decided)
+COLW = 7200                                    # distance between the columns of rows on Explore (a row's "col": 1, 2 or 3)
 SHELF = 8200                                   # width of one area on Archive
 SHEET_X = -1160                                # status sheets hang left of the first column (960 wide)
 MAXROW = 6
@@ -76,22 +76,20 @@ def area_rows(c, page_files, ver):
 def main(C, T, P):
     c = json.load(open(C)); t = json.load(open(T)); B = c['boards']; used = set()
     c['pages'] = [{'id': p['id'], 'name': p['name']} for p in t['pages']]
-    c['launch'] = {'view': 'canvas', 'page': 'start'}
-    c['notes'] = {k: n for k, n in c['notes'].items() if not k.startswith('row-') and k not in {f"{p['id']}-title" for p in t['pages']}}
+    c['launch'] = {'view': 'canvas', 'page': 'explore'}
+    c['notes'] = {k: n for k, n in c['notes'].items() if not k.startswith('row-') and not k.endswith('-title')}     # page titles are written again below
     for f, name in t['names'].items():
         if f + E in B: B[f + E]['title'] = name
     for p in t['pages']:
         c['notes'][f"{p['id']}-title"] = heading(p['title'], 0, -1700, p['id'], 640)
-    # Start Here: the newest board, always top left at 0,0; anything made with it goes below; the guide to its right
+    # Latest: a copy of the newest board, always at 0,0 on Explore; one made with it goes to its right
     for f in [f for f in B if f.startswith('Latest-')]: del B[f]; c['order'] = [o for o in c['order'] if o != f]
-    c['notes']['row-start-latest'] = heading('Latest', 0, -HEAD, 'start', 400)
-    y = 0
+    c['notes']['row-explore-latest'] = heading('Latest', 0, -HEAD, 'explore', 400)
+    x = low = 0
     for i, f in enumerate(t['latest'], 1):
         s, n = f + E, f'Latest-{i}{E}'; b = dict(B[s])
         shutil.copy(os.path.join(P, s), os.path.join(P, n)); used.add(n)
-        B[n] = {**b, 'x': 0, 'y': y, 'page': 'start'}; c['order'].append(n); y += b['h'] + GLINE
-    g = 'Start-Here' + E
-    if g in B: B[g].update(x=3000, y=0, page='start'); used.add(g); c['notes']['row-start-guide'] = heading('Page Guide', 3000, -HEAD, 'start', 400)
+        B[n] = {**b, 'x': x, 'y': 0, 'page': 'explore'}; c['order'].append(n); x += b['w'] + GX; low = max(low, b['h'])
     # Feature rows
     rows = {p: [(r['row'], [[f + E for f in l] for l in r['lines']]) for r in t['rows'][p]] for p in t['rows']}
     # Current: one version, by area
@@ -112,10 +110,11 @@ def main(C, T, P):
     # Status sheets named in the table
     for f, (page, yy) in t['sheets'].items():
         if f + E in B: B[f + E].update(x=SHEET_X, y=yy, page=page); used.add(f + E)
-    for p in ('explore', 'decided', 'art'):
-        r = rows.get(p, []); side = {x['row'] for x in t['rows'].get(p, []) if x.get('col') == 2}
-        ends[p] = place(c, p, [x for x in r if x[0] not in side], 0, used)
-        if side: place(c, p, [x for x in r if x[0] in side], 0, used, COL2)
+    for col in sorted({r.get('col', 1) for r in t['rows']['explore']}):     # column 1 holds the rows with something open, under Latest
+        r = [(r['row'], [[f + E for f in l] for l in r['lines']]) for r in t['rows']['explore'] if r.get('col', 1) == col]
+        end = place(c, 'explore', r, low + GROW if col == 1 else -HEAD, used, (col - 1) * COLW)
+        if col == 1: ends['explore'] = end
+    ends['art'] = place(c, 'art', rows.get('art', []), 0, used)
     for f, row in t.get('sheetsBesideRow', {}).items():
         n = next(n for n in c['notes'].values() if n.get('page') == row[0] and n['text'] == row[1])
         B[f + E].update(x=n['x'] + SHEET_X, y=n['y'] + HEAD, page=row[0]); used.add(f + E)
@@ -124,6 +123,8 @@ def main(C, T, P):
     c['order'] += [f for f in B if f not in c['order']]
     c['noteOrder'] = list(c['notes'])
     # Checks
+    ids = {p['id'] for p in t['pages']}; astray = [k for d in (B, c['notes']) for k, v in d.items() if v.get('page') not in ids]
+    assert not astray, f'on a page that does not exist: {astray}'
     box = [(f, b['page'], b['x'], b['y'], b['x'] + b['w'], b['y'] + b['h']) for f, b in B.items()] + [(k, n['page'], n['x'], n['y'], n['x'] + len(n['text']) * n['size'] * .56, n['y'] + n['size'] * 1.2) if isinstance(n.get('size'), int) and 'text' in n else (k, n.get('page'), n['x'], n['y'], n['x'] + n.get('w', 240), n['y'] + 100) for k, n in c['notes'].items()]
     bad = [(a[0], b[0]) for i, a in enumerate(box) for b in box[i + 1:] if a[1] == b[1] and a[2] < b[4] and b[2] < a[4] and a[3] < b[5] and b[3] < a[5]]
     print(len(B), 'boards,', len(c['notes']), 'headings, overlaps:', bad or 'none')
