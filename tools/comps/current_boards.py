@@ -6,12 +6,12 @@ from PIL import Image
 S, OUT, V = sys.argv[1:4]
 NAMES = {'Start': 'Start', 'Home': 'Home', 'Home-Sliders': 'Home, Sliders tab', 'Pack-Farm': 'Pack, Farm Animals', 'Pack-Dogs': 'Pack, Dogs',
  'Pack-Pets': 'Pack, Domestic Pets', 'Pack-Sea': 'Pack, Sea Creatures', 'Pack-Mine': 'My Puzzles, ghost card', 'Puzzle': 'Puzzle, Easy', 'Solved': 'Solved',
- 'Confirm-StartOver': 'Back hold 3 s, start over', 'Puzzle-Superstar': 'Puzzle, Superstar', 'Solved-Superstar': 'Superstar solved',
+ 'Confirm-StartOver': 'Start Over Question', 'Puzzle-Superstar': 'Puzzle, Superstar', 'Solved-Superstar': 'Superstar solved',
  'Pack-Farm-Sliders': 'Pack, Sliders tab', 'Slider': 'Slider, Medium, Number helper', 'Slider-Solved': 'Slider solved',
  'Pack-Farm-Match': 'Pack, Match tab', 'Match': 'Match, peek', 'Match-Medium': 'Match, Medium 5 × 4', 'Match-Big': 'Match, Big 6 × 6', 'Match-Play': 'Match, playing', 'Match-Finish': 'Match, all pairs',
- 'Gate': 'Grown-Ups Only', 'Pin': 'Grown-Up PIN', 'About': 'About, hold the title', 'AddPuzzle': 'Add a Puzzle sheet',
+ 'Gate': 'Grown-Ups Only', 'Pin': 'Grown-Up PIN', 'About': 'About', 'AddPuzzle': 'Add a Puzzle sheet',
  'Settings-Jigsaw': 'Settings, Jigsaw', 'Settings-Sliders': 'Settings, Sliders', 'Settings-Sound': 'Settings, Sound', 'Settings-Appearance': 'Settings, Appearance',
- 'Settings-Unlocks': 'Settings, Unlocks', 'Settings-MyPuzzles': 'Settings, My Puzzles', 'Settings-GrownUpLock': 'Settings, Grown-Up Lock', 'Settings-Backup': 'Settings, Backup'}
+ 'Settings-Unlocks': 'Settings, Unlocks', 'Settings-Packs': 'Settings, Packs', 'Settings-MyPuzzles': 'Settings, My Puzzles', 'Settings-GrownUpLock': 'Settings, Grown-Up Lock', 'Settings-Backup': 'Settings, Backup'}
 NAMES.update({'Home-Table': 'Home, progress table', 'Pack-Supernova': 'Pack, Supernova open', 'iPhone-Start': 'iPhone, Start', 'iPhone-Home': 'iPhone, Home',
  'iPhone-Pack-Farm': 'iPhone, Pack', 'iPhone-Puzzle': 'iPhone, Puzzle, Easy', 'iPhone-Solved': 'iPhone, Solved', 'iPhone-Solved-Superstar': 'iPhone, Superstar solved',
  'iPhone-Slider': 'iPhone, Slider, Medium', 'iPhone-Match': 'iPhone, Match, peek'})
