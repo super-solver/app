@@ -45,7 +45,7 @@ Plain HTML, CSS and JavaScript with no build step, served by GitHub Pages from `
 
 ## Credits
 
-- Puzzle pictures: made with Draw Things (FLUX.1 [dev]).
+- Puzzle pictures: made with Draw Things (FLUX.1 [dev]; extra packs: Qwen-Image-2512).
 - Fonts: Jost, Nunito and Fredoka, [SIL Open Font License 1.1](https://openfontlicense.org) (`graykit/licenses/`).
 - Wow sound (`sounds/wow.mp3`, plays on Hard and Superstar solves): "Anime WOW - Sound Effect" by ejah_music, [Pixabay](https://pixabay.com), under the [Pixabay Content License](https://pixabay.com/service/license-summary/). It ships as part of the app; the license does not allow sharing the file on its own.
 - Music: "Cozy Puzzle In-Game 1" and "Magic Puzzle In-Game 1" by MintoDog, OpenGameArt (CC0). "LoFi 1" is an original song by R89. See sounds/music.txt.

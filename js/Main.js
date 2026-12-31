@@ -1050,7 +1050,7 @@ ${v.aboutOpen ? html`<div class="gk-scrim gk-scrim--stage pk-fade fxwin" data-th
 <div class="gk-about__by">Designed by Ross A. Reyman</div>
 <div class="gk-about__ver">Version ${v.version} · Released ${v.released}</div>
 <div class="gk-about__rule"></div>
-<div class="gk-about__credits">Puzzle pictures: made with Draw Things (FLUX.1 [dev])<br/>Fonts: Jost, Nunito and Fredoka, SIL Open Font License<br/>Wow sound: “Anime WOW - Sound Effect” by ejah_music, Pixabay (Pixabay Content License)<br/>Music: “Cozy Puzzle In-Game 1” and “Magic Puzzle In-Game 1” by MintoDog, OpenGameArt (CC0); “LoFi 1” by R89<br/>Large language models (LLMs) were used to assist development.</div>
+<div class="gk-about__credits">Puzzle pictures: made with Draw Things (FLUX.1 [dev], Qwen-Image-2512)<br/>Fonts: Jost, Nunito and Fredoka, SIL Open Font License<br/>Wow sound: “Anime WOW - Sound Effect” by ejah_music, Pixabay (Pixabay Content License)<br/>Music: “Cozy Puzzle In-Game 1” and “Magic Puzzle In-Game 1” by MintoDog, OpenGameArt (CC0); “LoFi 1” by R89<br/>Large language models (LLMs) were used to assist development.</div>
 </div></div>` : null}
 ${v.qsOpen ? html`<div class="gk-scrim gk-scrim--stage pk-fade ss-set fxwin" onClick=${v.qsClose} style="${v.pinBase}font-family: ${v.setFont}; z-index: 30">
 <div class="wpop" role="dialog" aria-modal="true" aria-label="Quick Solve" onClick=${v.stopTap} style="width: 400px; box-sizing: border-box; padding: 32px 32px 22px; border-radius: 32px; background: var(--page); color: var(--ink); box-shadow: 0 24px 60px rgba(var(--shade),0.25); display: flex; flex-direction: column; align-items: stretch; gap: 12px; text-align: center">

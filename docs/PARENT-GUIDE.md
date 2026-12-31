@@ -197,6 +197,7 @@ Under **Settings › Packs**:
   - **Reset Progress…** clears that pack's progress for that mode, after a confirm.
 - **Unlock All Packs**, **Unlock All Jigsaw Packs** and **Unlock All Slider Packs** open packs without solving puzzles.
 - **Relock Packs** appears after a hand unlock. It locks the packs you opened by hand again, and names them. Packs earned with Easy solves stay open, and the row says which. When every pack is earned there is nothing to lock, so the button is not shown.
+- **New Packs** shows the next extra pack. It is a surprise: nothing else in the app mentions it until every puzzle in the packs that are on is solved on Easy, in Jigsaw or in Sliders. Then the app offers it as a free download. **Unlock Now** gets it early.
 - **Offer Play Again** (off by default). Off means the solved screen shows only **Next Puzzle**, so children finish every Easy before coming back for harder levels. On adds **Play Again**.
 
 **About**

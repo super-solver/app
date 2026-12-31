@@ -3,6 +3,7 @@
 // pack.json is stored last, so a cache that holds it is a whole pack, and a download that broke off goes on where it stopped.
 import { PACKS, FACEPT, ART } from './packs.js';
 import { EXTRAS } from './extras-list.js';
+import { SKINS } from './skins.js';
 export { EXTRAS };
 
 const dir = (k) => new URL('packs/' + k + '/', document.baseURI).href;
@@ -20,6 +21,7 @@ function add(k, p) {
   const rank = (q) => EXTRAS.findIndex((x) => x.k === q.k);
   PACKS.sort((a, b) => rank(a) - rank(b));
   FACEPT[k] = p.face || [];
+  if (p.skin) SKINS[k] = p.skin;// its own look, light and dark (as in js/skins.js); without one it wears Crayon
   p.items.forEach((_, i) => { ART[k + ':' + i] = 'art art-' + k + '-' + i; });
   const st = document.createElement('style'); st.id = 'xp-' + k;
   const [l, le, d, de] = p.card;
@@ -78,7 +80,7 @@ export async function download(k, signal, step) {
 export async function remove(k) {
   const i = PACKS.findIndex((x) => x.k === k);
   if (i >= 0) PACKS.splice(i, 1);
-  delete loaded[k];
+  delete loaded[k]; delete SKINS[k];
   const st = document.getElementById('xp-' + k); if (st) st.remove();
   try { await caches.delete('ss-pack-' + k); } catch (e) {}
 }

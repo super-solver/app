@@ -7,6 +7,7 @@ import { DRAW } from './surpriseart.js';
 import { BIRD } from './brand.js';
 import { calm } from './moves.js';
 import { W, UP } from './wide.js';
+import { looks } from './theme.js';
 
 const MIN = 60000;
 export const TIMING = { first: MIN, firstMore: MIN, gap: 5 * MIN, gapMore: 2 * MIN, star: 2 * MIN, starMore: 8 * MIN, retry: 5000, away: 30 * MIN };
@@ -26,7 +27,7 @@ const GAP = {
   play: { balloon: [325, 770], tail: [410, 540], fly: [345, 690], dog: [335, 725], jelly: [355, 725], bird: [465, 575] }
 };
 export function choices(skin, dark, where) {
-  const own = ((OWN[where === 'home' ? 'home' : skin] || {})[dark ? 'dark' : 'light'] || []).filter((k) => where === 'pack' || !PACK_ONLY[k]);
+  const own = ((OWN[where === 'home' ? 'home' : skin] || {})[dark ? 'dark' : 'light'] || (where !== 'home' && looks(skin, dark).own) || []).filter((k) => where === 'pack' || !PACK_ONLY[k]);
   return own.concat('bird');
 }
 const L = 'linear', H = 'ease-in-out';
@@ -35,7 +36,7 @@ export class Surprises {
   // app: root(), where() = {screen, skin, dark, plain} or null when nothing may play now
   constructor(app) { this.app = app; this.an = []; this.on = null; this.reset(); this.timer = setInterval(() => this.tick(), TIMING.retry); this.vis = () => { if (document.hidden) { this.left = Date.now(); this.stop(); } else if (this.left && Date.now() - this.left > TIMING.away) this.reset(); }; document.addEventListener('visibilitychange', this.vis); }
   // a session: the app was opened, or came back after half an hour
-  reset() { const t = Date.now(); this.next = t + TIMING.first + Math.random() * TIMING.firstMore; this.starAt = t + TIMING.star + Math.random() * TIMING.starMore; this.last = null; }
+  reset() { const t = Date.now(); this.next = t + TIMING.first + Math.random() * TIMING.firstMore; this.starAt = t + TIMING.star + Math.random() * TIMING.starMore; this.last = null; this.hinted = false; }
   end() { clearInterval(this.timer); document.removeEventListener('visibilitychange', this.vis); this.stop(); }
   tick() {
     if (this.on || document.hidden || calm()) return; const t = Date.now(), star = this.starAt && t >= this.starAt; if (!star && t < this.next) return;
@@ -75,7 +76,7 @@ export class Surprises {
   play(k, w) {
     const root = this.app.root(), layer = root && root.querySelector(':scope > .szl'); if (!layer || calm() || !this.fits(k, w)) return false;
     this.stop(); this.box = document.createElement('div'); if ((GAP[this.kind(w)] || {})[k] && this.dx) this.box.style.transform = `translateX(${this.dx}px)`; layer.appendChild(this.box); this.on = k; const box = this.box;
-    try { this['p_' + k](this.edges(), this.kind(w), w.dark); } catch (e) { this.stop(); return false; }
+    try { this['p_' + k](this.edges(), this.kind(w), w.dark, w.skin); } catch (e) { this.stop(); return false; }
     Promise.all(this.an.map((x) => x.finished)).then(() => { if (this.box === box) this.stop(); }, () => {}); return true;
   }
   // ---- the surprises (E = room between the 1133 x 744 stage and the edge of the screen) ----
@@ -150,6 +151,38 @@ export class Surprises {
     const top = kind !== 'pack', X = kind === 'pack' ? 1000 : kind === 'home' ? 773 : 468, off = top ? -101 - E.t : 744 + E.b, on = top ? -13 - E.t : 652 + E.b, R = (a) => `rotate(${(top ? 180 : 0) + a}deg) `;
     const e = document.createElement('div'); e.className = 'sz sz-bird'; e.style.cssText = 'left:0;top:0;width:104px;height:104px;opacity:0'; e.innerHTML = BIRD[dark ? 'dark' : 'light'].replace(/ssbl/g, 'szbl'); this.box.appendChild(e);
     this.go(e, [[0, X, off, R(0)], [0.2, X, on, R(-8)], [0.4, X, on, R(-8)], [0.52, X, on, R(8)], [0.78, X, on, R(8)], [1, X, off, R(0)]], 2600, 'scale(.78)', 'cubic-bezier(.3,1,.5,1)');
+  }
+  // smoke from something in the scenery, as the Curious Bird (Ross 12-31). Mostly it is only a hint: "was that the bird, or am I seeing things?"
+  // After three hints the whole bird shows up and waves. The count is kept between visits; the first one of a visit is always a hint.
+  p_puff(...a) {
+    const K = 'supersolver.puffs'; let n = 0; try { n = +localStorage.getItem(K) || 0; } catch (e) {}
+    const whole = n >= 3 && this.hinted; this.hinted = true; try { localStorage.setItem(K, whole ? 0 : n + 1); } catch (e) {}
+    this[whole ? 'puffBird' : 'puffWisp'](...a);
+  }
+  // the hint: plain puffs rise one by one, line up for about a second, then the wind takes them. No wave, no real face.
+  puffWisp(E, kind, dark, skin) {
+    const s = looks(skin, dark), [x, y] = W.on ? s.puffWide : s.puff, ms = 6200, b = this.put('wisp', x - 30, y - 59), old = this.app.root().querySelector(':scope > .deco .smk');
+    this.a(b, [{ opacity: 1 }, { opacity: 1 }], ms); ['c', 's'].forEach((n, i) => b.style.setProperty('--' + n, s.smoke[i]));
+    if (old) this.a(old, [{ opacity: 1 }, { opacity: 0, offset: 0.26 }, { opacity: 0, offset: 0.76 }, { opacity: 1 }], ms);
+    b.querySelectorAll('circle[data-l^=w]').forEach((c) => {
+      const i = +c.dataset.l.slice(2), cx = +c.getAttribute('cx'), cy = +c.getAttribute('cy'), r1 = ((i * 37) % 13) / 12 - 0.5, r2 = ((i * 53) % 17) / 16 - 0.5, t0 = 0.02 + (cy < 40 ? 0.12 : ((i * 5) % 9) * 0.014);
+      const f = (o, dx, dy, k, op, e) => ({ offset: o, opacity: op, easing: e || H, transform: `translate(${dx.toFixed(1)}px,${dy.toFixed(1)}px) scale(${k})` });
+      this.a(c, [f(0, 47 - cx, 97 - cy, 0.15, 0), f(t0, 47 - cx, 97 - cy, 0.15, 0, 'ease-out'), f(t0 + 0.05, 47 - cx + r1 * 6, 88 - cy, 0.5, 0.95, 'ease-out'), f(0.27, r1 * 22, r2 * 26 - 3, 0.85, 0.95), f(0.42, 0, 0, 1, 0.95), f(0.58, 0.6, -1, 1, 0.95, 'ease-in'), f(0.74, 7 + r1 * 20, -14 + r2 * 22, 1.15, 0.6, 'ease-out'), f(0.92, 16 + r1 * 34, -42 - E.t * 0.8 + r2 * 26, 1.5, 0), f(1, 16 + r1 * 34, -42 - E.t * 0.8 + r2 * 26, 1.5, 0)], ms);
+    });
+    this.a(this.part('we'), [{ opacity: 0 }, { opacity: 0, offset: 0.38 }, { opacity: 0.7, offset: 0.44 }, { opacity: 0.7, offset: 0.56 }, { opacity: 0, offset: 0.61 }, { opacity: 0 }], ms);
+  }
+  // the whole bird: a puff swells, grows its tuft, face and wing, waves, then drifts up and thins out
+  puffBird(E, kind, dark, skin) {
+    const s = looks(skin, dark), [x, y] = W.on ? s.puffWide : s.puff, g = document.createElement('div'), up = y + E.t;
+    g.className = 'sz'; g.style.cssText = `left:${x - 75}px;top:${y - 60}px;width:150px;height:120px;opacity:0;background:radial-gradient(closest-side,rgba(255,190,90,.8),rgba(255,138,76,0))`; this.box.appendChild(g);
+    this.a(g, [{ opacity: 0, transform: 'scale(.6)' }, { opacity: 1, transform: 'scale(1)', offset: 0.22 }, { opacity: 0.35, transform: 'scale(.9)', offset: 0.6 }, { opacity: 0, transform: 'scale(.8)' }], 3000, 0, H);
+    const old = this.app.root().querySelector(':scope > .deco .smk'); if (old) this.a(old, [{ opacity: 1 }, { opacity: 0, offset: 0.1 }, { opacity: 0, offset: 0.86 }, { opacity: 1 }], 7000);
+    const b = this.put('puff', x - 30, y - 59); ['c', 's', 'f'].forEach((n, i) => b.style.setProperty('--' + n, s.smoke[i])); const at = (o, m, op, e) => ({ offset: o, opacity: op, transform: m, easing: e || H });
+    this.a(b, [at(0, 'translateY(8px) scale(.12)', 0, 'cubic-bezier(.2,.8,.4,1)'), at(0.05, 'translateY(4px) scale(.35)', 1, 'cubic-bezier(.2,.7,.4,1)'), at(0.2, 'translateY(0) scale(1)', 1), at(0.4, 'translate(1px,-1.5px) scale(1.02,.99)', 1), at(0.7, 'translate(-1px,0) scale(1)', 1, 'ease-in'), at(1, `translate(3px,${-up * 0.8}px) scale(1.3,1.15)`, 0)], 5600, 300);
+    // parts puff out of the round cloud one after the other; at the end the face goes first
+    const pop = (n, dl) => this.a(this.part(n), [{ transform: 'scale(0)' }, { transform: 'scale(1.12)', offset: 0.7 }, { transform: 'scale(1)' }], 520, dl, 'ease-out');
+    pop('pt', 1150); this.a(this.part('pt2'), [{ transform: 'scale(1)' }, { transform: 'scale(1.1,1)' }, { transform: 'scale(.4) translateY(8px)' }], 4600, 300, H); this.a(this.part('pf'), [{ opacity: 0 }, { opacity: 1, offset: 0.14 }, { opacity: 1, offset: 0.82 }, { opacity: 0 }], 3500, 1500);
+    this.a(this.part('pw'), [[0, 'scale(0)'], [0.12, 'scale(1.1)'], [0.17, 'scale(1)'], [0.3, 'rotate(0deg)'], [0.38, 'rotate(-20deg)'], [0.46, 'rotate(8deg)'], [0.54, 'rotate(-20deg)'], [0.62, 'rotate(8deg)'], [0.7, 'rotate(0deg)'], [1, 'rotate(0deg)']].map(([o, m]) => ({ offset: o, transform: m, easing: H })), 4300, 1300);
   }
   // small looping parts stop with the big one
   trim(ms) { this.an.slice(1).forEach((x) => { x.finished.catch(() => {}); }); const main = this.an[0]; const box = this.box; main.finished.then(() => { if (this.box === box) this.stop(); }, () => {}); }

@@ -7,6 +7,7 @@
 //     (My Puzzles, later packs) wears Crayon.
 // A Skin only changes colors and the drawn scenery behind the screen: never sizes, spacing, type or motion.
 import { SKINS } from './skins.js';
+import { W } from './wide.js';
 
 // Plain (layer 2) values for the keys a Skin adds, so templates can always read them.
 const PLAIN = { go: '#3D6B4C', goEdge: '#2C5038', goSh: 'none', badge: '#3D6B4C', pill: '', deco: '', rainbow: null, skin: '' };
@@ -17,7 +18,7 @@ export function themeFor(TV, dark, pack, plain) {
   const k = dark ? 'dark' : 'light';
   if (plain) return Object.assign({}, TV[k], PLAIN);
   const id = skinId(pack), s = SKINS[id][k];
-  return Object.assign({}, TV[k], s, { goSh: '0 6px 0 ' + s.goEdge, skin: id, deco: wide(id + k, s.deco) });
+  return Object.assign({}, TV[k], s, { goSh: '0 6px 0 ' + s.goEdge, skin: id, deco: W.on && s.decoWide ? wide(id + k + 'W', s.decoWide) : wide(id + k, s.deco) });
 }
 // The scenery reaches past the 1133 x 744 screen into the side bars (iPhone, other iPads) and under the
 // status bar: the drawing is mirrored on every side, so grass, sand and sky carry on without a seam.
@@ -25,6 +26,8 @@ const WIDE = {};
 function wide(key, svg) {
   if (WIDE[key]) return WIDE[key];
   let inner = svg.slice(svg.indexOf('>') + 1, svg.lastIndexOf('</svg>'));
+  // what there is only one of in the sky (sun, moon) is not mirrored
+  let once = ''; inner = inner.replace(/<g class="once">.*?<\/g>/g, (m) => { once += m; return ''; });
   // Crayon doodles (stars, smileys, squiggles) are not mirrored: mirrored copies doubled up at the screen edges
   // (Ross 12-14). They are scattered afresh over the whole area, no two close, each turned at random.
   const cols = [];
@@ -38,7 +41,7 @@ function wide(key, svg) {
   // The Crayon rainbow is drawn whole, both ends included: mirrored sideways it became a second rainbow beside it on wide screens (Ross 12-30).
   if (key.startsWith('crayon')) for (let i = T.length - 1; i >= 0; i--) if (T[i].includes('scale(-1')) T.splice(i, 1);
   return (WIDE[key] = '<svg viewBox="-1133 -744 3399 2232" width="3399" height="2232" aria-hidden="true"><g id="skd">' + inner + '</g>' +
-    T.map((t) => '<use href="#skd" transform="' + t + '"/>').join('') + scatter + '</svg>');
+    T.map((t) => '<use href="#skd" transform="' + t + '"/>').join('') + once + scatter + '</svg>');
 }
 // One doodle per cell of a 170 px grid over the whole mirrored area, placed at random inside the middle of its cell
 // (so neighbours stay at least ~70 px apart) and turned at random. Seeded by the skin, so the layout never jumps.
@@ -60,4 +63,6 @@ function doodles(key, cols, op) {
   }
   return '<g opacity="' + op + '">' + out + '</g>';
 }
+// What a look brings for the background surprises: {own: names, puff: [x, y] on the normal screen, puffWide: the same on the wide one, smoke: [color, shade]}
+export function looks(skin, dark) { return ((SKINS[skin] || {})[dark ? 'dark' : 'light'] || {}).sz || {}; }
 export function baseTheme(TV, dark) { return dark ? TV.dark : TV.light; }
