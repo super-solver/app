@@ -27,7 +27,11 @@ function wide(key, svg) {
   if (WIDE[key]) return WIDE[key];
   let inner = svg.slice(svg.indexOf('>') + 1, svg.lastIndexOf('</svg>'));
   // what there is only one of in the sky (sun, moon) is not mirrored
-  let once = ''; inner = inner.replace(/<g class="once">.*?<\/g>/g, (m) => { once += m; return ''; });
+  let once = ''; for (let i; (i = inner.indexOf('<g class="once">')) >= 0;) {
+    const tag = /<g[\s>]|<\/g>/g; tag.lastIndex = i; let depth = 0, m; // to its own closing tag: it may hold groups
+    while ((m = tag.exec(inner)) && (depth += m[0] === '</g>' ? -1 : 1));
+    if (!m) break; once += inner.slice(i, tag.lastIndex); inner = inner.slice(0, i) + inner.slice(tag.lastIndex);
+  }
   // Crayon doodles (stars, smileys, squiggles) are not mirrored: mirrored copies doubled up at the screen edges
   // (Ross 12-14). They are scattered afresh over the whole area, no two close, each turned at random.
   const cols = [];

@@ -16,4 +16,4 @@ An extra pack is not part of the app's own files. It is a surprise: nothing in t
 
 Pieces borrow the cuts of the core packs, so there is nothing to cut. A pack can bring its own look: `"skin": {"light": {...}, "dark": {...}}` in `pack.json`, with the same keys as in `js/skins.js`. It loads and leaves with the pack. `deco` is the scenery and `decoWide` the scenery for wide screens; what sits in `<g class="once">` is not mirrored past the edges. `sz` lists its background surprises, for example `{"own": ["puff"], "puff": [x, y], "puffWide": [x, y], "smoke": [color, shade, face]}` for smoke at that spot (`js/surprises.js`). Without a skin the pack wears Crayon. Match needs 6 pictures for Small, 10 for Medium and 18 for Big; sizes a pack can't fill are left out.
 
-Test: `tools/tests/extra-packs.js` (makes its own pack and server).
+Test: `tools/tests/extra-packs.js` (makes its own pack and server). The look of the first real pack: `tools/tests/pack-look.js`.
