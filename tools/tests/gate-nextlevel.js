@@ -6,7 +6,7 @@ const ctx=await b.newContext({viewport:{width:1133,height:744},deviceScaleFactor
 const cdp=await ctx.newCDPSession(p);const touch=async(t,x,y)=>cdp.send('Input.dispatchTouchEvent',{type:t,touchPoints:t==='touchEnd'?[]:[{x,y}]});
 const tap=async(l,w=700)=>{const bb=await l.boundingBox();await touch('touchStart',bb.x+bb.width/2,bb.y+bb.height/2);await p.waitForTimeout(60);await touch('touchEnd');await p.waitForTimeout(w);};
 const hold=async(l,ms)=>{const bb=await l.boundingBox();await touch('touchStart',bb.x+bb.width/2,bb.y+bb.height/2);await p.waitForTimeout(ms);await touch('touchEnd');await p.waitForTimeout(600);};
-const seed=async(o)=>{await p.evaluate(o=>localStorage.setItem('supersolver.app',JSON.stringify(Object.assign({lv:2,mode:'light'},o))),o);await p.reload();await p.waitForTimeout(1200);await tap(p.locator('.k-start').getByText('Play',{exact:true}));};
+const seed=async(o)=>{await p.evaluate(o=>localStorage.setItem('supersolver.app',JSON.stringify(Object.assign({lv:2,cl:{farm:1,dogs:1,pets:1,sea:1},ex:{dino:'rm',ldragon:'rm',farmc:'rm'},mode:'light'},o))),o);await p.reload();await p.waitForTimeout(1200);await tap(p.locator('.k-start').getByText('Play',{exact:true}));};
 await p.goto('http://localhost:8765/?nosw');
 await seed({});await tap(p.getByRole('button',{name:/^My Puzzles/}).first());await tap(p.getByRole('button',{name:/Add a Puzzle/}));await p.screenshot({path:OUT+'gate-1-open.png'});
 console.log('gate shown',await p.getByText('Grown-Ups Only').count());

@@ -12,7 +12,7 @@ const ALLOW=[{c:'122,90,42',on:/^medal/,why:'gold glow in the middle of the Supe
 const L4={easy:true,med:true,hard:true,star:true},L3={easy:true,med:true,hard:true};
 const prog={'farm:0':L4,'farm:1':{easy:true,med:true},'farm:2':L3,'farm:3':{easy:true},'farm:4':{easy:true},'farm:5':{easy:true}};
 const sprog={'farm:0':L3,'farm:1':{easy:true},'farm:2':{easy:true}};
-const BASE={mode:'dark',lv:2,p24:1,cl:{farm:1,dogs:1,pets:1,sea:1},sl3:1,sl5:1,sl6:1,hd2:1,mu2:1,um1:1,musicDef:false,sfx:false,prog,sprog};
+const BASE={mode:'dark',lv:2,p24:1,cl:{farm:1,dogs:1,pets:1,sea:1},ex:{dino:'rm',ldragon:'rm',farmc:'rm'},sl3:1,sl5:1,sl6:1,hd2:1,mu2:1,um1:1,musicDef:false,sfx:false,prog,sprog};
 const PACKS=[['farm','Farm Animals'],['dogs','Dogs'],['pets','Domestic Pets'],['sea','Sea Creatures']];
 // Brown = a warm hue, darkish, not a clean gold. [r,g,b] 0-255.
 const BROWN=`(r,g,b)=>{const M=Math.max(r,g,b),m=Math.min(r,g,b),d=M-m;if(d<8||r!==M||b!==m)return 0;const h=60*(g-b)/d,l=(M+m)/510,s=d/(255*(1-Math.abs(2*l-1)));return h>=8&&h<=55&&l<=.42&&s>=.1&&s<.7?1:0;}`;
