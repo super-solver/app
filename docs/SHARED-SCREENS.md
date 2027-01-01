@@ -3,6 +3,11 @@
 Super Solver copies these Peck & Say screens exactly: PIN pad, rotate prompt, Settings (layout, rows, Backup page), Check for Updates button, version footer, About layout.
 Every Super Solver change to them is listed here, newest first, so Peck & Say can follow (or say why not). Peck & Say keeps its own log in its docs/SHARED-SCREENS.md; read it before every Super Solver release.
 
+## 0.6.1 (31-Dec-2026)
+- Graykit 0.1.11: the dark tint behind windows comes from Graykit now. Same color, no visible change. No wording change: the shared screens already followed the new rule.
+- Peck & Say 0.3.13: read; the update button, Grown-Ups Only note, "Hold Time" and the Guided Access line now match word for word.
+- Peck & Say 0.3.14: read; its keyboard fix handles several fields in one window. Not copied: the only text field here is Puzzle Name in Add a Puzzle. Take its js/keyboard.js when a window gets a second field.
+
 ## 0.6.0 (31-Dec-2026)
 - No change to the shared screens. Settings › Packs lists the new pack by itself (Super Solver only).
 - Peck & Say 0.3.12: read; its PIN pad, rotate prompt, update button, footer and About did not change, nothing new to copy.

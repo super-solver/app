@@ -694,7 +694,7 @@ class Component extends DCLogic {
         return {id:id,name:nm,artCls:PZ.art,sqp:(this.sqOf(id)*100).toFixed(1)+'% 0',tint:PZ.tint||pk.tints[i],solvedPlain:this.sdone(id,'easy')&&!this.sdone(id,'star'),chipBg:LVC[this.topLevel(id,true)]||'var(--badge)',progSide:this.sdone(id,'star')?'right':'left',inProg:!!(sv&&sv.moves>0),starDone:this.sdone(id,'star'),diffs:diffs,
           playLabel:'Play '+DIFFS[sel].long,playCls:sel==='nova'?'nvplay':'',play:()=>this.senter(id,sel)};}):[];
       if(v.isSlide&&ready)solvedN=sN;}
-    v.packSub=v.isMatchPick?'Find the pairs!':pk.items.length?solvedN+' of '+pk.items.length+(v.isSlide&&!v.slideSoon?' sliders':'')+' solved on Easy':'No puzzles yet';
+    v.packSub=v.isMatchPick?'Find the pairs!':pk.items.length?[solvedN+' of '+pk.items.length,v.isSlide&&!v.slideSoon?html`<span class="subw"> sliders</span>`:'',' solved on Easy']:'No puzzles yet';
     const ribGo=(dir)=>{const r=this._rib;if(!r)return;const max=Math.max(0,r.scrollWidth-r.clientWidth);const R=ribSize().step,at=Math.round(r.scrollLeft/R)*R;const t=Math.max(0,Math.min(max,at+dir*2*R));r.scrollTo({left:t,behavior:'smooth'});};
     v.ribbonBack=()=>ribGo(-1);v.ribbonNext=()=>ribGo(1);v.ribScroll=()=>this.ribEnds(true);const re=st.ribEnd||'start';v.ribAtStart=re==='start'||re==='none';v.ribAtEnd=re==='end'||re==='none';v.ribBackOp=v.ribAtStart?0.35:1;v.ribNextOp=v.ribAtEnd?0.35:1;
     // puzzle

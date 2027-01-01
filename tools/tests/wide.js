@@ -16,10 +16,12 @@ const look=(p,side)=>p.evaluate(side=>{const off=[],r=(e)=>e.getBoundingClientRe
   const btn=Math.min(...[...k.querySelectorAll('.hdr > button[aria-label]')].filter(e=>!/bird/.test(e.getAttribute('aria-label'))).map(e=>Math.min(r(e).width,r(e).height)));
   // neighbors in a column or row never lie over each other
   const lap=[];k.querySelectorAll('.hdr,.pcard,[data-m=card][data-id],[data-m=side],[data-m=tray] > div:last-child').forEach(b=>{const c=[...b.children].filter(e=>!e.matches('.pcopen,.calmglow')&&r(e).width&&getComputedStyle(e).position!=='absolute');for(let i=1;i<c.length;i++)for(let j=0;j<i;j++){const A=r(c[i]),B=r(c[j]);if(Math.min(A.right,B.right)-Math.max(A.left,B.left)>2&&Math.min(A.bottom,B.bottom)-Math.max(A.top,B.top)>2)lap.push([c[j].textContent.slice(0,14),c[i].textContent.slice(0,14)]);}});
-  return {off,btn,lap,wide:document.documentElement.classList.contains('wide')};},side||0);
-const SIZES=[['iPhone Pro Max',956,440,62],['iPhone 16',852,393,59],['iPhone SE',667,375,0],['Pixel',915,412,0],['Galaxy, browser bars',780,310,0],['PC 720',1280,720,0],['PC wide',1920,940,0]];
-await Promise.all(SIZES.map(async([n,vw,vh,side])=>{const p=await open(vw,vh,{side,state:{prog:{'farm:0':{easy:true,med:true,hard:true},'farm:1':{easy:true},'farm:2':{easy:true},'farm:3':{easy:true}}}});
-  const chk=async(s)=>{await w(p,250);const r=await look(p,side);ok(`${n}: ${s}`,r.wide&&!r.off.length&&!r.lap.length&&r.btn>=43.5,r);};
+  // the line under the title: 13 real pixels or more, on one line (Graykit 0.1.11)
+  const s=k.querySelector('.hdr h1 ~ span'),sz=s?parseFloat(getComputedStyle(s).fontSize):0,sub=s?sz*r(s).height/s.offsetHeight:99,one=!s||s.offsetHeight<sz*2;
+  return {off,btn,lap,sub,one,wide:document.documentElement.classList.contains('wide')};},side||0);
+const SIZES=[['iPhone Pro Max',956,440,62],['iPhone 16',852,393,59],['iPhone SE',667,375,0],['iPhone SE, first',568,320,0],['small Android',640,360,0],['Pixel',915,412,0],['Galaxy, browser bars',780,310,0],['PC 720',1280,720,0],['PC wide',1920,940,0]];
+await Promise.all(SIZES.map(async([n,vw,vh,side])=>{const p=await open(vw,vh,{side,state:{sprog:Object.fromEntries([...Array(12)].map((_,i)=>['farm:'+i,{easy:true}])),prog:{'farm:0':{easy:true,med:true,hard:true},'farm:1':{easy:true},'farm:2':{easy:true},'farm:3':{easy:true}}}});
+  const chk=async(s)=>{await w(p,250);const r=await look(p,side);ok(`${n}: ${s}`,r.wide&&!r.off.length&&!r.lap.length&&r.btn>=43.5&&r.sub>=12.95&&r.one,r);};
   const set=(o)=>p.evaluate(o=>APP.setState(o),o);
   await chk('Start');await set({screen:'home'});await chk('Home');await set({screen:'pack',pack:'farm',game:'jigsaw'});await chk('pack');await set({game:'sliders'});await chk('slider pack');await set({game:'match'});await chk('Match sizes');
   await p.evaluate(()=>{APP.setState({game:'jigsaw'});APP.enter('farm:2','hard','farm');});await chk('Hard jigsaw');

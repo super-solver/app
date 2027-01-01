@@ -2,6 +2,7 @@
    The kid screens are 440 units tall and as wide as the screen, drawn larger on the stage; everything outside .kid keeps its 1133 x 744 place and size.
    The arrangement is the iPad's (Ross 12-28), so only sizes and places are set here, over the inline ones in js/Main.js (hence the !important).
    --w-w screen width, --w-ins room at the left and right for the camera, --w-btn round button (at least 44 real pixels), --w-area height under the header,
+   --w-sub text under the title (never under 13 real pixels, Graykit 0.1.11),
    --w-bs scale of the 760 x 570 board, --w-cw pack card width. 1.6909 = 744 / 440. */
 .confbox{display:contents}
 html.wide .kid{position:absolute !important;left:var(--w-x);top:0;box-sizing:border-box;width:var(--w-w);height:440px;padding:8px var(--w-ins) 14px;gap:8px !important;transform-origin:0 0;transform:scale(1.6909)}
@@ -16,10 +17,13 @@ html.wide .szbarn{left:calc(1133px - var(--w-x) - 104px - 1.6909*var(--w-ins))}
 html.wide .kid > .hdr{height:var(--w-btn) !important;gap:10px !important;padding:0 !important}
 html.wide .hdr > button{width:var(--w-btn) !important;height:var(--w-btn) !important}
 html.wide .hdr h1{font-size:23px !important}
-html.wide .hdr h1 ~ span{font-size:12.5px !important}
+html.wide .hdr h1 ~ span{font-size:var(--w-sub) !important}
 html.wide .hdr h1[data-m=logo],html.wide .hdr h1[data-m=logo] + button{zoom:.72}
 html.wide .hdr [role=radiogroup]{padding:4px !important}
 html.wide .hdr [role=radio]{position:relative;height:calc(var(--w-btn) - 8px) !important;font-size:15.5px !important;padding:0 15px 0 12px !important}
+/* Small phones: room for the line under the title beside three tabs (js/wide.js) */
+html.tight .hdr .subw{display:none}
+html.tighter .hdr [role=radio]{padding:0 6px !important;font-size:14px !important}
 /* the whole track takes the tap, not only the pill in it */
 html.wide .hdr [role=radio]::after,html.wide .k-pack [data-id] [role=radio]::after{content:"";position:absolute;inset:-4px 0}
 
