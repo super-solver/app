@@ -46,7 +46,7 @@ dogs:20 shiba-inu-autumn 3d15e0472777aa10ce8e4d8711c30d41
 dogs:21 whippet bed86b1cffae62faf4ed53b0d04cfbce
 dogs:22 basset-hound ac5339ce3ee93454b593d9a70fe971ab
 dogs:23 dalmatian-campsite 2930e068051bd0561a22e5c55fa02a0c
-pets:0 cat f7d95e3a8d2e31925974e3363535a4e3
+pets:0 cat 706def1d84e232c9c858f46416965514
 pets:1 budgie abdd6fabfc75fe1193b5fc30a74882fd
 pets:2 rabbit 9afe07cebcb3c76b2604408e39705b20
 pets:3 goldfish 3bb4b70e1fd671d90f1cf0fec37a46ac
@@ -82,7 +82,7 @@ sea:8 sea-otter 3d102f93c48dcb6f078ba6dc72746ac5
 sea:9 seahorse c556da5bf5269face6581b1722b41d29
 sea:10 orca 3eae1320464de1fdf39f310c3729669a
 sea:11 jellyfish 9e9c296f9edcb90f5c34d2afbe95c4d2
-sea:12 pelican 81b199e4ba5bd4b85c971cc39abf1699
+sea:12 sea-lion a8a12e76e1a9fcd35e1711a76df6b625
 sea:13 shark 5f50c7dc1a76c2976afbc6d8d25245a6
 sea:14 starfish d6f590f54cf4744562dcd17bd0f82bc6
 sea:15 parrotfish d12b682d3885cd688b5b0504ce100f02

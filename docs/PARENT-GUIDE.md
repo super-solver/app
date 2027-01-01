@@ -2,7 +2,7 @@
 
 Super Solver is a picture puzzle app for young children. It has three ways to play: Jigsaw, Sliders and Match. This guide covers the basics first, then the grown-up tools.
 
-Written for version 0.3.11.
+Updated for version 0.6.50.
 
 ---
 
@@ -46,7 +46,9 @@ There are four packs: **Farm**, **Dogs**, **Domestic Pets** and **Sea Creatures*
 - A locked pack card says how many more Easy solves it needs.
 - Grown-up shortcut: hold a locked pack for 5 seconds, then enter the PIN. That opens the pack for the game the **Jigsaw / Sliders** switch is on. **Relock Packs** (Section 9) locks it again.
 
-**Classic packs.** When your child opens Sea Creatures by playing, in Jigsaw or in Sliders, the **Classic** packs arrive as one present: the same animals, with the app's original pictures. Opening Sea Creatures with the PIN does not bring them, but they are always in **Settings › Packs › New Packs**.
+**Classic packs.** When your child opens Sea Creatures by playing, in Jigsaw or in Sliders, the **Classic** packs arrive as one present: the same packs, with the app's original pictures. Opening Sea Creatures with the PIN does not bring them, but they are always in **Settings › Packs › New Packs**.
+
+- Did your child play before version 0.6.50? The circles and medals earned with the original pictures moved to the Classic packs and are waiting there. The new pictures start fresh. Packs that were open stay open.
 
 **Surprise packs.** Solve every puzzle in any one pack on Easy, all in Jigsaw or all in Sliders, and a present appears with a new pack. The first is **Dinosaurs**, the second **Little Dragon**, with 12 puzzles each.
 

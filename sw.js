@@ -1,7 +1,7 @@
 // Super Solver service worker: keeps the whole app on the iPad so it works offline.
 // A new version installs in the background and waits until a grown-up taps "update ready" in settings.
 // Written by tools/stamp.py.
-const VERSION = '157a3b36c3';
+const VERSION = 'afc96441ea';
 const CACHE = 'supersolver-' + VERSION;
 const FILES = [
  "art/axolotl.jpg",
@@ -68,7 +68,6 @@ const FILES = [
  "art/parrot.jpg",
  "art/parrotfish.jpg",
  "art/peacock.jpg",
- "art/pelican.jpg",
  "art/penguin.jpg",
  "art/pig.jpg",
  "art/polar-bear.jpg",
@@ -82,6 +81,7 @@ const FILES = [
  "art/reindeer.jpg",
  "art/rooster.jpg",
  "art/samoyed.jpg",
+ "art/sea-lion.jpg",
  "art/sea-otter.jpg",
  "art/sea-turtle.jpg",
  "art/seagull.jpg",
@@ -158,7 +158,11 @@ const FILES = [
  "js/wide.js",
  "manifest.webmanifest",
  "packs/dino/face.jpg",
+ "packs/dogsc/face.jpg",
+ "packs/farmc/face.jpg",
  "packs/ldragon/face.jpg",
+ "packs/petsc/face.jpg",
+ "packs/seac/face.jpg",
  "sounds/cozy.m4a",
  "sounds/lofi1.m4a",
  "sounds/magic.m4a",
@@ -176,5 +180,7 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
-  e.respondWith(caches.match(req, { ignoreSearch: true }).then((hit) => hit || fetch(req)));
+  // This version's own files first: a downloaded pack (ss-pack-...) keeps an older copy of its face.jpg, and caches are searched oldest first.
+  const o = { ignoreSearch: true };
+  e.respondWith(caches.open(CACHE).then((c) => c.match(req, o)).then((hit) => hit || caches.match(req, o)).then((hit) => hit || fetch(req)));
 });
