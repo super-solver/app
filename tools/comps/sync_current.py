@@ -1,28 +1,27 @@
-# Rolls the canvas index at a sync: the boards on Current go to the top of Archive, the new screenshots take their places, the iPhone row and the logo row follow.
-# Usage: python3 -I sync_current.py CANVAS_JSON META_JSON OLD NEW "live 29-Dec-2026" DY   (DY = Archive offset of the old block, 7300 above the last one). Rewrites CANVAS_JSON.
-import json, re, sys
-C, M, OLD, NEW, LIVE, DY = sys.argv[1:7]; DY = int(DY)
-c = json.load(open(C)); meta = json.load(open(M)); B = c['boards']
-place = {p.replace(f'-v{OLD}', f'-v{NEW}'): dict(b) for p, b in B.items() if b.get('page') == 'current' and f'-v{OLD}' in p}
-for p, b in B.items():
-    if b.get('page') == 'current' and f'-v{OLD}' in p:
-        b['page'] = 'archive'; b['y'] += DY
-        if p.startswith('Status'): b['title'] = f'Status · Archive · v{OLD}'
-x = 0; phone = ['iPhone-Start', 'iPhone-Home', 'iPhone-Pack-Farm', 'iPhone-Puzzle', 'iPhone-Slider', 'iPhone-Match', 'iPhone-Solved', 'iPhone-Solved-Superstar']
+# Rolls the canvas index at a sync: the boards on Current move to Archive as one version, the new screenshots become Current. canvas_layout.py then places everything, so no coordinates here.
+# Usage: python3 -I sync_current.py CANVAS_JSON META_JSON TABLE_JSON OLD NEW   (META_JSON from current_boards.py, TABLE_JSON = the shared project folder's canvas/canvas-table.json)
+# Rewrites CANVAS_JSON and TABLE_JSON. Next: write Status-Current-v<NEW>.dc.html, then run canvas_layout.py.
+import json, sys
+C, M, T, OLD, NEW = sys.argv[1:6]
+c = json.load(open(C)); meta = json.load(open(M)); t = json.load(open(T)); B = c['boards']
+assert t['current'] == OLD, f"the table says Current is {t['current']}"
+gone = {p.replace(f'-v{OLD}', f'-v{NEW}') for p, b in B.items() if b.get('page') == 'current' and f'-v{OLD}.' in p and not p.startswith('Status')}
 new = {}
-for n in phone:
-    for m in 'LD':
-        if f'{n}-{m}' in meta:
-            fn, t = meta[f'{n}-{m}']; new[fn] = {'x': x, 'y': 6912, 'w': 956, 'h': 440, 'title': t, 'page': 'current'}; x += 1036
-for k, (fn, t) in meta.items():
-    if fn in new: continue
-    new[fn] = {**place[fn], 'title': t}
-st = f'Status-Current-v{NEW}.dc.html'; new[st] = {'x': -1040, 'y': 0, 'w': 960, 'h': 1240, 'title': f'Status · Current · v{NEW}', 'page': 'current'}
-missing = set(place) - set(new); assert not missing, missing
-for p in ('Logo-Lockup.dc.html', 'Logo-Bird.dc.html', 'Logo-Peek.dc.html'):
-    B[p]['y'] = 7472; B[p]['title'] = B[p]['title'].replace(f'v{OLD}', f'v{NEW}')
+for k, (fn, title) in meta.items():
+    w, h = (956, 440) if k.startswith('iPhone') else (1133, 744)
+    new[fn] = {'x': 0, 'y': 0, 'w': w, 'h': h, 'title': title, 'page': 'current'}
+missing = gone - set(new)
+if missing: print('NO NEW SCREENSHOT (fine only if the screen is gone from the app):', *sorted(missing), sep='\n  ')
+for p, b in B.items():
+    if b.get('page') == 'current' and f'-v{OLD}.' in p: b['page'] = 'archive'
+st = f'Status-Current-v{NEW}'
+new[st + '.dc.html'] = {**B[f'Status-Current-v{OLD}.dc.html'], 'title': f'Note · Current · v{NEW}', 'page': 'current'}
+B[f'Status-Current-v{OLD}.dc.html']['title'] = f'Note · Archive · v{OLD}'
 B.update(new); c['order'] += [p for p in new if p not in c['order']]
-c['notes']['current-title']['text'] = f'Super Solver · Current · v{NEW} ({LIVE})'
-c['notes']['archive-title'].update(text=f'Super Solver · Archive · v{OLD} and older', y=DY - 300)
-B['Status-Archive.dc.html']['y'] = DY - 900
-json.dump(c, open(C, 'w'), ensure_ascii=False, indent=1); print(len(new), len(B))
+t['sheets'][st] = t['sheets'].pop(f'Status-Current-v{OLD}')
+t['names'].pop(f'Status-Current-v{OLD}', None)
+t['archive'].insert(0, OLD); t['current'] = NEW
+next(p for p in t['pages'] if p['id'] == 'current')['title'] = f'Current: Version {NEW}'
+for f in ('Logo-Lockup', 'Logo-Bird', 'Logo-Peek'):
+    if f in t['names']: t['names'][f] = t['names'][f].replace(f'v{OLD}', f'v{NEW}')
+json.dump(c, open(C, 'w'), ensure_ascii=False, indent=1); json.dump(t, open(T, 'w'), ensure_ascii=False, indent=1); print(len(new), len(B))
