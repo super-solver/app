@@ -437,7 +437,8 @@ class Component extends DCLogic {
     this.slStop();this.setState({testSolves:this.realSolve('sprog',id,d),ssel:ssel,sprog:sprog,sboard:sb,best:B.best,newPack:newPack,screen:'finish',sl:null,fin:{kind:'slider',star:star,rewards:rewards,d:d,conf:[],sp:sp,bp:bp,best:B.res,moves:sl?sl.moves:0}});clearTimeout(this._ct);this._ct=setTimeout(()=>this.makeConf(),60);this.sfx(d==='star'||d==='nova'?'medal':(star?'star':'win'));if((d==='hard'||d==='star'||d==='nova')&&this.S().sfx)this.playWow(d==='hard'?0.3:0.9);}
   // Match: deal pairs face up, show them for a few seconds, then flip them all down
   mstart(size){const st=this.S();const pk=this.packOf(st.pack);const M=MATCH[size||'small'];if(!M||pk.k==='mine'||pk.items.length<M.n)return;
-    const deck=[];for(let i=0;i<M.n;i++){deck.push(i,i);}for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=deck[i];deck[i]=deck[j];deck[j]=t;}
+    const own=pk.match&&pk.match.length>=M.n?pk.match:null;// a pack can say which pictures Match deals, clearest ones first (pack.json); the others deal theirs in order
+    const deck=[];for(let i=0;i<M.n;i++){const s=own?own[i]:i;deck.push(s,s);}for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=deck[i];deck[i]=deck[j];deck[j]=t;}
     const gid=(this._mgid||0)+1;this._mgid=gid;this.mclear();
     this.setState({screen:'match',mt:{gid:gid,size:size||'small',cards:deck.map(s=>({s:s,up:true,done:false})),peek:true,turns:0,found:0,sel:[],busy:false,fin:false,conf:[]}});
     this.mlater(3200,()=>{this.mset(m=>({peek:false,cards:m.cards.map(c=>Object.assign({},c,{up:false}))}));this.sfx('whoosh');});}

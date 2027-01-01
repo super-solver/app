@@ -50,10 +50,10 @@ export class Surprises {
   kind(w) { return w.screen === 'home' || w.screen === 'pack' ? w.screen : 'play'; }
   // Is the header row free where this one shows? A long puzzle name can fill it.
   fits(k, w) {
-    const g = (GAP[this.kind(w)] || {})[k], root = this.app.root(), hdr = root && root.querySelector(':scope > .kid > .hdr'); if (!g) return true; if (!hdr) return false;
+    const cast = k === 'cast' && looks(w.skin, w.dark).cast, g = cast ? cast[W.on ? 'gapWide' : 'gap'] : (GAP[this.kind(w)] || {})[k], root = this.app.root(), hdr = root && root.querySelector(':scope > .kid > .hdr'); if (!g) return true; if (!hdr) return false;
     const o = root.getBoundingClientRect(), s = o.width / 1133 || 1;
     const used = [...hdr.querySelectorAll('h1,span,button,[role=radiogroup]')].filter((e) => !e.closest('[aria-hidden=true]')).map((e) => e.getBoundingClientRect()).filter((r) => r.width).map((r) => [(r.left - o.left) / s, (r.right - o.left) / s]).sort((a, b) => a[0] - b[0]);
-    const free = (x) => !used.some((r) => r[0] < g[1] + x && r[1] > g[0] + x); this.dx = 0; if (free(0)) return true; if (!W.on) return false;
+    const free = (x) => !used.some((r) => r[0] < g[1] + x && r[1] > g[0] + x); this.dx = 0; if (free(0)) return true; if (!W.on || cast) return false;
     // The wide layout has the same header with more room in it, at other places: move to the middle of the widest gap.
     let best = null; for (let i = 1, end = used[0] ? used[0][1] : 0; i < used.length; i++) { if (used[i][0] - end > (best ? best[1] - best[0] : 0)) best = [end, used[i][0]]; end = Math.max(end, used[i][1]); }
     if (!best || best[1] - best[0] < g[1] - g[0] + 8) return false; this.dx = Math.round((best[0] + best[1] - g[0] - g[1]) / 2); return free(this.dx);
@@ -183,6 +183,13 @@ export class Surprises {
     const pop = (n, dl) => this.a(this.part(n), [{ transform: 'scale(0)' }, { transform: 'scale(1.12)', offset: 0.7 }, { transform: 'scale(1)' }], 520, dl, 'ease-out');
     pop('pt', 1150); this.a(this.part('pt2'), [{ transform: 'scale(1)' }, { transform: 'scale(1.1,1)' }, { transform: 'scale(.4) translateY(8px)' }], 4600, 300, H); this.a(this.part('pf'), [{ opacity: 0 }, { opacity: 1, offset: 0.14 }, { opacity: 1, offset: 0.82 }, { opacity: 0 }], 3500, 1500);
     this.a(this.part('pw'), [[0, 'scale(0)'], [0.12, 'scale(1.1)'], [0.17, 'scale(1)'], [0.3, 'rotate(0deg)'], [0.38, 'rotate(-20deg)'], [0.46, 'rotate(8deg)'], [0.54, 'rotate(-20deg)'], [0.62, 'rotate(8deg)'], [0.7, 'rotate(0deg)'], [1, 'rotate(0deg)']].map(([o, m]) => ({ offset: o, transform: m, easing: H })), 4300, 1300);
+  }
+  // a pack's own little scene, drawn and timed in its pack.json (docs/EXTRA-PACKS.md): art = a 1133 x 744 drawing, moves = {part: [[ms, transform, opacity, easing], ...]}.
+  // What the scenery marks with data-cast is hidden meanwhile: the scene brings its own copy.
+  p_cast(E, kind, dark, skin) {
+    const c = looks(skin, dark).cast, e = document.createElement('div'); e.className = 'sz sz-cast'; e.style.cssText = 'left:0;top:0;width:1133px;height:744px'; e.innerHTML = W.on && c.artWide || c.art; this.box.appendChild(e);
+    this.app.root().querySelectorAll(':scope > .deco [data-cast]').forEach((x) => this.a(x, [{ opacity: 0 }, { opacity: 0 }], c.ms));
+    for (const n in c.moves) this.a(this.part(n), c.moves[n].map(([t, m, o, z]) => Object.assign({ offset: t / c.ms, easing: z || H }, m == null ? {} : { transform: m }, o == null ? {} : { opacity: o })), c.ms);
   }
   // small looping parts stop with the big one
   trim(ms) { this.an.slice(1).forEach((x) => { x.finished.catch(() => {}); }); const main = this.an[0]; const box = this.box; main.finished.then(() => { if (this.box === box) this.stop(); }, () => {}); }

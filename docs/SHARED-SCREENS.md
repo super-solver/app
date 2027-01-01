@@ -3,6 +3,10 @@
 Super Solver copies these Peck & Say screens exactly: PIN pad, rotate prompt, Settings (layout, rows, Backup page), Check for Updates button, version footer, About layout.
 Every Super Solver change to them is listed here, newest first, so Peck & Say can follow (or say why not). Peck & Say keeps its own log in its docs/SHARED-SCREENS.md; read it before every Super Solver release.
 
+## 0.6.0 (31-Dec-2026)
+- No change to the shared screens. Settings › Packs lists the new pack by itself (Super Solver only).
+- Peck & Say 0.3.12: read; its PIN pad, rotate prompt, update button, footer and About did not change, nothing new to copy.
+
 ## 0.5.56 (29-Dec-2026)
 - Settings › Unlocks is now Settings › Packs (Ross 12-29, Super Solver only): one row per pack with an on/off switch; the row opens to the Jigsaw and Sliders lines. Quick Solve and Offer Play Again sit below, under "Levels and Testing".
 - Settings on wide screens: its own color fills the sides, so Home no longer shows beside it.

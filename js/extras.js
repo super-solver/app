@@ -17,7 +17,7 @@ export const faceOf = (k) => (extra(k) ? 'packs/' + k + '/face.jpg' : 'art/face-
 function add(k, p) {
   if (loaded[k]) return;
   loaded[k] = true;
-  PACKS.push({ k, name: extra(k).name, at: 0, items: p.items, tints: p.tints, x: 1 });
+  PACKS.push({ k, name: extra(k).name, at: 0, items: p.items, tints: p.tints, match: p.match, x: 1 });
   const rank = (q) => EXTRAS.findIndex((x) => x.k === q.k);
   PACKS.sort((a, b) => rank(a) - rank(b));
   FACEPT[k] = p.face || [];

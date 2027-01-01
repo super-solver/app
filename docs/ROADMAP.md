@@ -69,9 +69,10 @@ Updated 29-Dec-2026. Ross sets the order; one step at a time, each one shown wit
 - 0.5.55 (live 12-29): app text and parent guide say "Play", "Use the X button", "Select" and "Hold" instead of tap, click and touch (Ross 12-29; tools/tests/words.js checks it).
 - 0.5.56 (live 12-29): Settings › Packs replaces Unlocks (packs on or off, canvas P41); extra packs can be earned, offered as a present, downloaded and removed (canvas P40, docs/EXTRA-PACKS.md). iPhone: Home no longer shows beside Settings.
 - 0.5.57: the first extra pack, Dinosaurs: 12 pictures and its own look, light and dark (Ross 12-31). Hidden until every puzzle in the packs that are on is solved on Easy, then offered as a download. A pack can bring its own look inside `pack.json`. Surprise: smoke that lines up into the Curious Bird for a second; after three of those, the whole bird waves once.
+- 0.6.0: the second extra pack, Little Dragon: 12 pictures, one for each month, and a storybook castle look, light and dark (Ross 12-31). It is offered after Dinosaurs, once every puzzle in the packs that are on is solved on Easy. Surprise: a little dragon peeks over the tower and sneezes smoke. New for packs, inside `pack.json`: a scene of its own (`cast`) and which pictures Match deals (`match`). Little Dragon's Small board has six clearly different colors; Medium adds look-alikes. Test: tools/tests/pack-look.js. Also: on wide screens (iPhone, PC) the picked level on a puzzle card is spelled out beside its star (Ross 12-31); it was stars only since 0.5.50. Test: tools/tests/level-names.js.
 
 ## Next, in order (Ross 12-29)
-1. Done: swipeable Home (0.5.54) and the first extra pack (0.5.57).
+1. Done: swipeable Home (0.5.54) and the first extra packs (0.5.57, 0.6.0).
 2. PC (Chrome) and Android support. Read from the code, not yet tried on a real device:
    - Android: press and hold must not open Chrome's own menu (the app blocks it only on iPhone and iPad). Holds pick up pieces and open Settings.
    - PC: type the PIN and move pieces with the keyboard, not only the mouse.

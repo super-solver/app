@@ -62,6 +62,11 @@ html.wide .k-pack [data-id] > [role=radiogroup]{padding:3px !important}
 html.wide .k-pack [data-id] [role=radio]{height:calc(var(--w-btn) - 8px) !important;font-size:13px !important}
 html.wide .k-pack [data-id] [role=radio] > :first-child{zoom:.78}
 html.wide .k-pack [data-id] [role=radio] > span{display:none}
+/* The picked level is spelled out beside its star (Ross 12-31); with four or five levels there is no name to show. Very small phones (under 600 px) keep the stars only. */
+@media (min-width:600px){
+html.wide .k-pack [data-id] [role=radio][aria-checked=true] > span:last-child:not(:first-child){display:inline}
+html.wide .k-pack [data-id] [role=radio][aria-checked=true]:has(> span:last-child:not(:first-child)){flex:0 0 auto !important;gap:6px !important;padding:0 9px 0 7px !important;font-size:12.5px !important}
+}
 html.wide [data-m=strip] > button{width:var(--w-cw) !important;height:auto !important;align-self:stretch;font-size:18px !important;gap:10px !important}
 html.wide [data-m=strip] > button > span:first-child{zoom:.66}
 html.wide [data-m=strip] > button > span:last-child{font-size:13px !important}
