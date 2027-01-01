@@ -7,7 +7,7 @@ const touch=async(type,x,y)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoin
 const tapXY=async(x,y,ms=50,wait=120)=>{await touch('touchStart',x,y);await p.waitForTimeout(ms);await touch('touchEnd');await p.waitForTimeout(wait);};
 const tap=async(loc)=>{const bb=await loc.boundingBox();await tapXY(bb.x+bb.width/2,bb.y+bb.height/2,60,500);};
 const left=async()=>(await p.locator('text=/left/').first().innerText());
-const open=async(prog,btn,pick)=>{await p.goto('http://localhost:8765/?nosw');await p.evaluate(pr=>localStorage.setItem('supersolver.app',JSON.stringify({lv:2,p24:1,cl:{farm:1,dogs:1,pets:1,sea:1},ex:{dino:'rm',ldragon:'rm',farmc:'rm',dogsc:'rm'},prog:pr[0],pickup:pr[1],sel:{'farm:0':'nova'}})),[prog,pick]);await p.reload();await p.waitForTimeout(1000);
+const open=async(prog,btn,pick)=>{await p.goto('http://localhost:8765/?nosw');await p.evaluate(pr=>localStorage.setItem('supersolver.app',JSON.stringify({lv:2,p24:1,cl:{farm:1,dogs:1,pets:1,sea:1},ex:{dino:'rm',ldragon:'rm',farmc:'rm',dogsc:'rm',petsc:'rm'},prog:pr[0],pickup:pr[1],sel:{'farm:0':'nova'}})),[prog,pick]);await p.reload();await p.waitForTimeout(1000);
  await tap(p.locator('.k-start').getByText('Play',{exact:true}));await tap(p.locator('button[aria-label="Farm Animals"]'));await p.waitForTimeout(600);await tap(p.getByRole('button',{name:btn}).first());await p.waitForTimeout(1000);};
 const pieces=p.locator('button[aria-label="Puzzle piece"]');
 const target=async(i)=>{const board=await p.locator('div[style*="width: 760px; height: 570px"]').first().boundingBox();const bp=await pieces.nth(i).locator('span').first().evaluate(e=>[e.style.backgroundPosition,e.style.width,e.style.height]);

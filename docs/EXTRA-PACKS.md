@@ -10,7 +10,7 @@ An extra pack is not part of the app's own files. It is a surprise: nothing in t
 
 ## Adding one
 
-1. Make `packs/<key>/` with `pack.json`, `face.jpg` (square) and one `0.jpg`, `1.jpg`... per picture (4:3, like `art/`).
+1. Make `packs/<key>/` with `pack.json`, `face.jpg` (square, the face from the first picture: the first puzzle is always the one on Home, Ross 12-31) and one `0.jpg`, `1.jpg`... per picture (4:3, like `art/`).
 2. `pack.json`: `{"items": ["Name", ...], "tints": ["#BFEDE6", ...], "face": [[x, y, width], ...], "card": ["light", "light edge", "dark", "dark edge"]}`. `face` is the close-up per picture for Match and Next Puzzle, as in `js/packs.js`.
 3. Add it to `js/extras-list.js`: `{ k, name, n, mb }`. Classic packs stay last.
 4. Run `tools/stamp.py`. Only `face.jpg` joins the offline file list.

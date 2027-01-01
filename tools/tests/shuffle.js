@@ -17,7 +17,7 @@ const state=p=>p.evaluate(()=>{const s=JSON.parse(localStorage.getItem('supersol
 const settings=async p=>{const g=await p.locator('[aria-label="Grown-Up Settings, hold"]').first().boundingBox();
   await p.mouse.move(g.x+g.width/2,g.y+g.height/2);await p.mouse.down();await p.waitForTimeout(2400);await p.mouse.up();await p.waitForTimeout(400);
   for(const k of '1234')await p.getByRole('button',{name:k,exact:true}).first().click();await p.waitForTimeout(500);await p.getByText('Sound',{exact:true}).first().click();await p.waitForTimeout(300);};
-const old={lv:2,cl:{farm:1,dogs:1,pets:1,sea:1},ex:{dino:'rm',ldragon:'rm',farmc:'rm',dogsc:'rm'},sl3:1,sl5:1,sl6:1,hd2:1,mu2:1,musicDef:true};
+const old={lv:2,cl:{farm:1,dogs:1,pets:1,sea:1},ex:{dino:'rm',ldragon:'rm',farmc:'rm',dogsc:'rm',petsc:'rm'},sl3:1,sl5:1,sl6:1,hd2:1,mu2:1,musicDef:true};
 await Promise.all([
  (async()=>{const p=await open(null);ok('new install plays LoFi 1',(await last(p)).n==='LoFi 1');await p.close();})(),
  (async()=>{const p=await open({...old,track:'Cozy'});ok('saved Cozy moves to LoFi 1',(await last(p)).n==='LoFi 1');await p.close();})(),

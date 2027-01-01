@@ -18,5 +18,7 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
-  e.respondWith(caches.match(req, { ignoreSearch: true }).then((hit) => hit || fetch(req)));
+  // This version's own files first: a downloaded pack (ss-pack-...) keeps an older copy of its face.jpg, and caches are searched oldest first.
+  const o = { ignoreSearch: true };
+  e.respondWith(caches.open(CACHE).then((c) => c.match(req, o)).then((hit) => hit || caches.match(req, o)).then((hit) => hit || fetch(req)));
 });

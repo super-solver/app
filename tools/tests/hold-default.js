@@ -3,7 +3,7 @@
 const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();let bad=0;
 for(const [h,hd,want] of [[null,0,'2 Seconds'],[null,1,'2 Seconds'],['1 Second',1,'1 Second'],['1 Second',0,'2 Seconds'],['3 Seconds',1,'3 Seconds'],['Short',1,'2 Seconds']]){
   const p=await b.newPage({viewport:{width:1133,height:744}});await p.goto('http://localhost:8766/?nosw');
-  const s={lv:2,cl:{farm:1,dogs:1,pets:1,sea:1},ex:{dino:'rm',ldragon:'rm',farmc:'rm',dogsc:'rm'},sl5:1,sl6:1,mu2:1,um1:1,setOpen:true};if(h)s.hold=h;if(hd)s.hd2=1;
+  const s={lv:2,cl:{farm:1,dogs:1,pets:1,sea:1},ex:{dino:'rm',ldragon:'rm',farmc:'rm',dogsc:'rm',petsc:'rm'},sl5:1,sl6:1,mu2:1,um1:1,setOpen:true};if(h)s.hold=h;if(hd)s.hd2=1;
   await p.evaluate(s=>localStorage.setItem('supersolver.app',JSON.stringify(s)),s);await p.reload();await p.waitForTimeout(1200);
   await p.getByRole('button',{name:'Grown-Up Lock'}).click();await p.waitForTimeout(300);
   const on=await p.evaluate(()=>[...document.querySelectorAll('button[aria-pressed="true"]')].map(b=>b.textContent).filter(t=>/Second/.test(t)));

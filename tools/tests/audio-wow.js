@@ -7,7 +7,7 @@ await p.addInitScript(()=>{window.__starts=[];window.__dec=0;const S=AudioBuffer
   navigator.audioSession={type:'auto'};});
 await p.goto('http://localhost:8765/?nosw&dev');
 const wav=fs.readFileSync('/tmp/s4/wow.wav').toString('base64');
-await p.evaluate(async(w)=>{localStorage.setItem('supersolver.app',JSON.stringify({lv:2,p24:1,cl:{farm:1,dogs:1,pets:1,sea:1},ex:{dino:'rm',ldragon:'rm',farmc:'rm',dogsc:'rm'},prog:{'farm:1':{easy:true,med:true}},sel:{'farm:1':'hard'},placed:{}}));
+await p.evaluate(async(w)=>{localStorage.setItem('supersolver.app',JSON.stringify({lv:2,p24:1,cl:{farm:1,dogs:1,pets:1,sea:1},ex:{dino:'rm',ldragon:'rm',farmc:'rm',dogsc:'rm',petsc:'rm'},prog:{'farm:1':{easy:true,med:true}},sel:{'farm:1':'hard'},placed:{}}));
   const bin=Uint8Array.from(atob(w),c=>c.charCodeAt(0));await new Promise(r=>{const q=indexedDB.open('supersolver',1);q.onupgradeneeded=()=>q.result.createObjectStore('audio');q.onsuccess=()=>{const t=q.result.transaction('audio','readwrite');t.objectStore('audio').put(new Blob([bin],{type:'audio/wav'}),'wow');t.oncomplete=r;};});},wav);
 await p.reload();await p.waitForTimeout(1200);
 await p.locator('.k-start').getByText('Play',{exact:true}).click();await p.waitForTimeout(500);
