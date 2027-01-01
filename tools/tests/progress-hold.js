@@ -2,7 +2,7 @@
 // Usage: node tools/tests/progress-hold.js [SHOTDIR] (app on :8766). Prints ok / FAIL lines; exit 1 on any FAIL.
 const {chromium}=require('playwright');const OUT=process.argv[2];if(OUT)require('fs').mkdirSync(OUT,{recursive:true});
 let bad=0;const ok=(n,c,x)=>{if(!c)bad++;console.log((c?'ok   ':'FAIL ')+n+(c||x===undefined?'':' -> '+JSON.stringify(x)));};
-const SAVE={lv:2,p24:1,um1:1,sl3:1,sl5:1,sl6:1,hd2:1,mu2:1,musicDef:false,sfx:false,mode:'light',prog:{'farm:0':{easy:true,med:true},'farm:1':{easy:true}}};
+const SAVE={lv:2,p24:1,cl:{farm:1,dogs:1,pets:1,sea:1},um1:1,sl3:1,sl5:1,sl6:1,hd2:1,mu2:1,musicDef:false,sfx:false,mode:'light',prog:{'farm:0':{easy:true,med:true},'farm:1':{easy:true}}};
 (async()=>{const b=await chromium.launch();
 const open=async touch=>{const ctx=await b.newContext({viewport:{width:1133,height:744},hasTouch:touch});const p=await ctx.newPage();p.on('pageerror',e=>ok('no page error',false,e.message));
  await p.goto('http://localhost:8766/?nosw');await p.evaluate(s=>localStorage.setItem('supersolver.app',JSON.stringify(s)),SAVE);await p.reload();await p.waitForTimeout(900);await p.locator('.k-start').getByText('Play',{exact:true}).click();await p.waitForTimeout(600);return p;};

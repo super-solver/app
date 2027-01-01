@@ -4,7 +4,7 @@ const {chromium}=require('/opt/node-tools/node_modules/playwright-core');
 const only=process.argv[2];let bad=0;const ok=(n,c,x)=>{console.log((c?'ok   ':'FAIL ')+n+(c?'':' '+JSON.stringify(x)));if(!c)bad++;};
 const near=[0,1,2,3,4,5,6,8,7];// Easy slider, one tap from solved
 const slider=(n)=>({start:[8,0,1,2,3,4,5,6,7],cells:near,moves:n-1});
-const BASE={lv:2,sl3:1,sl5:1,sl6:1,hd2:1,mu2:1,um1:1,p24:1,mode:'light',musicDef:false,sfx:false,slideNudge:false,allUnlocked:true,bank:9,sbank:9,matchOn:{farm:1},prog:{'farm:0':{easy:true}},sprog:{}};
+const BASE={lv:2,sl3:1,sl5:1,sl6:1,hd2:1,mu2:1,um1:1,p24:1,cl:{farm:1,dogs:1,pets:1,sea:1},mode:'light',musicDef:false,sfx:false,slideNudge:false,allUnlocked:true,bank:9,sbank:9,matchOn:{farm:1},prog:{'farm:0':{easy:true}},sprog:{}};
 (async()=>{const b=await chromium.launch({executablePath:'/opt/pw-browsers/chromium-1243/chrome-linux64/chrome'});const errs=[];
 const open=async(state={},o={})=>{const c=await b.newContext({viewport:{width:o.w||1133,height:o.h||744},hasTouch:true,reducedMotion:o.calm?'reduce':'no-preference'});const p=await c.newPage();p.on('pageerror',e=>errs.push(e.message));
   if(o.clock)await p.clock.install();await p.goto('http://localhost:8765/?nosw');await p.evaluate(s=>localStorage.setItem('supersolver.app',JSON.stringify(s)),Object.assign({},BASE,state));await p.reload();

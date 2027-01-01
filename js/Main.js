@@ -8,7 +8,7 @@ import { makeBackup, shareBackup, readBackup, applyBackup, dayLabel } from './ba
 import { showBusy, hideBusy } from './busy.js';
 import { store, audio } from './dc.js';
 import { Logotype, BIRD, MARK, BALLOON, BALLOON_DOWN } from './brand.js';
-import { PACKS, FACEPT, ART, OLD_IDS } from './packs.js';
+import { PACKS, FACEPT, ART, OLD_IDS, SLIDEAT } from './packs.js';
 import { EXTRAS, extra, isLoaded, faceOf, reachable, download, remove } from './extras.js';
 import { GIFT, ExtraWindow, PacksSection } from './extraswin.js';
 import { LevelDot, LVC } from './leveldot.js';
@@ -77,6 +77,13 @@ function migrate24(s){if(s.p24)return s;const o=Object.assign({},s,{p24:1});cons
   const byKey=m=>{const r={};Object.keys(m||{}).forEach(k=>{const i=k.lastIndexOf('|');r[i<0?mv(k):mv(k.slice(0,i))+k.slice(i)]=m[k];});return r;};
   ['prog','sprog','sel','ssel'].forEach(f=>{if(s[f])o[f]=byId(s[f]);});['placed','rot','sboard'].forEach(f=>{if(s[f])o[f]=byKey(s[f]);});
   if(Array.isArray(s.mine))o.mine=s.mine.map(m=>m&&m.cut?Object.assign({},m,{cut:mv(m.cut)}):m);return o;}
+// New pictures for a core pack (Ross 12-31): everything earned with the old ones moves to its Classic pack, which has the same order, and the pack
+// starts fresh. Easy solves still count toward opening packs, so an open pack stays open. Once per pack (marker cl).
+function migrateClassic(s){const L=EXTRAS.filter(x=>x.of&&!(s.cl||{})[x.of]);if(!L.length)return s;const o=Object.assign({},s,{cl:Object.assign({},s.cl)});L.forEach(x=>{o.cl[x.of]=1;});
+  const mv=k=>{const x=L.find(y=>k===y.of||k.indexOf(y.of+':')===0||k.indexOf(y.of+'|')===0);return x?x.k+k.slice(x.of.length):k;};
+  const re=m=>{const r={};Object.keys(m).forEach(k=>{r[mv(k)]=m[k];});return r;};
+  ['prog','sprog','sel','ssel','placed','rot','sboard','matchOn','exFrom'].forEach(f=>{if(s[f])o[f]=re(s[f]);});
+  ['best','testSolves'].forEach(f=>{if(s[f]){o[f]=Object.assign({},s[f]);Object.keys(s[f]).forEach(g=>{if(s[f][g])o[f][g]=re(s[f][g]);});}});return o;}
 // Base colors = Graykit Layered Theme 0.1.1 (graykit/tokens.json; tools/tests/graykit-tokens.js checks they match).
 // Kid screens: faint = Graykit faint-mark (marks only), sh = elev-2 (none in dark), track = tab, toggle (icon buttons) = tab in light, soft in dark (tab is too faint on the dark bg), chip = go-soft/go-text, good = go-text.
 // App-only colors (Accent): tray, pack tiles (farm, pets, sea, dogs, mine), board, grid, veil, csh (lifted piece).
@@ -106,7 +113,8 @@ function roundCorner(p){for(const [bx,by] of [[0,0],[760,0],[760,570],[0,570]]){
     const next=i+1<S.length?S[i+1]:S[1],a=toward(end(S[i-1])),b=toward(end(next));S[i]='L'+a+' Q'+x.toFixed(1)+' '+y.toFixed(1)+' '+b;if(at(S[0]))S[0]='M'+b;
     return S.join(' ')+' Z';}return p.dl;}
 // Extra packs bring no cuts of their own: each picture borrows one of the 6 per core pack that have every level.
-function xCut(id){const p=String(id).split(':');if(!extra(p[0]))return id;const L=CUTS.filter(k=>SHAPES[k]&&SHAPES[k].nova);return L[(+p[1]||0)%L.length]||DEFSH;}
+// A Classic pack keeps the cuts of the pack it comes from, so its boards in progress still fit.
+function xCut(id){const p=String(id).split(':'),x=extra(p[0]);if(!x)return id;if(x.of)return x.of+':'+p[1];const L=CUTS.filter(k=>SHAPES[k]&&SHAPES[k].nova);return L[(+p[1]||0)%L.length]||DEFSH;}
 function shp(id,d){id=xCut(id);const C=SHAPES[id]||SHAPES[MINECUT[id]]||SHAPES[DEFSH];const L=C[d]||(d==='nova'?novaCut(id):SHAPES[DEFSH])[d];if(!L[0].d)L.forEach(p=>{p.dl=roundCorner(p);let k=0;p.d=p.dl.replace(/-?[0-9.]+/g,n=>{const v=(+n)+(k++%2?p.y:p.x);return String(Math.round(v*10)/10);});});return L;}
 const SNAP={Low:0.15,Medium:0.3,High:0.5};
 const PERM={};
@@ -131,7 +139,8 @@ const loadImage=(blob)=>new Promise((res,rej)=>{const u=URL.createObjectURL(blob
 const toJpeg=(cv,q)=>new Promise((res,rej)=>cv.toBlob(b=>b?res(b):rej(new Error('blob')),'image/jpeg',q));
 const CONF=['#F2B632','#E86A5C','#5B8FD6','#C978C2','#FF8FB1','#4FC3E8'];
 class Component extends DCLogic {
-  constructor(p){super(p);this.state=migrate24(migrateLevels(this.state));
+  constructor(p){super(p);this.state=migrateClassic(migrate24(migrateLevels(this.state)));
+    if(!this.state.exFrom)this.state=Object.assign({},this.state,{exFrom:this.exPaid(this.S())});// settled once, before anything new is earned
     // 0.3.0 (Ross 12-15): Slide a Whole Row is OFF for release; earlier builds saved it ON while testing, so switch it off once (marker sl3).
     if(!this.state.sl3)this.state=Object.assign({},this.state,{slideLine:false,sl3:1});
     // 0.3.6 (Ross 12-16): Slide a Whole Row and Drag Tiles are ON by default now; turn them on once for saved settings too (marker sl6).
@@ -173,26 +182,42 @@ class Component extends DCLogic {
     if(this.homeMany()&&(this._cdRoll||(t&&this._cdAt&&Math.abs(t.clientX-this._cdAt[0])>16)))return;
     if(t&&t.clientX>=b.left&&t.clientX<=b.right&&t.clientY>=b.top&&t.clientY<=b.bottom)open();}
   cardClick(open){if(!this.cardHeld())open();}
-  // Extra packs (Ross 12-29, canvas P40): one is hidden until every puzzle in the packs that are on is solved on Easy, in Jigsaw or in Sliders, and the device is
-  // online. Then it is offered as a present. st.ex per pack: none = hidden, 'gift' = earned, 'got' = downloaded, 'rm' = download removed by a grown-up.
-  exLeft(s){const c=PACKS.filter(p=>!(s.off||{})[p.k]),f=(P)=>c.reduce((a,p)=>a+p.items.filter((_,i)=>!((P||{})[p.k+':'+i]||{}).easy).length,0);return Math.min(f(s.prog),f(s.sprog));}
-  exNext(s){return EXTRAS.find(x=>!(s.ex||{})[x.k]);}
+  // Extra packs (Ross 12-29, canvas P40) stay hidden until they are earned and the device is online, then the next one is offered as a present.
+  // st.ex per pack: none = hidden, 'gift' = earned, 'got' = downloaded, 'rm' = download removed by a grown-up.
+  // Every pack solved on Easy, all of it in Jigsaw or all of it in Sliders, earns one (Ross 12-31): core, Classic and extra packs alike, each pack once.
+  // st.exFrom = the packs that already earned one; it survives a pack reset.
+  exFull(s){return PACKS.map(p=>[p.k,p.items.length]).concat(EXTRAS.filter(x=>!isLoaded(x.k)).map(x=>[x.k,x.n])).filter(([k,n])=>this.exTodo(k,n,s)===0).map(a=>a[0]);}
+  exTodo(k,n,s){const f=(P)=>{let a=0;for(let i=0;i<n;i++)if(!((P||{})[k+':'+i]||{}).easy)a++;return a;};return Math.min(f(s.prog),f(s.sprog));}
+  // Saves from before this rule: the surprises they have count as earned by the packs they finished.
+  exPaid(s){if(s.exFrom)return s.exFrom;const o={};this.exFull(s).slice(0,EXTRAS.filter(x=>!x.of&&(s.ex||{})[x.k]).length).forEach(k=>{o[k]=1;});return o;}
+  // The pack that is closest to earning the next one: [its key, Easy puzzles left]; null when every pack has earned one already
+  exBest(s){const paid=this.exPaid(s),full=this.exFull(s).find(k=>!paid[k]);if(full)return [full,0];
+    return PACKS.filter(p=>!(s.off||{})[p.k]&&!paid[p.k]).map(p=>[p.k,this.exTodo(p.k,p.items.length,s)]).sort((a,b)=>a[1]-b[1])[0]||null;}
+  exLeft(s){const b=this.exBest(s);return b?b[1]:Infinity;}
+  exNext(s){return EXTRAS.find(x=>!x.of&&!(s.ex||{})[x.k]);}
+  // Classic packs (Ross 12-31) come together, as one present, once Sea Creatures opens through play: 9 Easy solves, in Jigsaw or in Sliders. A grown-up opening it by hand doesn't count.
+  exClassics(s){const sea=PACKS.find(p=>p.k==='sea');return sea.at<=this.easyCount(s.prog)||sea.at<=this.easyCountS(s.sprog)?EXTRAS.filter(x=>x.of&&!(s.ex||{})[x.k]):[];}
+  // What one present holds: every Classic pack that waits, or the one pack. As the window shows it: name, number of puzzles and size.
+  exSet(k){const x=extra(k);if(!x||!x.of)return [k];const L=this.exGifts(this.S(),true).filter(y=>y.of).map(y=>y.k);return L.length?L:[k];}
+  exInfo(L){const X=L.map(extra);return {k:L[0],packs:L.length,name:X.length>1?'Classic Packs':X[0].name,n:X.reduce((a,x)=>a+x.n,0),mb:X.reduce((a,x)=>a+x.mb,0)};}
   // On Home as a present: earned and not downloaded, or the device cleared its files
-  exGifts(s){return EXTRAS.filter(x=>{const e=(s.ex||{})[x.k];return (e==='gift'||e==='got')&&!isLoaded(x.k)&&!(s.off||{})[x.k];});}
+  exGifts(s,all){let c=0;return EXTRAS.filter(x=>{const e=(s.ex||{})[x.k];return (e==='gift'||e==='got')&&!isLoaded(x.k)&&!(s.off||{})[x.k]&&(!x.of||all||!c++);});}
   homeList(s){const L=PACKS.filter(p=>!(s.off||{})[p.k]).concat(this.exGifts(s).map(x=>({k:x.k,gift:true})));const x=s.showLk&&this.exNext(s);return x?L.concat({k:x.k,name:x.name,at:-1,items:[],soon:true}):L;}
   homeMany(){return this.homeList(this.S()).length>4;}
   homeFit(){this._hsL=null;setTimeout(()=>{if(this._hs&&!this.homeMany())this._hs.scrollLeft=0;this.homeEnds();},60);}
-  exTick(){const s=this.S(),x=this.exNext(s);if(!x||s.exw||this._exC||this._exAsk||Date.now()<(this._exWait||0))return;
+  exTick(){const s=this.S(),C=this.exClassics(s),wait=EXTRAS.some(y=>!y.of&&(s.ex||{})[y.k]==='gift'),x=C[0]||(wait?null:this.exNext(s));if(!x||s.exw||this._exC||this._exAsk||Date.now()<(this._exWait||0))return;
     const ok=(q)=>!q.setOpen&&!q.pinOpen&&!q.gate&&!q.about&&!q.table&&!q.confirm&&!q.qsAsk&&!q.mp&&['finish','home','pack'].includes(q.screen)&&!(q.screen==='finish'&&q.fin&&(q.fin.star||q.fin.d==='star'||q.fin.d==='nova'));
-    if(!ok(s)||this.exLeft(s)>0){this._exN=0;return;}
+    if(!ok(s)||(!C.length&&this.exLeft(s)>0)){this._exN=0;return;}
     this._exN=(this._exN||0)+1;if(this._exN<(s.screen==='finish'?6:2))return;// the win comes first
     this._exAsk=true;reachable(x.k).then(yes=>{this._exAsk=false;const q=this.S();if(!yes){this._exWait=Date.now()+20000;return;}if(!ok(q)||q.exw||(q.ex||{})[x.k])return;
-      this.setState({ex:Object.assign({},q.ex,{[x.k]:'gift'}),exw:'offer',exk:x.k},()=>this.homeFit());this.sfx('star');});}
+      const L=C.length?C.map(c=>c.k):[x.k],ex=Object.assign({},q.ex);L.forEach(k=>{ex[k]='gift';});const from=Object.assign({},this.exPaid(q));if(!C.length){const b=this.exBest(q);if(!b||b[1])return;from[b[0]]=1;}this.setState({ex,exFrom:from,exw:'offer',exk:x.k,exL:L},()=>this.homeFit());this.sfx('star');});}
   // Downloads a pack: from the present (a window) or from Settings (a bar in its row). One at a time.
-  exGet(k,set){this.exStop();this.setState({exd:null});const c=this._exC=new AbortController();const say=(p)=>this.setState(p);const x=extra(k);say(set?{exd:{k,n:0,t:x.n+1}}:{exw:'load',exk:k,exn:0});
-    const done=(f)=>{if(this._exC===c)this._exC=null;f();};
-    download(k,c.signal,(n,t)=>{if(!c.signal.aborted)say(set?{exd:{k,n,t}}:{exn:n/t});}).then(()=>done(()=>{const s=this.S(),o=Object.assign({},s.off);delete o[k];
-      this.setState(Object.assign({ex:Object.assign({},s.ex,{[k]:'got'}),off:o,newPack:k},set?{exd:null}:{exw:'ready'}),()=>this.homeFit());if(set)this.toast(x.name+' is on Home');else this.sfx('chime');}))
+  // A present can hold more than one pack (the Classic packs): they download one after another, and one that is done stays.
+  exGet(k,set){this.exStop();this.setState({exd:null});const c=this._exC=new AbortController(),say=(p)=>this.setState(p),L=set?[k]:this.exSet(k),total=L.reduce((a,q)=>a+extra(q).n+1,0);
+    say(set?{exd:{k,n:0,t:total}}:{exw:'load',exk:k,exL:L,exn:0});
+    const done=(f)=>{if(this._exC===c)this._exC=null;f();};let before=0;
+    const one=(q)=>download(q,c.signal,(n)=>{if(!c.signal.aborted)say(set?{exd:{k,n:n,t:total}}:{exn:(before+n)/total});}).then(()=>{before+=extra(q).n+1;const s=this.S(),o=Object.assign({},s.off);delete o[q];this.setState({ex:Object.assign({},s.ex,{[q]:'got'}),off:o});});
+    L.reduce((p,q)=>p.then(()=>one(q)),Promise.resolve()).then(()=>done(()=>{this.setState(Object.assign({newPack:L[0]},set?{exd:null}:{exw:'ready'}),()=>this.homeFit());this._exWait=Date.now()+60000;/* time to enjoy it before the next present */if(set)this.toast(extra(k).name+' is on Home');else this.sfx('chime');}))
       .catch(e=>done(()=>{if(e.message==='cancel')return;say(set?{exd:{k,err:e.message}}:{exw:e.message});}));}
   exStop(){if(this._exC){this._exC.abort();this._exC=null;}}
   exShut(home){this.exStop();const s=this.S();this.setState(home&&s.screen!=='home'?{exw:null,screen:'home',fin:null,table:null}:{exw:null});}
@@ -289,9 +314,9 @@ class Component extends DCLogic {
   dark(){const m=this.S().mode;if(m==='auto'){try{return window.matchMedia('(prefers-color-scheme: dark)').matches;}catch(e){return false;}}return m==='dark';}
   packOf(k){if(k!=='mine')return PACKS.find(x=>x.k===k)||PACKS[0];const L=this.S().mine||[];return {k:'mine',name:'My Puzzles',at:0,items:L.map(m=>m.name),tints:L.map(()=>MINE_TINT),ids:L.map(m=>m.id)};}
   pidOf(pk,i){return pk.ids?pk.k+':'+pk.ids[i]:pk.k+':'+i;}
-  // Square slider levels use a square of the 4:3 picture: 0 = left edge, 1 = right edge. Built-in pictures use the centre;
+  // Square slider levels use a square of the 4:3 picture: 0 = left edge, 1 = right edge. Built-in pictures use the centre, or their place in SLIDEAT;
   // My Puzzles keep the square the grown-up picked on the Add a Puzzle sheet (Ross 12-16, 0.3.7).
-  sqOf(id){const p=(id||'').split(':');if(p[0]!=='mine')return 0.5;const m=(this.S().mine||[]).find(x=>x.id===p[1]);return m&&m.sq!=null?Math.max(0,Math.min(1,m.sq)):0.5;}
+  sqOf(id){const p=(id||'').split(':');if(p[0]!=='mine')return SLIDEAT[id]!=null?SLIDEAT[id]:0.5;const m=(this.S().mine||[]).find(x=>x.id===p[1]);return m&&m.sq!=null?Math.max(0,Math.min(1,m.sq)):0.5;}
   pz(id){const p=id.split(':');const pk=this.packOf(p[0]);const i=pk.ids?pk.ids.indexOf(p[1]):+p[1];return {pk:pk,i:i,name:pk.items[i]||'',tint:pk.tints[i]||MINE_TINT,art:ART[id]||(pk.ids?'art art-mine-'+p[1]:'')};}
   loadPics(){const L=this.S().mine||[];Promise.all(L.map(m=>MINEURL[m.id]?null:audio.get('pic:'+m.id).then(b=>{if(b)MINEURL[m.id]=URL.createObjectURL(b);}).catch(()=>{}))).then(()=>{mineCss(this.S().mine||[]);this.forceUpdate();});}
   dropPics(ids){ids.forEach(id=>{if(MINEURL[id]){URL.revokeObjectURL(MINEURL[id]);delete MINEURL[id];}audio.del('pic:'+id).catch(()=>{});audio.del('src:'+id).catch(()=>{});});}
@@ -611,7 +636,7 @@ class Component extends DCLogic {
     const jig=c.easy+c.med+c.hard+c.star+boards>0,sl=sc.easy+sc.med+sc.hard+sc.star+sboards>0;return {c:c,boards:boards,sc:sc,sboards:sboards,jig:jig,sl:sl,any:jig||sl};}
   // My Puzzles order (Settings > My Puzzles up/down); the ribbon follows st.mine
   moveMine(i,dir){const mine=(this.S().mine||[]).slice();const j=i+dir;if(j<0||j>=mine.length)return;const t=mine[i];mine[i]=mine[j];mine[j]=t;this.setState({mine:mine},()=>mineCss(mine));}
-  reset(){const ex={};EXTRAS.forEach(x=>{const e=(this.S().ex||{})[x.k];if(e&&e!=='gift')ex[x.k]=e;});this.setState({ex:ex,testSolves:null,matchOn:{},prog:{},sel:{},placed:{},rot:{},bank:0,sbank:0,sprog:{},ssel:{},sboard:{},best:{},extra:{},allUnlocked:false,extraJ:{},extraS:{},allJ:false,allS:false,newPack:null,fin:null});}
+  reset(){const ex={};EXTRAS.forEach(x=>{const e=(this.S().ex||{})[x.k];if(e&&e!=='gift')ex[x.k]=e;});this.setState({ex:ex,exFrom:{},testSolves:null,matchOn:{},prog:{},sel:{},placed:{},rot:{},bank:0,sbank:0,sprog:{},ssel:{},sboard:{},best:{},extra:{},allUnlocked:false,extraJ:{},extraS:{},allJ:false,allS:false,newPack:null,fin:null});}
   gearDown(e){if(e&&e.preventDefault)e.preventDefault();clearInterval(this._gt);const ms=HOLD[this.S().hold]||2000;const t0=Date.now();
     this._gt=setInterval(()=>{const p=Math.min(1,(Date.now()-t0)/ms);if(p>=1){clearInterval(this._gt);this._gt=null;this.setState({gearP:0,pinOpen:true,pin:'',pinBad:false,pinNext:null});}else this.setState({gearP:p});},30);}
   gearUp(){if(this._gt){clearInterval(this._gt);this._gt=null;}if(this.S().gearP)this.setState({gearP:0});}
@@ -653,7 +678,7 @@ class Component extends DCLogic {
       return {k:pk.k,cardDown:(e)=>this.cardDown(e,pk.k,open?null:hm),cardUp:()=>this.cardUp(),cardEnd:(e)=>this.cardTouchEnd(e,openPack),cardClick:()=>this.cardClick(openPack),progAria:pk.name+' progress',holdAria:open?'Hold for the progress table':'Grown-Ups: hold to unlock',face:faceOf(pk.k),locked:!open,isOpen:open,aria:open?pk.name:pk.name+', locked',cls:st.newPack===pk.k&&open?'newpack':'',
         bg:open?'var(--'+pk.k+')':'var(--soft)',ring:open?'inset 0 0 0 4px var(--'+pk.k+'e), var(--sh)':'inset 0 0 0 3px var(--line)',fg:open?'var(--ink)':'var(--muted)',
         disc:open?(dk?'rgba(255,255,255,0.14)':'rgba(255,255,255,0.6)'):'var(--track)',gOp:open?1:0.35,gFilter:open?'none':'grayscale(1)',
-        is_farm:pk.k==='farm',is_pets:pk.k==='pets',is_sea:pk.k==='sea',is_dogs:pk.k==='dogs',name:pk.name,dots:dots,needText:pk.soon?(this.exLeft(st)?'Solve '+this.exLeft(st)+' more to open':'Opens when online'):'Solve '+Math.max(0,pk.at-hn)+' more to open'};});
+        is_farm:pk.k==='farm',is_pets:pk.k==='pets',is_sea:pk.k==='sea',is_dogs:pk.k==='dogs',name:pk.name,dots:dots,needText:pk.soon?(!this.exBest(st)?'Solve a whole pack to open':this.exLeft(st)?'Solve '+this.exLeft(st)+' more to open':'Opens when online'):'Solve '+Math.max(0,pk.at-hn)+' more to open'};});
     // Progress table (Ross 12-16, canvas P14 A, 0.4.1): hold a pack's card for 2 s (0.4.4; a tap opens the pack). Follows the Jigsaw / Sliders tab. Secrets: the Superstar column shows only once one is
     // open in the pack (its cell only where open), the Supernova column only once Supernova is open there. The bonus puzzle is never named.
     v.table=null;if(sc==='home'&&st.table){const T=this.packOf(st.table),dn=(x,d)=>hsl?this.sdone(x,d):this.done(x,d);const ids=T.items.map((_,i)=>T.k+':'+i);const nv=this.novaOpen(T.k,hsl);
@@ -772,7 +797,7 @@ class Component extends DCLogic {
     v.pinKeys=['1','2','3','4','5','6','7','8','9','','0','del'].map(k=>({tap:()=>{if(k)this.pinTap(k);},aria:k==='del'?'Delete':(k||'blank'),bg:k==='del'?'transparent':'var(--card)',vis:k?'visible':'hidden',fs:k==='del'?'16px':'28px',label:k==='del'?'Delete':k}));
     // settings
     if(!this._wl){this._wl=1;this.loadWow();}
-    v.exw=st.exw;v.exn=Math.round((st.exn||0)*12);v.exP=extra(st.exk);v.exGet=()=>this.exGet(st.exk);v.exNot=()=>this.exShut();v.exHome=()=>this.exShut(true);v.exOpen=()=>{this.exStop();this.slStop();this.setState({exw:null,screen:'pack',pack:st.exk,newPack:null,fin:null,table:null});};
+    v.exw=st.exw;v.exn=Math.round((st.exn||0)*12);v.exP=st.exw?this.exInfo(st.exL&&st.exL.length?st.exL:[st.exk]):null;v.exGet=()=>this.exGet(st.exk);v.exNot=()=>this.exShut();v.exHome=()=>this.exShut(true);v.exOpen=()=>{this.exStop();this.slStop();this.setState({exw:null,screen:'pack',pack:(st.exL||[])[0]||st.exk,newPack:null,fin:null,table:null});};
     v.setOpen=st.setOpen;v.closeSet=()=>this.setState({setOpen:false,pkOpen:null,rmAsk:null,reset:null,bk:null,relockNote:null});UI=this;
     v.pinStep=st.pinStep;v.pinCancel=()=>this.setState({pinOpen:false,pin:'',pinStep:null,pinNew:null,pinBad:false,pinNext:null});
     v.changePin=()=>this.setState({pinOpen:true,pin:'',pinStep:'new1',pinNew:null,pinBad:false});v.pinNote=st.pinCode?'Your own PIN is set':'1234 until you change it';
@@ -831,10 +856,10 @@ class Component extends DCLogic {
         lines:[line('jig'),line('sl')]};});
     // New Packs (canvas P41): the ones not on this device. Only the next one to earn is listed, after any that are earned or removed.
     v.hasExtras=EXTRAS.length>0;v.showLk=!!st.showLk;v.flipLk=()=>this.setState({showLk:!st.showLk},()=>this.homeFit());
-    if(v.hasExtras){const nx=this.exNext(st),left=this.exLeft(st),tot=PACKS.filter(p=>!(st.off||{})[p.k]).reduce((a,p)=>a+p.items.length,0),d=st.exd||{};
-      v.newPacks=EXTRAS.filter(x=>x===nx||((st.ex||{})[x.k]&&!isLoaded(x.k))).map(x=>{const e=(st.ex||{})[x.k],me=d.k===x.k,busy=me&&!d.err,b=e?'Download':'Unlock Now';
+    if(v.hasExtras){const nx=this.exNext(st),near=this.exBest(st),d=st.exd||{};
+      v.newPacks=EXTRAS.filter(x=>!isLoaded(x.k)&&(x===nx||x.of||(st.ex||{})[x.k])).map(x=>{const e=(st.ex||{})[x.k],me=d.k===x.k,busy=me&&!d.err,b=e?'Download':'Unlock Now';
         return {k:x.k,name:x.name,face:faceOf(x.k),size:x.n+' puzzles · about '+x.mb+' MB',busy,n:me?d.n:0,total:d.t||1,go:()=>this.exGet(x.k,true),stop:()=>{this.exStop();this.setState({exd:null});},go1:b,
-          note:busy?'Downloading. Keep the app open.':me&&d.err==='full'?'Not enough room. Free '+x.mb+' MB on this '+DEVNAME+', then try again.':me?'No internet. Check Wi-Fi, then try again.':e==='rm'?'Removed from this '+DEVNAME+'. Progress is kept.':e==='got'?'This '+DEVNAME+' cleared its files. Progress is kept.':e?'Earned. A present is waiting on Home.':'Opens when every puzzle in your packs is solved on Easy, '+(tot-left)+' of '+tot+' so far.'};});}
+          note:busy?'Downloading. Keep the app open.':me&&d.err==='full'?'Not enough room. Free '+x.mb+' MB on this '+DEVNAME+', then try again.':me?'No internet. Check Wi-Fi, then try again.':e==='rm'?'Removed from this '+DEVNAME+'. Progress is kept.':e==='got'?'This '+DEVNAME+' cleared its files. Progress is kept.':e?'Earned. A present is waiting on Home.':x.of?'The earlier '+PACKS.find(p=>p.k===x.of).name+' pictures. Opens when Sea Creatures opens through play.':'Opens when one more pack is solved on Easy, all in Jigsaw or all in Sliders.'+(near&&near[1]?' Closest: '+this.packOf(near[0]).name+', '+near[1]+' left.':'')};});}
     v.unlockAllP=()=>{this.setState({allJ:true,allS:true});this.toast('All packs unlocked');};
     v.unlockAllJ=()=>{this.setState({allJ:true});this.toast('All jigsaw packs unlocked');};
     v.unlockAllS=()=>{this.setState({allS:true});this.toast('All slider packs unlocked');};
@@ -893,7 +918,7 @@ class Component extends DCLogic {
 
 // Saved on this iPad between launches.
 Component.persistKey = 'app';
-Component.persist = ["mode", "prog", "sel", "placed", "rot", "extra", "allUnlocked", "extraJ", "extraS", "allJ", "allS", "playAgain", "quickSolve", "matchOn", "um1", "snap", "hold", "guideDef", "outlineDef", "hardFade", "musicDef", "sfx", "track", "vol", "pack", "font", "pinCode", "pickup", "wowName","game","plain","mine","lv","bank", "sbank", "sl3", "sl5", "sl6", "hd2", "mu2","mu3","shuffle","sprog","ssel","sboard","best","p24","slideAxis","slideNudge","slideLine", "slideDrag", "hintLimit", "testSolves", "ex", "off", "showLk"];
+Component.persist = ["mode", "prog", "sel", "placed", "rot", "extra", "allUnlocked", "extraJ", "extraS", "allJ", "allS", "playAgain", "quickSolve", "matchOn", "um1", "snap", "hold", "guideDef", "outlineDef", "hardFade", "musicDef", "sfx", "track", "vol", "pack", "font", "pinCode", "pickup", "wowName","game","plain","mine","lv","bank", "sbank", "sl3", "sl5", "sl6", "hd2", "mu2","mu3","shuffle","sprog","ssel","sboard","best","p24","cl","exFrom","slideAxis","slideNudge","slideLine", "slideDrag", "hintLimit", "testSolves", "ex", "off", "showLk"];
 Component.tpl = (v) => html`<div ref=${v.rootRef} data-font=${v.fontId} class=${v.skinCls} style="--go: ${v.tv?.go}; --goEdge: ${v.tv?.goEdge}; --goSh: ${v.tv?.goSh}; --badge: ${v.tv?.badge}; --pill: ${v.tv?.pill}; --hBack: ${v.tv?.hBack}; --hMusic: ${v.tv?.hMusic}; --hDark: ${v.tv?.hDark}; --hHelp: ${v.tv?.hHelp}; --hGear: ${v.tv?.hGear}; --hRing: ${v.tv?.hRing}; --bg: ${v.tv?.bg}; --bgFlat: ${v.tv?.bgFlat}; --page: ${v.tv?.page}; --card: ${v.tv?.card}; --ink: ${v.tv?.ink}; --muted: ${v.tv?.muted}; --faint: ${v.tv?.faint}; --track: ${v.tv?.track}; --toggle: ${v.tv?.toggle}; --tray: ${v.tv?.tray}; --trayIn: ${v.tv?.trayIn}; --ribbon: ${v.tv?.ribbon || v.tv?.tray}; --ribbonLine: ${v.tv?.ribbonLine || v.tv?.line}; --line: ${v.tv?.line}; --soft: ${v.tv?.soft}; --chip: ${v.tv?.chip}; --chipInk: ${v.tv?.chipInk}; --sh: ${v.tv?.sh}; --csh: ${v.tv?.csh}; --grid: ${v.tv?.grid}; --veil: ${v.tv?.veil}; --boardBg: ${v.tv?.boardBg}; --redSoft: ${v.tv?.redSoft}; --redInk: ${v.tv?.redInk}; --farm: ${v.tv?.farm}; --farme: ${v.tv?.farme}; --pets: ${v.tv?.pets}; --petse: ${v.tv?.petse}; --sea: ${v.tv?.sea}; --seae: ${v.tv?.seae}; --dogs: ${v.tv?.dogs}; --dogse: ${v.tv?.dogse}; --mine: ${v.tv?.mine}; --minee: ${v.tv?.minee}; --good: ${v.tv?.good}; width: 1133px; height: 744px; position: relative; box-sizing: border-box; padding: 20px 24px 24px; display: flex; flex-direction: column; background: var(--bg); font-family: ${v.kidFont}; color: var(--ink); color-scheme: ${v.scheme}; isolation: isolate; overflow: visible">
 ${v.deco ? html`<div class="deco" aria-hidden="true" dangerouslySetInnerHTML=${{__html: v.deco}}></div>` : null}${v.barnOn ? html`<div class="szbarn" aria-hidden="true" dangerouslySetInnerHTML=${BARN}></div>` : null}<div class="szl" aria-hidden="true"></div><div class="fxl" aria-hidden="true"></div>${v.isStart ? html`<div class="pk-fade kid k-start" style="flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 14px"><div class="hdr" style="height: 64px; flex: none; display: flex; align-items: center; gap: 12px; padding: 0 4px"><div style="flex: 1"></div><button onClick=${v.toggleMusic} aria-label="Music" aria-pressed=${v.musicOnStr} style="width: 56px; height: 56px; flex: none; border-radius: var(--radius-xl); display: flex; align-items: center; justify-content: center; color: var(--ink); background: ${v.musicBg}">${v.musicOn ? html`<svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l11-2v12" style="fill: none; stroke: currentColor; stroke-width: 2.2px; stroke-linejoin: round"></path><circle cx="6.5" cy="18" r="2.6" style="fill: currentColor"></circle><circle cx="17.5" cy="16" r="2.6" style="fill: currentColor"></circle></svg>` : null}${v.musicOff ? html`<svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l11-2v12" style="fill: none; stroke: currentColor; stroke-width: 2.2px; stroke-linejoin: round"></path><circle cx="6.5" cy="18" r="2.6" style="fill: currentColor"></circle><circle cx="17.5" cy="16" r="2.6" style="fill: currentColor"></circle><path d="M3 3l18 18" style="fill: none; stroke: var(--faint); stroke-width: 2.4px; stroke-linecap: round"></path></svg>` : null}</button><button onClick=${v.toggleTheme} role="switch" aria-checked=${v.darkStr} aria-label="Dark theme" style="width: 56px; height: 56px; flex: none; border-radius: var(--radius-xl); display: flex; align-items: center; justify-content: center; color: var(--ink); background: var(--toggle); position: relative"><span style="position: absolute; opacity: ${v.sunOp}; transform: rotate(${v.sunRot}) scale(${v.sunSc}); transition: opacity .3s ease, transform .3s ease; display: flex"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" style="fill: #F2B632; stroke: #B07D0A; stroke-width: 2px"></circle><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4" style="fill: none; stroke: #B07D0A; stroke-width: 2px; stroke-linecap: round"></path></svg></span><span style="position: absolute; opacity: ${v.moonOp}; transform: rotate(${v.moonRot}) scale(${v.moonSc}); transition: opacity .3s ease, transform .3s ease; display: flex"><svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z" style="fill: #FFE08A; stroke: #FFE08A; stroke-width: 2px; stroke-linejoin: round"></path></svg></span></button><button onPointerDown=${v.gearDown} onPointerUp=${v.gearUp} onPointerLeave=${v.gearUp} onPointerCancel=${v.gearUp} aria-label="Grown-Up Settings, hold" style="width: 56px; height: 56px; flex: none; border-radius: var(--radius-xl); display: flex; align-items: center; justify-content: center; color: var(--ink); background: var(--toggle); position: relative; touch-action: none; user-select: none; -webkit-user-select: none"><svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true" style="position: absolute; left: 0; top: 0"><circle cx="28" cy="28" r="25.5" style="fill: none; stroke: #3D6B4C; stroke-width: 4px; stroke-linecap: round; stroke-dasharray: 160.2; stroke-dashoffset: ${v.gearOffset}; transform: rotate(-90deg); transform-origin: 28px 28px"></circle></svg><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" style="fill: none; stroke: var(--muted); stroke-width: 2px; stroke-linecap: round; stroke-linejoin: round"></path><circle cx="12" cy="12" r="3" style="fill: none; stroke: var(--muted); stroke-width: 2px"></circle></svg></button></div>
 

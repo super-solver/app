@@ -11,7 +11,7 @@ const CASES=[['My Puzzles back to Home',[home,farm,home,click('[data-k=mine]')],
  ['Next Puzzle in another pack',[pack('jigsaw'),"APP.enter('farm:1','easy')","APP.solve()"],"APP.enter('dogs:0','easy','dogs')"],
  ['Open a pack',[home],farm],['Open a puzzle',[pack('jigsaw')],"APP.enter('farm:1','easy')"],['Last piece to Solved',[pack('jigsaw'),"APP.enter('farm:1','easy')"],"APP.solve()"],['Tabs',[pack('jigsaw')],"APP.setState({game:'sliders'})"]];
 const run=async(b,size,[name,pre,go])=>{const p=await b.newPage({viewport:size});p.on('pageerror',e=>ok(false,name+' page error '+e.message));
- await p.goto('http://localhost:'+(process.env.PORT||8765)+'/?nosw');await p.evaluate(()=>localStorage.setItem('supersolver.app',JSON.stringify({lv:2,sl3:1,sl5:1,sl6:1,hd2:1,mu2:1,um1:1,p24:1,mode:'light',musicDef:false,sfx:false,slideNudge:false,allUnlocked:true,bank:9,matchOn:{farm:1}})));await p.reload();await p.waitForTimeout(900);
+ await p.goto('http://localhost:'+(process.env.PORT||8765)+'/?nosw');await p.evaluate(()=>localStorage.setItem('supersolver.app',JSON.stringify({lv:2,sl3:1,sl5:1,sl6:1,hd2:1,mu2:1,um1:1,p24:1,cl:{farm:1,dogs:1,pets:1,sea:1},mode:'light',musicDef:false,sfx:false,slideNudge:false,allUnlocked:true,bank:9,matchOn:{farm:1}})));await p.reload();await p.waitForTimeout(900);
  await p.evaluate(()=>{const s=document.getElementById('stage');for(const k in s){const v=s[k];if(v&&v.__k){const q=[v];while(q.length){const n=q.shift();if(n&&n.__c&&n.__c.renderVals){window.APP=n.__c;return;}if(n&&n.__k)q.push(...n.__k);}}}});
  for(const x of pre){if(typeof x==='number')await p.waitForTimeout(x);else{await p.evaluate(x=>{eval(x);},x);await p.waitForTimeout(1100);}}
  const r=await p.evaluate(go=>new Promise(res=>{

@@ -3,7 +3,7 @@
 // Usage: node tools/tests/slider-hint.js [SHOTDIR]   (app on :8766). Prints ok / FAIL lines; exit 1 on any FAIL.
 const {chromium}=require('playwright');const OUT=process.argv[2];if(OUT)require('fs').mkdirSync(OUT,{recursive:true});
 let bad=0;const ok=(n,c,x)=>{if(!c)bad++;console.log((c?'ok   ':'FAIL ')+n+(c||x===undefined?'':' -> '+JSON.stringify(x)));};
-const L4={easy:true,med:true,hard:true,star:true};const BASE={mode:'light',lv:2,p24:1,um1:1,sl3:1,sl5:1,sl6:1,hd2:1,mu2:1,musicDef:false,sfx:false,slideNudge:false,game:'sliders',sprog:{'farm:0':L4}};
+const L4={easy:true,med:true,hard:true,star:true};const BASE={mode:'light',lv:2,p24:1,cl:{farm:1,dogs:1,pets:1,sea:1},um1:1,sl3:1,sl5:1,sl6:1,hd2:1,mu2:1,musicDef:false,sfx:false,slideNudge:false,game:'sliders',sprog:{'farm:0':L4}};
 // a 4 x 4 board, and one that is 3 slides from solved
 const HARD=[1,5,2,3,0,15,6,7,4,9,10,11,8,12,13,14];const NEAR=[0,1,2,3,4,5,6,7,8,9,10,11,15,12,13,14];
 (async()=>{const b=await chromium.launch();

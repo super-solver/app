@@ -3,7 +3,7 @@
 const {chromium}=require('playwright');const OUT=process.argv[2];if(OUT)require('fs').mkdirSync(OUT,{recursive:true});
 let bad=0;const ok=(n,c,x)=>{if(!c)bad++;console.log((c?'ok   ':'FAIL ')+n+(c||x===undefined?'':' -> '+JSON.stringify(x)));};
 const PK='{"k":"new","name":"New Pack","at":96,"items":'+JSON.stringify([...Array(12)].map((_,i)=>'Picture '+(i+1)))+',"tints":'+JSON.stringify(Array(12).fill('#BFEDE6'))+'}';
-const SAVE={lv:2,p24:1,um1:1,sl3:1,sl5:1,sl6:1,hd2:1,mu2:1,musicDef:false,sfx:false,mode:'light',prog:{'farm:0':{easy:true,med:true},'farm:1':{easy:true}},extraJ:{dogs:1,pets:1,sea:1,new:1}};
+const SAVE={lv:2,p24:1,cl:{farm:1,dogs:1,pets:1,sea:1},um1:1,sl3:1,sl5:1,sl6:1,hd2:1,mu2:1,musicDef:false,sfx:false,mode:'light',prog:{'farm:0':{easy:true,med:true},'farm:1':{easy:true}},extraJ:{dogs:1,pets:1,sea:1,new:1}};
 (async()=>{const b=await chromium.launch();
 const open=async(five,size,more={},calm)=>{const ctx=await b.newContext({viewport:size,hasTouch:true,reducedMotion:calm?'reduce':'no-preference'});const p=await ctx.newPage();p.on('pageerror',e=>ok('no page error',false,e.message));
  if(five)await p.route('**/js/packs.js*',async r=>{const a=await r.fetch();const t=(await a.text()).replace('];\nexport const FACEPT',','+PK+'];\nexport const FACEPT');await r.fulfill({response:a,body:t});});

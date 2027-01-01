@@ -33,10 +33,27 @@ Adding it from another browser gives a plain letter icon instead of the app icon
 There are four packs: **Farm**, **Dogs**, **Domestic Pets** and **Sea Creatures**.
 
 - Only **Farm** is open at the start.
-- Every **3 Easy puzzles solved** opens the next pack.
-- Jigsaw and Sliders count separately. Solving Easy jigsaws opens jigsaw packs. Solving Easy sliders opens slider packs.
+- Every **3 Easy puzzles solved** opens the next pack. They can be any puzzles, in any open pack.
+
+| Pack | Opens after |
+| --- | --- |
+| Farm | Open from the start |
+| Dogs | 3 Easy puzzles |
+| Domestic Pets | 6 Easy puzzles |
+| Sea Creatures | 9 Easy puzzles |
+
+- Jigsaw and Sliders count separately. Solving Easy jigsaws opens jigsaw packs. Solving Easy sliders opens slider packs. Each picture counts once per game. Replays and My Puzzles do not count.
 - A locked pack card says how many more Easy solves it needs.
 - Grown-up shortcut: hold a locked pack for 5 seconds, then enter the PIN. That opens the pack for the game the **Jigsaw / Sliders** switch is on. **Relock Packs** (Section 9) locks it again.
+
+**Classic packs.** When your child opens Sea Creatures by playing, in Jigsaw or in Sliders, the **Classic** packs arrive as one present: the same animals, with the app's original pictures. Opening Sea Creatures with the PIN does not bring them, but they are always in **Settings › Packs › New Packs**.
+
+**Surprise packs.** Solve every puzzle in any one pack on Easy, all in Jigsaw or all in Sliders, and a present appears with a new pack. The first is **Dinosaurs**, the second **Little Dragon**, with 12 puzzles each.
+
+- Every finished pack brings one surprise pack, until there are no more. Classic and surprise packs count too. My Puzzles does not.
+- Finishing the same pack in both games, or again after a reset, counts once.
+- All of these packs are free. They need the internet once, to download, and then work offline.
+- **Not Now** keeps the present on Home for later.
 
 **Progress on Home.** Each pack card shows a grid of circles, one per puzzle. A circle fills in when its puzzle is solved. Its color shows the highest level solved:
 
@@ -197,7 +214,7 @@ Under **Settings › Packs**:
   - **Reset Progress…** clears that pack's progress for that mode, after a confirm.
 - **Unlock All Packs**, **Unlock All Jigsaw Packs** and **Unlock All Slider Packs** open packs without solving puzzles.
 - **Relock Packs** appears after a hand unlock. It locks the packs you opened by hand again, and names them. Packs earned with Easy solves stay open, and the row says which. When every pack is earned there is nothing to lock, so the button is not shown.
-- **New Packs** shows the next extra pack. It is a surprise: nothing else in the app mentions it until every puzzle in the packs that are on is solved on Easy, in Jigsaw or in Sliders. Then the app offers it as a free download. **Unlock Now** gets it early.
+- **New Packs** lists the Classic packs and the next surprise pack (see Section 2). Nothing else in the app mentions them until they are earned. **Unlock Now** gets one early.
 - **Offer Play Again** (off by default). Off means the solved screen shows only **Next Puzzle**, so children finish every Easy before coming back for harder levels. On adds **Play Again**.
 
 **About**

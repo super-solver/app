@@ -3,7 +3,7 @@
 // Usage: node tools/tests/test-solves.js [SHOTDIR] (app on :8766). Prints ok / FAIL lines; exit 1 on any FAIL.
 const {chromium}=require('playwright');const OUT=process.argv[2];if(OUT)require('fs').mkdirSync(OUT,{recursive:true});
 let bad=0;const ok=(n,c,x)=>{if(!c)bad++;console.log((c?'ok   ':'FAIL ')+n+(c||x===undefined?'':' -> '+JSON.stringify(x)));};
-const BASE={lv:2,p24:1,um1:1,sl3:1,sl5:1,sl6:1,hd2:1,mu2:1,musicDef:false,sfx:false,slideNudge:false,mode:'light',hold:'1 Second'};
+const BASE={lv:2,p24:1,cl:{farm:1,dogs:1,pets:1,sea:1},um1:1,sl3:1,sl5:1,sl6:1,hd2:1,mu2:1,musicDef:false,sfx:false,slideNudge:false,mode:'light',hold:'1 Second'};
 (async()=>{const b=await chromium.launch();
 const open=async save=>{const ctx=await b.newContext({viewport:{width:1133,height:744},deviceScaleFactor:OUT?2:1});const p=await ctx.newPage();p.setDefaultTimeout(9000);p.on('pageerror',e=>ok('no page error',false,e.message));
  await p.goto('http://localhost:8766/?nosw');await p.evaluate(s=>localStorage.setItem('supersolver.app',JSON.stringify(s)),Object.assign({},BASE,save));await p.reload();await p.waitForTimeout(900);await p.locator('.k-start').getByText('Play',{exact:true}).click();await p.waitForTimeout(600);return p;};

@@ -73,6 +73,7 @@ Updated 29-Dec-2026. Ross sets the order; one step at a time, each one shown wit
 - 0.6.1 (live 12-31): Graykit 0.1.11 (Ross 12-31). On iPhones, Android phones and small PC windows the line under the title is never under 13 real pixels.
 
 ## Next, in order (Ross 12-29)
+0. In progress, held until all four are done (Ross 12-31): new pictures for the 4 core packs, one pack at a time. Farm is in, with a new order; its old pictures are Farm (Classic). Classic packs come when Sea Creatures opens through play. Any pack solved on Easy now earns the next surprise pack.
 1. Done: swipeable Home (0.5.54) and the first extra packs (0.5.57, 0.6.0).
 2. PC (Chrome) and Android support. Read from the code, not yet tried on a real device:
    - Android: press and hold must not open Chrome's own menu (the app blocks it only on iPhone and iPad). Holds pick up pieces and open Settings.

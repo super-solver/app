@@ -7,12 +7,14 @@
 //     (My Puzzles, later packs) wears Crayon.
 // A Skin only changes colors and the drawn scenery behind the screen: never sizes, spacing, type or motion.
 import { SKINS } from './skins.js';
+import { EXTRAS } from './extras-list.js';
 import { W } from './wide.js';
 
 // Plain (layer 2) values for the keys a Skin adds, so templates can always read them.
 const PLAIN = { go: '#3D6B4C', goEdge: '#2C5038', goSh: 'none', badge: '#3D6B4C', pill: '', deco: '', rainbow: null, skin: '' };
 
-export function skinId(pack) { return pack && SKINS[pack] ? pack : 'crayon'; }
+// A Classic pack wears the look of the pack it comes from.
+export function skinId(pack) { const x = EXTRAS.find((e) => e.k === pack), k = x && x.of && !SKINS[pack] ? x.of : pack; return k && SKINS[k] ? k : 'crayon'; }
 
 export function themeFor(TV, dark, pack, plain) {
   const k = dark ? 'dark' : 'light';

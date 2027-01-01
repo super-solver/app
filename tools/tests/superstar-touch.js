@@ -10,7 +10,7 @@ const drag=async(sx,sy,tx,ty,hold=300)=>{await touch('touchStart',sx,sy);await p
 const tapXY=async(x,y,ms=60)=>{await touch('touchStart',x,y);await p.waitForTimeout(ms);await touch('touchEnd');await p.waitForTimeout(500);};
 const tap=async(loc,ms)=>{const bb=await loc.boundingBox();await tapXY(bb.x+bb.width/2,bb.y+bb.height/2,ms);};
 await p.goto('http://localhost:8765/?nosw');
-await p.evaluate(()=>localStorage.setItem('supersolver.app',JSON.stringify({lv:2,p24:1,prog:Object.fromEntries(Array.from({length:24},(_,i)=>['farm:'+i,{easy:true,med:true,hard:true,star:true}])),sel:{'farm:1':'nova'}})));
+await p.evaluate(()=>localStorage.setItem('supersolver.app',JSON.stringify({lv:2,p24:1,cl:{farm:1,dogs:1,pets:1,sea:1},prog:Object.fromEntries(Array.from({length:24},(_,i)=>['farm:'+i,{easy:true,med:true,hard:true,star:true}])),sel:{'farm:1':'nova'}})));
 await p.reload();await p.waitForTimeout(1200);
 await tap(p.locator('.k-start').getByText('Play',{exact:true}));await tap(p.locator('button[aria-label="Farm Animals"]'));await p.waitForTimeout(800);
 const play=p.getByRole('button',{name:/Play/}).nth(1);console.log('btn',await play.innerText());await tap(play);await p.waitForTimeout(1200);
