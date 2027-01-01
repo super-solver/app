@@ -4,7 +4,7 @@
 const {chromium}=require('playwright');const OUT=process.argv[2];
 (async()=>{const b=await chromium.launch();let bad=0;const ok=(c,m)=>{if(!c)bad++;console.log(c?'PASS':'FAIL',m);};
 const page=async(extra,mode)=>{const p=await b.newPage({viewport:{width:1133,height:744}});await p.goto('http://localhost:8766/?nosw&dev');
- await p.evaluate(s=>{localStorage.clear();localStorage.setItem('supersolver.app',JSON.stringify(s));},Object.assign({lv:2,cl:{farm:1,dogs:1,pets:1,sea:1},ex:{dino:'rm',ldragon:'rm',farmc:'rm',dogsc:'rm',petsc:'rm'},sl5:1,sl6:1,hd2:1,mu2:1,um1:1,musicDef:false,mode:mode||'light',screen:'home'},extra));
+ await p.evaluate(s=>{localStorage.clear();localStorage.setItem('supersolver.app',JSON.stringify(s));},Object.assign({lv:2,cl:{farm:1,dogs:1,pets:1,sea:1},ex:{dino:'rm',ldragon:'rm',farmc:'rm',dogsc:'rm',petsc:'rm',seac:'rm'},sl5:1,sl6:1,hd2:1,mu2:1,um1:1,musicDef:false,mode:mode||'light',screen:'home'},extra));
  await p.reload();await p.waitForTimeout(1000);const tp=p.locator('.k-start').getByText('Play',{exact:true});if(await tp.count()){await tp.first().click();await p.waitForTimeout(700);}
  await p.locator('button[aria-label="Farm Animals"]').click();await p.waitForTimeout(700);return p;};
 const hold=async(p,loc,ms)=>{const bb=await loc.boundingBox();await p.mouse.move(bb.x+bb.width/2,bb.y+bb.height/2);await p.mouse.down();await p.waitForTimeout(ms);await p.mouse.up();await p.waitForTimeout(400);};

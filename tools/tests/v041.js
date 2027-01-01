@@ -2,7 +2,7 @@
 // Usage: node tools/tests/v041.js [SHOTDIR] (app on :8766). Prints ok / FAIL lines; exit 1 on any FAIL.
 const {chromium}=require('playwright');const OUT=process.argv[2];if(OUT)require('fs').mkdirSync(OUT,{recursive:true});
 let bad=0;const ok=(n,c,x)=>{if(!c)bad++;console.log((c?'ok   ':'FAIL ')+n+(c||x===undefined?'':' -> '+JSON.stringify(x)));};
-const BASE={lv:2,p24:1,cl:{farm:1,dogs:1,pets:1,sea:1},ex:{dino:'rm',ldragon:'rm',farmc:'rm',dogsc:'rm',petsc:'rm'},um1:1,sl3:1,sl5:1,sl6:1,hd2:1,mu2:1,musicDef:false,sfx:false,mode:'light'};
+const BASE={lv:2,p24:1,cl:{farm:1,dogs:1,pets:1,sea:1},ex:{dino:'rm',ldragon:'rm',farmc:'rm',dogsc:'rm',petsc:'rm',seac:'rm'},um1:1,sl3:1,sl5:1,sl6:1,hd2:1,mu2:1,musicDef:false,sfx:false,mode:'light'};
 const L4={easy:true,med:true,hard:true,star:true};const full=(k,lv,not)=>{const o={};for(let i=0;i<24;i++)if(i!==not)o[k+':'+i]=Object.assign({},lv);return o;};
 const holdDots=async p=>{const q=await p.locator('.pdots').first().boundingBox();await p.mouse.move(q.x+q.width/2,q.y+q.height/2);await p.mouse.down();await p.waitForTimeout(2150);await p.mouse.up();await p.waitForTimeout(600);};
 (async()=>{const b=await chromium.launch();

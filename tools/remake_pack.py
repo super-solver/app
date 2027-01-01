@@ -8,7 +8,7 @@ Usage: python3 -I tools/remake_pack.py PACK PICTURES_DIR FACES_JSON
                  slide = where the square of the square sliders sits (0 = left edge, 1 = right edge), only where it is not the centre
                  order = the play order of the new pack; the Classic pack keeps the old one
 The first puzzle of the order is also the face on Home, in every pack (Ross 12-31).
-Run it again to change crops or pictures: the Classic pack is only made once, from the pictures that were there before.
+Run it again to change crops or pictures, or to swap an animal (a new picture file, and its name in place of the old one in FACES_JSON): the Classic pack is only made once, from the pictures that were there before.
 Writes packs/<pack>c/ (once), art/<slug>.jpg, art/face-<pack>.jpg, js/packs.js, css/art.css, tools/puzzles.txt, tools/comps/pack_faces.json. Then add the Classic pack to js/extras-list.js.
 """
 import glob, hashlib, json, os, re, shutil, sys
@@ -18,7 +18,7 @@ pack, pics, faces = sys.argv[1:4]
 APP = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 at = lambda *p: os.path.join(APP, *p)
 # the pack's colors on Home, as in the Crayon look (js/skins.js)
-CARD = {'farm': ['#FFE3A8', '#F2B23E', '#24336E', '#F2C94C'], 'dogs': ['#D3F2C0', '#6FC34E', '#263D2A', '#7DBA62'], 'pets': ['#FFD3E3', '#EC7FA8', '#43293A', '#DE7FA1']}
+CARD = {'farm': ['#FFE3A8', '#F2B23E', '#24336E', '#F2C94C'], 'dogs': ['#D3F2C0', '#6FC34E', '#263D2A', '#7DBA62'], 'pets': ['#FFD3E3', '#EC7FA8', '#43293A', '#DE7FA1'], 'sea': ['#C8EEFF', '#4FB3EA', '#1E3552', '#5FA8E0']}
 
 js = open(at('js', 'packs.js')).read()
 def read(name): return json.loads(re.search(r'^export const %s=(.*);$' % name, js, re.M)[1])
@@ -33,7 +33,9 @@ was = [r[1] for r in rows if r[0].startswith(pack + ':')]
 slug = dict(zip(P['items'], was))
 J = json.load(open(faces))
 F, order = J[pack], J['order']
-assert sorted(F) == sorted(P['items']) == sorted(order), 'the same names everywhere'
+assert sorted(F) == sorted(order) and len(order) == len(set(order)) == len(P['items']), 'the same names everywhere'
+for n in order:  # a name that is new in the pack takes the place of one that is gone
+    slug.setdefault(n, re.sub('[ ,]+', '-', n.lower()))
 slugs = [slug[n] for n in order]
 def find(n):  # by the picture's name in the app: "Dalmatian, Dog Show" = ...-18-dalmatian-dog-show-a-seed1.png
     s = re.sub('[ ,]+', '-', n.lower())
@@ -70,6 +72,8 @@ for i, (s, f) in enumerate(zip(slugs, files)):
 FACEPT[pack] = [F[n] for n in P['items']]
 SLIDEAT = {k: v for k, v in SLIDEAT.items() if not k.startswith(pack + ':')}
 SLIDEAT.update({'%s:%d' % (pack, P['items'].index(n)): v for n, v in J.get('slide', {}).items()})
+for s in set(was) - set(slugs):
+    os.remove(at('art', s + '.jpg'))
 write('PACKS', PACKS); write('FACEPT', FACEPT); write('SLIDEAT', SLIDEAT)
 open(at('js', 'packs.js'), 'w').write(js)
 css = open(at('css', 'art.css')).read()

@@ -1,7 +1,7 @@
 // Placed-piece pop-in must play on the piece just placed, not on another piece already on the board (Ross 12-16 "wrong piece flashes"). Fixed by keying board pieces. App on :8766, ?dev for the +1 piece button.
 const {chromium}=require('playwright');
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1133,height:744}});
-await p.goto('http://localhost:8766/?nosw&dev');await p.evaluate(()=>{localStorage.clear();localStorage.setItem('supersolver.app',JSON.stringify({lv:2,cl:{farm:1,dogs:1,pets:1,sea:1},ex:{dino:'rm',ldragon:'rm',farmc:'rm',dogsc:'rm',petsc:'rm'},sl5:1,sl6:1,hd2:1,mu2:1,musicDef:false,screen:'home'}));});await p.reload();await p.waitForTimeout(1000);
+await p.goto('http://localhost:8766/?nosw&dev');await p.evaluate(()=>{localStorage.clear();localStorage.setItem('supersolver.app',JSON.stringify({lv:2,cl:{farm:1,dogs:1,pets:1,sea:1},ex:{dino:'rm',ldragon:'rm',farmc:'rm',dogsc:'rm',petsc:'rm',seac:'rm'},sl5:1,sl6:1,hd2:1,mu2:1,musicDef:false,screen:'home'}));});await p.reload();await p.waitForTimeout(1000);
 const tp=p.locator('.k-start').getByText('Play',{exact:true});if(await tp.count()){await tp.first().click();await p.waitForTimeout(700);}
 await p.locator('button[aria-label="Farm Animals"]').click();await p.waitForTimeout(700);
 await p.getByRole('button',{name:/^Play Easy/}).first().click();await p.waitForTimeout(1500);

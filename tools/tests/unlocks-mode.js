@@ -2,7 +2,7 @@
 // Next goes to the lowest level still needed, Solved chip in level colours. App on :8766. Usage: node tools/tests/unlocks-mode.js [SHOTS_DIR]
 const {chromium}=require('playwright');const OUT=process.argv[2]||'';if(OUT)require('fs').mkdirSync(OUT,{recursive:true});
 let bad=0;const ok=(c,m)=>{console.log((c?'ok   ':'FAIL ')+m);if(!c)bad++;};
-const base={lv:2,cl:{farm:1,dogs:1,pets:1,sea:1},ex:{dino:'rm',ldragon:'rm',farmc:'rm',dogsc:'rm',petsc:'rm'},sl5:1,sl6:1,hd2:1,mu2:1,sl3:1,musicDef:false,sfx:false};
+const base={lv:2,cl:{farm:1,dogs:1,pets:1,sea:1},ex:{dino:'rm',ldragon:'rm',farmc:'rm',dogsc:'rm',petsc:'rm',seac:'rm'},sl5:1,sl6:1,hd2:1,mu2:1,sl3:1,musicDef:false,sfx:false};
 (async()=>{const b=await chromium.launch();
 for(const dark of [false,true]){const t=dark?'dark':'light';
 const ctx=await b.newContext({viewport:{width:1133,height:744},deviceScaleFactor:OUT?2:1,hasTouch:true});const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
@@ -49,7 +49,7 @@ await load({prog:{},sprog:{'farm:0':{easy:1},'farm:1':{easy:1},'farm:2':{easy:1}
 ok(s.um1===1&&s.extraJ&&s.extraJ.dogs===1&&!(s.extraS||{}).dogs,'migration keeps Dogs open for jigsaws');
 // (0.4.0: saves below carry p24, so ids are the 24-picture ids.)
 // 4. Next after an Easy solve skips puzzles already solved; Play Again hidden; chip colour
-await load({um1:1,p24:1,cl:{farm:1,dogs:1,pets:1,sea:1},ex:{dino:'rm',ldragon:'rm',farmc:'rm',dogsc:'rm',petsc:'rm'},prog:{'farm:0':{easy:1},'farm:1':{easy:1},'farm:3':{easy:1},'farm:4':{easy:1},'farm:2':{med:1}},game:'jigsaw'},'&dev');
+await load({um1:1,p24:1,cl:{farm:1,dogs:1,pets:1,sea:1},ex:{dino:'rm',ldragon:'rm',farmc:'rm',dogsc:'rm',petsc:'rm',seac:'rm'},prog:{'farm:0':{easy:1},'farm:1':{easy:1},'farm:3':{easy:1},'farm:4':{easy:1},'farm:2':{med:1}},game:'jigsaw'},'&dev');
 await p.locator('button[aria-label="Farm Animals"]').click();await p.waitForTimeout(700);await p.getByRole('button',{name:/^Play Easy/}).nth(2).click();await p.waitForTimeout(1200);
 await p.locator('button',{hasText:'Solve puzzle'}).first().click();await p.waitForTimeout(2600);
 let nxt=await p.locator('button',{hasText:'Next Puzzle'}).first().innerText();ok(/Chicken · Easy/.test(nxt),'Next after the third Easy: Chicken · Easy ('+nxt.replace(/\n/g,' ')+')');
@@ -58,7 +58,7 @@ const chipBg=await p.evaluate(()=>{const x=[...document.querySelectorAll('span')
 await p.evaluate(()=>{const d=[...document.querySelectorAll('div')].find(e=>e.textContent.startsWith('DEV')&&e.style.zIndex==='40');if(d)d.style.display='none';});await shot('finish');
 // 5. after Superstar: next puzzle at the lowest level it still needs
 const all={};for(let i=0;i<24;i++)all['farm:'+i]={easy:1,med:1,hard:1};all['farm:1']={easy:1};
-await load({um1:1,p24:1,cl:{farm:1,dogs:1,pets:1,sea:1},ex:{dino:'rm',ldragon:'rm',farmc:'rm',dogsc:'rm',petsc:'rm'},prog:all,game:'jigsaw',sel:{'farm:0':'star'}},'&dev');
+await load({um1:1,p24:1,cl:{farm:1,dogs:1,pets:1,sea:1},ex:{dino:'rm',ldragon:'rm',farmc:'rm',dogsc:'rm',petsc:'rm',seac:'rm'},prog:all,game:'jigsaw',sel:{'farm:0':'star'}},'&dev');
 await p.locator('button[aria-label="Farm Animals"]').click();await p.waitForTimeout(700);await p.getByRole('button',{name:/^Play Superstar/}).first().click();await p.waitForTimeout(1200);
 await p.locator('button',{hasText:'Solve puzzle'}).first().click();await p.waitForTimeout(2600);
 const md=p.locator('[aria-label="Superstar solved"]');if(await md.count()){await p.mouse.click(30,700);await p.waitForTimeout(600);}

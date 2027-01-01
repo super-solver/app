@@ -9,7 +9,7 @@ for(const [dev,[w,h]] of Object.entries(sizes))for(const mode of ['light','dark'
  const run=async(name,state,steps)=>{const ctx=await b.newContext({viewport:{width:w,height:h},hasTouch:true,deviceScaleFactor:2});const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(String(e)));
   const cdp=await ctx.newCDPSession(p);const touch=async(t,x,y)=>cdp.send('Input.dispatchTouchEvent',{type:t,touchPoints:t==='touchEnd'?[]:[{x,y}]});
   const tap=async(l,ms=60)=>{const bb=await l.boundingBox();await touch('touchStart',bb.x+bb.width/2,bb.y+bb.height/2);await p.waitForTimeout(ms);await touch('touchEnd');await p.waitForTimeout(700);};
-  await p.goto('http://localhost:8765/?nosw');await p.evaluate(s=>localStorage.setItem('supersolver.app',JSON.stringify(Object.assign({lv:2,cl:{farm:1,dogs:1,pets:1,sea:1},ex:{dino:'rm',ldragon:'rm',farmc:'rm',dogsc:'rm',petsc:'rm'}},s))),Object.assign({mode},state));await p.reload();await p.waitForTimeout(1200);
+  await p.goto('http://localhost:8765/?nosw');await p.evaluate(s=>localStorage.setItem('supersolver.app',JSON.stringify(Object.assign({lv:2,cl:{farm:1,dogs:1,pets:1,sea:1},ex:{dino:'rm',ldragon:'rm',farmc:'rm',dogsc:'rm',petsc:'rm',seac:'rm'}},s))),Object.assign({mode},state));await p.reload();await p.waitForTimeout(1200);
   await steps(p,tap);await p.waitForTimeout(900);
   // sample the far left/right edge pixels' element: must be the overlay, not #bg / html
   const hit=await p.evaluate(([w,h])=>[[2,h/2],[w-3,h/2],[2,2],[w-3,h-3]].map(([x,y])=>{const e=document.elementFromPoint(x,y);return e?(e.id||e.tagName)+'.'+(e.getAttribute('role')||'')+'.'+(e.className||''):'none';}),[w,h]);
