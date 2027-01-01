@@ -9,7 +9,7 @@ const tap=async(loc,ms=60)=>{const bb=await loc.boundingBox({timeout:4000});awai
 const pin=async(c)=>{for(const k of c)await tap(p.getByRole('button',{name:k,exact:true}).first());await p.waitForTimeout(400);};
 const gear=async()=>{await tap(p.locator('[aria-label="Grown-Up Settings, hold"]').first(),2300);};
 await p.goto('http://localhost:8765/?nosw');await p.waitForTimeout(1200);
-await p.evaluate(()=>localStorage.setItem('supersolver.app',JSON.stringify({cl:{farm:1,dogs:1,pets:1,sea:1},ex:{dino:'rm',ldragon:'rm',farmc:'rm'},prog:{'farm:0':{easy:true}}})));await p.reload();await p.waitForTimeout(1000);
+await p.evaluate(()=>localStorage.setItem('supersolver.app',JSON.stringify({cl:{farm:1,dogs:1,pets:1,sea:1},ex:{dino:'rm',ldragon:'rm',farmc:'rm',dogsc:'rm'},prog:{'farm:0':{easy:true}}})));await p.reload();await p.waitForTimeout(1000);
 await tap(p.locator('.k-start').getByText('Play',{exact:true}));await tap(p.locator('button[aria-label="Farm Animals"]'));await p.waitForTimeout(500); // the pack opens in a circle (0.5.0); a press during it is not a hold
 await gear();await pin('1234');console.log('settings open',await p.getByText('Appearance').count());
 await tap(p.getByText('Appearance',{exact:true}).first());await tap(p.getByRole('button',{name:'Rounded'}));

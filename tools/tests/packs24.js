@@ -11,7 +11,7 @@ const saved=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('supersolver.app'
 let fail=0;const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)fail++;};
 await p.goto('http://localhost:8765/?nosw');
 // a 0.3.11 save: Pig solved on Easy+Medium, Whale board half done on Hard, Pig selected Medium, sliders Whale solved Easy, a My Puzzle borrowing farm:1's cut
-const old={lv:2,cl:{farm:1,dogs:1,pets:1,sea:1},ex:{dino:'rm',ldragon:'rm',farmc:'rm'},sl3:1,sl6:1,hd2:1,quickSolve:true,allUnlocked:true,prog:{'farm:1':{easy:true,med:true},'farm:0':{easy:true}},sel:{'farm:1':'med'},
+const old={lv:2,cl:{farm:1,dogs:1,pets:1,sea:1},ex:{dino:'rm',ldragon:'rm',farmc:'rm',dogsc:'rm'},sl3:1,sl6:1,hd2:1,quickSolve:true,allUnlocked:true,prog:{'farm:1':{easy:true,med:true},'farm:0':{easy:true}},sel:{'farm:1':'med'},
   placed:{'sea:1|hard':{r0c0:1,r0c1:1}},sprog:{'sea:1':{easy:true}},ssel:{'sea:1':'med'},sboard:{'sea:1|easy':[1,2,3]},rot:{},mine:[{id:'m1',name:'Mine',cut:'farm:1'}]};
 await p.evaluate(o=>localStorage.setItem('supersolver.app',JSON.stringify(o)),old);
 await p.reload();await p.waitForTimeout(1500);

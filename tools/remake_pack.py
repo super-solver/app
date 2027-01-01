@@ -3,7 +3,7 @@
 
 Usage: python3 -I tools/remake_pack.py PACK PICTURES_DIR FACES_JSON [HOME_PICTURE]
   PACK           farm, dogs, pets or sea
-  PICTURES_DIR   the 24 new pictures, 4:3, named ...-NN-<name>-...
+  PICTURES_DIR   the 24 new pictures, 4:3, named ...-NN-<name>-<take>-seed<seed>.png
   FACES_JSON     {"<pack>": {"Cow": [centre x, centre y, width], ...}, "slide": {"Rooster": 0, ...}, "order": ["Cow", "Pig", ...]}
                  slide = where the square of the square sliders sits (0 = left edge, 1 = right edge), only where it is not the centre
                  order = the play order of the new pack; the Classic pack keeps the old one
@@ -19,7 +19,7 @@ home = sys.argv[4] if len(sys.argv) > 4 else 'Cow'
 APP = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 at = lambda *p: os.path.join(APP, *p)
 # the pack's colors on Home, as in the Crayon look (js/skins.js)
-CARD = {'farm': ['#FFE3A8', '#F2B23E', '#24336E', '#F2C94C']}
+CARD = {'farm': ['#FFE3A8', '#F2B23E', '#24336E', '#F2C94C'], 'dogs': ['#D3F2C0', '#6FC34E', '#263D2A', '#7DBA62']}
 
 js = open(at('js', 'packs.js')).read()
 def read(name): return json.loads(re.search(r'^export const %s=(.*);$' % name, js, re.M)[1])
@@ -36,11 +36,12 @@ J = json.load(open(faces))
 F, order = J[pack], J['order']
 assert sorted(F) == sorted(P['items']) == sorted(order), 'the same names everywhere'
 slugs = [slug[n] for n in order]
-def find(s):
-    L = [f for f in glob.glob(os.path.join(pics, '*')) if re.search(r'-\d\d-%s-' % s, os.path.basename(f))]
+def find(n):  # by the picture's name in the app: "Dalmatian, Dog Show" = ...-18-dalmatian-dog-show-a-seed1.png
+    s = re.sub('[ ,]+', '-', n.lower())
+    L = [f for f in glob.glob(os.path.join(pics, '*')) if re.search(r'-\d\d-%s(-[a-z])?-seed' % s, os.path.basename(f))]
     assert len(L) == 1, (s, L)
     return L[0]
-files = [find(s) for s in slugs]
+files = [find(n) for n in order]
 
 classic = at('packs', pack + 'c')
 if not os.path.exists(os.path.join(classic, 'pack.json')):

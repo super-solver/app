@@ -2,7 +2,7 @@
 // iPad sizes unchanged, windows and Settings the same size as before. Usage: app on :8765 (or PORT), node tools/tests/wide.js
 const {chromium}=require('/opt/node-tools/node_modules/playwright-core');
 const URL='http://localhost:'+(process.env.PORT||8765)+'/?nosw';let bad=0;const ok=(n,c,x)=>{console.log((c?'ok   ':'FAIL ')+n+(c?'':' '+JSON.stringify(x)));if(!c)bad++;};
-const BASE={lv:2,sl3:1,sl5:1,sl6:1,hd2:1,mu2:1,um1:1,p24:1,cl:{farm:1,dogs:1,pets:1,sea:1},ex:{dino:'rm',ldragon:'rm',farmc:'rm'},mode:'light',musicDef:false,sfx:false,slideNudge:false,allUnlocked:true,bank:9,sbank:9,matchOn:{farm:1},prog:{'farm:0':{easy:true}},sprog:{}};
+const BASE={lv:2,sl3:1,sl5:1,sl6:1,hd2:1,mu2:1,um1:1,p24:1,cl:{farm:1,dogs:1,pets:1,sea:1},ex:{dino:'rm',ldragon:'rm',farmc:'rm',dogsc:'rm'},mode:'light',musicDef:false,sfx:false,slideNudge:false,allUnlocked:true,bank:9,sbank:9,matchOn:{farm:1},prog:{'farm:0':{easy:true}},sprog:{}};
 const w=(p,ms)=>p.waitForTimeout(ms);
 (async()=>{const b=await chromium.launch({executablePath:'/opt/pw-browsers/chromium-1243/chrome-linux64/chrome'});const errs=[];
 const open=async(vw,vh,o={})=>{const c=await b.newContext({viewport:{width:vw,height:vh},hasTouch:true,reducedMotion:o.motion?'no-preference':'reduce'});const p=await c.newPage();p.on('pageerror',e=>errs.push(e.message));
