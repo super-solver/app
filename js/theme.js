@@ -71,4 +71,6 @@ function doodles(key, cols, op) {
 }
 // What a look brings for the background surprises: {own: names, puff: [x, y] on the normal screen, puffWide: the same on the wide one, smoke: [color, shade]}
 export function looks(skin, dark) { return ((SKINS[skin] || {})[dark ? 'dark' : 'light'] || {}).sz || {}; }
+// A theme color (#RRGGBB) made see-through: a = 0 to 1. Plain rgba() instead of color-mix(), which Safari before 16.2 (iPadOS 15) drops.
+export const fade = (hex, a) => { const n = parseInt(String(hex).slice(1), 16); return 'rgba(' + (n >> 16) + ',' + (n >> 8 & 255) + ',' + (n & 255) + ',' + a + ')'; };
 export function baseTheme(TV, dark) { return dark ? TV.dark : TV.light; }
